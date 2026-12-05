@@ -9,6 +9,10 @@ ads.forEach(function (a) {
     assert.ok(fs.existsSync(path.join(__dirname, "..", a.img[k])), "missing file " + a.img[k]);
   });
 });
-assert.ok(src.indexOf('HOUSE_SIZE = { wide: "970x250", half: "300x600", box: "300x250", mobile: "320x100" }') !== -1);
+assert.ok(/mobile: \["320x100", "300x250"\]/.test(src), "phone leaderboard must try 320x100 then 300x250");
+assert.ok(/foot: \["320x100"\]/.test(src), "sticky footer must only take 320x100");
+ads.forEach(function (a) {
+  ["970x250", "300x600", "300x250"].forEach(function (z) { assert.ok(a.img[z], "ad " + a.n + " missing " + z); });
+});
 var todo = ads.filter(function (a) { return /^#TODO/.test(a.href); }).length;
 console.log("ok house ads wired=" + ads.length + " todoClickUrls=" + todo);

@@ -1262,10 +1262,12 @@ a.tour:not(.muted)::before {
 .ad-house.ad-half img:not(.ad-lockup) { height: 600px; object-fit: contain; }
 .ad-house.ad-box img:not(.ad-lockup) { height: 250px; object-fit: contain; }
 @media (max-width: 990px) {
-  .ad-house.ad-lb img:not(.ad-lockup),
-  .ad-house.ad-foot img:not(.ad-lockup),
-  .ad-skin-mobile .ad-house img:not(.ad-lockup) {
+  .ad-house[data-house-size="320x100"] img:not(.ad-lockup) {
     display: block; width: 100%; max-width: 320px; height: auto; aspect-ratio: 320 / 100; margin: 0 auto; object-fit: contain;
+  }
+  .ad-house.ad-lb[data-house-size="300x250"] { width: 302px; max-width: calc(100% - 24px); margin-left: auto; margin-right: auto; }
+  .ad-house.ad-lb[data-house-size="300x250"] img:not(.ad-lockup) {
+    display: block; width: 300px; max-width: 100%; height: auto; aspect-ratio: 300 / 250; margin: 0 auto; object-fit: contain;
   }
   .ad-house.ad-half img:not(.ad-lockup), .ad-house.ad-box img:not(.ad-lockup) { height: 250px; }
 }
