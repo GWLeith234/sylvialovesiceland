@@ -2,27 +2,91 @@
   var FACE = "sylvia.jpg";
   var WIDGET_ID = "df50fe75-9f19-11f1-b1e3-42c104493bd3";
 
-  function hasVendastaWidget() {
+  var SDK_SRC = "https://cdn.apigateway.co/webchat-client..prod/sdk.js";
+
+  function hasWebchatWidget() {
     return !!(
       document.querySelector('script[src*="webchat-client"]') ||
-      document.querySelector('script[data-widget-id="' + WIDGET_ID + '"]')
+      document.querySelector('script[data-widget-id="' + WIDGET_ID + '"]') ||
+      document.getElementById("webchat-floating-iframe-" + WIDGET_ID)
     );
   }
 
-  function openVendasta() {
+  function placeLauncher() {
+    var foot = document.querySelector(".ad-foot");
+    var h = 0;
+    if (foot) {
+      var cs = window.getComputedStyle(foot);
+      if (cs.display !== "none" && cs.visibility !== "hidden") {
+        h = Math.ceil(foot.getBoundingClientRect().height);
+      }
+    }
+    if (!h && window.matchMedia("(max-width: 990px)").matches) h = 124;
+    document.documentElement.style.setProperty("--ad-foot-h", h + "px");
+  }
+
+  function callFillMessage() {
     if (window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
       window.webchatAPI.fillMessage("", WIDGET_ID);
+      return true;
+    }
+    return false;
+  }
+
+  function openWebchat() {
+    /* Open on the click itself. The webchat script loads after that. */
+    if (document.getElementById("sli-panel") && !document.getElementById("sli-panel").classList.contains("open")) {
+      open();
+    }
+    ensureWebchat(function (ready) {
+      if (!(ready && callFillMessage())) return;
+      var tries = 0;
+      (function waitFrame() {
+        var frame = document.getElementById("webchat-floating-iframe-" + WIDGET_ID);
+        var h = frame ? frame.getBoundingClientRect().height : 0;
+        if (h > 40) {
+          var root = document.getElementById("sli-root");
+          if (root) root.style.display = "none";
+          placeLauncher();
+          return;
+        }
+        tries += 1;
+        if (tries < 40) setTimeout(waitFrame, 50);
+      })();
+    });
+  }
+
+  function ensureWebchat(done) {
+    if (window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
+      done(true);
       return;
     }
-    var hash = "#webchat-fill-message?webchat-widgetId=" + encodeURIComponent(WIDGET_ID);
-    if (location.hash === hash) {
-      location.hash = "";
+    var existing = document.querySelector('script[data-widget-id="' + WIDGET_ID + '"]');
+    if (!existing) {
+      existing = document.createElement("script");
+      existing.src = SDK_SRC;
+      existing.defer = true;
+      existing.setAttribute("data-widget-id", WIDGET_ID);
+      document.head.appendChild(existing);
     }
-    location.hash = hash;
+    var tries = 0;
+    (function wait() {
+      if (window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
+        done(true);
+        return;
+      }
+      tries += 1;
+      if (tries > 40) {
+        done(false);
+        return;
+      }
+      setTimeout(wait, 50);
+    })();
   }
 
   window.SLI = window.SLI || {};
-  window.SLI.openChat = openVendasta;
+  /* Clicks open the chat. Nothing here calls fillMessage or open on load. */
+  window.SLI.openChat = openWebchat;
   window.SLI.closeChat = function () {};
 
   function el(html) {
@@ -32,7 +96,12 @@
   }
 
   function mount() {
-    if (hasVendastaWidget()) return;
+    placeLauncher();
+    window.addEventListener("resize", placeLauncher);
+    window.addEventListener("load", placeLauncher);
+    /* The webchat SDK is not on the page until someone asks. A script tag
+       already in the HTML means that widget owns the launcher. */
+    if (hasWebchatWidget()) return;
     if (document.getElementById("sli-root")) return;
     var src = window.SLI || { is201: false, label: "Found online" };
     var chipClass = src.is201 ? "sli-chip partner" : "sli-chip";
@@ -61,7 +130,9 @@
     );
     document.body.appendChild(root);
 
-    document.getElementById("sli-fab").addEventListener("click", open);
+    document.getElementById("sli-fab").addEventListener("click", function () {
+      openWebchat();
+    });
     document.getElementById("sli-close").addEventListener("click", close);
     document.getElementById("sli-form").addEventListener("submit", function (e) {
       e.preventDefault();
@@ -85,10 +156,7 @@
     document.getElementById("sli-launcher").style.display = "flex";
   }
 
-  if (!hasVendastaWidget()) {
-    window.SLI.openChat = open;
-    window.SLI.closeChat = close;
-  }
+  window.SLI.closeChat = close;
 
   function msgs() { return document.getElementById("sli-msgs"); }
   function replies() { return document.getElementById("sli-replies"); }

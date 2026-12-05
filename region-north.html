@@ -4,12 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>North Iceland — Visit Iceland region — Sylvialovesiceland</title>
+  <link rel="stylesheet" href="fonts/open-sans.css">
+  <link rel="stylesheet" href="fonts/local.css">
+  <link rel="stylesheet" href="fonts/bebas-neue.css">
+  <link rel="preload" as="image" href="img/flora-lobby.jpg" media="(min-width: 991px)" fetchpriority="high">
   <link rel="stylesheet" href="css/site.css">
-<script
-  src="https://cdn.apigateway.co/webchat-client..prod/sdk.js"
-  data-widget-id="df50fe75-9f19-11f1-b1e3-42c104493bd3"
-  defer
-></script>
+<script>
+(function () {
+  function clearBand() {
+    document.documentElement.style.setProperty("--st-slot", "0px");
+    document.documentElement.style.setProperty("--st-reserve", "0px");
+  }
+  fetch("data/safetravel-alerts-cache.json").then(function (r) {
+    if (!r.ok) return null;
+    return r.json();
+  }).then(function (data) {
+    if (!data) return;
+    var alerts = data.alerts || [];
+    var hide = false;
+    try {
+      var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+      if (rec && rec.until > Date.now() && Array.isArray(rec.ids)) {
+        hide = alerts.every(function (a) { return rec.ids.indexOf(String(a.id)) !== -1; });
+      }
+    } catch (e1) {}
+    if (!alerts.length || hide) clearBand();
+  }).catch(function () {});
+})();
+</script>
+
 </head>
 <body class="has-takeover takeover-flora">
   <div class="takeover-bg" aria-hidden="true"></div>
@@ -19,9 +42,10 @@
   <div class="ad-lb-slot ad-skin-mobile">
     <aside class="ad-unit ad-lb ad-flora" aria-label="Advertisement">
       <span class="ad-lbl">Advertisement</span>
-      <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener"><img src="img/flora-lobby.jpg" alt=""><img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels"><span class="ad-copy">Hospitality, rooted in Iceland</span></a>
+      <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener"><img src="img/flora-lb-970x250.jpg" alt="" width="970" height="250"><img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels" width="64" height="64"><span class="ad-copy">Hospitality, rooted in Iceland</span></a>
     </aside>
   </div>
+  <div class="slot-alert" role="region" aria-label="SafeTravel alerts"></div>
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
@@ -29,7 +53,7 @@
         <div class="hd-right">
           <a class="hd-acct" href="#">Sign in</a>
           <a class="ask" href="#" data-open-chat>
-            <img src="sylvia.jpg" alt="Sylvia">
+            <picture><source type="image/webp" srcset="sylvia-64.webp 64w, sylvia.webp 448w" sizes="36px"><img src="sylvia.jpg" srcset="sylvia-64.jpg 64w, sylvia.jpg 448w" sizes="36px" width="36" height="36" alt="Sylvia"></picture>
             <span>Sylvia<small>Your AI travel expert · Iceland</small></span>
           </a>
         </div>
@@ -42,6 +66,7 @@
         <a href="events.html">Events</a>
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
+        <div class="hd-menu" id="hd-menu">
         <a href="region-reykjavik.html">Reykjavík</a>
         <a href="region-south.html">South</a>
         <a href="region-westfjords.html">Westfjords</a>
@@ -56,6 +81,8 @@
           <a class="hd-wx" href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener" title="Veðurstofa Íslands">Reykjavík · weather</a>
           <a class="hd-roads" href="roads.html" title="Official Iceland road conditions">Roads</a>
         </div>
+        </div>
+        <button type="button" class="hd-menu-btn" aria-expanded="false" aria-controls="hd-menu" aria-label="Menu">Menu</button>
       </div>
     </nav>
   </header>
@@ -63,15 +90,15 @@
     <aside class="ad-unit ad-lb ad-flora ad-flora201 ad-baked" aria-label="Advertisement">
       <span class="ad-lbl">Advertisement</span>
       <a data-ad="flora201" href="https://201hotel.is/" target="_blank" rel="noopener">
-        <img src="img/hotel201-ad-wide.jpg" alt="">
-        <img class="ad-lockup" src="img/flora-201-logo.jpg" alt="201 Hotel">
+        <img src="img/hotel201-ad-wide.jpg" alt="" width="970" height="250">
+        <img class="ad-lockup" src="img/flora-201-logo.jpg" alt="201 Hotel" width="64" height="64">
         <span class="ad-copy">A great stay in Iceland starts at 201 Hotel!</span>
       </a>
     </aside>
   </div>
   <div class="sheet">
     <div class="zone-banner">
-      <img src="img/banner-north.jpg" alt="Húsavík harbour">
+      <picture><source type="image/webp" srcset="img/banner-north-64.webp 64w, img/banner-north-480.webp 480w, img/banner-north-800.webp 800w, img/banner-north-1200.webp 1200w, img/banner-north.webp 1600w" sizes="(max-width: 990px) calc(100vw - 30px), 960px"><img src="img/banner-north.jpg" srcset="img/banner-north-64.jpg 64w, img/banner-north-480.jpg 480w, img/banner-north-800.jpg 800w, img/banner-north.jpg 1600w" sizes="(max-width: 990px) calc(100vw - 30px), 960px" width="1600" height="1060" alt="Húsavík harbour" fetchpriority="high"></picture>
       <div class="zb-copy">
         <p class="kicker">Visit Iceland</p>
         <h1>The North</h1>
@@ -81,7 +108,7 @@
       <article class="article">
         <p class="kicker">Visit Iceland region · North</p>
         <p class="dek">Visit Iceland’s North: long valleys, the Diamond Circle, Arctic Coast Way. Akureyri is about six and a half hours from Reykjavík. Húsavík is about five.</p>
-        <p class="byline"><img src="sylvia.jpg" alt=""> Sylvia · Your AI travel expert · Iceland</p>
+        <p class="byline"><picture><source type="image/webp" srcset="sylvia-64.webp 64w, sylvia.webp 448w" sizes="36px"><img src="sylvia.jpg" srcset="sylvia-64.jpg 64w, sylvia.jpg 448w" sizes="36px" width="36" height="36" alt=""></picture> Sylvia · Your AI travel expert · Iceland</p>
                 <div class="wx-now" data-wx-station="3471">
           <p class="kicker">Official station · Akureyri - Krossanesbraut</p>
           <p>Live reading from Veðurstofa Íslands. If this box stays quiet, the chip still says Reykjavík · weather — we do not invent a number.</p>
@@ -136,14 +163,14 @@
         <aside class="ad-unit ad-half ad-flora" aria-label="Advertisement">
           <span class="ad-lbl">Advertisement</span>
           <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener">
-            <img src="img/flora-lobby.jpg" alt="">
-            <img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels">
+            <img src="img/flora-half-300x600.jpg" alt="" width="300" height="600">
+            <img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels" width="64" height="64">
             <span class="ad-copy">Hospitality, rooted in Iceland</span>
           </a>
         </aside>
         <div class="rail-box ask-card">
           <p class="ask-brand">Iceland365</p>
-          <img class="face" src="sylvia.jpg" alt="Sylvia">
+          <picture><source type="image/webp" srcset="sylvia-64.webp 64w, sylvia.webp 448w" sizes="112px"><img src="sylvia.jpg" srcset="sylvia-64.jpg 64w, sylvia.jpg 448w" sizes="112px" width="112" height="112" alt="Sylvia" class="face"></picture>
           <h3>Ask Sylvia</h3>
           <p class="ask-role">Your AI travel expert · Iceland</p>
           <a class="ask-cta" href="#" data-open-chat>Open chat</a>
@@ -161,8 +188,8 @@
         <aside class="ad-unit ad-box ad-flora ad-flora201 ad-baked" aria-label="Advertisement">
           <span class="ad-lbl">Advertisement</span>
           <a data-ad="flora201" href="https://201hotel.is/" target="_blank" rel="noopener">
-            <img src="img/hotel201-ad-box.jpg" alt="">
-            <img class="ad-lockup" src="img/flora-201-logo.jpg" alt="201 Hotel">
+            <img src="img/hotel201-ad-box.jpg" alt="" width="300" height="250">
+            <img class="ad-lockup" src="img/flora-201-logo.jpg" alt="201 Hotel" width="64" height="64">
             <span class="ad-copy">Comfort, simplicity, and great value in Kópavogur — just minutes from Reykjavík.</span>
           </a>
         </aside>
@@ -172,8 +199,8 @@
   <aside class="ad-unit ad-foot ad-flora" aria-label="Advertisement">
     <span class="ad-lbl">Advertisement</span>
     <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener">
-      <img src="img/flora-lobby.jpg" alt="">
-      <img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels">
+      <img src="img/flora-banner-728x90.jpg" alt="" width="728" height="90">
+      <img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels" width="64" height="64">
       <span class="ad-copy">5 Hotels. One Collection.</span>
     </a>
   </aside>
