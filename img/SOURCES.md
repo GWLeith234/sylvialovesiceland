@@ -6,13 +6,13 @@ Zone banners used on the seven Visit Iceland region pages and the home map cards
 
 `banner-<slug>.jpg` is 2400 wide and `banner-<slug>-1200.jpg` is 1200 wide. Heroes use both in `srcset`. Crop is `object-position` only.
 
-- `banner-south.jpg` — Reynisfjara, seen from Dyrhólaey. Jakub Hałun, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:Reynisfjara,_seen_from_Dyrh%C3%B3laey,_Iceland,_20240720_1024_2889.jpg). Position 50% 62%.
-- `banner-reykjavik.jpg` — Reykjavik 037, panorama from Hallgrimskirkja cathedral. McKay Savage, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [File](https://commons.wikimedia.org/wiki/File:Iceland_-_Reykjavik_037_-_panorama_from_Hallgrimskirkja_cathedral_%286571020791%29.jpg). Position 36% 50%.
-- `banner-westfjords.jpg` — Látrabjarg 929. Steinninn, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:L%C3%A1trabjarg_929.jpg). Position 62% 45%.
-- `banner-north.jpg` — Goðafoss Waterfall. Jakub Hałun, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:Go%C3%B0afoss_Waterfall,_Iceland,_20240716_0833_1083.jpg). Position 50% 48%.
-- `banner-east.jpg` — Seyðisfjörður, Iceland. Mustang Joe, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). [File](https://commons.wikimedia.org/wiki/File:Sey%C3%B0isfj%C3%B6r%C3%B0ur%2C_Iceland_%2843148255822%29.jpg). Position 66% 50%.
-- `banner-west.jpg` — The Black Church in Iceland. Daniel Oberhaus, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg). Position 62% 50%.
-- `banner-reykjanes.jpg` — Blue Lagoon Iceland January 2012. Acediscovery, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:Blue-Lagoon-Iceland-January-2012.jpg). Position 58% 50%. The handoff note also says this frame is CC0. The credit line on the page follows the handoff credit HTML (CC BY 4.0).
+- `banner-south.jpg`: Reynisfjara, seen from Dyrhólaey. Jakub Hałun, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:Reynisfjara,_seen_from_Dyrh%C3%B3laey,_Iceland,_20240720_1024_2889.jpg). Position 50% 62%.
+- `banner-reykjavik.jpg`: Reykjavik 037, panorama from Hallgrimskirkja cathedral. McKay Savage, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [File](https://commons.wikimedia.org/wiki/File:Iceland_-_Reykjavik_037_-_panorama_from_Hallgrimskirkja_cathedral_%286571020791%29.jpg). Position 36% 50%.
+- `banner-westfjords.jpg`: Látrabjarg 929. Steinninn, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:L%C3%A1trabjarg_929.jpg). Position 62% 45%.
+- `banner-north.jpg`: Goðafoss Waterfall. Jakub Hałun, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:Go%C3%B0afoss_Waterfall,_Iceland,_20240716_0833_1083.jpg). Position 50% 48%.
+- `banner-east.jpg`: Seyðisfjörður, Iceland. Mustang Joe, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). [File](https://commons.wikimedia.org/wiki/File:Sey%C3%B0isfj%C3%B6r%C3%B0ur%2C_Iceland_%2843148255822%29.jpg). Position 66% 50%.
+- `banner-west.jpg`: The Black Church in Iceland. Daniel Oberhaus, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg). Position 62% 50%.
+- `banner-reykjanes.jpg`: Blue Lagoon Iceland January 2012. Acediscovery, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:Blue-Lagoon-Iceland-January-2012.jpg). Position 58% 50%.
 
 ## Earlier banner notes
 

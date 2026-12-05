@@ -1,6 +1,6 @@
 /* Zone heroes, homepage zone swap, and South story maps.
    Owner flag: tips ("While you're here") and interest buttons.
-   Set to false to remove both. Default on. Approved for this draft.
+   Set to false to remove both. Default on. George chose map + While you're here tips + interest buttons (Dec 5, 2026, 11:29 AM CST, relayed by CoS). The merge still needs his yes on this PR.
    Do not add tap counting, analytics, cookies, or ids here.
    See docs/south-map-tap-counting-PLAN.md (PLAN ONLY, needs legal review).
 

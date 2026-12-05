@@ -1,7 +1,7 @@
 {
   "zones": {
     "reykjavik": {
-      "title": "Reykjavík – The Capital",
+      "title": "Reykjavík, the capital",
       "page": "region-reykjavik.html",
       "photo": "img/banner-reykjavik-1200.jpg",
       "srcset": "img/banner-reykjavik-1200.jpg 1200w, img/banner-reykjavik.jpg 2400w",
@@ -25,7 +25,7 @@
       "sizes": "(min-width: 1050px) 960px, 100vw",
       "alt": "Reynisfjara, seen from Dyrhólaey",
       "crop": "50% 62%",
-      "chip": "A day from 201",
+      "chip": "A day from 201 Hotel",
       "lat": 63.65,
       "lng": -20.05,
       "zoom": 7,
@@ -110,7 +110,7 @@
       "sizes": "(min-width: 1050px) 960px, 100vw",
       "alt": "Blue Lagoon on the Reykjanes Peninsula",
       "crop": "58% 50%",
-      "chip": "A day from 201",
+      "chip": "A day from 201 Hotel",
       "lat": 63.92,
       "lng": -22.5,
       "zoom": 9,
