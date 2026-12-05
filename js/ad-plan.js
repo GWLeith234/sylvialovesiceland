@@ -102,9 +102,23 @@
   fill(lb, '<span class="ap-t">' + anchor(P.t728, "728x90") + '</span><span class="ap-p">' + anchor(P.ptop, "300x120") + "</span>");
   /* phone sticky anchor with a close button */
   var foot = document.querySelector(".ad-foot");
-  if (foot) foot.hidden = false;
+  var delay = body.hasAttribute("data-sticky-delay");
+  if (foot) foot.hidden = delay;
   fill(foot, anchor(P.foot, "320x100"), '<button type="button" class="ap-x" aria-label="Close advertisement">×</button>');
   if (foot) foot.querySelector(".ap-x").addEventListener("click", function () { foot.hidden = true; });
+  /* data-sticky-delay (201.html, Kit 2:28 PM CST): the sticky waits for the first scroll, then shows once scrollY
+     passes 200 or the first TourDesk offer card is in the viewport, whichever comes first. */
+  if (foot && delay) {
+    var offer = document.querySelector(".tours .tour");
+    var onScroll = function () {
+      var r = offer ? offer.getBoundingClientRect() : null;
+      if (window.scrollY > 200 || (r && r.top < window.innerHeight && r.bottom > 0)) {
+        foot.hidden = false;
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
   /* Book today: hide a sponsored card when its advertiser holds a unit in this plan */
   var held = {};
   ["wall", "half", "box", "feed", "t728", "ptop", "foot"].forEach(function (k) { held[C[P[k]].g] = true; });
