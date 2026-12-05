@@ -4,31 +4,32 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>East Iceland — Visit Iceland region — Sylvialovesiceland</title>
+  <link rel="stylesheet" href="fonts/open-sans.css">
+  <link rel="stylesheet" href="fonts/local.css">
+  <link rel="stylesheet" href="fonts/bebas-neue.css">
+  <link rel="preload" as="image" href="img/flora-lobby.jpg" media="(min-width: 991px)" fetchpriority="high">
   <link rel="stylesheet" href="css/site.css">
 <script>
 (function () {
-  var px = 0;
-  try {
-    var w = window.innerWidth || 1440;
-    var band = w <= 450 ? 58 : (w <= 660 ? 44 : 40);
-    var x = new XMLHttpRequest();
-    x.open("GET", "data/safetravel-alerts-cache.json", false);
-    x.send(null);
-    if (x.status === 200) {
-      var data = JSON.parse(x.responseText);
-      var alerts = (data && data.alerts) || [];
-      var hide = false;
-      try {
-        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
-        if (rec && rec.until > Date.now() && Array.isArray(rec.ids)) {
-          hide = alerts.every(function (a) { return rec.ids.indexOf(String(a.id)) !== -1; });
-        }
-      } catch (e1) {}
-      if (alerts.length && !hide) px = band;
-    }
-  } catch (e2) {}
-  document.documentElement.style.setProperty("--st-slot", px + "px");
-  document.documentElement.style.setProperty("--st-reserve", px + "px");
+  function clearBand() {
+    document.documentElement.style.setProperty("--st-slot", "0px");
+    document.documentElement.style.setProperty("--st-reserve", "0px");
+  }
+  fetch("data/safetravel-alerts-cache.json").then(function (r) {
+    if (!r.ok) return null;
+    return r.json();
+  }).then(function (data) {
+    if (!data) return;
+    var alerts = data.alerts || [];
+    var hide = false;
+    try {
+      var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+      if (rec && rec.until > Date.now() && Array.isArray(rec.ids)) {
+        hide = alerts.every(function (a) { return rec.ids.indexOf(String(a.id)) !== -1; });
+      }
+    } catch (e1) {}
+    if (!alerts.length || hide) clearBand();
+  }).catch(function () {});
 })();
 </script>
 
@@ -41,7 +42,7 @@
   <div class="ad-lb-slot ad-skin-mobile">
     <aside class="ad-unit ad-lb ad-flora" aria-label="Advertisement">
       <span class="ad-lbl">Advertisement</span>
-      <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener"><picture><source media="(max-width: 749px)" srcset="img/flora-mobile-320x100.jpg"><source media="(max-width: 990px)" srcset="img/flora-banner-728x90.jpg"><img src="img/flora-lb-970x250.jpg" alt="" width="970" height="250"></picture><img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels" width="64" height="64"><span class="ad-copy">Hospitality, rooted in Iceland</span></a>
+      <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener"><img src="img/flora-lb-970x250.jpg" alt="" width="970" height="250"><img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels" width="64" height="64"><span class="ad-copy">Hospitality, rooted in Iceland</span></a>
     </aside>
   </div>
   <div class="slot-alert" role="region" aria-label="SafeTravel alerts"></div>
@@ -154,7 +155,7 @@
         <aside class="ad-unit ad-half ad-flora" aria-label="Advertisement">
           <span class="ad-lbl">Advertisement</span>
           <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener">
-            <picture><source media="(max-width: 990px)" srcset="img/flora-box-300x250.jpg"><img src="img/flora-half-300x600.jpg" alt="" width="300" height="600"></picture>
+            <img src="img/flora-half-300x600.jpg" alt="" width="300" height="600">
             <img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels" width="64" height="64">
             <span class="ad-copy">Hospitality, rooted in Iceland</span>
           </a>
@@ -190,7 +191,7 @@
   <aside class="ad-unit ad-foot ad-flora" aria-label="Advertisement">
     <span class="ad-lbl">Advertisement</span>
     <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener">
-      <picture><source media="(max-width: 749px)" srcset="img/flora-mobile-320x100.jpg"><img src="img/flora-banner-728x90.jpg" alt="" width="728" height="90"></picture>
+      <img src="img/flora-banner-728x90.jpg" alt="" width="728" height="90">
       <img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels" width="64" height="64">
       <span class="ad-copy">5 Hotels. One Collection.</span>
     </a>

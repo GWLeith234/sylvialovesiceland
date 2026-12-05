@@ -2,10 +2,6 @@
    Reject: night #061820 / #002030 / body #000 and aurora masthead chrome.
    Take: white / off-white / pale mint, forest primary, Newsreader + Open Sans.
    Ad chrome labels stay house sizes. Do not name partner networks in copy. */
-@import url("../fonts/open-sans.css");
-@import url("../fonts/local.css");
-@import url("../fonts/bebas-neue.css");
-
 :root {
   --paper: #ffffff;
   --paper-2: #f6f8f6;
@@ -1386,14 +1382,17 @@ a.tour:not(.muted)::before {
 @media (max-width: 660px) {
   :root { --st-reserve: 44px; --st-slot: 44px; }
 }
+/* 320x100 through the same 749px cutoff floraFile() uses. 728x90 does not fit here. */
+@media (max-width: 749px) {
+  .ad-skin-mobile,
+  .ad-lb { width: 322px; max-width: 100%; }
+  .ad-skin-mobile img:not(.ad-lockup),
+  .ad-lb img:not(.ad-lockup) { height: 100px; max-width: 320px; }
+  .ad-foot a { width: 320px; max-width: 100%; }
+  .ad-foot img:not(.ad-lockup) { width: 100%; max-width: 320px; height: 100px; }
+}
 @media (max-width: 450px) {
   :root { --st-reserve: 58px; --st-slot: 58px; }
-  .ad-skin-mobile,
-  .ad-lb { width: 322px; max-width: 322px; }
-  .ad-skin-mobile img:not(.ad-lockup),
-  .ad-lb img:not(.ad-lockup) { height: 100px; }
-  .ad-foot a { width: 320px; }
-  .ad-foot img:not(.ad-lockup) { width: 320px; height: 100px; }
 }
 .byline img,
 .latest .byline img {

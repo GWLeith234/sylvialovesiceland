@@ -42,7 +42,7 @@ lacksDefaultExcerptMount(src);
 has(css, "var(--crimson, #a30b37)");
 has(css, ".st-alert-dismiss");
 has(css, ".st-alert-toggle");
-has(css, "-webkit-line-clamp: 2");
+has(css, "-webkit-line-clamp: 1");
 has(css, "min-height: 28px");
 
 assert.ok(src.indexOf("Travel safety alert") === -1, "drop the large kicker copy");

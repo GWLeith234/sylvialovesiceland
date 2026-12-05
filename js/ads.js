@@ -133,8 +133,10 @@
   function setTakeoverClass(kind) {
     var b = document.body;
     if (!b.classList.contains("has-takeover")) return;
+    var next = "takeover-" + kind;
+    if (b.classList.contains(next)) return;
     b.classList.remove("takeover-flora", "takeover-flora201", "takeover-nordurflug", "takeover-evx", "takeover-heli");
-    b.classList.add("takeover-" + kind);
+    b.classList.add(next);
   }
 
   function applyLink(el, href, kind, line, hideCopy) {
@@ -186,6 +188,13 @@
   function applyImages(el, imgSrc, logoSrc, brand) {
     var img = mainImg(el);
     if (img && imgSrc) {
+      var picture = img.parentNode;
+      if (picture && picture.tagName === "PICTURE") {
+        var sources = picture.querySelectorAll("source");
+        for (var s = 0; s < sources.length; s++) {
+          sources[s].parentNode.removeChild(sources[s]);
+        }
+      }
       var box = slotBox(el);
       setBox(img, box[0], box[1]);
       img.src = imgSrc;
