@@ -1,0 +1,50 @@
+/* Homepage v4 (preview): ad template per SOOTODAY-BASELINE section 5, header fit, zone swap scroll. Scoped to body[data-ad-plan]. */
+body[data-ad-plan] .ad-skin-mobile { display: none !important; }
+body[data-ad-plan] .ap-unit a.ap-a { display: block; background: none; }
+body[data-ad-plan] .ap-unit img { display: block; width: auto !important; height: auto !important; max-width: 100%; object-fit: initial !important; position: static !important; margin: 0 auto; }
+body[data-ad-plan] .ap-unit .ad-lockup, body[data-ad-plan] .ap-unit .ad-copy { display: none !important; }
+body[data-ad-plan].takeover-house .takeover-bg { background-size: 1920px 1200px; background-position: center top; background-color: var(--paper-2); }
+body[data-ad-plan].takeover-house .takeover-bg::after { display: none; }
+body[data-ad-plan].takeover-house .takeover-mark { display: none; }
+/* 1050 and wider: no leaderboard, rail on, no sticky */
+@media (min-width: 1050px) {
+  body[data-ad-plan] .ad-lb-slot { display: none !important; }
+  body[data-ad-plan] .ad-foot { display: none !important; }
+}
+/* under 1050: no wallpaper, no rail ads */
+@media (max-width: 1049px) {
+  body[data-ad-plan] .takeover-bg, body[data-ad-plan] .takeover-hit, body[data-ad-plan] .takeover-mark { display: none !important; }
+  body[data-ad-plan] .rail .ad-unit { display: none !important; }
+  body[data-ad-plan] .ad-lb-slot .ad-lb { width: auto; max-width: 100%; height: auto; background: none; }
+}
+/* tablet 768 to 1049: 728x90 only, no sticky */
+@media (min-width: 768px) and (max-width: 1049px) {
+  body[data-ad-plan] .ap-p { display: none; }
+  body[data-ad-plan] .ap-t { display: block; }
+  body[data-ad-plan] .ad-foot { display: none !important; }
+}
+/* phone under 768: 300x120 above the headline, sticky 320x100 with close */
+@media (max-width: 767px) {
+  body[data-ad-plan] .ap-t { display: none; }
+  body[data-ad-plan] .ap-p { display: block; }
+  body[data-ad-plan] .ad-foot { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1041; height: 110px; padding: 0; background: #eef0ef; border-top: 1px solid var(--line, #dce6e0); width: 100%; max-width: none; }
+  body[data-ad-plan] .ad-foot[hidden] { display: none !important; }
+  body[data-ad-plan] .ad-foot .ad-lbl { position: absolute; left: 8px; top: 1px; margin: 0; font-size: 8px; }
+  body[data-ad-plan] .ad-foot a.ap-a { margin-top: 9px; }
+  body[data-ad-plan] .ap-x { position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: #163528; font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 0 0 1px #c8d4cc; }
+  body[data-ad-plan] { padding-bottom: 120px; }
+}
+/* header fit, ported from story-card.css (KQA-9) */
+@media (max-width: 990px) { body[data-ad-plan] .hd-acct { white-space: nowrap; } }
+@media (max-width: 419px) {
+  body[data-ad-plan] .hd-right { gap: 8px; flex-shrink: 0; }
+  body[data-ad-plan] .hd-acct { padding: 8px 10px; }
+  body[data-ad-plan] .ask { padding: 0; gap: 0; border: 0; background: none; }
+  body[data-ad-plan] .ask span { display: none; }
+  body[data-ad-plan] .ask img { width: 34px; height: 34px; }
+  body[data-ad-plan] .wordmark { font-size: 24px; min-width: 0; }
+  body[data-ad-plan] .wordmark small { font-size: 8px; letter-spacing: 0.08em; }
+}
+/* zone swap: land below the fixed header after a map click */
+#zone-home { scroll-margin-top: 195px; }
+@media (max-width: 990px) { #zone-home { scroll-margin-top: 213px; } }

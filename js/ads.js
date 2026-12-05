@@ -378,6 +378,7 @@
   }
 
   function run() {
+    if (document.body && document.body.hasAttribute("data-ad-plan")) return; /* homepage uses js/ad-plan.js */
     oneAboveHero();
     var n = tick();
     var slots = collect();
