@@ -123,7 +123,6 @@
     return (
       '<a class="td-link" href="checkout-evx.html">' +
         "Open Reykjavík Summit Helicopter Tour, by Norðurflug. About 40 minutes. Book on TourDesk." +
-        "<small>same Norðurflug product</small>" +
       "</a>"
     );
   }
@@ -144,7 +143,7 @@
     step = "greet";
     if (window.SLI.is201) {
       addSylvia(
-        "You scanned at <strong>201 Hotel</strong>, Hlíðasmári 5, Kópavogur. I’m Sylvia. Tell me what you want to see, I’ll keep you on things you can actually reach from here."
+        "You scanned at <strong>201 Hotel</strong>, Hlíðasmári 5, Kópavogur. I’m Sylvia. Tell me what you want to see. I’ll keep you on things you can actually reach from here."
       );
     } else {
       addSylvia(
@@ -158,7 +157,6 @@
     step = "offer";
     addSylvia(
       "Húsavík is the postcard, and it is about <strong>five hours each way</strong> from Reykjavík (~480 km). From where you are, stay in the capital." +
-      "<br><br>Reykjavík Summit Helicopter Tour, by Norðurflug. About 40 minutes. Book on TourDesk." +
       "<br><br>I do not take the card. Checkout is on TourDesk." +
       evxLink()
     );
