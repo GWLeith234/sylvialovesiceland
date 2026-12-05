@@ -49,3 +49,22 @@
     }, 2000);
   });
 })();
+
+/* Roads page Google map: tap to load, nothing from Google before the tap. */
+(function () {
+  var map = document.querySelector("[data-roads-gmap]");
+  if (!map) return;
+  var btn = map.querySelector(".gmap-show");
+  if (!btn) return;
+  btn.addEventListener("click", function () {
+    if (map.querySelector("iframe")) return;
+    var f = document.createElement("iframe");
+    f.title = map.getAttribute("data-title") || "Map of Iceland";
+    f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    f.setAttribute("allowfullscreen", "");
+    f.src = "https://maps.google.com/maps?ll=" + encodeURIComponent(map.getAttribute("data-lat")) + "," + encodeURIComponent(map.getAttribute("data-lng")) + "&z=" + encodeURIComponent(map.getAttribute("data-zoom")) + "&output=embed";
+    map.appendChild(f);
+    map.classList.add("is-live");
+  });
+})();
