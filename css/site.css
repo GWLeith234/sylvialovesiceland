@@ -1271,3 +1271,7 @@ a.tour:not(.muted)::before {
   }
   .ad-house.ad-half img:not(.ad-lockup), .ad-house.ad-box img:not(.ad-lockup) { height: 250px; }
 }
+@media (max-width: 990px) {
+  .ad-lb-slot.ad-lb-moved { padding: 0; margin: 12px 0; }
+  .ad-lb-slot.ad-lb-moved .ad-lb { width: 100%; max-width: 100%; margin: 0 auto; }
+}

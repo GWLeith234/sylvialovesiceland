@@ -50,15 +50,15 @@
     },
     {
       "n": 2,
-      "slug": "transcend-1000-off",
+      "slug": "transcend-intake",
       "name": "Transcend Clinic",
-      "line": "Transcend Clinic partner offer",
+      "line": "Transcend Clinic: talk to our intake team",
       "href": "https://transcendibogaine.com/?utm_source=iceland365&utm_medium=display&utm_campaign=house-ads-2026-12&utm_content=ad-2-{size}",
       "img": {
-        "300x250": "img/house/ad-2-transcend-1000-off-300x250.png",
-        "300x600": "img/house/ad-2-transcend-1000-off-300x600.png",
-        "320x100": "img/house/ad-2-transcend-1000-off-320x100.png",
-        "970x250": "img/house/ad-2-transcend-1000-off-970x250.png"
+        "300x250": "img/house/ad-2-transcend-intake-300x250.png",
+        "300x600": "img/house/ad-2-transcend-intake-300x600.png",
+        "320x100": "img/house/ad-2-transcend-intake-320x100.png",
+        "970x250": "img/house/ad-2-transcend-intake-970x250.png"
       }
     },
     {
@@ -72,19 +72,6 @@
         "300x600": "img/house/ad-3-evolved-pros-podcast-300x600.png",
         "320x100": "img/house/ad-3-evolved-pros-podcast-320x100.png",
         "970x250": "img/house/ad-3-evolved-pros-podcast-970x250.png"
-      }
-    },
-    {
-      "n": 4,
-      "slug": "ozcast-coming-soon",
-      "name": "OzCast",
-      "line": "OzCast, coming soon",
-      "href": "#TODO-click-url-ad-4",
-      "img": {
-        "300x250": "img/house/ad-4-ozcast-coming-soon-300x250.png",
-        "300x600": "img/house/ad-4-ozcast-coming-soon-300x600.png",
-        "320x100": "img/house/ad-4-ozcast-coming-soon-320x100.png",
-        "970x250": "img/house/ad-4-ozcast-coming-soon-970x250.png"
       }
     },
     {
@@ -377,7 +364,21 @@
     return evxCreative(shape);
   }
 
+  /* Phone: only one ad unit above the hero. The second leaderboard moves below the
+     Weather and Roads card (home) or the article byline (other pages). House mode only. */
+  function oneAboveHero() {
+    if (!HOUSE_ADS.length || !isMobile()) return;
+    var slots = document.querySelectorAll(".ad-lb-slot:not(.ad-skin-mobile)");
+    if (!slots.length) return;
+    var slot = slots[0];
+    var after = document.querySelector(".util-strip") || document.querySelector(".article .byline");
+    if (!after || !after.parentNode) return;
+    after.parentNode.insertBefore(slot, after.nextSibling);
+    slot.classList.add("ad-lb-moved");
+  }
+
   function run() {
+    oneAboveHero();
     var n = tick();
     var slots = collect();
     var markL = document.querySelector(".takeover-mark-l");
