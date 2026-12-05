@@ -9,9 +9,9 @@
 
   var EVX_COPY = {
     takeover: "Our AI workforce avatars. Get them working for your business today.",
-    wide: "They speak 40 languages, and never take a minute off.",
+    wide: "Our AI workforce avatars. Get them working for your business today.",
     half: "Our AI workforce avatars. Get them working for your business today.",
-    box: "They speak 40 languages, and never take a minute off."
+    box: "Our AI workforce avatars. Get them working for your business today."
   };
   var HOTEL201_IMG = {
     takeover: "img/hotel201-ad-hero.jpg",
@@ -377,9 +377,19 @@
     slot.classList.add("ad-lb-moved");
   }
 
+  /* Story pages (body.story-page): slots, sizes, rotation and the sticky anchor are
+     built by js/story-layout.js to the SooToday baseline. ads.js only paints the
+     page-skin takeover there (Flora or Norduflug, never an advertiser the body units use)
+     and hands the rotation tick and house list to story-layout.js. */
+  function isStory() {
+    return !!(document.body && document.body.classList.contains("story-page"));
+  }
+
   function run() {
-    oneAboveHero();
+    var story = isStory();
+    if (!story) oneAboveHero();
     var n = tick();
+    if (story) window.SLI_ADS = { tick: n, house: HOUSE_ADS, skin: (n % 2 === 1) ? "heli" : "flora" };
     var slots = collect();
     var markL = document.querySelector(".takeover-mark-l");
     var markR = document.querySelector(".takeover-mark-r");
@@ -389,12 +399,18 @@
     };
     for (var i = 0; i < slots.length; i++) {
       var el = slots[i];
+      if (story && !el.classList.contains("takeover-hit")) continue;
       var orig = snapshot(el);
       var shape = shapeOf(el);
       var creative = null;
       var hshape = houseShape(el, shape);
       var pin = query("house");
-      if (HOUSE_ADS.length && hshape) {
+      if (story) {
+        /* George 10:55 AM CST Dec 5: the wallpaper and the top right-rail big box (300x600) are one
+           advertiser, sold as a pair. Wallpaper is 201 Hotel (Flora) or Norduflug; story-layout.js
+           puts the same advertiser in the top rail unit and keeps every other unit different. */
+        creative = (n % 2 === 1) ? heliCreative("takeover") : flora201Creative("takeover", marksOrig);
+      } else if (HOUSE_ADS.length && hshape) {
         var pool = 2 + HOUSE_ADS.length;
         var slot = (n + i) % pool;
         if (pin === "only") slot = 2 + ((n + i) % HOUSE_ADS.length);
