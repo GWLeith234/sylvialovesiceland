@@ -107,13 +107,14 @@
   fill(foot, anchor(P.foot, "320x100"), '<button type="button" class="ap-x" aria-label="Close advertisement">×</button>');
   if (foot) foot.querySelector(".ap-x").addEventListener("click", function () { foot.hidden = true; });
   /* data-sticky-delay (201.html, Kit 2:28 and 2:41 PM CST): the sticky waits for the first scroll, then shows only
-     while the main offer card's "Open on 201 TourDesk" link sits above the bottom 120px band, steps aside again
-     while that link is back inside the band, and never returns once closed. */
+     while the main offer card's "Open on 201 TourDesk" link sits above the bottom 154px band, steps aside again
+     while that link is back inside the band, and never returns once closed. Band 154 (F7, was 120): the 110px sticky
+     plus the 44px close tab that sits above it since F6, so the link is never under the tab (320x640 overlapped at 120). */
   if (foot && delay) {
     var offer = document.querySelector(".tours .tour"), go = offer && offer.querySelector(".go"), closed = false;
     foot.querySelector(".ap-x").addEventListener("click", function () { closed = true; });
     window.addEventListener("scroll", function () {
-      var band = window.innerHeight - 120, gr = go ? go.getBoundingClientRect() : null;
+      var band = window.innerHeight - 154, gr = go ? go.getBoundingClientRect() : null;
       var show = gr ? gr.bottom < band : window.scrollY > 200;
       foot.hidden = closed || !show || !!(gr && gr.top < window.innerHeight && gr.bottom > band);
     }, { passive: true });
