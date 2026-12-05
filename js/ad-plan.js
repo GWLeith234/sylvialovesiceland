@@ -62,7 +62,28 @@
     unit.classList.add("ap-unit");
   }
   var P = pick();
-  body.setAttribute("data-ad-plan-id", String(PLANS.indexOf(P)));
+  var PI = PLANS.indexOf(P);
+  /* data-ad-exclude (201.html, Kit pre-review 2:23 PM CST): advertisers that already show on the page as partner
+     cards never get a unit. Copy the plan, then swap each excluded box, feed, t728, ptop or foot creative for the
+     first of TR2, EP3 or EVX1 that has the size and whose advertiser no unit on this page already holds.
+     Slots missing from the page do not count. Pages without the attribute keep the plan as is. */
+  var EX = (body.getAttribute("data-ad-exclude") || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean);
+  if (EX.length) {
+    var Q = {}, k0;
+    for (k0 in P) Q[k0] = P[k0];
+    var lbEl = document.querySelector(".ad-lb-slot:not(.ad-skin-mobile) .ad-unit");
+    var SL = { box: [".rail .ad-box", "300x250"], feed: [".ad-infeed", "300x250"], t728: [lbEl, "728x90"], ptop: [lbEl, "300x120"], foot: [".ad-foot", "320x100"] };
+    var here = function (k) { var q = SL[k][0]; return typeof q === "string" ? !!document.querySelector(q) : !!q; };
+    var used = {}; used[C[Q.wall].g] = true; used[C[Q.half].g] = true;
+    Object.keys(SL).forEach(function (k) { if (here(k) && EX.indexOf(C[Q[k]].g) < 0) used[C[Q[k]].g] = true; });
+    Object.keys(SL).forEach(function (k) {
+      if (!here(k) || EX.indexOf(C[Q[k]].g) < 0) return;
+      var size = SL[k][1], alt = ["TR2", "EP3", "EVX1"].filter(function (id) { return C[id].img[size] && !used[C[id].g]; })[0];
+      if (alt) { Q[k] = alt; used[C[alt].g] = true; }
+    });
+    P = Q;
+  }
+  body.setAttribute("data-ad-plan-id", String(PI));
   /* wallpaper (pair, 1050+) */
   var hit = document.querySelector(".takeover-hit"), bg = document.querySelector(".takeover-bg");
   body.classList.remove("takeover-flora", "takeover-flora201", "takeover-nordurflug", "takeover-evx", "takeover-heli", "takeover-house");
