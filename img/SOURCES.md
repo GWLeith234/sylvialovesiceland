@@ -27,3 +27,13 @@ The home map SVG is an original drawing for Iceland365. It is not Visit Iceland 
 ## Official operator photo
 
 - `blue-lagoon.jpg` — aerial of the Blue Lagoon on the Reykjanes Peninsula (milky-blue water, lava field, steam). Downloaded from Blue Lagoon’s Contentful CDN (`DJI_0348__6_.jpg`) and resized to 2000px wide. Credit: Blue Lagoon.
+
+## Zone swap photos (img/zones, preview branch preview/zone-heroes-2026-12-05)
+Licence page of each file read 2026-12-05. Credit is shown in the hero. Resized to 1200w and 2400w JPEG, cropped by object-position only.
+- south: "Reynisfjara, seen from Dyrhólaey, Iceland, 20240720 1024 2889.jpg", Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Reynisfjara,_seen_from_Dyrh%C3%B3laey,_Iceland,_20240720_1024_2889.jpg
+- reykjavik: "Iceland - Reykjavik 037 - panorama from Hallgrimskirkja cathedral (6571020791).jpg", McKay Savage, CC BY 2.0. https://commons.wikimedia.org/wiki/File:Iceland_-_Reykjavik_037_-_panorama_from_Hallgrimskirkja_cathedral_(6571020791).jpg
+- westfjords: "Dýrafjörður, Vestfirðir, Islandia, 2014-08-15, DD 036.JPG", Diego Delso, CC BY-SA 4.0 (share-alike). https://commons.wikimedia.org/wiki/File:D%C3%BDrafj%C3%B6r%C3%B0ur,_Vestfir%C3%B0ir,_Islandia,_2014-08-15,_DD_036.JPG
+- north: "Goðafoss Waterfall, Iceland, 20240716 0833 1083.jpg", Jakub Hałun, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Go%C3%B0afoss_Waterfall,_Iceland,_20240716_0833_1083.jpg
+- east: "Seyðisfjörður, Iceland (43148255822).jpg", Mustang Joe, CC0. https://commons.wikimedia.org/wiki/File:Sey%C3%B0isfj%C3%B6r%C3%B0ur,_Iceland_(43148255822).jpg
+- west: "The Black Church in Iceland.jpg", Daniel Oberhaus, CC BY 4.0. https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg
+- reykjanes: "Blue-Lagoon-Iceland-January-2012.jpg", Acediscovery, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Blue-Lagoon-Iceland-January-2012.jpg
