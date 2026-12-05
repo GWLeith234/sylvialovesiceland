@@ -1604,3 +1604,6 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
   .ad-lb-slot.ad-lb-moved { padding: 0; margin: 12px 0; }
   .ad-lb-slot.ad-lb-moved .ad-lb { width: 100%; max-width: 100%; margin: 0 auto; }
 }
+
+/* Roads page: space the outside map link from the map and the next heading (Kit, PART E). */
+.roads-gmap + p { margin: 8px 0 24px; font-size: 13px; }
