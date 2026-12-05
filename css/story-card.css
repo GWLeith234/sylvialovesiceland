@@ -1,0 +1,155 @@
+/* Iceland365 newsroom: typographic cards and source boxes (no photos of real places) */
+.type-card { background: var(--forest); color: #fff; padding: 28px 30px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; margin: 1.1em 0 6px; }
+.type-card .tc-cat { font: 700 12px/1.2 'Open Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #F28C28; margin: 0 0 10px; }
+.type-card .tc-line { font: 700 26px/1.2 'Newsreader', Georgia, serif; margin: 0; color: #fff; }
+.type-card .tc-sub { font: 400 14px/1.4 'Source Sans 3', sans-serif; margin: 10px 0 0; color: #e4eee8; }
+.article ul.story-list { margin: 0 0 1em 1.2em; padding: 0; }
+.article ul.story-list li { font-size: 16px; line-height: 1.55; margin: 0 0 .4em; }
+.story-note { background: var(--yellow-panel); border-left: 4px solid #F28C28; padding: 10px 14px; font-size: 15px; }
+.story-sources { border-top: 1px solid var(--line); margin-top: 1.4em; padding-top: 12px; }
+.story-sources h2 { font-size: 15px; margin: 0 0 6px; }
+.story-sources ul { margin: 0 0 0 1.1em; padding: 0; }
+.story-sources li { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin: 0 0 .35em; word-break: break-word; }
+.story-sources .rechecked { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+
+/* Story pages only (body.story-page): phone header fit. Shared header rules in site.css untouched. */
+@media (max-width: 990px) {
+  .story-page .hd-acct { white-space: nowrap; }
+}
+@media (max-width: 419px) {
+  .story-page .hd-right { gap: 8px; flex-shrink: 0; }
+  .story-page .hd-acct { padding: 8px 10px; }
+  .story-page .ask { padding: 0; gap: 0; border: 0; background: none; }
+  .story-page .ask span { display: none; }
+  .story-page .ask img { width: 34px; height: 34px; }
+  .story-page .wordmark { font-size: 24px; min-width: 0; }
+  .story-page .wordmark small { font-size: 8px; letter-spacing: 0.08em; }
+}
+
+/* ===== SooToday baseline layout (Kit KQA-9 r2c, SOOTODAY-BASELINE.md section 5). Story pages only. =====
+   Ad slots are filled by js/story-layout.js. Breakpoints follow SooToday's GPT size mapping:
+   phone 0-727 (320x100 above headline, anchor to 767), tablet 728-990 (728x90), 991-1049
+   (728x90 plus rail), 1050+ (no leaderboard, rail only, page skin). */
+
+/* Masthead: 60px bar at every width; desktop adds the 51px nav row (111px total, as SooToday). */
+body.story-page { --hd-blue: 60px; --hd: 111px; }
+.story-page .hd-bar .inner { flex-wrap: nowrap; }
+.story-page .hd-burger { display: none; }
+@media (max-width: 990px) {
+  body.story-page { --hd: 60px; }
+  .story-page .site-hd { transition: transform .2s ease; }
+  .story-page.hd-away .site-hd { transform: translateY(-100%); }
+  .story-page .hd-burger {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+    width: 40px; height: 40px; padding: 0 9px; margin-right: -4px; flex: 0 0 auto;
+    background: none; border: 0; border-radius: 4px; cursor: pointer;
+  }
+  .story-page .hd-burger span { display: block; height: 2px; background: var(--forest-ink); border-radius: 1px; }
+  .story-page .hd-nav { display: none; }
+  .story-page.nav-open .hd-nav {
+    display: block; position: fixed; left: 0; right: 0; top: calc(var(--st-alert-h, 0px) + 60px);
+    height: auto; max-height: calc(100vh - 100px); overflow-y: auto; z-index: 41;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
+  }
+  .story-page.nav-open .hd-nav .inner { flex-direction: column; align-items: stretch; gap: 0; height: auto; overflow: visible; padding: 4px 0 10px; }
+  .story-page.nav-open .hd-nav .inner > a { padding: 10px 4px; border-bottom: 1px solid var(--line-2); }
+  .story-page.nav-open .hd-nav .nav-tools { margin: 6px 0 0; padding: 4px; }
+}
+@media (max-width: 419px) {
+  .story-page .wordmark small { display: none; }
+}
+
+/* Alert bar: 28px, one line, fixed top (SooToday NET_Alert). Attribution stays on the line. */
+body.story-page .slot-alert { height: 28px; overflow: hidden; border-bottom: 0; box-shadow: none; }
+body.story-page .st-alert-bar { height: 28px; padding: 0; align-items: center; flex-wrap: nowrap; }
+body.story-page .st-alert-mark { margin-top: 0; }
+body.story-page .st-alert-main { overflow: hidden; }
+body.story-page .st-alert-line { flex-wrap: nowrap; align-items: center; height: 28px; overflow: hidden; }
+body.story-page .st-alert-title {
+  display: block; max-height: none; flex: 1 1 auto; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; line-clamp: unset;
+}
+body.story-page .st-alert-attr { flex: 0 0 auto; }
+body.story-page .st-alert-details { position: fixed; left: 0; right: 0; top: 28px; z-index: 51; background: var(--crimson, #a30b37); padding: 8px 12px; margin: 0; max-height: 60vh; overflow-y: auto; }
+body.story-page .st-alert-details[hidden] { display: none !important; }
+@media (max-width: 767px) {
+  body.story-page .st-alert-kicker, body.story-page .st-alert-more { display: none; }
+  body.story-page .st-alert-attr { font-size: 0; }
+  body.story-page .st-alert-attr::after { content: "Safetravel / ICE-SAR"; font-size: 10px; }
+}
+
+/* Slots */
+.story-page .sx-slot:empty { display: none; }
+.story-page .sx-ad { width: auto; display: block; border: 1px solid #ddd; background: #fff; max-width: 100%; }
+.story-page .sx-ad a { display: block; line-height: 0; overflow: hidden; }
+.story-page .sx-ad img { display: block; margin: 0 auto; height: auto; max-width: 100%; object-fit: contain; }
+.story-page .sx-ad[data-size="320x100"] { width: 320px; border-left: 0; border-right: 0; }
+.story-page .sx-ad[data-size="728x90"] { width: 728px; border-left: 0; border-right: 0; }
+.story-page .sx-ad[data-size="300x250"], .story-page .sx-ad[data-size="300x600"] { width: 300px; border-left: 0; border-right: 0; }
+.story-page .sx-ad[data-size="320x100"] img { width: 320px; aspect-ratio: 320 / 100; }
+.story-page .sx-ad[data-size="728x90"] img { width: 728px; aspect-ratio: 728 / 90; }
+.story-page .sx-ad[data-size="300x250"] img { width: 300px; aspect-ratio: 300 / 250; }
+.story-page .sx-ad[data-size="300x600"] img { width: 300px; aspect-ratio: 300 / 600; }
+
+/* Top unit: 320x100 under the masthead, above the headline, phone only */
+.story-page .sx-top, .story-page .sx-bb { padding: 0; margin: 12px auto 4px; display: flex; justify-content: center; position: relative; z-index: 3; }
+.story-page .sx-bb { display: none; }
+@media (min-width: 728px) {
+  .story-page .sx-top { display: none; }
+  .story-page .sx-bb:not(:empty) { display: flex; }
+}
+@media (min-width: 1050px) {
+  .story-page .sx-bb { display: none !important; }
+}
+
+/* Inline units, centred, and rail units (991 up only) */
+.story-page .sx-inline { display: flex; justify-content: center; margin: 22px 0; }
+.story-page .sx-half, .story-page .sx-box { display: none; }
+@media (min-width: 991px) {
+  .story-page .sx-half:not(:empty), .story-page .sx-box:not(:empty) { display: block; }
+  .story-page .sx-half .sx-ad, .story-page .sx-box .sx-ad { margin: 0 auto; }
+}
+/* No page skin below 1050 (SooToday skin is 1050+). */
+@media (max-width: 1049px) {
+  .story-page .takeover-bg, .story-page .takeover-hit, .story-page .takeover-mark { display: none; }
+}
+
+/* Sticky bottom anchor: 320x100 inside a strip, visible x, phone only (0-767), may overlay content */
+.story-page .sx-foot { display: none; }
+@media (max-width: 767px) {
+  .story-page .sx-foot:not(:empty):not(.sx-closed):not(.sx-hold) {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1041;
+    background: #ececec; border-top: 1px solid #cfcfcf; padding: 0 0 5px;
+  }
+  .story-page .sx-foot .sx-ad { width: 320px; margin: 0 auto; border: 0; background: transparent; }
+  .story-page .sx-foot .ad-lbl { background: transparent; border: 0; padding: 2px 0 2px; font-size: 9px; }
+  .story-page .sx-close {
+    position: absolute; right: 6px; top: 6px; z-index: 2; width: 30px; height: 30px; padding: 0;
+    border: 1px solid #9a9a9a; border-radius: 50%; background: #fff; color: #222;
+    font: 700 22px/26px Arial, sans-serif; text-align: center; cursor: pointer;
+  }
+  body.story-page { padding-bottom: 130px; }
+  body.story-page.sx-foot-closed { padding-bottom: 12px; }
+}
+@media (min-width: 768px) {
+  body.story-page { padding-bottom: 0; }
+}
+
+/* At 990 and below the aside stacks without ads; at 991 and up the rail keeps its two units */
+.story-page .rail .sx-slot:empty { display: none; }
+
+/* Kit KQA-9 ad-fix item 3: story skin is a rebuilt house wallpaper (1920x1200, art inside the gutter
+   at x 322 to 452 and 1468 to 1598), shown at natural size, centred, with no wash overlay. */
+body.story-page.takeover-house .takeover-bg { background-size: 1920px 1200px; background-position: center top; background-repeat: no-repeat; background-color: var(--paper-2); }
+body.story-page.takeover-house .takeover-bg::after { display: none; }
+/* Wallpaper "Advertisement" marks sit just above the house art (art starts 200px down the 1920x1200
+   wallpaper, in 130px columns at x 322 and x 1468), so the label never covers the creative. */
+body.story-page.takeover-house .takeover-mark { top: calc(var(--hd) + var(--st-alert-h, 0px) + 174px); width: 130px; max-width: 130px; text-align: left; }
+body.story-page.takeover-house .takeover-mark-l { left: calc(50% - 638px); right: auto; }
+body.story-page.takeover-house .takeover-mark-r { right: calc(50% - 638px); left: auto; }
+/* The house art needs a 1325px wide layout (art starts at x 322 of the 1920 wallpaper, centred: (1325 - 1920) / 2 + 322
+   is about 24px). The media query counts the scrollbar, so with a classic 15px scrollbar the skin shows only from
+   a 1340px window (1325px layout). Below that the wallpaper stays off rather than show a clipped creative. */
+@media (max-width: 1339px) {
+  body.story-page.takeover-house .takeover-bg, body.story-page.takeover-house .takeover-hit, body.story-page.takeover-house .takeover-mark { display: none; }
+}
