@@ -152,4 +152,13 @@
     s.setAttribute("data-st-alerts", "1");
     document.head.appendChild(s);
   })();
+
+  /* GA4 behind Consent Mode v2 (js/ga.js; nothing loads until the visitor accepts) */
+  (function loadAnalytics() {
+    if (document.querySelector("script[data-sli-ga]")) return;
+    var s = document.createElement("script");
+    s.src = "js/ga.js";
+    s.setAttribute("data-sli-ga", "1");
+    document.head.appendChild(s);
+  })();
 })();

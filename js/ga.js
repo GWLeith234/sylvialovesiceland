@@ -1,0 +1,127 @@
+/* Iceland365 analytics: Google Analytics 4 behind Consent Mode v2 (BASIC mode).
+ * - Nothing is sent to Google and gtag.js is not even downloaded until the visitor clicks "Accept analytics".
+ * - ad_storage, ad_user_data and ad_personalization stay denied always. We run no ads through Google.
+ * - Inert if MEASUREMENT_ID is ever set back to a placeholder: no banner, no network call.
+ * - Banner CSS is inline here so css/site.css is not touched (open PRs #29-#32 edit it).
+ * Measurement ID is not a secret. Skipped pages: demo.html (lobby poster), style.html (internal style guide). */
+(function () {
+  "use strict";
+  var MEASUREMENT_ID = "G-XGM9HY2WNB";
+  var STORE = "sli_analytics_consent"; /* "granted" | "denied", localStorage */
+  var SKIP = { "demo.html": 1, "style.html": 1 }; /* lobby poster + internal style guide */
+
+  var file = location.pathname.split("/").pop() || "index.html";
+  if (SKIP[file]) return;
+  if (/PLACEHOLDER/.test(MEASUREMENT_ID) || !/^G-[A-Z0-9]{6,}$/.test(MEASUREMENT_ID)) return;
+
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { window.dataLayer.push(arguments); }
+  window.gtag = window.gtag || gtag;
+
+  /* Consent Mode v2 defaults: all four denied, set before any config or event call. */
+  gtag("consent", "default", {
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+    analytics_storage: "denied"
+  });
+
+  var loaded = false;
+
+  function read() { try { return localStorage.getItem(STORE); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(STORE, v); } catch (e) { /* private mode: ask again next page */ } }
+
+  function loadTag() {
+    if (loaded) return;
+    loaded = true;
+    gtag("consent", "update", { analytics_storage: "granted" });
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    gtag("config", MEASUREMENT_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+      /* DebugView: add debug_mode: true locally only, never merge it. */
+    });
+  }
+
+  function revoke() {
+    if (loaded) gtag("consent", "update", { analytics_storage: "denied" });
+    loaded = false; /* later events are dropped until the visitor accepts again */
+  }
+
+  function ev(name, params) {
+    if (!loaded) return;
+    params = params || {};
+    params.transport_type = "beacon";
+    gtag("event", name, params);
+  }
+
+  /* Events worth having for the goal. Enhanced Measurement already gives page_view, scroll and outbound click. */
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a) return;
+    var host = a.hostname || "";
+    if (/(^|\.)tourdesk\.is$/.test(host)) {
+      ev("tourdesk_click", { link_domain: host, link_path: a.pathname, page_path: location.pathname });
+    }
+    var ad = a.getAttribute("data-ad") || (a.classList.contains("takeover-hit") ? "takeover" : "");
+    if (ad) ev("ad_click", { ad_name: ad, link_domain: host, page_path: location.pathname });
+  }, true);
+
+  /* Consent banner: two equal buttons, no pre-ticked anything, reopenable from the footer. */
+  function banner() {
+    if (document.getElementById("sli-consent")) return;
+    var st = document.createElement("style");
+    st.textContent =
+      "#sli-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:560px;margin:0 auto;" +
+      "background:#fff;color:#1a1a1a;border:1px solid #c9c9c9;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);" +
+      "padding:14px 16px;font:14px/1.45 system-ui,sans-serif}" +
+      "#sli-consent p{margin:0 0 10px}#sli-consent .row{display:flex;gap:8px}" +
+      "#sli-consent button{flex:1;min-height:40px;padding:8px 12px;border:1px solid #1a1a1a;border-radius:6px;" +
+      "background:#fff;color:#1a1a1a;font:600 14px system-ui,sans-serif;cursor:pointer}" +
+      "#sli-consent button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}";
+    document.head.appendChild(st);
+    var d = document.createElement("div");
+    d.id = "sli-consent";
+    d.setAttribute("role", "region");
+    d.setAttribute("aria-label", "Analytics choice");
+    d.innerHTML =
+      "<p>May we use Google Analytics to count visits and clicks on Iceland365? It sets cookies only if you say yes. " +
+      "We do not use it for advertising.</p>" +
+      '<div class="row"><button type="button" data-c="granted">Accept analytics</button>' +
+      '<button type="button" data-c="denied">No thanks</button></div>';
+    d.addEventListener("click", function (e) {
+      var c = e.target && e.target.getAttribute && e.target.getAttribute("data-c");
+      if (!c) return;
+      write(c);
+      if (c === "granted") loadTag(); else revoke();
+      d.remove();
+    });
+    document.body.appendChild(d);
+    var first = d.querySelector("button");
+    if (first && first.focus) first.focus({ preventScroll: true });
+  }
+
+  function footerLink() {
+    var host = document.querySelector(".site-ft .ft-info") || document.querySelector(".site-ft .inner");
+    if (!host || host.querySelector("[data-sli-consent-link]")) return;
+    var b = document.createElement("a");
+    b.href = "#";
+    b.textContent = "Analytics choices";
+    b.setAttribute("data-sli-consent-link", "1");
+    b.addEventListener("click", function (e) { e.preventDefault(); banner(); });
+    host.appendChild(document.createTextNode(" · "));
+    host.appendChild(b);
+  }
+
+  function start() {
+    footerLink();
+    var v = read();
+    if (v === "granted") loadTag();
+    else if (v !== "denied") banner();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
