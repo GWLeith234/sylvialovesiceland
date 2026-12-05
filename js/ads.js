@@ -63,9 +63,24 @@
     if (el.classList.contains("takeover-hit")) return "takeover";
     var unit = el.closest(".ad-unit");
     if (!unit) return "wide";
+    if (unit.classList.contains("ad-foot")) return "foot";
     if (unit.classList.contains("ad-half")) return "half";
     if (unit.classList.contains("ad-box")) return "box";
     return "wide";
+  }
+
+  function floraFile(shape) {
+    var mobile = window.matchMedia("(max-width: 749px)").matches;
+    var tablet = window.matchMedia("(max-width: 990px)").matches;
+    if (shape === "half") return tablet ? "img/flora-box-300x250.jpg" : "img/flora-half-300x600.jpg";
+    if (shape === "box") return "img/flora-box-300x250.jpg";
+    if (shape === "foot") return mobile ? "img/flora-mobile-320x100.jpg" : "img/flora-banner-728x90.jpg";
+    if (shape === "wide") {
+      if (mobile) return "img/flora-mobile-320x100.jpg";
+      if (tablet) return "img/flora-banner-728x90.jpg";
+      return "img/flora-lb-970x250.jpg";
+    }
+    return "img/flora-lobby.jpg";
   }
 
   function mainImg(el) {
@@ -146,12 +161,20 @@
 
   function slotBox(el) {
     var unit = el.closest(".ad-unit");
-    if (!unit) return [970, 250];
-    if (unit.classList.contains("ad-foot")) return [728, 90];
-    if (unit.classList.contains("ad-half")) return [300, 600];
-    if (unit.classList.contains("ad-box")) return [300, 250];
-    if (unit.classList.contains("ad-lb")) return [970, 250];
-    return [300, 250];
+    var mobile = window.matchMedia("(max-width: 749px)").matches;
+    var tablet = window.matchMedia("(max-width: 990px)").matches;
+    var shape = "wide";
+    if (unit) {
+      if (unit.classList.contains("ad-foot")) shape = "foot";
+      else if (unit.classList.contains("ad-half")) shape = "half";
+      else if (unit.classList.contains("ad-box")) shape = "box";
+    }
+    if (shape === "half") return tablet ? [300, 250] : [300, 600];
+    if (shape === "box") return [300, 250];
+    if (shape === "foot") return mobile ? [320, 100] : [728, 90];
+    if (mobile) return [320, 100];
+    if (tablet) return [728, 90];
+    return [970, 250];
   }
 
   function setBox(img, w, h) {
@@ -237,7 +260,7 @@
       kind: "flora",
       href: FLORA_URL,
       line: orig.line,
-      img: orig.img,
+      img: floraFile(shape),
       logo: orig.logo,
       brand: orig.brand || "Flóra Hotels",
       bg: "img/flora-lobby.jpg",

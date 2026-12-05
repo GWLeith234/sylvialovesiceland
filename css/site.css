@@ -43,9 +43,9 @@
   --hd-inner: 1280px;
   --col: 300px;
   --gutter: 30px;
-  /* Reserved SafeTravel band. JS sets --st-slot to the real bar, or 0 when empty. */
-  --st-reserve: 48px;
-  --st-slot: 48px;
+  /* Collapsed SafeTravel bar: 38px of content plus the 2px border. */
+  --st-reserve: 40px;
+  --st-slot: 40px;
   --ad-foot-h: 0px;
 }
 
@@ -64,7 +64,12 @@ body:not(:has(header.site-hd)) {
   --st-slot: 0px;
   --st-reserve: 0px;
 }
-img { max-width: 100%; display: block; }
+img { max-width: 100%; height: auto; display: block; }
+.sheet,
+.article,
+.article figure,
+.grid-3 > div,
+.article-grid > * { min-width: 0; max-width: 100%; }
 a { color: var(--ink); text-decoration: none; }
 a:hover { color: var(--aurora-hover); }
 button { font: inherit; cursor: pointer; }
@@ -1004,16 +1009,16 @@ a.tour:not(.muted)::before {
   padding: 12px 0 0;
 }
 .ad-lb {
-  width: 970px;
-  max-width: calc(100% - 24px);
+  width: 972px;
+  max-width: 972px;
   margin: 0 auto 16px;
   height: auto;
 }
-.ad-lb img:not(.ad-lockup) { width: 100%; height: 250px; object-fit: cover; }
-.ad-half { width: 300px; }
-.ad-half img:not(.ad-lockup) { width: 100%; height: 600px; object-fit: cover; }
-.ad-box { width: 300px; }
-.ad-box img:not(.ad-lockup) { width: 100%; height: 250px; object-fit: cover; }
+.ad-lb img:not(.ad-lockup) { width: 100%; height: 250px; max-width: none; object-fit: cover; }
+.ad-half { width: 302px; }
+.ad-half img:not(.ad-lockup) { width: 100%; height: 600px; max-width: none; object-fit: cover; }
+.ad-box { width: 302px; }
+.ad-box img:not(.ad-lockup) { width: 100%; height: 250px; max-width: none; object-fit: cover; }
 .ad-evx.ad-half img:not(.ad-lockup),
 .ad-evx.ad-box img:not(.ad-lockup) {
   object-fit: contain;
@@ -1033,7 +1038,8 @@ a.tour:not(.muted)::before {
   border-radius: 0;
   padding: 0;
 }
-.ad-foot img:not(.ad-lockup) { width: 100%; height: 90px; object-fit: cover; }
+.ad-foot a { width: 728px; max-width: 100%; margin: 0 auto; }
+.ad-foot img:not(.ad-lockup) { width: 728px; height: 90px; max-width: none; object-fit: cover; }
 .ad-foot .ad-copy { font-size: 13px; padding: 8px 10px; }
 .ad-foot .ad-lockup { width: 44px !important; height: 44px !important; bottom: 4px; }
 
@@ -1234,8 +1240,8 @@ a.tour:not(.muted)::before {
 @media (max-width: 990px) {
   :root {
     --hd: 143px;
-    --st-reserve: 88px;
-    --st-slot: 88px;
+    --st-reserve: 40px;
+    --st-slot: 40px;
     --ad-foot-h: 124px;
   }
   body { padding-top: calc(var(--hd) + var(--st-slot)); }
@@ -1247,17 +1253,19 @@ a.tour:not(.muted)::before {
   .home-hero-title { font-size: 22px; }
   .util-strip { grid-template-columns: 1fr 1fr; }
   .util-strip a:last-child { grid-column: 1 / -1; }
-  .ad-skin-mobile { display: block; width: calc(100% - 24px); margin: 12px auto 0; height: auto; }
-  .ad-skin-mobile img:not(.ad-lockup) { height: 90px; }
-  .ad-lb { width: calc(100% - 24px); height: auto; }
-  .ad-lb img:not(.ad-lockup) { height: 90px; }
+  .ad-skin-mobile { display: block; width: 730px; max-width: calc(100% - 24px); margin: 12px auto 0; height: auto; }
+  .ad-skin-mobile img:not(.ad-lockup) { width: 100%; height: 90px; max-width: none; }
+  .ad-lb { width: 730px; max-width: 100%; height: auto; }
+  .ad-lb img:not(.ad-lockup) { width: 100%; height: 90px; max-width: none; }
   .ad-lb .ad-copy {
     font-size: 11px;
     padding: 4px 8px;
     background: rgba(0, 0, 0, .82);
   }
-  .ad-half, .ad-box { width: 100%; max-width: 300px; margin-left: auto; margin-right: auto; }
-  .ad-half img:not(.ad-lockup), .ad-box img:not(.ad-lockup) { width: 100%; height: 250px; }
+  .ad-half, .ad-box { width: 302px; max-width: calc(100% - 24px); margin-left: auto; margin-right: auto; }
+  .ad-half img:not(.ad-lockup), .ad-box img:not(.ad-lockup) { width: 100%; height: 250px; max-width: none; }
+  .ad-foot a { width: 728px; }
+  .ad-foot img:not(.ad-lockup) { width: 728px; height: 90px; max-width: none; }
   .rail .ad-unit { margin-left: auto; margin-right: auto; }
   .ad-foot { display: block; }
   body { padding-bottom: 124px; }
@@ -1373,4 +1381,24 @@ a.tour:not(.muted)::before {
   .sli-chip { display: none; }
   .hd-nav .inner { gap: 6px; }
   .hd-nav .inner > a { font-size: 10.5px; }
+}
+/* Wrapped SafeTravel line. 420px still measures 58; from 480 up it is one line. */
+@media (max-width: 660px) {
+  :root { --st-reserve: 44px; --st-slot: 44px; }
+}
+@media (max-width: 450px) {
+  :root { --st-reserve: 58px; --st-slot: 58px; }
+  .ad-skin-mobile,
+  .ad-lb { width: 322px; max-width: 322px; }
+  .ad-skin-mobile img:not(.ad-lockup),
+  .ad-lb img:not(.ad-lockup) { height: 100px; }
+  .ad-foot a { width: 320px; }
+  .ad-foot img:not(.ad-lockup) { width: 320px; height: 100px; }
+}
+.byline img,
+.latest .byline img {
+  width: 36px;
+  height: 36px;
+  max-width: 36px;
+  flex: 0 0 36px;
 }

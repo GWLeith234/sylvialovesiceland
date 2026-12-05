@@ -147,6 +147,7 @@
       menu.classList.toggle("is-open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.textContent = open ? "Close" : "Menu";
+      btn.setAttribute("aria-label", open ? "Close" : "Menu");
       if (open) {
         var first = menu.querySelector("a, button");
         if (first) first.focus();

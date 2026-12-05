@@ -107,23 +107,31 @@
     });
   }
 
-  function reservePx() {
-    var raw = getComputedStyle(document.documentElement).getPropertyValue("--st-reserve");
-    var n = parseFloat(raw);
+  function currentSlot() {
+    var n = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--st-slot"));
     return isNaN(n) ? 0 : n;
+  }
+
+  /* Same breakpoints as css/site.css. Do not measure the bar: a late write moves the page. */
+  function breakpointSlot() {
+    var w = window.innerWidth || 1440;
+    if (w <= 450) return 58;
+    if (w <= 660) return 44;
+    return 40;
+  }
+
+  function setSlot(px) {
+    if (Math.abs(currentSlot() - px) < 0.5) return;
+    var value = px + "px";
+    document.documentElement.style.setProperty("--st-slot", value);
+    document.documentElement.style.setProperty("--st-reserve", value);
+    document.documentElement.style.setProperty("--st-alert-h", value);
   }
 
   function syncHeight() {
     var slot = document.querySelector(".slot-alert");
-    if (!slot || slot.classList.contains("is-empty") || slot.hasAttribute("hidden")) {
-      document.documentElement.style.setProperty("--st-slot", "0px");
-      document.documentElement.style.setProperty("--st-alert-h", "0px");
-      return;
-    }
-    var h = Math.ceil(slot.getBoundingClientRect().height);
-    var next = Math.max(h, reservePx());
-    document.documentElement.style.setProperty("--st-slot", next + "px");
-    document.documentElement.style.setProperty("--st-alert-h", next + "px");
+    var empty = !slot || slot.classList.contains("is-empty") || slot.hasAttribute("hidden") || !slot.querySelector(".st-alert-bar");
+    setSlot(empty ? 0 : breakpointSlot());
   }
 
   /* Keep the slot element. Drop the copy and collapse the reserved band. */
@@ -136,8 +144,7 @@
     }
     document.body.classList.remove("has-st-alerts");
     document.body.classList.add("st-clear");
-    document.documentElement.style.setProperty("--st-slot", "0px");
-    document.documentElement.style.setProperty("--st-alert-h", "0px");
+    setSlot(0);
     window.removeEventListener("resize", syncHeight);
   }
 

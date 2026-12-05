@@ -21,7 +21,7 @@
    so filling this bar does not push the page. It collapses only when JS
    marks it empty. */
 .slot-alert:not(:empty):not(.is-empty) {
-  min-height: var(--st-reserve, 48px);
+  min-height: var(--st-reserve, 40px);
 }
 .slot-alert:empty,
 .slot-alert.is-empty {

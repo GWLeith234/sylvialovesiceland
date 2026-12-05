@@ -34,14 +34,25 @@
   }
 
   function openWebchat() {
+    /* Open on the click itself. The webchat script loads after that. */
+    if (document.getElementById("sli-panel") && !document.getElementById("sli-panel").classList.contains("open")) {
+      open();
+    }
     ensureWebchat(function (ready) {
-      var root = document.getElementById("sli-root");
-      if (ready && callFillMessage()) {
-        if (root) root.style.display = "none";
-        placeLauncher();
-        return;
-      }
-      if (document.getElementById("sli-panel")) open();
+      if (!(ready && callFillMessage())) return;
+      var tries = 0;
+      (function waitFrame() {
+        var frame = document.getElementById("webchat-floating-iframe-" + WIDGET_ID);
+        var h = frame ? frame.getBoundingClientRect().height : 0;
+        if (h > 40) {
+          var root = document.getElementById("sli-root");
+          if (root) root.style.display = "none";
+          placeLauncher();
+          return;
+        }
+        tries += 1;
+        if (tries < 40) setTimeout(waitFrame, 50);
+      })();
     });
   }
 
