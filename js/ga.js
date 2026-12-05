@@ -92,7 +92,8 @@
       "background:#fff;color:#163528;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer}" +
       "#sli-consent button:hover{background:#eef4f0}" +
       "#sli-consent button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
-      "@media (max-width:767px){#sli-consent{bottom:166px}}";
+      "@media (max-width:767px){#sli-consent{bottom:166px}}" +
+      "#sli-consent a{color:#1a1a1a;text-decoration:underline}";
     document.head.appendChild(st);
     var d = document.createElement("div");
     d.id = "sli-consent";
@@ -100,7 +101,7 @@
     d.setAttribute("aria-label", "Analytics choice");
     d.innerHTML =
       "<p>May we use Google Analytics to count visits and clicks on Iceland365? It sets cookies only if you say yes. " +
-      "We do not use it for advertising.</p>" +
+      'We do not use it for advertising. <a href="privacy.html">Privacy</a></p>' +
       '<div class="row"><button type="button" data-c="granted">Accept analytics</button>' +
       '<button type="button" data-c="denied">No thanks</button></div>';
     d.addEventListener("click", function (e) {
@@ -123,6 +124,13 @@
     b.addEventListener("click", function (e) { e.preventDefault(); banner(); });
     host.appendChild(document.createTextNode(" · "));
     host.appendChild(b);
+    if (!host.querySelector('a[href="privacy.html"]')) {
+      var p = document.createElement("a");
+      p.href = "privacy.html";
+      p.textContent = "Privacy";
+      host.appendChild(document.createTextNode(" · "));
+      host.appendChild(p);
+    }
   }
 
   function start() {
