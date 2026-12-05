@@ -147,8 +147,9 @@ body.story-page.takeover-house .takeover-bg::after { display: none; }
 body.story-page.takeover-house .takeover-mark { top: calc(var(--hd) + var(--st-alert-h, 0px) + 174px); width: 130px; max-width: 130px; text-align: left; }
 body.story-page.takeover-house .takeover-mark-l { left: calc(50% - 638px); right: auto; }
 body.story-page.takeover-house .takeover-mark-r { right: calc(50% - 638px); left: auto; }
-/* The house art is gutter-safe from 1280 up (zone heroes v4 gutter check). From 1050 to 1279 the gutters are
-   narrower than the art column, so the wallpaper stays off rather than show a clipped creative. */
-@media (max-width: 1279px) {
+/* The house art needs a 1325px wide layout (art starts at x 322 of the 1920 wallpaper, centred: (1325 - 1920) / 2 + 322
+   is about 24px). The media query counts the scrollbar, so with a classic 15px scrollbar the skin shows only from
+   a 1340px window (1325px layout). Below that the wallpaper stays off rather than show a clipped creative. */
+@media (max-width: 1339px) {
   body.story-page.takeover-house .takeover-bg, body.story-page.takeover-house .takeover-hit, body.story-page.takeover-house .takeover-mark { display: none; }
 }
