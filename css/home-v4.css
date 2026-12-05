@@ -31,6 +31,7 @@ body[data-ad-plan].takeover-house .takeover-mark { display: none; }
   body[data-ad-plan] .ad-foot[hidden] { display: none !important; }
   body[data-ad-plan] .ad-foot .ad-lbl { position: absolute; left: 8px; top: 1px; margin: 0; font-size: 8px; }
   body[data-ad-plan] .ad-foot a.ap-a { margin-top: 9px; }
+  body[data-ad-plan] .ad-foot .ad-lbl { top: 0; padding: 0 4px; line-height: 9px; }
   body[data-ad-plan] .ap-x { position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: #163528; font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 0 0 1px #c8d4cc; }
   body[data-ad-plan] { padding-bottom: 120px; }
 }
