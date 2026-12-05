@@ -377,9 +377,36 @@
     slot.classList.add("ad-lb-moved");
   }
 
+  /* Story pages: house wallpaper (1920x1200 rebuilt to the gutter) paired with the same ad's top rail 300x600. */
+  var HOUSE_WALL = {
+    2: "img/house/ad-2-transcend-intake-1920x1200.png",
+    3: "img/house/ad-3-evolved-pros-podcast-1920x1200.png"
+  };
+  function houseWall(el, num) {
+    var ad = null;
+    for (var k = 0; k < HOUSE_ADS.length; k++) if (HOUSE_ADS[k].n === num) ad = HOUSE_ADS[k];
+    var src = HOUSE_WALL[num];
+    if (!ad || !src) return;
+    probe(src, function () {
+      var b = document.body;
+      b.classList.remove("takeover-flora", "takeover-flora201", "takeover-nordurflug", "takeover-evx", "takeover-heli");
+      b.classList.add("takeover-house");
+      b.setAttribute("data-wall", "house" + num);
+      var bg = document.querySelector(".takeover-bg");
+      if (bg) bg.style.backgroundImage = "url(\"" + src + "\")";
+      el.setAttribute("href", String(ad.href || "").replace("{size}", "1920x1200"));
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener");
+      el.setAttribute("data-ad", "house" + num);
+      el.removeAttribute("data-book");
+      el.setAttribute("aria-label", "Advertisement: " + (ad.line || ad.name));
+      setMarks("Advertisement", "Advertisement");
+    });
+  }
+
   /* Story pages (body.story-page): slots, sizes, rotation and the sticky anchor are
      built by js/story-layout.js to the SooToday baseline. ads.js only paints the
-     page-skin takeover there (Flora or Norduflug, never an advertiser the body units use)
+     page-skin takeover there (a rebuilt house wallpaper; partners stay off the wallpaper)
      and hands the rotation tick and house list to story-layout.js. */
   function isStory() {
     return !!(document.body && document.body.classList.contains("story-page"));
@@ -389,7 +416,9 @@
     var story = isStory();
     if (!story) oneAboveHero();
     var n = tick();
-    if (story) window.SLI_ADS = { tick: n, house: HOUSE_ADS, skin: (n % 2 === 1) ? "heli" : "flora" };
+    /* Kit KQA-9 ad-fix item 3 (GM call, matches zone heroes v5): partners stay off the wallpaper until their
+       art is rebuilt to the gutter. Story skin is a rebuilt house wallpaper: Evolved Pros (ad 3) or Transcend (ad 2). */
+    if (story) window.SLI_ADS = { tick: n, house: HOUSE_ADS, skin: (n % 2 === 1) ? "transcend" : "evolvedpros" };
     var slots = collect();
     var markL = document.querySelector(".takeover-mark-l");
     var markR = document.querySelector(".takeover-mark-r");
@@ -409,7 +438,8 @@
         /* George 10:55 AM CST Dec 5: the wallpaper and the top right-rail big box (300x600) are one
            advertiser, sold as a pair. Wallpaper is 201 Hotel (Flora) or Norduflug; story-layout.js
            puts the same advertiser in the top rail unit and keeps every other unit different. */
-        creative = (n % 2 === 1) ? heliCreative("takeover") : flora201Creative("takeover", marksOrig);
+        houseWall(el, (n % 2 === 1) ? 2 : 3);
+        continue;
       } else if (HOUSE_ADS.length && hshape) {
         var pool = 2 + HOUSE_ADS.length;
         var slot = (n + i) % pool;

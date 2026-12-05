@@ -15,7 +15,7 @@
 (function () {
   var body = document.body;
   if (!body || !body.classList.contains("story-page")) return;
-  var API = { tick: 0, house: [], skin: "flora" };
+  var API = { tick: 0, house: [], skin: "evolvedpros" };
 
   /* ---------- creative candidates ---------- */
   var ADV = { 1: "evx", 6: "evx", 2: "transcend", 3: "evolvedpros" };
@@ -33,16 +33,23 @@
     var img = {};
     Object.keys(a.img || {}).forEach(function (k) { img[k] = a.img[k]; });
     if (BB[a.n]) img["728x90"] = BB[a.n];
+    /* Kit KQA-9 ad-fix item 1: the Transcend 320x100 has no FDA line, so it is not served (phone top or
+       sticky) until a 320x100 with a legible "Ibogaine is not an FDA-approved medication." exists. */
+    if (a.n === 2) delete img["320x100"];
+    /* Kit KQA-9 ad-fix item 2: the ad 6 300x250 names streaming services; held off Iceland365 until George
+       decides. Its 728x90 and 320x100 stay. */
+    if (a.n === 6) delete img["300x250"];
     var size = img["300x250"] ? "300x250" : "";
     cands.push({
       key: "house" + a.n, adv: ADV[a.n] || ("house" + a.n), name: a.line || a.name,
       hrefTpl: String(a.href || ""), img: img
     });
   });
+  /* Kit KQA-9 ad-fix item 3: partners keep their 300x250 slots only; no partner wallpaper or 300x600 pair. */
   cands.push({ key: "flora201", adv: "flora", name: "201 Hotel", hrefTpl: "https://201hotel.is/",
-    img: { "300x250": "img/hotel201-ad-box.jpg", "300x600": "img/hotel201-ad-half.jpg" } });
+    img: { "300x250": "img/hotel201-ad-box.jpg" } });
   cands.push({ key: "heli", adv: "heli", name: "Norðurflug", hrefTpl: "https://www.helicopter.is/",
-    img: { "300x250": "img/heli-ad-box.jpg", "300x600": "img/heli-ad-half.jpg" } });
+    img: { "300x250": "img/heli-ad-box.jpg" } });
   tick = API.tick || 0;
   }
   var tick = 0;
@@ -105,8 +112,9 @@
     var prev = "";
     /* Pair rule (George, Dec 5 10:55 AM CST): wallpaper and the top rail big box (300x600) are the
        same advertiser. Every other unit (the 300x250 square in the rail, inline units, billboard,
-       phone unit) is a different advertiser from that pair. */
-    used.push(API.skin);
+       phone unit) is a different advertiser from that pair. The skin and its 300x600 show only at 991+,
+       so the pair advertiser is reserved there only. */
+    if (m === "mid" || m === "desktop") used.push(API.skin);
 
     fill(top, null); fill(bb, null); fill(half, null); fill(box, null);
     if (m === "phone") {

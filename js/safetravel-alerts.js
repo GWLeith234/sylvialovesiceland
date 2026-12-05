@@ -24,6 +24,12 @@
     return (d.textContent || d.innerText || "").replace(/\s+/g, " ").trim();
   }
 
+  /* Display only (Kit KQA-9 ad-fix item 4): a spaced en or em dash in SafeTravel text shows as a colon.
+     The stored alert and the official link are unchanged. */
+  function noDash(s) {
+    return String(s == null ? "" : s).replace(/\s+[\u2013\u2014]\s+/g, ": ");
+  }
+
   function escapeHtml(s) {
     return String(s)
       .replace(/&/g, "&amp;")
@@ -129,9 +135,9 @@
       return (
         '<article class="st-alert-item" data-alert-id="' + escapeHtml(String(a.id)) + '">' +
           '<h2 class="st-alert-item-title"><a href="' + escapeHtml(a.permalink) + '" target="_blank" rel="noopener">' +
-            escapeHtml(a.title) +
+            escapeHtml(noDash(a.title)) +
           "</a></h2>" +
-          (a.excerpt ? '<p class="st-alert-body">' + escapeHtml(a.excerpt) + "</p>" : "") +
+          (a.excerpt ? '<p class="st-alert-body">' + escapeHtml(noDash(a.excerpt)) + "</p>" : "") +
           '<p class="st-alert-item-attr">Source: ' + ATTR +
             ' · <a href="' + escapeHtml(a.permalink) + '" target="_blank" rel="noopener">Official alert</a></p>' +
         "</article>"
@@ -169,7 +175,7 @@
         '<p class="st-alert-line">' +
           '<span class="st-alert-kicker">Alert</span>' +
           '<a class="st-alert-title" href="' + escapeHtml(first.permalink) + '" target="_blank" rel="noopener">' +
-            escapeHtml(first.title) +
+            escapeHtml(noDash(first.title)) +
           "</a>" +
           more +
           '<span class="st-alert-attr">Source: ' + ATTR +

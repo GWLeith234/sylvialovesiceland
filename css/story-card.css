@@ -137,3 +137,18 @@ body.story-page .st-alert-details[hidden] { display: none !important; }
 
 /* At 990 and below the aside stacks without ads; at 991 and up the rail keeps its two units */
 .story-page .rail .sx-slot:empty { display: none; }
+
+/* Kit KQA-9 ad-fix item 3: story skin is a rebuilt house wallpaper (1920x1200, art inside the gutter
+   at x 322 to 452 and 1468 to 1598), shown at natural size, centred, with no wash overlay. */
+body.story-page.takeover-house .takeover-bg { background-size: 1920px 1200px; background-position: center top; background-repeat: no-repeat; background-color: var(--paper-2); }
+body.story-page.takeover-house .takeover-bg::after { display: none; }
+/* Wallpaper "Advertisement" marks sit just above the house art (art starts 200px down the 1920x1200
+   wallpaper, in 130px columns at x 322 and x 1468), so the label never covers the creative. */
+body.story-page.takeover-house .takeover-mark { top: calc(var(--hd) + var(--st-alert-h, 0px) + 174px); width: 130px; max-width: 130px; text-align: left; }
+body.story-page.takeover-house .takeover-mark-l { left: calc(50% - 638px); right: auto; }
+body.story-page.takeover-house .takeover-mark-r { right: calc(50% - 638px); left: auto; }
+/* The house art is gutter-safe from 1280 up (zone heroes v4 gutter check). From 1050 to 1279 the gutters are
+   narrower than the art column, so the wallpaper stays off rather than show a clipped creative. */
+@media (max-width: 1279px) {
+  body.story-page.takeover-house .takeover-bg, body.story-page.takeover-house .takeover-hit, body.story-page.takeover-house .takeover-mark { display: none; }
+}
