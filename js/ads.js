@@ -40,10 +40,11 @@
       "slug": "evx-ai-workforce",
       "name": "EvolveX360 AI Workforce",
       "line": "EvolveX360 AI Workforce",
-      "href": "#TODO-click-url-ad-1",
+      "href": "https://www.evolvex360.com/al-solutions/",
       "img": {
         "300x250": "img/house/ad-1-evx-ai-workforce-300x250.png",
         "300x600": "img/house/ad-1-evx-ai-workforce-300x600.png",
+        "320x100": "img/house/ad-1-evx-ai-workforce-320x100.png",
         "970x250": "img/house/ad-1-evx-ai-workforce-970x250.png"
       }
     },
@@ -52,10 +53,11 @@
       "slug": "transcend-1000-off",
       "name": "Transcend Clinic",
       "line": "Transcend Clinic partner offer",
-      "href": "#TODO-click-url-ad-2",
+      "href": "https://transcendibogaine.com/?utm_source=iceland365&utm_medium=display&utm_campaign=house-ads-2026-12&utm_content=ad-2-{size}",
       "img": {
         "300x250": "img/house/ad-2-transcend-1000-off-300x250.png",
         "300x600": "img/house/ad-2-transcend-1000-off-300x600.png",
+        "320x100": "img/house/ad-2-transcend-1000-off-320x100.png",
         "970x250": "img/house/ad-2-transcend-1000-off-970x250.png"
       }
     },
@@ -64,10 +66,11 @@
       "slug": "evolved-pros-podcast",
       "name": "Evolved Pros podcast",
       "line": "Evolved Pros podcast",
-      "href": "#TODO-click-url-ad-3",
+      "href": "https://www.evolvedpros.com/podcast",
       "img": {
         "300x250": "img/house/ad-3-evolved-pros-podcast-300x250.png",
         "300x600": "img/house/ad-3-evolved-pros-podcast-300x600.png",
+        "320x100": "img/house/ad-3-evolved-pros-podcast-320x100.png",
         "970x250": "img/house/ad-3-evolved-pros-podcast-970x250.png"
       }
     },
@@ -80,19 +83,8 @@
       "img": {
         "300x250": "img/house/ad-4-ozcast-coming-soon-300x250.png",
         "300x600": "img/house/ad-4-ozcast-coming-soon-300x600.png",
+        "320x100": "img/house/ad-4-ozcast-coming-soon-320x100.png",
         "970x250": "img/house/ad-4-ozcast-coming-soon-970x250.png"
-      }
-    },
-    {
-      "n": 5,
-      "slug": "evx-foundation",
-      "name": "EvolveX360 Foundation",
-      "line": "EvolveX360 Foundation",
-      "href": "#TODO-click-url-ad-5",
-      "img": {
-        "300x250": "img/house/ad-5-evx-foundation-300x250.png",
-        "300x600": "img/house/ad-5-evx-foundation-300x600.png",
-        "970x250": "img/house/ad-5-evx-foundation-970x250.png"
       }
     },
     {
@@ -100,10 +92,11 @@
       "slug": "audience-reach",
       "name": "EvolveX360 audience reach",
       "line": "Reach audiences in London, New York, Toronto, Denver and Chicago",
-      "href": "#TODO-click-url-ad-6",
+      "href": "https://www.evolvex360.com/digital-advertising/",
       "img": {
         "300x250": "img/house/ad-6-audience-reach-300x250.png",
         "300x600": "img/house/ad-6-audience-reach-300x600.png",
+        "320x100": "img/house/ad-6-audience-reach-320x100.png",
         "970x250": "img/house/ad-6-audience-reach-970x250.png"
       }
     }
@@ -362,7 +355,7 @@
     if (!img) return null;
     return {
       kind: "house",
-      href: ad.href,
+      href: String(ad.href || "").replace("{size}", size),
       img: img,
       copy: "",
       baked: true,
