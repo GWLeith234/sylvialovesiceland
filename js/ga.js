@@ -50,6 +50,14 @@
   function revoke() {
     if (loaded) gtag("consent", "update", { analytics_storage: "denied" });
     loaded = false; /* later events are dropped until the visitor accepts again */
+    /* Kit FIX 3: remove _ga and _ga_<id> cookies so "sets cookies only if you say yes" stays true after No thanks. */
+    document.cookie.split(";").forEach(function (c) {
+      var n = c.split("=")[0].trim();
+      if (/^_ga/.test(n)) {
+        document.cookie = n + "=;Max-Age=0;path=/";
+        document.cookie = n + "=;Max-Age=0;path=/;domain=." + location.hostname.replace(/^www\./, "");
+      }
+    });
   }
 
   function ev(name, params) {
@@ -67,7 +75,7 @@
     if (/(^|\.)tourdesk\.is$/.test(host)) {
       ev("tourdesk_click", { link_domain: host, link_path: a.pathname, page_path: location.pathname });
     }
-    var ad = a.getAttribute("data-ad") || (a.classList.contains("takeover-hit") ? "takeover" : "");
+    var ad = a.getAttribute("data-cre") || a.getAttribute("data-ad") || (a.classList.contains("takeover-hit") ? "takeover" : "");
     if (ad) ev("ad_click", { ad_name: ad, link_domain: host, page_path: location.pathname });
   }, true);
 
@@ -77,12 +85,14 @@
     var st = document.createElement("style");
     st.textContent =
       "#sli-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:560px;margin:0 auto;" +
-      "background:#fff;color:#1a1a1a;border:1px solid #c9c9c9;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);" +
-      "padding:14px 16px;font:14px/1.45 system-ui,sans-serif}" +
+      "background:#fff;color:#243028;border:1px solid #dce6e0;border-top:4px solid #1F4D3A;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);" +
+      "padding:14px 16px;font:14px/1.45 \"Open Sans\",system-ui,sans-serif}" +
       "#sli-consent p{margin:0 0 10px}#sli-consent .row{display:flex;gap:8px}" +
-      "#sli-consent button{flex:1;min-height:40px;padding:8px 12px;border:1px solid #1a1a1a;border-radius:6px;" +
-      "background:#fff;color:#1a1a1a;font:600 14px system-ui,sans-serif;cursor:pointer}" +
-      "#sli-consent button:focus-visible{outline:3px solid #1a73e8;outline-offset:2px}";
+      "#sli-consent button{flex:1;min-height:44px;padding:8px 12px;border:2px solid #1F4D3A;border-radius:6px;" +
+      "background:#fff;color:#163528;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer}" +
+      "#sli-consent button:hover{background:#eef4f0}" +
+      "#sli-consent button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
+      "@media (max-width:767px){#sli-consent{bottom:166px}}";
     document.head.appendChild(st);
     var d = document.createElement("div");
     d.id = "sli-consent";
@@ -101,8 +111,6 @@
       d.remove();
     });
     document.body.appendChild(d);
-    var first = d.querySelector("button");
-    if (first && first.focus) first.focus({ preventScroll: true });
   }
 
   function footerLink() {
