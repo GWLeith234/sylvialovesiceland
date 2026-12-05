@@ -11,7 +11,7 @@
   defer
 ></script>
 </head>
-<body class="has-takeover takeover-flora">
+<body class="has-takeover takeover-flora zone-heroes">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -73,6 +73,7 @@
     <div class="article-grid">
       <article class="article">
         <p class="kicker">Local News · September 2026</p>
+        <p class="from-sep">From September 2026</p>
         <h1>SafeTravel: skip Fimmvörðuháls for now, trail conditions are dangerous</h1>
         <p class="dek">SafeTravel September 2026 advises against hiking Fimmvörðuháls. Pick a lower route; check safetravel.is.</p>
         <p class="byline"><img src="sylvia.jpg" alt=""> Sylvia · Your AI travel expert · Iceland · Wed 16 Sep</p>
@@ -87,6 +88,35 @@
           <p class="kicker">Not a waterfall cancellation</p>
           <p>Pick a lower route. Check safetravel.is before you lace up. The live SafeTravel bar at the top of this site carries the same ICE-SAR wording when that alert is current.</p>
         </div>
+        <aside class="on-map" id="on-the-map">
+          <h2>On the map</h2>
+          <p class="from-sep">From September 2026</p>
+          <div class="gmap" data-single="1" data-pin="3" data-place="Fimmvörðuháls" data-lat="63.61664" data-lng="-19.44239" data-zoom="11" data-title="Map of Fimmvörðuháls">
+            <div class="gmap-hold">
+              <button type="button" class="gmap-show">Show map</button>
+              <p>The map is provided by Google and loads only when you tap.</p>
+            </div>
+            <div class="gmap-pins"></div>
+            <div class="gmap-shield" hidden></div>
+          </div>
+          <p><a href="https://maps.google.com/maps?q=63.61664,-19.44239&amp;z=11" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        </aside>
+        <aside class="while-here" data-south-tips>
+          <h2>While you're here</h2>
+          <p class="device-note">Saved on this device only</p>
+          <div class="interest-row">
+            <button type="button" data-interest="food" aria-pressed="false">Food</button>
+            <button type="button" data-interest="hikes" aria-pressed="false">Hikes</button>
+            <button type="button" data-interest="hot-springs" aria-pressed="false">Hot springs</button>
+            <button type="button" data-interest-clear>Clear</button>
+          </div>
+          <p class="interest-empty" hidden>No hot spring is in this short list.</p>
+          <ul>
+            <li data-interest="hikes"><a href="https://www.south.is/" target="_blank" rel="noopener">Kvernufoss</a></li>
+            <li>Skógar Museum. Confirm hours before you go.</li>
+            <li data-interest="food"><a href="https://www.south.is/" target="_blank" rel="noopener">Black Beach restaurant, Reynisfjara</a></li>
+          </ul>
+        </aside>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="6300">
@@ -162,5 +192,6 @@
   <script src="js/ads.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/weather.js"></script>
+  <script src="js/zone-heroes.js"></script>
 </body>
 </html>

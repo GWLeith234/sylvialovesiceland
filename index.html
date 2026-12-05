@@ -11,7 +11,7 @@
   defer
 ></script>
 </head>
-<body class="has-takeover takeover-flora">
+<body class="has-takeover takeover-flora zone-heroes">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -70,13 +70,26 @@
     </aside>
   </div>
   <div class="sheet">
-    <section class="home-hero" aria-label="Iceland365">
-      <img src="img/kirkjufell.jpg" alt="Kirkjufell and Kirkjufellsfoss on a bright day">
-      <div class="home-hero-copy">
-        <p class="kicker">Travel · live · explore · all year</p>
-        <p class="home-hero-title">Iceland, all year round</p>
-        <p>News, travel tips, and practical information in one place.</p>
+    <section class="home-hero" id="home-hero" aria-label="Iceland365">
+      <img id="home-hero-photo" src="img/kirkjufell.jpg" alt="Kirkjufell and Kirkjufellsfoss on a bright day">
+      <nav class="zone-select" aria-label="Zones">
+        <button type="button" data-zone="all" aria-pressed="true">All Iceland</button>
+        <button type="button" data-zone="reykjavik">Reykjavík</button>
+        <button type="button" data-zone="south">South</button>
+        <button type="button" data-zone="westfjords">Westfjords</button>
+        <button type="button" data-zone="east">East</button>
+        <button type="button" data-zone="north">North</button>
+        <button type="button" data-zone="west">West</button>
+        <button type="button" data-zone="reykjanes">Reykjanes</button>
+      </nav>
+      <div class="home-hero-copy" id="home-hero-copy">
+        <p class="kicker" id="home-hero-kicker">Travel · live · explore · all year</p>
+        <p class="home-hero-title" id="home-hero-title">Iceland, all year round</p>
+        <p id="home-hero-dek">News, travel tips, and practical information in one place.</p>
+        <p class="zone-chip" id="home-hero-chip" hidden></p>
+        <a class="home-hero-open" id="home-hero-open" hidden>Open</a>
       </div>
+      <p class="zone-credit" id="home-hero-credit" hidden></p>
     </section>
     <nav class="util-strip" aria-label="Travel conditions">
       <a href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener">Weather<small>Reykjavík now</small></a>
@@ -286,5 +299,6 @@
   <script src="js/ads.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/weather.js"></script>
+  <script src="js/zone-heroes.js"></script>
 </body>
 </html>

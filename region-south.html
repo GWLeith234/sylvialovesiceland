@@ -11,7 +11,7 @@
   defer
 ></script>
 </head>
-<body class="has-takeover takeover-flora">
+<body class="has-takeover takeover-flora zone-heroes">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -70,11 +70,37 @@
     </aside>
   </div>
   <div class="sheet">
-    <div class="zone-banner">
-      <img src="img/banner-south.jpg" alt="Skógafoss on the south coast">
-      <div class="zb-copy">
-        <p class="kicker">Visit Iceland</p>
-        <h1>The South</h1>
+    <div class="zone-stage">
+      <div class="zone-banner">
+        <img src="img/banner-south-1200.jpg" srcset="img/banner-south-1200.jpg 1200w, img/banner-south.jpg 2400w" sizes="(min-width: 1050px) 560px, 100vw" alt="Reynisfjara, seen from Dyrhólaey" style="object-position:50% 62%">
+        <div class="zb-copy">
+          <p class="kicker">Visit Iceland</p>
+          <h1>The South</h1>
+          <p class="zone-chip">A day from 201</p>
+        </div>
+        <p class="zone-credit" data-credit="south">Photo: “<a href="https://commons.wikimedia.org/wiki/File:Reynisfjara,_seen_from_Dyrh%C3%B3laey,_Iceland,_20240720_1024_2889.jpg">Reynisfjara, seen from Dyrhólaey</a>” by <a href="https://commons.wikimedia.org/wiki/User:Jakubhal">Jakub Hałun</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.</p>
+      </div>
+      <div class="zone-map-wrap">
+        <div class="gmap" data-pins="south" data-lat="63.65" data-lng="-20.05" data-zoom="7" data-title="Map of The South">
+          <div class="gmap-hold">
+            <button type="button" class="gmap-show">Show map</button>
+            <p>The map is provided by Google and loads only when you tap.</p>
+          </div>
+          <div class="gmap-pins"></div>
+          <div class="gmap-shield" hidden></div>
+        </div>
+        <div class="gmap-focus" hidden>
+          <p class="gmap-focus-line"></p>
+          <p class="gmap-focus-actions">
+            <a class="gmap-focus-story" hidden>Open the story</a>
+            <button type="button" class="gmap-back">All places</button>
+          </p>
+        </div>
+        <ol class="pin-legend">
+          <li>Þorlákshöfn (town)</li>
+          <li>Múlakvísl, Approximate. <a href="article-south.html">Open the story</a></li>
+          <li>Fimmvörðuháls. <a href="article-fimmvorduhals.html">Open the story</a></li>
+        </ol>
       </div>
     </div>
     <div class="article-grid">
@@ -195,5 +221,6 @@
   <script src="js/ads.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/weather.js"></script>
+  <script src="js/zone-heroes.js"></script>
 </body>
 </html>

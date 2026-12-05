@@ -1,0 +1,123 @@
+{
+  "zones": {
+    "reykjavik": {
+      "title": "Reykjavík – The Capital",
+      "page": "region-reykjavik.html",
+      "photo": "img/banner-reykjavik-1200.jpg",
+      "srcset": "img/banner-reykjavik-1200.jpg 1200w, img/banner-reykjavik.jpg 2400w",
+      "sizes": "(min-width: 1050px) 960px, 100vw",
+      "alt": "Reykjavík panorama from Hallgrímskirkja",
+      "crop": "36% 50%",
+      "chip": "Capital area",
+      "lat": 64.1466,
+      "lng": -21.9426,
+      "zoom": 12,
+      "mapTitle": "Map of Reykjavík",
+      "credit": {
+        "html": "Photo: “<a href=\"https://commons.wikimedia.org/wiki/File:Iceland_-_Reykjavik_037_-_panorama_from_Hallgrimskirkja_cathedral_%286571020791%29.jpg\">Reykjavik 037, panorama from Hallgrimskirkja cathedral</a>” by <a href=\"https://www.flickr.com/people/56796376@N00\">McKay Savage</a>, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>, cropped."
+      }
+    },
+    "south": {
+      "title": "The South",
+      "page": "region-south.html",
+      "photo": "img/banner-south-1200.jpg",
+      "srcset": "img/banner-south-1200.jpg 1200w, img/banner-south.jpg 2400w",
+      "sizes": "(min-width: 1050px) 960px, 100vw",
+      "alt": "Reynisfjara, seen from Dyrhólaey",
+      "crop": "50% 62%",
+      "chip": "A day from 201",
+      "lat": 63.65,
+      "lng": -20.05,
+      "zoom": 7,
+      "mapTitle": "Map of The South",
+      "credit": {
+        "html": "Photo: “<a href=\"https://commons.wikimedia.org/wiki/File:Reynisfjara,_seen_from_Dyrh%C3%B3laey,_Iceland,_20240720_1024_2889.jpg\">Reynisfjara, seen from Dyrhólaey</a>” by <a href=\"https://commons.wikimedia.org/wiki/User:Jakubhal\">Jakub Hałun</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, cropped."
+      }
+    },
+    "westfjords": {
+      "title": "The Westfjords",
+      "page": "region-westfjords.html",
+      "photo": "img/banner-westfjords-1200.jpg",
+      "srcset": "img/banner-westfjords-1200.jpg 1200w, img/banner-westfjords.jpg 2400w",
+      "sizes": "(min-width: 1050px) 960px, 100vw",
+      "alt": "Látrabjarg cliffs in the Westfjords",
+      "crop": "62% 45%",
+      "chip": "Overnight from 201",
+      "lat": 65.85,
+      "lng": -22.9,
+      "zoom": 7,
+      "mapTitle": "Map of The Westfjords",
+      "credit": {
+        "html": "Photo: “<a href=\"https://commons.wikimedia.org/wiki/File:L%C3%A1trabjarg_929.jpg\">Látrabjarg 929</a>” by <a href=\"https://commons.wikimedia.org/wiki/User:Steinninn\">Steinninn</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, cropped."
+      }
+    },
+    "east": {
+      "title": "The East",
+      "page": "region-east.html",
+      "photo": "img/banner-east-1200.jpg",
+      "srcset": "img/banner-east-1200.jpg 1200w, img/banner-east.jpg 2400w",
+      "sizes": "(min-width: 1050px) 960px, 100vw",
+      "alt": "Seyðisfjörður in East Iceland",
+      "crop": "66% 50%",
+      "chip": "Overnight from 201",
+      "lat": 65.15,
+      "lng": -14.4,
+      "zoom": 7,
+      "mapTitle": "Map of The East",
+      "credit": {
+        "html": "Photo: “<a href=\"https://commons.wikimedia.org/wiki/File:Sey%C3%B0isfj%C3%B6r%C3%B0ur%2C_Iceland_%2843148255822%29.jpg\">Seyðisfjörður, Iceland</a>” by <a href=\"https://www.flickr.com/people/63234672@N04\">Mustang Joe</a>, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>, cropped."
+      }
+    },
+    "north": {
+      "title": "The North",
+      "page": "region-north.html",
+      "photo": "img/banner-north-1200.jpg",
+      "srcset": "img/banner-north-1200.jpg 1200w, img/banner-north.jpg 2400w",
+      "sizes": "(min-width: 1050px) 960px, 100vw",
+      "alt": "Goðafoss waterfall",
+      "crop": "50% 48%",
+      "chip": "Overnight from 201",
+      "lat": 65.8,
+      "lng": -18.2,
+      "zoom": 7,
+      "mapTitle": "Map of The North",
+      "credit": {
+        "html": "Photo: “<a href=\"https://commons.wikimedia.org/wiki/File:Go%C3%B0afoss_Waterfall,_Iceland,_20240716_0833_1083.jpg\">Goðafoss Waterfall</a>” by <a href=\"https://commons.wikimedia.org/wiki/User:Jakubhal\">Jakub Hałun</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, cropped."
+      }
+    },
+    "west": {
+      "title": "The West",
+      "page": "region-west.html",
+      "photo": "img/banner-west-1200.jpg",
+      "srcset": "img/banner-west-1200.jpg 1200w, img/banner-west.jpg 2400w",
+      "sizes": "(min-width: 1050px) 960px, 100vw",
+      "alt": "The black church in West Iceland",
+      "crop": "62% 50%",
+      "chip": "A long day from 201",
+      "lat": 64.9,
+      "lng": -22.4,
+      "zoom": 7,
+      "mapTitle": "Map of The West",
+      "credit": {
+        "html": "Photo: “<a href=\"https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg\">The Black Church in Iceland</a>” by <a href=\"https://commons.wikimedia.org/wiki/User:Dmoberhaus\">Daniel Oberhaus</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, cropped."
+      }
+    },
+    "reykjanes": {
+      "title": "Reykjanes Peninsula",
+      "page": "region-reykjanes.html",
+      "photo": "img/banner-reykjanes-1200.jpg",
+      "srcset": "img/banner-reykjanes-1200.jpg 1200w, img/banner-reykjanes.jpg 2400w",
+      "sizes": "(min-width: 1050px) 960px, 100vw",
+      "alt": "Blue Lagoon on the Reykjanes Peninsula",
+      "crop": "58% 50%",
+      "chip": "A day from 201",
+      "lat": 63.92,
+      "lng": -22.5,
+      "zoom": 9,
+      "mapTitle": "Map of Reykjanes",
+      "credit": {
+        "html": "Photo: “<a href=\"https://commons.wikimedia.org/wiki/File:Blue-Lagoon-Iceland-January-2012.jpg\">Blue Lagoon Iceland January 2012</a>” by <a href=\"https://commons.wikimedia.org/wiki/User:Acediscovery\">Acediscovery</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, cropped."
+      }
+    }
+  }
+}

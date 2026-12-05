@@ -11,7 +11,7 @@
   defer
 ></script>
 </head>
-<body class="has-takeover takeover-flora">
+<body class="has-takeover takeover-flora zone-heroes">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -70,11 +70,25 @@
     </aside>
   </div>
   <div class="sheet">
-    <div class="zone-banner">
-      <img src="img/banner-east.jpg" alt="Stuðlagil Canyon">
-      <div class="zb-copy">
-        <p class="kicker">Visit Iceland</p>
-        <h1>The East</h1>
+    <div class="zone-stage">
+      <div class="zone-banner">
+        <img src="img/banner-east-1200.jpg" srcset="img/banner-east-1200.jpg 1200w, img/banner-east.jpg 2400w" sizes="(min-width: 1050px) 560px, 100vw" alt="Seyðisfjörður in East Iceland" style="object-position:66% 50%">
+        <div class="zb-copy">
+          <p class="kicker">Visit Iceland</p>
+          <h1>The East</h1>
+          <p class="zone-chip">Overnight from 201</p>
+        </div>
+        <p class="zone-credit" data-credit="east">Photo: “<a href="https://commons.wikimedia.org/wiki/File:Sey%C3%B0isfj%C3%B6r%C3%B0ur%2C_Iceland_%2843148255822%29.jpg">Seyðisfjörður, Iceland</a>” by <a href="https://www.flickr.com/people/63234672@N04">Mustang Joe</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>, cropped.</p>
+      </div>
+      <div class="zone-map-wrap">
+        <div class="gmap" data-lat="65.15" data-lng="-14.4" data-zoom="7" data-title="Map of The East">
+          <div class="gmap-hold">
+            <button type="button" class="gmap-show">Show map</button>
+            <p>The map is provided by Google and loads only when you tap.</p>
+          </div>
+          <div class="gmap-pins"></div>
+          <div class="gmap-shield" hidden></div>
+        </div>
       </div>
     </div>
     <div class="article-grid">
@@ -193,5 +207,6 @@
   <script src="js/ads.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/weather.js"></script>
+  <script src="js/zone-heroes.js"></script>
 </body>
 </html>

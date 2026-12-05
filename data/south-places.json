@@ -1,0 +1,81 @@
+{
+  "newestFirst": true,
+  "stories": [
+    {
+      "n": 1,
+      "id": "thorlakshofn",
+      "name": "Þorlákshöfn (town)",
+      "date": "2026-12-05",
+      "page": null,
+      "missingPage": "article-2026-12-05-herjolfur-sails-to-thorlakshofn.html",
+      "lat": 63.85,
+      "lng": -21.36667,
+      "zoom": 11,
+      "approximate": false,
+      "note": "Coordinate is the ferry harbour point from the brief. The pin name is the town. The story page is not on main."
+    },
+    {
+      "n": 2,
+      "id": "mulakvisl",
+      "name": "Múlakvísl",
+      "date": "2026-09-01",
+      "label": "From September 2026",
+      "page": "article-south.html",
+      "lat": 63.4,
+      "lng": -18.8834,
+      "zoom": 11,
+      "approximate": true
+    },
+    {
+      "n": 3,
+      "id": "fimmvorduhals",
+      "name": "Fimmvörðuháls",
+      "date": "2026-09",
+      "label": "From September 2026",
+      "page": "article-fimmvorduhals.html",
+      "lat": 63.61664,
+      "lng": -19.44239,
+      "zoom": 11,
+      "approximate": false
+    }
+  ],
+  "places": [
+    {
+      "id": "raufarholshellir",
+      "name": "Raufarhólshellir lava tunnel car park",
+      "lat": 63.94012,
+      "lng": -21.3957,
+      "href": "https://thelavatunnel.is/",
+      "interest": "hikes",
+      "near": ["thorlakshofn"]
+    },
+    {
+      "id": "kvernufoss",
+      "name": "Kvernufoss",
+      "lat": 63.52856,
+      "lng": -19.4813,
+      "href": "https://www.south.is/",
+      "interest": "hikes",
+      "near": ["fimmvorduhals", "mulakvisl"]
+    },
+    {
+      "id": "black-beach",
+      "name": "Black Beach restaurant, Reynisfjara",
+      "lat": 63.40427,
+      "lng": -19.04413,
+      "href": "https://www.south.is/",
+      "interest": "food",
+      "near": ["mulakvisl", "fimmvorduhals"]
+    },
+    {
+      "id": "skogar-museum",
+      "name": "Skógar Museum",
+      "lat": 63.5247,
+      "lng": -19.5069,
+      "href": "",
+      "interest": "",
+      "hours": "Confirm hours before you go.",
+      "near": ["fimmvorduhals", "mulakvisl"]
+    }
+  ]
+}

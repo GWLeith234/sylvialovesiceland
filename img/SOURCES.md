@@ -2,6 +2,22 @@
 
 Zone banners used on the seven Visit Iceland region pages and the home map cards.
 
+## Zone heroes design pack (2026-12-05)
+
+`banner-<slug>.jpg` is 2400 wide and `banner-<slug>-1200.jpg` is 1200 wide. Heroes use both in `srcset`. Crop is `object-position` only.
+
+- `banner-south.jpg` — Reynisfjara, seen from Dyrhólaey. Jakub Hałun, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:Reynisfjara,_seen_from_Dyrh%C3%B3laey,_Iceland,_20240720_1024_2889.jpg). Position 50% 62%.
+- `banner-reykjavik.jpg` — Reykjavik 037, panorama from Hallgrimskirkja cathedral. McKay Savage, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). [File](https://commons.wikimedia.org/wiki/File:Iceland_-_Reykjavik_037_-_panorama_from_Hallgrimskirkja_cathedral_%286571020791%29.jpg). Position 36% 50%.
+- `banner-westfjords.jpg` — Látrabjarg 929. Steinninn, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:L%C3%A1trabjarg_929.jpg). Position 62% 45%.
+- `banner-north.jpg` — Goðafoss Waterfall. Jakub Hałun, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:Go%C3%B0afoss_Waterfall,_Iceland,_20240716_0833_1083.jpg). Position 50% 48%.
+- `banner-east.jpg` — Seyðisfjörður, Iceland. Mustang Joe, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). [File](https://commons.wikimedia.org/wiki/File:Sey%C3%B0isfj%C3%B6r%C3%B0ur%2C_Iceland_%2843148255822%29.jpg). Position 66% 50%.
+- `banner-west.jpg` — The Black Church in Iceland. Daniel Oberhaus, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg). Position 62% 50%.
+- `banner-reykjanes.jpg` — Blue Lagoon Iceland January 2012. Acediscovery, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [File](https://commons.wikimedia.org/wiki/File:Blue-Lagoon-Iceland-January-2012.jpg). Position 58% 50%. The handoff note also says this frame is CC0. The credit line on the page follows the handoff credit HTML (CC BY 4.0).
+
+## Earlier banner notes
+
+The seven `banner-*.jpg` files were replaced by the design pack above. These older credits do not describe the files on disk now. Article stills (`waterfall-skogafoss.jpg`, `reykjavik-from-hallgrimskirkja.jpg`, `kirkjufell.jpg`) were not replaced.
+
 ## Reused from this repo
 
 - `banner-reykjavik.jpg` — view from Hallgrímskirkja (`reykjavik-from-hallgrimskirkja.jpg`).
@@ -20,7 +36,7 @@ The home map SVG is an original drawing for Iceland365. It is not Visit Iceland 
 ## September 2026 content freshen (reuse, not new festival stills)
 
 - RIFF hero / Latest Story (`article-riff.html`, `index.html`) reuses `reykjavik-from-hallgrimskirkja.jpg`. Alt names the city, not a RIFF frame. No copyrighted festival stills invented.
-- Fimmvörðuháls hero (`article-fimmvorduhals.html`) reuses `waterfall-skogafoss.jpg` (`banner-south.jpg` twin). Alt and caption say Skógafoss / Skógar trailhead, not the highland path.
+- Fimmvörðuháls hero (`article-fimmvorduhals.html`) reuses `waterfall-skogafoss.jpg`. That file is no longer the same as `banner-south.jpg`. Alt and caption say Skógafoss / Skógar trailhead, not the highland path.
 - Reykjanes, South, North, Culture Night archive keep existing region photos (`blue-lagoon.jpg`, `waterfall-skogafoss.jpg`, `north-highlands.jpg`).
 - Imagine / new stock not required for this pack. If a later pass wants a dedicated Fimmvörðuháls ridge or Háskólabíó exterior, prefer public-domain / Commons over festival publicity stills.
 
