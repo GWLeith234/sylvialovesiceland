@@ -52,6 +52,22 @@
     }).filter(function (a) { return a.id && a.title && a.permalink; });
   }
 
+  /* Drop a fallback cache older than 7 days so a stale alert is not shown as current. */
+  function cacheIsFresh(data) {
+    if (!data || !data.fetchedAt) return false;
+    var t = Date.parse(data.fetchedAt);
+    if (!isFinite(t)) return false;
+    return Date.now() - t <= 7 * 24 * 60 * 60 * 1000;
+  }
+
+  function mountCached(cache) {
+    if (!cacheIsFresh(cache)) {
+      removeSlot();
+      return;
+    }
+    mount(normalizeFromCache(cache));
+  }
+
   function normalizeFromCache(data) {
     if (!data || !Array.isArray(data.alerts)) return [];
     return data.alerts.map(function (a) {
@@ -234,13 +250,13 @@
             return;
           }
           return fetchJson(CACHE).then(function (cache) {
-            mount(normalizeFromCache(cache));
+            mountCached(cache);
           });
         })
         .catch(function () {
           return fetchJson(CACHE)
             .then(function (cache) {
-              mount(normalizeFromCache(cache));
+              mountCached(cache);
             })
             .catch(function () {
               removeSlot();

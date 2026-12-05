@@ -2,14 +2,14 @@
   var FACE = "sylvia.jpg";
   var WIDGET_ID = "df50fe75-9f19-11f1-b1e3-42c104493bd3";
 
-  function hasVendastaWidget() {
+  function hasChatWidget() {
     return !!(
       document.querySelector('script[src*="webchat-client"]') ||
       document.querySelector('script[data-widget-id="' + WIDGET_ID + '"]')
     );
   }
 
-  function openVendasta() {
+  function openChatWidget() {
     if (window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
       window.webchatAPI.fillMessage("", WIDGET_ID);
       return;
@@ -22,7 +22,7 @@
   }
 
   window.SLI = window.SLI || {};
-  window.SLI.openChat = openVendasta;
+  window.SLI.openChat = openChatWidget;
   window.SLI.closeChat = function () {};
 
   function el(html) {
@@ -32,7 +32,7 @@
   }
 
   function mount() {
-    if (hasVendastaWidget()) return;
+    if (hasChatWidget()) return;
     if (document.getElementById("sli-root")) return;
     var src = window.SLI || { is201: false, label: "Found online" };
     var chipClass = src.is201 ? "sli-chip partner" : "sli-chip";
@@ -85,7 +85,7 @@
     document.getElementById("sli-launcher").style.display = "flex";
   }
 
-  if (!hasVendastaWidget()) {
+  if (!hasChatWidget()) {
     window.SLI.openChat = open;
     window.SLI.closeChat = close;
   }
@@ -122,8 +122,7 @@
   function evxLink() {
     return (
       '<a class="td-link" href="checkout-evx.html">' +
-        "Open Reykjavik Summit Helicopter Tour on TourDesk" +
-        "<small>same Norðurflug product</small>" +
+        "Open Reykjavík Summit Helicopter Tour, by Norðurflug. About 40 minutes. Book on TourDesk." +
       "</a>"
     );
   }
@@ -144,7 +143,7 @@
     step = "greet";
     if (window.SLI.is201) {
       addSylvia(
-        "You scanned at <strong>201 Hotel</strong>, Hlíðarsmári 5, Kópavogur. I’m Sylvia. Tell me what you want to see. I’ll keep you on things you can actually reach from here."
+        "You scanned at <strong>201 Hotel</strong>, Hlíðasmári 5, Kópavogur. I’m Sylvia. Tell me what you want to see. I’ll keep you on things you can actually reach from here."
       );
     } else {
       addSylvia(
@@ -158,7 +157,6 @@
     step = "offer";
     addSylvia(
       "Húsavík is the postcard, and it is about <strong>five hours each way</strong> from Reykjavík (~480 km). From where you are, stay in the capital." +
-      "<br><br><strong>Reykjavik Summit Helicopter Tour</strong> with Norðurflug leaves the domestic airport heliport. Capital Region. About 40 minutes. Flying." +
       "<br><br>I do not take the card. Checkout is on TourDesk." +
       evxLink()
     );
@@ -168,8 +166,8 @@
   function offer201() {
     step = "offer";
     addSylvia(
-      "You are at 201 Hotel in Kópavogur. Reykjavík domestic airport heliport is a short hop. Húsavík is still five hours. I will not sell that as a day trip from this hotel." +
-      "<br><br><strong>Reykjavik Summit Helicopter Tour</strong>, Norðurflug, vendor 64. About 40 minutes. Checkout is on TourDesk." +
+      "You are at 201 Hotel in Kópavogur. Reykjavík domestic airport heliport is a short hop. Húsavík is about five hours each way, so plan it as an overnight." +
+      "<br><br>Reykjavík Summit Helicopter Tour, by Norðurflug. About 40 minutes. Book on TourDesk." +
       hotelLink()
     );
     setReplies([]);
@@ -224,7 +222,7 @@
       }
       return;
     }
-    addSylvia("Ask me about Reykjavík from the air tomorrow. I’ll keep the geography honest. The bookable tour is Norðurflug’s Summit helicopter.");
+    addSylvia("Ask me about Reykjavík from the air tomorrow. The bookable tour is Norðurflug’s Summit helicopter.");
     setReplies([{ label: "Reykjavík from the air tomorrow" }]);
   }
 

@@ -371,7 +371,7 @@
     var slots = document.querySelectorAll(".ad-lb-slot:not(.ad-skin-mobile)");
     if (!slots.length) return;
     var slot = slots[0];
-    var after = document.querySelector(".util-strip") || document.querySelector(".article .byline");
+    var after = document.querySelector(".util-strip") || document.querySelector(".article .byline-note") || document.querySelector(".article .last-updated") || document.querySelector(".article .byline");
     if (!after || !after.parentNode) return;
     after.parentNode.insertBefore(slot, after.nextSibling);
     slot.classList.add("ad-lb-moved");

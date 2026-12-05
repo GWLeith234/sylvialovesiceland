@@ -3,13 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>201 Hotel · Ask Sylvia — demo poster</title>
+  <title>201 Hotel poster | Iceland365</title>
+  <meta name="description" content="Lobby poster for Ask Sylvia at 201 Hotel, Hlíðasmári 5, Kópavogur.">
+  <meta property="og:title" content="201 Hotel poster | Iceland365">
+  <meta property="og:description" content="Lobby poster for Ask Sylvia at 201 Hotel, Hlíðasmári 5, Kópavogur.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gwleith234.github.io/sylvialovesiceland/demo.html">
+  <meta property="og:image" content="https://gwleith234.github.io/sylvialovesiceland/img/kirkjufell.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex">
   <link rel="stylesheet" href="css/site.css">
   <style>
     html, body { background: #e8e8e8; padding-top: 0; }
     .poster-stage { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px; }
     .poster {
-      width: 420px;
+      width: min(420px, 100%);
       background: #fff;
       border: 1px solid #e8e8e8;
       padding: 0 0 28px;
@@ -46,20 +54,21 @@
 ></script>
 </head>
 <body>
+  <main>
   <div class="poster-stage">
     <div>
-      <a class="poster" href="201.html?src=201&src_name=201-hotel-flora&closer=sylvia" style="text-decoration:none;color:inherit;display:block;">
-        <div class="bar"><span>sylvialovesiceland.com</span></div>
-        <div class="hotel">201 Hotel · Hlíðarsmári 5 · Kópavogur</div>
-        <img class="face" src="sylvia.jpg" alt="Sylvia">
+      <a class="poster" href="https://gwleith234.github.io/sylvialovesiceland/201.html" style="text-decoration:none;color:inherit;display:block;">
+        <div class="bar"><span>Iceland365</span></div>
+        <div class="hotel">201 Hotel · Hlíðasmári 5 · Kópavogur</div>
+        <img class="face" src="sylvia.jpg" alt="">
         <h1>Ask Sylvia about Iceland</h1>
         <p>Scan for a Norðurflug Summit flight you can reach from this hotel.</p>
         <img src="img/qr-201.png" alt="QR code" width="196" height="196" style="margin:18px auto;border:1px solid #333;display:block;">
-        <p style="font-size:13px;letter-spacing:.04em;">sylvialovesiceland.com/201</p>
+        <p style="font-size:13px;letter-spacing:.04em;overflow-wrap:anywhere;">https://gwleith234.github.io/sylvialovesiceland/201.html</p>
       </a>
-      <p class="quiet">Lobby card · tap the poster to scan · <a href="index.html?src=organic">back to the paper</a></p>
     </div>
   </div>
+  </main>
   <script src="js/site.js"></script>
   <script src="js/ads.js"></script>
 </body>
