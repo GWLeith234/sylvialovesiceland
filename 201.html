@@ -23,6 +23,13 @@
       .tours .tour > div h3 { order: -1; margin-top: 0; }
       .tours .tour .portal { grid-column: 2; }
       .article-grid .dek { display: none; }
+      /* Kit F4 review, finding 1: the 201 Hotel thumb is the 970x250 banner; crop to its text-free end */
+      .tours .tour[data-ad="flora201"] img { object-position: 100% 50%; }
+      /* Kit F4 review, finding 3: at 360x780 the kicker still wraps to two lines, so tighten the card text spacing on
+         phones (kicker 6 to 2px, title 8 to 4px, card copy 14 to 6px) to keep "Open on 201 TourDesk" above the fold */
+      .tours .tour > div .kicker { margin-bottom: 2px; }
+      .tours .tour > div h3 { margin-bottom: 4px; }
+      .tours .tour > div p:not(.kicker) { margin: 6px 0; }
     }
   </style>
 <script
@@ -94,7 +101,7 @@
           <a class="tour primary" data-ad="heli" href="checkout-201.html?src=201&src_name=201-hotel-flora&closer=sylvia">
             <img src="img/airport-reykjavik.jpg" alt="Reykjavík domestic airport">
             <div>
-              <p class="kicker">Capital Region · flying · 40 min</p>
+              <p class="kicker">Capital Region · flying · 40&nbsp;min</p>
               <h3>Reykjavík Summit Helicopter Tour</h3>
               <p>Norðurflug Helicopter Tours. Starts at the Reykjavík domestic airport heliport.</p>
               <span class="go">Open on 201 TourDesk</span>

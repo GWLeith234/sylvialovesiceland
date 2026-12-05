@@ -36,5 +36,7 @@ body[data-ad-plan="page"] .ap-unit.ad-half img, body[data-ad-plan="page"] .ap-un
   body[data-ad-plan="page"] .ad-foot .ad-lbl { position: absolute; left: 8px; top: 1px; margin: 0; font-size: 8px; }
   body[data-ad-plan="page"] .ad-foot a.ap-a { margin-top: 9px; }
   body[data-ad-plan="page"] .ap-x { position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: #163528; font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 0 0 1px #c8d4cc; }
+  /* 44x44 tap target (Kit F4 finding 2): transparent hit area anchored to the sticky's top right corner; the 28px circle stays the visible part */
+  body[data-ad-plan="page"] .ap-x::before { content: ""; position: absolute; top: -4px; right: -6px; width: 44px; height: 44px; background: transparent; }
   body[data-ad-plan="page"] { padding-bottom: 120px; }
 }
