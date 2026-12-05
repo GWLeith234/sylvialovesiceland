@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Iceland365 — The Definitive Guide to the Best of Iceland</title>
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/zone-swap.css">
 <script
   src="https://cdn.apigateway.co/webchat-client..prod/sdk.js"
   data-widget-id="df50fe75-9f19-11f1-b1e3-42c104493bd3"
@@ -70,14 +71,30 @@
     </aside>
   </div>
   <div class="sheet">
+    <div id="zone-home" data-zone="all">
+      <nav class="zs-chips" aria-label="Choose a region" hidden>
+        <button type="button" data-zone="all" aria-pressed="true">All Iceland</button>
+        <button type="button" data-zone="reykjavik" aria-pressed="false">Reykjavík</button>
+        <button type="button" data-zone="south" aria-pressed="false">South</button>
+        <button type="button" data-zone="westfjords" aria-pressed="false">Westfjords</button>
+        <button type="button" data-zone="east" aria-pressed="false">East</button>
+        <button type="button" data-zone="north" aria-pressed="false">North</button>
+        <button type="button" data-zone="west" aria-pressed="false">West</button>
+        <button type="button" data-zone="reykjanes" aria-pressed="false">Reykjanes</button>
+      </nav>
+      <div class="zs-stage">
     <section class="home-hero" aria-label="Iceland365">
-      <img src="img/kirkjufell.jpg" alt="Kirkjufell and Kirkjufellsfoss on a bright day">
-      <div class="home-hero-copy">
-        <p class="kicker">Travel · live · explore · all year</p>
-        <p class="home-hero-title">Iceland, all year round</p>
-        <p>News, travel tips, and practical information in one place.</p>
+        <img src="img/kirkjufell.jpg" alt="Kirkjufell and Kirkjufellsfoss on a bright day">
+        <div class="home-hero-copy">
+          <p class="kicker">Travel · live · explore · all year</p>
+          <p class="home-hero-title">Iceland, all year round</p>
+          <p>News, travel tips, and practical information in one place.</p>
+        </div>
+      </section>
+        <div class="zs-map" hidden><iframe title="Map of Iceland" src="about:blank" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       </div>
-    </section>
+      <p class="zs-status" role="status" aria-live="polite"></p>
+    </div>
     <nav class="util-strip" aria-label="Travel conditions">
       <a href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener">Weather<small>Reykjavík now</small></a>
       <a href="roads.html">Road conditions<small>Official IRCA maps</small></a>
@@ -286,5 +303,6 @@
   <script src="js/ads.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/weather.js"></script>
+  <script src="js/zone-swap.js"></script>
 </body>
 </html>
