@@ -48,3 +48,8 @@ body[data-ad-plan].takeover-house .takeover-mark { display: none; }
 /* zone swap: land below the fixed header after a map click */
 #zone-home { scroll-margin-top: 195px; }
 @media (max-width: 990px) { #zone-home { scroll-margin-top: 213px; } }
+/* v5: Book today cards are sponsored partner placements. Real DOM label (read by screen readers and text checks), same house chrome as the old ::before. */
+body[data-ad-plan] .gold::before { content: none; display: none; }
+body[data-ad-plan] .gold-lbl { display: block; background: #f5f5f5; border-bottom: 1px solid #e5e5e5; color: #555; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; padding: 4px 8px; line-height: 1.2; }
+body[data-ad-plan] .gold[hidden], body[data-ad-plan] #book[hidden] { display: none !important; }
+body[data-ad-plan] .gold a.gold-more { display: block; padding: 0 10px 10px; color: var(--aurora); font-weight: 700; font-size: 12px; }

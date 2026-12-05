@@ -1,7 +1,13 @@
-/* Homepage ad plan (preview, Kit KQA-11 / SOOTODAY-BASELINE section 5 and 5a).
+/* Homepage ad plan (preview, Kit KQA-11 / SOOTODAY-BASELINE section 5 and 5a). v5: Kit KQA-11 round 2.
    Runs only when <body data-ad-plan> is set; js/ads.js stands down on that page.
    Rules: wallpaper and the top rail 300x600 are one advertiser (the pair). Every other visible unit is a
-   different advertiser from the pair and from each other. EvolveX360 house ads (1 and 6) count as ONE advertiser.
+   different advertiser from the pair and from each other. Advertiser groups (field g):
+     EvolveX360 = house ads 1, 5 and 6; Flóra Collection = Flóra Hotels and 201 Hotel (201 is a Flóra hotel);
+     Norðurflug = helicopter.is; Evolved Pros; Transcend Clinic.
+   Wallpaper: only rebuilt house art (img.wall). Partners (Flóra Collection, Norðurflug) stay in the 300x250
+   rail and inline slots until their wallpaper art is rebuilt to the gutter.
+   Book today cards (.gold[data-adv]) are sponsored partner placements: a card is hidden when its advertiser
+   holds any unit in the plan, so no screen shows one advertiser twice.
    1050+: no leaderboard, wallpaper + rail. 768 to 1049: one 728x90, no rail, no sticky. Under 768: one 300x120
    above the headline, sticky 320x100 with a close button. OzCast and Foundation are not in this rotation.
    No EvolveX360 unit with client logos is used (ad 1 300x600 and every 970x250 are left out). */
@@ -18,18 +24,19 @@
       img: { "300x600": H + "ad-3-evolved-pros-podcast-300x600.png", "300x250": H + "ad-3-evolved-pros-podcast-300x250.png", "728x90": H + "ad-3-evolved-pros-podcast-728x90.png", "300x120": H + "ad-3-evolved-pros-podcast-300x120.png", "320x100": H + "ad-3-evolved-pros-podcast-320x100.png", wall: H + "ad-3-evolved-pros-podcast-1920x1200.png" } },
     TR2: { g: "Transcend Clinic", href: "https://transcendibogaine.com/?utm_source=iceland365&utm_medium=display&utm_campaign=house-ads-2026-12&utm_content=ad-2-{size}", line: "Transcend Clinic: talk to our intake team",
       img: { "300x600": H + "ad-2-transcend-intake-300x600.png", "300x250": H + "ad-2-transcend-intake-300x250.png", "728x90": H + "ad-2-transcend-intake-728x90.png", "300x120": H + "ad-2-transcend-intake-300x120.png", wall: H + "ad-2-transcend-intake-1920x1200.png" } },
-    H201: { g: "201 Hotel", href: "https://201hotel.is/", line: "201 Hotel", wallClass: "takeover-flora201",
+    H201: { g: "Flóra Collection", href: "https://201hotel.is/", line: "201 Hotel",
       img: { "300x600": "img/hotel201-ad-half.jpg", "300x250": "img/hotel201-ad-box.jpg" } },
-    HELI: { g: "Norðurflug", href: "https://www.helicopter.is/", line: "Visit helicopter.is", wallClass: "takeover-nordurflug",
-      img: { "300x600": "img/heli-ad-half.jpg", "300x250": "img/heli-ad-box.jpg" } },
-    FLORA: { g: "Flóra Hotels", wallClass: "takeover-flora", keep: true }
+    HELI: { g: "Norðurflug", href: "https://www.helicopter.is/", line: "Visit helicopter.is",
+      img: { "300x600": "img/heli-ad-half.jpg", "300x250": "img/heli-ad-box.jpg" } }
   };
-  /* wall + half = pair; box = BottomBlock; feed = HP BigBox (all widths); t728 tablet; ptop phone; foot phone sticky */
+  /* wall + half = pair (house art only); box = BottomBlock; feed = HP BigBox (all widths); t728 tablet; ptop phone; foot phone sticky */
+  /* Per width, visible units: 1050+ wall, half, box, feed; 768 to 1049 feed, t728; under 768 ptop, feed, foot.
+     Plus whichever Book today card is not held by an advertiser in the plan. */
   var PLANS = [
-    { wall: "FLORA", half: "FLORA", box: "H201", feed: "HELI", t728: "EP3", ptop: "EVX1", foot: "EP3" },
-    { wall: "EP3", half: "EP3", box: "H201", feed: "HELI", t728: "EVX1", ptop: "TR2", foot: "EVX1" },
-    { wall: "H201", half: "H201", box: "EP3", feed: "HELI", t728: "TR2", ptop: "EVX6", foot: "EP3" },
-    { wall: "HELI", half: "HELI", box: "TR2", feed: "H201", t728: "EP3", ptop: "TR2", foot: "EVX1" },
+    { wall: "EP3", half: "EP3", box: "H201", feed: "TR2", t728: "EVX1", ptop: "EVX1", foot: "EP3" },
+    { wall: "EP3", half: "EP3", box: "HELI", feed: "EVX1", t728: "TR2", ptop: "TR2", foot: "EP3" },
+    { wall: "TR2", half: "TR2", box: "H201", feed: "EVX6", t728: "TR2", ptop: "TR2", foot: "EP3" },
+    { wall: "EP3", half: "EP3", box: "TR2", feed: "HELI", t728: "EVX6", ptop: "EVX1", foot: "EP3" },
     { wall: "TR2", half: "TR2", box: "EVX1", feed: "EP3", t728: "EVX6", ptop: "TR2", foot: "EVX6" }
   ];
   function pick() {
@@ -57,14 +64,13 @@
   var hit = document.querySelector(".takeover-hit"), bg = document.querySelector(".takeover-bg");
   body.classList.remove("takeover-flora", "takeover-flora201", "takeover-nordurflug", "takeover-evx", "takeover-heli", "takeover-house");
   var w = C[P.wall];
-  if (w.img && w.img.wall) { body.classList.add("takeover-house"); if (bg) bg.style.backgroundImage = "url(" + w.img.wall + ")"; }
-  else body.classList.add(w.wallClass);
+  if (!(w.img && w.img.wall && w.img["300x600"]) || P.half !== P.wall) return; /* house wallpaper pairs only */
+  body.classList.add("takeover-house"); if (bg) bg.style.backgroundImage = "url(" + w.img.wall + ")";
   if (hit) { hit.setAttribute("data-adv", w.g); if (w.href) hit.setAttribute("href", String(w.href).replace("{size}", "1920x1200")); hit.setAttribute("aria-label", "Advertisement: " + (w.line || w.g)); hit.removeAttribute("data-ad"); }
   var marks = document.querySelectorAll(".takeover-mark");
   for (var i = 0; i < marks.length; i++) marks[i].textContent = "Advertisement";
   /* rail */
-  var half = document.querySelector(".rail .ad-half");
-  if (P.half !== "FLORA") fill(half, anchor(P.half, "300x600")); else if (half) half.setAttribute("data-adv", C.FLORA.g);
+  fill(document.querySelector(".rail .ad-half"), anchor(P.half, "300x600"));
   fill(document.querySelector(".rail .ad-box"), anchor(P.box, "300x250"));
   fill(document.querySelector(".ad-infeed"), anchor(P.feed, "300x250"));
   /* leaderboard slot under the masthead: 728x90 on tablet, 300x120 on phone, hidden at 1050+ */
@@ -74,4 +80,14 @@
   var foot = document.querySelector(".ad-foot");
   fill(foot, anchor(P.foot, "320x100"), '<button type="button" class="ap-x" aria-label="Close advertisement">×</button>');
   if (foot) foot.querySelector(".ap-x").addEventListener("click", function () { foot.hidden = true; });
+  /* Book today: hide a sponsored card when its advertiser holds a unit in this plan */
+  var held = {};
+  ["wall", "half", "box", "feed", "t728", "ptop", "foot"].forEach(function (k) { held[C[P[k]].g] = true; });
+  var cards = document.querySelectorAll(".gold[data-adv]"), shown = 0;
+  for (var j = 0; j < cards.length; j++) {
+    var off = !!held[cards[j].getAttribute("data-adv")];
+    cards[j].hidden = off; if (!off) shown++;
+  }
+  var bookHd = document.getElementById("book");
+  if (bookHd && cards.length && !shown) bookHd.hidden = true;
 })();
