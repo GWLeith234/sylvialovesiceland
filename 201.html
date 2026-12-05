@@ -13,6 +13,18 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/page-ads.css">
+  <style>
+    /* 201.html only, phones (Kit 2:41 PM CST): offer cards sideways with a 112px thumbnail so the first card's
+       title and link sit above the fold; the dek is left out on phones (the Ask Sylvia card repeats it). */
+    @media (max-width: 767px) {
+      .tours .tour { display: grid; grid-template-columns: 112px 1fr; align-items: start; column-gap: 12px; row-gap: 4px; }
+      .tours .tour img { grid-row: 1 / span 2; width: 112px; height: 100%; min-height: 112px; object-fit: cover; align-self: stretch; }
+      .tours .tour > div { display: flex; flex-direction: column; }
+      .tours .tour > div h3 { order: -1; margin-top: 0; }
+      .tours .tour .portal { grid-column: 2; }
+      .article-grid .dek { display: none; }
+    }
+  </style>
 <script
   src="https://cdn.apigateway.co/webchat-client..prod/sdk.js"
   data-widget-id="df50fe75-9f19-11f1-b1e3-42c104493bd3"
@@ -78,7 +90,6 @@
         <h1>You are at 201. Stay on things you can reach.</h1>
         <p class="dek">Sylvia can help you plan from the hotel.</p>
         <h2 class="sec">On the 201 TourDesk portal </h2>
-        <p style="color:var(--muted);margin:-4px 0 12px">Prices and booking are on TourDesk.</p>
         <div class="tours">
           <a class="tour primary" data-ad="heli" href="checkout-201.html?src=201&src_name=201-hotel-flora&closer=sylvia">
             <img src="img/airport-reykjavik.jpg" alt="Reykjavík domestic airport">
@@ -110,6 +121,7 @@
             <span class="portal">Overnight</span>
           </div>
         </div>
+        <p style="color:var(--muted);margin:8px 0 12px">Prices and booking are on TourDesk.</p>
         <div class="lock">
           <p class="kicker">How far it is</p>
           <p>The Reykjavík domestic airport heliport is a short hop from this hotel. Húsavík is about five hours each way, so it is an overnight.</p>
