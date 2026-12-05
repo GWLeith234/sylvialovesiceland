@@ -122,7 +122,7 @@
   function evxLink() {
     return (
       '<a class="td-link" href="checkout-evx.html">' +
-        "Open Reykjavik Summit Helicopter Tour on TourDesk" +
+        "Open Reykjavík Summit Helicopter Tour, by Norðurflug. About 40 minutes. Book on TourDesk." +
         "<small>same Norðurflug product</small>" +
       "</a>"
     );
@@ -144,7 +144,7 @@
     step = "greet";
     if (window.SLI.is201) {
       addSylvia(
-        "You scanned at <strong>201 Hotel</strong>, Hlíðarsmári 5, Kópavogur. I’m Sylvia. Tell me what you want to see — I’ll keep you on things you can actually reach from here."
+        "You scanned at <strong>201 Hotel</strong>, Hlíðasmári 5, Kópavogur. I’m Sylvia. Tell me what you want to see, I’ll keep you on things you can actually reach from here."
       );
     } else {
       addSylvia(
@@ -157,8 +157,8 @@
   function offerOrganic() {
     step = "offer";
     addSylvia(
-      "Húsavík is the postcard — and it is about <strong>five hours each way</strong> from Reykjavík (~480 km). From where you are, stay in the capital." +
-      "<br><br><strong>Reykjavik Summit Helicopter Tour</strong> with Norðurflug leaves the domestic airport heliport. Capital Region. About 40 minutes. Flying." +
+      "Húsavík is the postcard, and it is about <strong>five hours each way</strong> from Reykjavík (~480 km). From where you are, stay in the capital." +
+      "<br><br>Reykjavík Summit Helicopter Tour, by Norðurflug. About 40 minutes. Book on TourDesk." +
       "<br><br>I do not take the card. Checkout is on TourDesk." +
       evxLink()
     );
@@ -168,8 +168,8 @@
   function offer201() {
     step = "offer";
     addSylvia(
-      "You are at 201 Hotel in Kópavogur. Reykjavík domestic airport heliport is a short hop. Húsavík is still five hours — I will not sell that as a day trip from this hotel." +
-      "<br><br><strong>Reykjavik Summit Helicopter Tour</strong> — Norðurflug, vendor 64. About 40 minutes. Checkout is on TourDesk." +
+      "You are at 201 Hotel in Kópavogur. Reykjavík domestic airport heliport is a short hop. Húsavík is about five hours each way, so plan it as an overnight." +
+      "<br><br>Reykjavík Summit Helicopter Tour, by Norðurflug. About 40 minutes. Book on TourDesk." +
       hotelLink()
     );
     setReplies([]);
@@ -185,7 +185,7 @@
 
     if (stay && !wants) {
       addSylvia(
-        "A great stay in Iceland starts at 201 Hotel. Comfort, simplicity, and great value in Kópavogur — just minutes from Reykjavík. Flóra: 5 Hotels. One Collection. Hospitality, rooted in Iceland."
+        "A great stay in Iceland starts at 201 Hotel. Comfort, simplicity, and great value in Kópavogur, just minutes from Reykjavík. Flóra: 5 Hotels. One Collection. Hospitality, rooted in Iceland."
       );
       setReplies([{ label: "Reykjavík from the air tomorrow" }]);
       return;
@@ -224,7 +224,7 @@
       }
       return;
     }
-    addSylvia("Ask me about Reykjavík from the air tomorrow — I’ll keep the geography honest. The bookable tour is Norðurflug’s Summit helicopter.");
+    addSylvia("Ask me about Reykjavík from the air tomorrow. The bookable tour is Norðurflug’s Summit helicopter.");
     setReplies([{ label: "Reykjavík from the air tomorrow" }]);
   }
 

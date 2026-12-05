@@ -1,4 +1,4 @@
-# Sylvialovesiceland
+# Iceland365
 
 Public demo site for Sylvia, the Iceland AI travel expert.
 
