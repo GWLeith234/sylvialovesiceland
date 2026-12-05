@@ -81,10 +81,7 @@
       "line": "Reach audiences in London, New York, Toronto, Denver and Chicago",
       "href": "https://www.evolvex360.com/digital-advertising/",
       "img": {
-        "300x250": "img/house/ad-6-audience-reach-300x250.png",
-        "300x600": "img/house/ad-6-audience-reach-300x600.png",
-        "320x100": "img/house/ad-6-audience-reach-320x100.png",
-        "970x250": "img/house/ad-6-audience-reach-970x250.png"
+        "320x100": "img/house/ad-6-audience-reach-320x100.png"
       }
     }
   ];

@@ -66,6 +66,7 @@
   hold.querySelector(".gmap-show").addEventListener("click", function () {
     live = true; mapWrap.classList.add("is-live");
     var z = Z[root.getAttribute("data-zone")] || Z.all; frame.src = mapSrc(z.map);
+    mapWrap.setAttribute("tabindex", "-1"); mapWrap.focus(); /* Kit: keep focus on the map after the button hides */
   });
   chips.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-zone]"); if (b) select(b.getAttribute("data-zone"), false);

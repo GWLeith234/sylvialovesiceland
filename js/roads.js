@@ -66,5 +66,6 @@
     f.src = "https://maps.google.com/maps?ll=" + encodeURIComponent(map.getAttribute("data-lat")) + "," + encodeURIComponent(map.getAttribute("data-lng")) + "&z=" + encodeURIComponent(map.getAttribute("data-zoom")) + "&output=embed";
     map.appendChild(f);
     map.classList.add("is-live");
+    map.setAttribute("tabindex", "-1"); map.focus();
   });
 })();
