@@ -1,0 +1,40 @@
+/* Non-home, non-story pages (Kit FIX 2 on merge-step-4): same ad template as the homepage (home-v4.css,
+   SOOTODAY-BASELINE section 5 and 5a). Ad rules only, copied from home-v4.css and scoped to
+   body[data-ad-plan="page"]; js/ad-plan.js fills the units and js/ads.js stands down. */
+body[data-ad-plan="page"] .ad-skin-mobile { display: none !important; }
+body[data-ad-plan="page"] .ap-unit a.ap-a { display: block; background: none; }
+body[data-ad-plan="page"] .ap-unit img { display: block; width: auto !important; height: auto !important; max-width: 100%; object-fit: initial !important; position: static !important; margin: 0 auto; }
+body[data-ad-plan="page"] .ap-unit .ad-lockup, body[data-ad-plan="page"] .ap-unit .ad-copy { display: none !important; }
+body[data-ad-plan="page"].takeover-house .takeover-bg { background-size: 1920px 1200px; background-position: center top; background-color: var(--paper-2); }
+body[data-ad-plan="page"].takeover-house .takeover-bg::after { display: none; }
+body[data-ad-plan="page"].takeover-house .takeover-mark { display: none; }
+body[data-ad-plan="page"] .ap-unit.ad-half, body[data-ad-plan="page"] .ap-unit.ad-box { border: 0; outline: 1px solid #ddd; width: 300px; max-width: 300px; }
+body[data-ad-plan="page"] .ap-unit.ad-half img, body[data-ad-plan="page"] .ap-unit.ad-box img { width: 300px !important; max-width: none; }
+/* 1050 and wider: no leaderboard, rail on, no sticky */
+@media (min-width: 1050px) {
+  body[data-ad-plan="page"] .ad-lb-slot { display: none !important; }
+  body[data-ad-plan="page"] .ad-foot { display: none !important; }
+}
+/* under 1050: no wallpaper, no rail ads */
+@media (max-width: 1049px) {
+  body[data-ad-plan="page"] .takeover-bg, body[data-ad-plan="page"] .takeover-hit, body[data-ad-plan="page"] .takeover-mark { display: none !important; }
+  body[data-ad-plan="page"] .rail .ad-unit { display: none !important; }
+  body[data-ad-plan="page"] .ad-lb-slot .ad-lb { width: auto; max-width: 100%; height: auto; background: none; }
+}
+/* tablet 768 to 1049: 728x90 only, no sticky */
+@media (min-width: 768px) and (max-width: 1049px) {
+  body[data-ad-plan="page"] .ap-p { display: none; }
+  body[data-ad-plan="page"] .ap-t { display: block; }
+  body[data-ad-plan="page"] .ad-foot { display: none !important; }
+}
+/* phone under 768: 300x120 above the headline, sticky 320x100 with close */
+@media (max-width: 767px) {
+  body[data-ad-plan="page"] .ap-t { display: none; }
+  body[data-ad-plan="page"] .ap-p { display: block; }
+  body[data-ad-plan="page"] .ad-foot { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1041; height: 110px; padding: 0; background: #eef0ef; border-top: 1px solid var(--line, #dce6e0); width: 100%; max-width: none; }
+  body[data-ad-plan="page"] .ad-foot[hidden] { display: none !important; }
+  body[data-ad-plan="page"] .ad-foot .ad-lbl { position: absolute; left: 8px; top: 1px; margin: 0; font-size: 8px; }
+  body[data-ad-plan="page"] .ad-foot a.ap-a { margin-top: 9px; }
+  body[data-ad-plan="page"] .ap-x { position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: #163528; font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 0 0 1px #c8d4cc; }
+  body[data-ad-plan="page"] { padding-bottom: 120px; }
+}

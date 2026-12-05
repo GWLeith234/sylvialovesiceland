@@ -1545,11 +1545,11 @@ a.tour:not(.muted)::before {
 .gmap-focus-story[hidden],
 .gmap-shield[hidden],
 .interest-empty[hidden] { display: none !important; }
-body.zone-heroes .ad-lb {
+body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) {
   width: 100%;
   max-width: 728px;
 }
-body.zone-heroes .ad-lb img:not(.ad-lockup) {
+body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
   height: 90px;
   max-height: 90px;
 }

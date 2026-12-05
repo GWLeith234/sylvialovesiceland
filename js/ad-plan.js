@@ -1,5 +1,6 @@
 /* Homepage ad plan (preview, Kit KQA-11 / SOOTODAY-BASELINE section 5 and 5a). v5: Kit KQA-11 round 2.
-   Runs only when <body data-ad-plan> is set; js/ads.js stands down on that page.
+   Runs only when <body data-ad-plan> is set; js/ads.js stands down on that page. The homepage uses data-ad-plan="v6";
+   the 21 non-home, non-story pages use data-ad-plan="page" (css/page-ads.css) for the same template (Kit FIX 2).
    Rules: wallpaper and the top rail 300x600 are one advertiser (the pair). Every other visible unit is a
    different advertiser from the pair and from each other. Advertiser groups (field g):
      EvolveX360 = house ads 1, 5 and 6; Flóra Collection = Flóra Hotels and 201 Hotel (201 is a Flóra hotel);

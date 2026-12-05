@@ -33,6 +33,12 @@
   };
   var cred = document.createElement("p"); cred.className = "zs-credit"; hero.appendChild(cred);
   var open = document.createElement("a"); open.className = "zs-open"; open.hidden = true; copy.appendChild(open);
+  /* George 11:28 AM CST Dec 5 card pick: load the map only on tap. Same "Show map" hold as the region pages;
+     no Google request until the reader taps it. After that, chip and map clicks move the live map. */
+  var live = false;
+  var hold = document.createElement("div"); hold.className = "gmap-hold";
+  hold.innerHTML = '<button type="button" class="gmap-show">Show map</button><p>The map is provided by Google and loads only when you tap.</p>';
+  mapWrap.insertBefore(hold, frame);
 
   function mapSrc(m) { return "https://maps.google.com/maps?q=" + m[0] + "," + m[1] + "&z=" + m[2] + "&output=embed"; }
 
@@ -52,11 +58,15 @@
     cred.innerHTML = z.credit; /* trusted constant from this file */ cred.hidden = !z.credit;
     if (z.href) { open.hidden = false; open.href = z.href; open.textContent = "Open " + z.name + " >"; } else { open.hidden = true; }
     frame.title = "Map of " + (key === "all" ? "Iceland" : z.head) + ". Drag to pan, scroll or use the controls to zoom.";
-    var src = mapSrc(z.map); if (frame.getAttribute("src") !== src) frame.src = src;
+    var src = mapSrc(z.map); if (live && frame.getAttribute("src") !== src) frame.src = src;
     status.textContent = "Showing " + z.name + (z.credit ? ". " + cred.textContent : "");
     if (fromUser) { root.scrollIntoView({ block: "start", behavior: "smooth" }); } /* #zone-home has scroll-margin-top for the fixed header */
   }
 
+  hold.querySelector(".gmap-show").addEventListener("click", function () {
+    live = true; mapWrap.classList.add("is-live");
+    var z = Z[root.getAttribute("data-zone")] || Z.all; frame.src = mapSrc(z.map);
+  });
   chips.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-zone]"); if (b) select(b.getAttribute("data-zone"), false);
   });
