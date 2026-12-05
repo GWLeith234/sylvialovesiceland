@@ -53,3 +53,23 @@ body[data-ad-plan] .gold::before { content: none; display: none; }
 body[data-ad-plan] .gold-lbl { display: block; background: #f5f5f5; border-bottom: 1px solid #e5e5e5; color: #555; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; padding: 4px 8px; line-height: 1.2; }
 body[data-ad-plan] .gold[hidden], body[data-ad-plan] #book[hidden] { display: none !important; }
 body[data-ad-plan] .gold a.gold-more { display: block; padding: 0 10px 10px; color: var(--aurora); font-weight: 700; font-size: 12px; }
+/* v6: IAB native size. The 1px unit border sat inside the 300px box (border-box), scaling creatives to 298 wide.
+   Draw it as an outline outside the box so 300x600 and 300x250 render at native size. */
+body[data-ad-plan] .ap-unit.ad-half, body[data-ad-plan] .ap-unit.ad-box { border: 0; outline: 1px solid #ddd; width: 300px; max-width: 300px; }
+body[data-ad-plan] .ap-unit.ad-half img, body[data-ad-plan] .ap-unit.ad-box img { width: 300px !important; max-width: none; }
+/* v6: the zone hero keeps its plate layout without JS (zone-swap.js adds .zs-on only when it runs) */
+body[data-ad-plan] #zone-home:not(.zs-on) { margin: 0 0 14px; }
+body[data-ad-plan] #zone-home:not(.zs-on) .home-hero { margin: 0; height: 340px; }
+body[data-ad-plan] #zone-home:not(.zs-on) .home-hero img { height: 100%; }
+body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-copy { padding: 14px 18px 14px 16px; left: 0; right: auto; bottom: 30px; max-width: calc(100% - 14px); background: rgba(22, 53, 40, .84); border-left: 7px solid #F28C28; }
+body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-title { font-size: 34px; margin: 0 0 8px; }
+body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-copy .kicker { color: #E4EEE8; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
+@media (max-width: 990px) {
+  body[data-ad-plan] #zone-home:not(.zs-on) .home-hero { height: 270px; }
+  body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-title { font-size: 28px; }
+}
+/* v6: Book today cards are text only (no licensed helicopter or clean 201 photo on file) */
+body[data-ad-plan] .gold a { padding: 12px 12px 10px; }
+body[data-ad-plan] .gold .kicker { margin: 0 0 4px; }
+body[data-ad-plan] .gold h3 { margin: 0 0 4px; }
+body[data-ad-plan] .gold a.gold-more { padding: 0 12px 12px; }

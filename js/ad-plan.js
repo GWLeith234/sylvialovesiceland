@@ -10,7 +10,9 @@
    holds any unit in the plan, so no screen shows one advertiser twice.
    1050+: no leaderboard, wallpaper + rail. 768 to 1049: one 728x90, no rail, no sticky. Under 768: one 300x120
    above the headline, sticky 320x100 with a close button. OzCast and Foundation are not in this rotation.
-   No EvolveX360 unit with client logos is used (ad 1 300x600 and every 970x250 are left out). */
+   No EvolveX360 unit with client logos is used (ad 1 300x600 and every 970x250 are left out). Ad 6 300x250 (names
+   streaming services) is held for George and has no entry here, so no plan can serve it (Kit KQA-11 v5 item 1).
+   The static index.html markup equals plan 0 so the no-JS page follows the same rules. */
 (function () {
   var body = document.body;
   if (!body || !body.hasAttribute("data-ad-plan")) return;
@@ -19,7 +21,7 @@
     EVX1: { g: "EvolveX360", href: "https://www.evolvex360.com/al-solutions/", line: "EvolveX360 AI Workforce",
       img: { "300x250": H + "ad-1-evx-ai-workforce-300x250.png", "728x90": H + "ad-1-evx-ai-workforce-728x90.png", "300x120": H + "ad-1-evx-ai-workforce-300x120.png", "320x100": H + "ad-1-evx-ai-workforce-320x100.png" } },
     EVX6: { g: "EvolveX360", href: "https://www.evolvex360.com/digital-advertising/", line: "Reach audiences in London, New York, Toronto, Denver and Chicago",
-      img: { "300x250": H + "ad-6-audience-reach-300x250.png", "728x90": H + "ad-6-audience-reach-728x90.png", "300x120": H + "ad-6-audience-reach-300x120.png", "320x100": H + "ad-6-audience-reach-320x100.png" } },
+      img: { "728x90": H + "ad-6-audience-reach-728x90.png", "300x120": H + "ad-6-audience-reach-300x120.png", "320x100": H + "ad-6-audience-reach-320x100.png" } },
     EP3: { g: "Evolved Pros", href: "https://www.evolvedpros.com/podcast", line: "Evolved Pros podcast",
       img: { "300x600": H + "ad-3-evolved-pros-podcast-300x600.png", "300x250": H + "ad-3-evolved-pros-podcast-300x250.png", "728x90": H + "ad-3-evolved-pros-podcast-728x90.png", "300x120": H + "ad-3-evolved-pros-podcast-300x120.png", "320x100": H + "ad-3-evolved-pros-podcast-320x100.png", wall: H + "ad-3-evolved-pros-podcast-1920x1200.png" } },
     TR2: { g: "Transcend Clinic", href: "https://transcendibogaine.com/?utm_source=iceland365&utm_medium=display&utm_campaign=house-ads-2026-12&utm_content=ad-2-{size}", line: "Transcend Clinic: talk to our intake team",
@@ -35,7 +37,7 @@
   var PLANS = [
     { wall: "EP3", half: "EP3", box: "H201", feed: "TR2", t728: "EVX1", ptop: "EVX1", foot: "EP3" },
     { wall: "EP3", half: "EP3", box: "HELI", feed: "EVX1", t728: "TR2", ptop: "TR2", foot: "EP3" },
-    { wall: "TR2", half: "TR2", box: "H201", feed: "EVX6", t728: "TR2", ptop: "TR2", foot: "EP3" },
+    { wall: "TR2", half: "TR2", box: "H201", feed: "EVX1", t728: "TR2", ptop: "TR2", foot: "EP3" },
     { wall: "EP3", half: "EP3", box: "TR2", feed: "HELI", t728: "EVX6", ptop: "EVX1", foot: "EP3" },
     { wall: "TR2", half: "TR2", box: "EVX1", feed: "EP3", t728: "EVX6", ptop: "TR2", foot: "EVX6" }
   ];
@@ -78,6 +80,7 @@
   fill(lb, '<span class="ap-t">' + anchor(P.t728, "728x90") + '</span><span class="ap-p">' + anchor(P.ptop, "300x120") + "</span>");
   /* phone sticky anchor with a close button */
   var foot = document.querySelector(".ad-foot");
+  if (foot) foot.hidden = false;
   fill(foot, anchor(P.foot, "320x100"), '<button type="button" class="ap-x" aria-label="Close advertisement">×</button>');
   if (foot) foot.querySelector(".ap-x").addEventListener("click", function () { foot.hidden = true; });
   /* Book today: hide a sponsored card when its advertiser holds a unit in this plan */
