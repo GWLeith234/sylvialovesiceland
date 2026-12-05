@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/zone-swap.css">
   <link rel="stylesheet" href="css/home-v4.css">
+  <link rel="stylesheet" href="css/newscast.css">
 <script
   src="https://cdn.apigateway.co/webchat-client..prod/sdk.js"
   data-widget-id="df50fe75-9f19-11f1-b1e3-42c104493bd3"
@@ -98,6 +99,31 @@
       <a href="events.html">Events<small>This week</small></a>
       <a href="#regions">Destinations<small>Explore Iceland</small></a>
     </nav>
+    <!-- Watch Iceland Today: latest episode from the "Iceland Today" YouTube playlist.
+         FILL IN BEFORE GO-LIVE (see STATUS go-live gate):
+           data-youtube-playlist = the playlist id (PL...). Empty = this module stays hidden and makes no requests.
+           data-poster           = path to a clean, timeless intro title frame from George's approved final cut.
+                                   Empty = CSS placeholder (dark 16:9 box, "Iceland Today" wordmark, play button).
+         With a playlist id, the inline script right after </section> unhides the module before the content below is drawn
+         (no layout jump); js/newscast.js then only builds the tap-to-load facade inside the already-sized 16:9 box. Nothing loads from YouTube until a tap, then it swaps in
+         https://www.youtube-nocookie.com/embed/videoseries?list=<PL id>&autoplay=1&rel=0
+         The playlist must be set to add new videos to the top, so the newest episode plays first. -->
+    <section class="newscast-mod" id="iceland-today" aria-labelledby="newscast-h" data-youtube-playlist="" data-poster="" hidden>
+      <h2 class="sec" id="newscast-h">Watch Iceland Today</h2>
+      <div class="newscast-body">
+        <div class="newscast-media">
+          <div class="newscast-frame"></div>
+        </div>
+        <div class="newscast-copy">
+          <p class="kicker">Iceland Today · Latest episode</p>
+          <h3>Iceland's news for visitors, in a few minutes</h3>
+          <p>The latest news for visitors to Iceland, from the Iceland365 newsroom.</p>
+          <p class="newscast-ai">AI-generated presenters and studio set</p>
+          <p class="newscast-cta" data-subscribe-target="pending">Iceland365. Subscribe today.</p>
+        </div>
+      </div>
+    </section>
+    <script>(function(m){if(m&&/^[A-Za-z0-9_-]{10,64}$/.test((m.getAttribute('data-youtube-playlist')||'').trim()))m.hidden=false})(document.getElementById('iceland-today'));</script>
     <div class="grid-3">
       <div>
         <h2 class="sec">Local News <a href="events.html">More &gt;</a></h2>
@@ -249,5 +275,6 @@
   <script src="js/weather.js"></script>
   <script src="js/zone-heroes.js"></script>
   <script src="js/zone-swap.js"></script>
+  <script src="js/newscast.js"></script>
 </body>
 </html>
