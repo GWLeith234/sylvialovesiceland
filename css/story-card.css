@@ -11,3 +11,17 @@
 .story-sources ul { margin: 0 0 0 1.1em; padding: 0; }
 .story-sources li { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin: 0 0 .35em; word-break: break-word; }
 .story-sources .rechecked { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+
+/* Story pages only (body.story-page): phone header fit. Shared header rules in site.css untouched. */
+@media (max-width: 990px) {
+  .story-page .hd-acct { white-space: nowrap; }
+}
+@media (max-width: 419px) {
+  .story-page .hd-right { gap: 8px; flex-shrink: 0; }
+  .story-page .hd-acct { padding: 8px 10px; }
+  .story-page .ask { padding: 0; gap: 0; border: 0; background: none; }
+  .story-page .ask span { display: none; }
+  .story-page .ask img { width: 34px; height: 34px; }
+  .story-page .wordmark { font-size: 24px; min-width: 0; }
+  .story-page .wordmark small { font-size: 8px; letter-spacing: 0.08em; }
+}
