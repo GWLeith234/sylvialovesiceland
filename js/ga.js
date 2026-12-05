@@ -93,7 +93,7 @@
       "#sli-consent button:hover{background:#eef4f0}" +
       "#sli-consent button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
       "@media (max-width:767px){#sli-consent{bottom:166px}}" +
-      "#sli-consent a{color:#1a1a1a;text-decoration:underline}";
+      "#sli-consent a{color:#163528;text-decoration:underline}";
     document.head.appendChild(st);
     var d = document.createElement("div");
     d.id = "sli-consent";
