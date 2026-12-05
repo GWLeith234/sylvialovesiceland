@@ -5,23 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Iceland365 — The Definitive Guide to the Best of Iceland</title>
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/zone-swap.css">
+  <link rel="stylesheet" href="css/home-v4.css">
 <script
   src="https://cdn.apigateway.co/webchat-client..prod/sdk.js"
   data-widget-id="df50fe75-9f19-11f1-b1e3-42c104493bd3"
   defer
 ></script>
 </head>
-<body class="has-takeover takeover-flora zone-heroes">
-  <div class="takeover-bg" aria-hidden="true"></div>
-  <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
-  <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
-  <p class="takeover-mark takeover-mark-r" aria-hidden="true">Hospitality, rooted in Iceland<small>Advertisement</small></p>
-  <div class="ad-lb-slot ad-skin-mobile">
-    <aside class="ad-unit ad-lb ad-flora" aria-label="Advertisement">
-      <span class="ad-lbl">Advertisement</span>
-      <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener"><img src="img/flora-lobby.jpg" alt=""><img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels"><span class="ad-copy">Hospitality, rooted in Iceland</span></a>
-    </aside>
-  </div>
+<body class="has-takeover takeover-house" data-ad-plan="v6">
+  <!-- Static markup = ad plan 0 (no-JS fallback); js/ad-plan.js rewrites the units per plan. -->
+  <div class="takeover-bg" aria-hidden="true" style="background-image:url(img/house/ad-3-evolved-pros-podcast-1920x1200.png)"></div>
+  <a class="takeover-hit" data-adv="Evolved Pros" href="https://www.evolvedpros.com/podcast" target="_blank" rel="noopener" aria-label="Advertisement: Evolved Pros podcast"></a>
+  <p class="takeover-mark takeover-mark-l" aria-hidden="true">Advertisement</p>
+  <p class="takeover-mark takeover-mark-r" aria-hidden="true">Advertisement</p>
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
@@ -60,37 +57,33 @@
     </nav>
   </header>
   <div class="ad-lb-slot">
-    <aside class="ad-unit ad-lb ad-flora ad-flora201 ad-baked" aria-label="Advertisement">
-      <span class="ad-lbl">Advertisement</span>
-      <a data-ad="flora201" href="https://201hotel.is/" target="_blank" rel="noopener">
-        <img src="img/hotel201-ad-wide.jpg" alt="">
-        <img class="ad-lockup" src="img/flora-201-logo.jpg" alt="201 Hotel">
-        <span class="ad-copy">A great stay in Iceland starts at 201 Hotel!</span>
-      </a>
-    </aside>
+    <aside class="ad-unit ad-lb ap-unit" aria-label="Advertisement"><span class="ad-lbl">Advertisement</span><span class="ap-t"><a class="ap-a" href="https://www.evolvex360.com/al-solutions/" target="_blank" rel="noopener" data-adv="EvolveX360" data-cre="EVX1" aria-label="Advertisement: EvolveX360 AI Workforce"><img src="img/house/ad-1-evx-ai-workforce-728x90.png" width="728" height="90" alt=""></a></span><span class="ap-p"><a class="ap-a" href="https://www.evolvex360.com/al-solutions/" target="_blank" rel="noopener" data-adv="EvolveX360" data-cre="EVX1" aria-label="Advertisement: EvolveX360 AI Workforce"><img src="img/house/ad-1-evx-ai-workforce-300x120.png" width="300" height="120" alt=""></a></span></aside>
   </div>
   <div class="sheet">
-    <section class="home-hero" id="home-hero" aria-label="Iceland365">
-      <img id="home-hero-photo" src="img/kirkjufell.jpg" alt="Kirkjufell and Kirkjufellsfoss on a bright day">
-      <nav class="zone-select" aria-label="Zones">
+    <div id="zone-home" data-zone="all">
+      <nav class="zs-chips" aria-label="Choose a region" hidden>
         <button type="button" data-zone="all" aria-pressed="true">All Iceland</button>
-        <button type="button" data-zone="reykjavik">Reykjavík</button>
-        <button type="button" data-zone="south">South</button>
-        <button type="button" data-zone="westfjords">Westfjords</button>
-        <button type="button" data-zone="east">East</button>
-        <button type="button" data-zone="north">North</button>
-        <button type="button" data-zone="west">West</button>
-        <button type="button" data-zone="reykjanes">Reykjanes</button>
+        <button type="button" data-zone="reykjavik" aria-pressed="false">Reykjavík</button>
+        <button type="button" data-zone="south" aria-pressed="false">South</button>
+        <button type="button" data-zone="westfjords" aria-pressed="false">Westfjords</button>
+        <button type="button" data-zone="east" aria-pressed="false">East</button>
+        <button type="button" data-zone="north" aria-pressed="false">North</button>
+        <button type="button" data-zone="west" aria-pressed="false">West</button>
+        <button type="button" data-zone="reykjanes" aria-pressed="false">Reykjanes</button>
       </nav>
-      <div class="home-hero-copy" id="home-hero-copy">
-        <p class="kicker" id="home-hero-kicker">Travel · live · explore · all year</p>
-        <p class="home-hero-title" id="home-hero-title">Iceland, all year round</p>
-        <p id="home-hero-dek">News, travel tips, and practical information in one place.</p>
-        <p class="zone-chip" id="home-hero-chip" hidden></p>
-        <a class="home-hero-open" id="home-hero-open" hidden>Open</a>
+      <div class="zs-stage">
+    <section class="home-hero" aria-label="Iceland365">
+        <img src="img/kirkjufell.jpg" alt="Kirkjufell and Kirkjufellsfoss on a bright day">
+        <div class="home-hero-copy">
+          <p class="kicker">Travel · live · explore · all year</p>
+          <p class="home-hero-title">Iceland, all year round</p>
+          <p>News, travel tips, and practical information in one place.</p>
+        </div>
+      </section>
+        <div class="zs-map" hidden><iframe title="Map of Iceland" src="about:blank" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       </div>
-      <p class="zone-credit" id="home-hero-credit" hidden></p>
-    </section>
+      <p class="zs-status" role="status" aria-live="polite"></p>
+    </div>
     <nav class="util-strip" aria-label="Travel conditions">
       <a href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener">Weather<small>Reykjavík now</small></a>
       <a href="roads.html">Road conditions<small>Official IRCA maps</small></a>
@@ -113,14 +106,7 @@
           <h3>Múlakvísl still running hot: H₂S above limits again, stay off the riverbank</h3>
           <p>IMO (1 Sep): conductivity 250–270 µS/cm since 30 Aug. H₂S above health limits at Láguhvolar. Not a Skógafoss cancellation.</p>
         </a>
-        <aside class="ad-unit ad-box ad-infeed ad-flora" aria-label="Advertisement">
-          <span class="ad-lbl">Advertisement</span>
-          <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener">
-            <img src="img/flora-lobby.jpg" alt="">
-            <img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels">
-            <span class="ad-copy">5 Hotels. One Collection.</span>
-          </a>
-        </aside>
+        <aside class="ad-unit ad-box ad-infeed ap-unit" aria-label="Advertisement"><span class="ad-lbl">Advertisement</span><a class="ap-a" href="https://transcendibogaine.com/?utm_source=iceland365&amp;utm_medium=display&amp;utm_campaign=house-ads-2026-12&amp;utm_content=ad-2-300x250" target="_blank" rel="noopener" data-adv="Transcend Clinic" data-cre="TR2" aria-label="Advertisement: Transcend Clinic: talk to our intake team"><img src="img/house/ad-2-transcend-intake-300x250.png" width="300" height="250" alt=""></a></aside>
         <a class="feed-item" href="article-fimmvorduhals.html">
           <h3>SafeTravel: skip Fimmvörðuháls for now, trail conditions are dangerous</h3>
           <p>SafeTravel September 2026 advises against hiking Fimmvörðuháls. Pick a lower route. Check safetravel.is.</p>
@@ -212,36 +198,30 @@
           </div>
         </div>
 
-        <h2 class="sec" id="book" style="margin-top:22px">Book today <a href="201.html?src=201&src_name=201-hotel-flora&closer=sylvia">More deals &gt;</a></h2>
-        <div class="gold">
+        <h2 class="sec" id="book" style="margin-top:22px">Book today</h2>
+        <div class="gold" data-adv="Norðurflug">
+          <span class="gold-lbl">Sponsored</span>
           <a data-ad="heli" href="checkout-evx.html">
-            <img src="img/airport-reykjavik.jpg" alt="Reykjavík domestic airport">
             <p class="kicker">Flying · Capital Region · 40 min</p>
             <h3>Reykjavik Summit Helicopter Tour</h3>
-            <p>Norðurflug. Starts at the Reykjavík domestic airport heliport. Checkout on TourDesk — no price on this page.</p>
+            <p>Norðurflug. Starts at the Reykjavík domestic airport heliport. Checkout on TourDesk, no price on this page.</p>
             <span class="go">Open TourDesk &gt;</span>
           </a>
         </div>
-        <div class="gold">
+        <div class="gold" data-adv="Flóra Collection" hidden>
+          <span class="gold-lbl">Sponsored</span>
           <a data-ad="flora201" href="https://201hotel.is/" target="_blank" rel="noopener">
-            <img src="img/hotel201-ad-wide.jpg" alt="201 Hotel">
             <p class="kicker">Stay · Kópavogur</p>
             <h3>201 Hotel</h3>
-            <p>Comfort, simplicity, and great value in Kópavogur — just minutes from Reykjavík.</p>
+            <p>Comfort, simplicity and great value in Kópavogur, just minutes from Reykjavík.</p>
             <span class="go">A great stay in Iceland starts at 201 Hotel!</span>
           </a>
+          <a class="gold-more" href="201.html?src=201&src_name=201-hotel-flora&closer=sylvia">More deals &gt;</a>
         </div>
       </div>
 
       <div class="rail">
-        <aside class="ad-unit ad-half ad-flora" aria-label="Advertisement">
-          <span class="ad-lbl">Advertisement</span>
-          <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener">
-            <img src="img/flora-lobby.jpg" alt="">
-            <img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels">
-            <span class="ad-copy">Hospitality, rooted in Iceland</span>
-          </a>
-        </aside>
+        <aside class="ad-unit ad-half ap-unit" aria-label="Advertisement"><span class="ad-lbl">Advertisement</span><a class="ap-a" href="https://www.evolvedpros.com/podcast" target="_blank" rel="noopener" data-adv="Evolved Pros" data-cre="EP3" aria-label="Advertisement: Evolved Pros podcast"><img src="img/house/ad-3-evolved-pros-podcast-300x600.png" width="300" height="600" alt=""></a></aside>
         <div class="rail-box ask-card">
           <p class="ask-brand">Iceland365</p>
           <img class="face" src="sylvia.jpg" alt="Sylvia">
@@ -249,14 +229,7 @@
           <p class="ask-role">Your AI travel expert · Iceland</p>
           <a class="ask-cta" href="#" data-open-chat>Open chat</a>
         </div>
-        <aside class="ad-unit ad-box ad-flora ad-flora201 ad-baked" aria-label="Advertisement">
-          <span class="ad-lbl">Advertisement</span>
-          <a data-ad="flora201" href="https://201hotel.is/" target="_blank" rel="noopener">
-            <img src="img/hotel201-ad-box.jpg" alt="">
-            <img class="ad-lockup" src="img/flora-201-logo.jpg" alt="201 Hotel">
-            <span class="ad-copy">Comfort, simplicity, and great value in Kópavogur — just minutes from Reykjavík.</span>
-          </a>
-        </aside>
+        <aside class="ad-unit ad-box ap-unit" aria-label="Advertisement"><span class="ad-lbl">Advertisement</span><a class="ap-a" href="https://201hotel.is/" target="_blank" rel="noopener" data-adv="Flóra Collection" data-cre="H201" aria-label="Advertisement: 201 Hotel"><img src="img/hotel201-ad-box.jpg" width="300" height="250" alt=""></a></aside>
       </div>
     </div>
     <div class="nl inner" style="width:960px;margin:28px auto 0">
@@ -267,14 +240,7 @@
       <button type="button">Sign me up</button>
     </div>
   </div>
-  <aside class="ad-unit ad-foot ad-flora" aria-label="Advertisement">
-    <span class="ad-lbl">Advertisement</span>
-    <a data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener">
-      <img src="img/flora-lobby.jpg" alt="">
-      <img class="ad-lockup" src="img/flora-logo-white.png" alt="Flóra Hotels">
-      <span class="ad-copy">5 Hotels. One Collection.</span>
-    </a>
-  </aside>
+  <aside class="ad-unit ad-foot ap-unit" aria-label="Advertisement" hidden><span class="ad-lbl">Advertisement</span><a class="ap-a" href="https://www.evolvedpros.com/podcast" target="_blank" rel="noopener" data-adv="Evolved Pros" data-cre="EP3" aria-label="Advertisement: Evolved Pros podcast"><img src="img/house/ad-3-evolved-pros-podcast-320x100.png" width="320" height="100" alt=""></a></aside>
   <footer class="site-ft">
     <div class="inner">
       <div>
@@ -297,8 +263,10 @@
   </footer>
   <script src="js/site.js"></script>
   <script src="js/ads.js"></script>
+  <script src="js/ad-plan.js"></script>
   <script src="js/chat.js"></script>
   <script src="js/weather.js"></script>
   <script src="js/zone-heroes.js"></script>
+  <script src="js/zone-swap.js"></script>
 </body>
 </html>

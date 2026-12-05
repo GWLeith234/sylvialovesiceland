@@ -1,0 +1,26 @@
+/* Homepage zone swap (preview). Everything below is gated by .zs-on so the no-JS page is unchanged. */
+.zs-on { margin: 0 0 14px; }
+.zs-chips { display: flex; overflow-x: auto; background: #163528; margin: 0; }
+.zs-chips[hidden], .zs-map[hidden], .zs-credit[hidden], .zs-open[hidden] { display: none; }
+.zs-chips button { flex: 0 0 auto; border: 0; border-bottom: 4px solid transparent; background: transparent; color: #fff; font: 700 13px/1 var(--sans, "Open Sans", Arial, sans-serif); padding: 12px 14px; cursor: pointer; white-space: nowrap; }
+.zs-chips button[aria-pressed="true"] { border-bottom-color: #F28C28; background: rgba(0, 0, 0, .28); }
+.zs-chips button:first-child { color: #E4EEE8; font-weight: 600; border-right: 1px solid rgba(255, 255, 255, .25); }
+.zs-chips button:focus-visible, .zs-on .iceland-map a.z:focus-visible { outline: 3px solid #F28C28; outline-offset: -3px; }
+.zs-on .zs-stage { display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; margin-top: 0; }
+.zs-on .home-hero { margin: 0; height: 340px; }
+.zs-on .home-hero img { height: 100%; transition: opacity .2s; }
+.zs-on .home-hero-copy { padding: 14px 18px 14px 16px; left: 0; right: auto; bottom: 30px; max-width: calc(100% - 14px); background: rgba(22, 53, 40, .84); border-left: 7px solid #F28C28; }
+.zs-on .home-hero-title { font-size: 34px; margin: 0 0 8px; }
+.zs-on .home-hero-copy .kicker { color: #E4EEE8; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
+.zs-on .zs-open { display: inline-block; margin: 8px 0 0; color: #fff; font-weight: 700; font-size: 13px; text-decoration: underline; }
+.zs-credit a { color: #fff; text-decoration: underline; }
+.zs-credit { position: absolute; right: 0; bottom: 0; margin: 0; max-width: 100%; padding: 5px 10px; background: rgba(0, 0, 0, .66); color: #fff; font-size: 10.5px; line-height: 1.35; text-align: right; }
+.zs-map { position: relative; height: 340px; background: #E4EEE8; border: 1px solid #DCE6E0; }
+.zs-map iframe { display: block; width: 100%; height: 100%; border: 0; }
+.zs-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 990px) {
+  .zs-on .zs-stage { grid-template-columns: 1fr; }
+  .zs-on .home-hero { height: 270px; }
+  .zs-on .home-hero-title { font-size: 28px; }
+  .zs-map { height: 280px; }
+}
