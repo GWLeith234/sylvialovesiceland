@@ -144,11 +144,32 @@
     }
   }
 
+  function slotBox(el) {
+    var unit = el.closest(".ad-unit");
+    if (!unit) return [970, 250];
+    if (unit.classList.contains("ad-foot")) return [728, 90];
+    if (unit.classList.contains("ad-half")) return [300, 600];
+    if (unit.classList.contains("ad-box")) return [300, 250];
+    if (unit.classList.contains("ad-lb")) return [970, 250];
+    return [300, 250];
+  }
+
+  function setBox(img, w, h) {
+    if (!img) return;
+    img.setAttribute("width", String(w));
+    img.setAttribute("height", String(h));
+  }
+
   function applyImages(el, imgSrc, logoSrc, brand) {
     var img = mainImg(el);
-    if (img && imgSrc) img.src = imgSrc;
+    if (img && imgSrc) {
+      var box = slotBox(el);
+      setBox(img, box[0], box[1]);
+      img.src = imgSrc;
+    }
     var lock = el.querySelector("img.ad-lockup");
     if (!lock) return;
+    setBox(lock, 64, 64);
     if (logoSrc) {
       lock.style.display = "";
       lock.src = logoSrc;

@@ -6,13 +6,10 @@
   <title>Iceland365 light style guide</title>
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/style-guide.css">
-<script
-  src="https://cdn.apigateway.co/webchat-client..prod/sdk.js"
-  data-widget-id="df50fe75-9f19-11f1-b1e3-42c104493bd3"
-  defer
-></script>
+
 </head>
 <body>
+  <div class="slot-alert" role="region" aria-label="SafeTravel alerts"></div>
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
@@ -20,7 +17,7 @@
         <div class="hd-right">
           <a class="hd-acct" href="#">Sign in</a>
           <a class="ask" href="#" data-open-chat>
-            <img src="sylvia.jpg" alt="Sylvia">
+            <picture><source type="image/webp" srcset="sylvia-64.webp 64w, sylvia.webp 448w" sizes="36px"><img src="sylvia.jpg" srcset="sylvia-64.jpg 64w, sylvia.jpg 448w" sizes="36px" width="36" height="36" alt="Sylvia"></picture>
             <span>Sylvia<small>Your AI travel expert · Iceland</small></span>
           </a>
         </div>
@@ -33,6 +30,7 @@
         <a href="events.html">Events</a>
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
+        <div class="hd-menu" id="hd-menu">
         <a href="region-reykjavik.html">Reykjavík</a>
         <a href="region-south.html">South</a>
         <a href="region-westfjords.html">Westfjords</a>
@@ -48,6 +46,8 @@
           <a class="hd-wx" href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener" title="Veðurstofa Íslands">Reykjavík · weather</a>
           <a class="hd-roads" href="roads.html" title="Official Iceland road conditions">Roads</a>
         </div>
+        </div>
+        <button type="button" class="hd-menu-btn" aria-expanded="false" aria-controls="hd-menu" aria-label="Menu">Menu</button>
       </div>
     </nav>
   </header>

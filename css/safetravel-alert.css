@@ -10,10 +10,25 @@
   right: 0;
   z-index: 50;
   width: 100%;
+  box-sizing: border-box;
   background: var(--crimson, #a30b37);
   color: #fff;
   border-bottom: 2px solid var(--yellow, #f2cd00);
   box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Empty slot stays in the HTML. The reserved band is --st-slot on the header,
+   so filling this bar does not push the page. It collapses only when JS
+   marks it empty. */
+.slot-alert:not(:empty):not(.is-empty) {
+  min-height: var(--st-reserve, 48px);
+}
+.slot-alert:empty,
+.slot-alert.is-empty {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  min-height: 0;
 }
 
 .slot-alert[hidden] {
@@ -21,20 +36,20 @@
 }
 
 body.has-st-alerts {
-  padding-top: calc(var(--hd) + var(--st-alert-h, 0px)) !important;
+  padding-top: calc(var(--hd) + var(--st-slot, var(--st-alert-h, 0px))) !important;
 }
 
 body.has-st-alerts .site-hd {
-  top: var(--st-alert-h, 0px);
+  top: var(--st-slot, var(--st-alert-h, 0px));
 }
 
 body.has-st-alerts .takeover-bg,
 body.has-st-alerts .takeover-hit {
-  top: calc(var(--hd) + var(--st-alert-h, 0px));
+  top: calc(var(--hd) + var(--st-slot, var(--st-alert-h, 0px)));
 }
 
 body.has-st-alerts .takeover-mark {
-  top: calc(var(--hd) + var(--st-alert-h, 0px) + 28%);
+  top: calc(var(--hd) + var(--st-slot, var(--st-alert-h, 0px)) + 10px);
 }
 
 .st-alert-bar {

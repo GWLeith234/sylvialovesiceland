@@ -107,20 +107,37 @@
     });
   }
 
-  function syncHeight() {
-    var slot = document.querySelector(".slot-alert");
-    if (!slot) {
-      document.documentElement.style.removeProperty("--st-alert-h");
-      return;
-    }
-    document.documentElement.style.setProperty("--st-alert-h", Math.ceil(slot.offsetHeight) + "px");
+  function reservePx() {
+    var raw = getComputedStyle(document.documentElement).getPropertyValue("--st-reserve");
+    var n = parseFloat(raw);
+    return isNaN(n) ? 0 : n;
   }
 
+  function syncHeight() {
+    var slot = document.querySelector(".slot-alert");
+    if (!slot || slot.classList.contains("is-empty") || slot.hasAttribute("hidden")) {
+      document.documentElement.style.setProperty("--st-slot", "0px");
+      document.documentElement.style.setProperty("--st-alert-h", "0px");
+      return;
+    }
+    var h = Math.ceil(slot.getBoundingClientRect().height);
+    var next = Math.max(h, reservePx());
+    document.documentElement.style.setProperty("--st-slot", next + "px");
+    document.documentElement.style.setProperty("--st-alert-h", next + "px");
+  }
+
+  /* Keep the slot element. Drop the copy and collapse the reserved band. */
   function removeSlot() {
     var old = document.querySelector(".slot-alert");
-    if (old) old.parentNode.removeChild(old);
+    if (old) {
+      old.innerHTML = "";
+      old.classList.add("is-empty");
+      old.setAttribute("hidden", "");
+    }
     document.body.classList.remove("has-st-alerts");
-    document.documentElement.style.removeProperty("--st-alert-h");
+    document.body.classList.add("st-clear");
+    document.documentElement.style.setProperty("--st-slot", "0px");
+    document.documentElement.style.setProperty("--st-alert-h", "0px");
     window.removeEventListener("resize", syncHeight);
   }
 
@@ -140,21 +157,27 @@
   }
 
   function mount(alerts) {
-    removeSlot();
-    if (!alerts || !alerts.length) return;
-    if (shouldHide(alerts)) return;
+    if (!alerts || !alerts.length) return removeSlot();
+    if (shouldHide(alerts)) return removeSlot();
 
     var hd = document.querySelector("header.site-hd");
-    if (!hd || !hd.parentNode) return;
+    if (!hd || !hd.parentNode) return removeSlot();
 
     var first = alerts[0];
     var extra = alerts.length - 1;
     var hasDetails = alerts.length > 1 || !!(first.excerpt);
 
-    var slot = document.createElement("div");
+    var slot = document.querySelector(".slot-alert");
+    if (!slot) {
+      slot = document.createElement("div");
+      hd.parentNode.insertBefore(slot, hd);
+    }
     slot.className = "slot-alert";
+    slot.classList.remove("is-empty");
+    slot.removeAttribute("hidden");
     slot.setAttribute("role", "region");
     slot.setAttribute("aria-label", "SafeTravel alerts");
+    slot.innerHTML = "";
 
     var bar = document.createElement("div");
     bar.className = "st-alert-bar";
@@ -185,7 +208,7 @@
       '<button type="button" class="st-alert-dismiss" aria-label="Hide SafeTravel alerts" title="Hide alerts for 7 days">×</button>';
 
     slot.appendChild(bar);
-    hd.parentNode.insertBefore(slot, hd);
+    document.body.classList.remove("st-clear");
     document.body.classList.add("has-st-alerts");
 
     var details = slot.querySelector("#st-alert-details");

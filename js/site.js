@@ -138,6 +138,39 @@
     }
   });
 
+  (function headerMenu() {
+    var btn = document.querySelector(".hd-menu-btn");
+    var menu = document.getElementById("hd-menu");
+    if (!btn || !menu) return;
+
+    function setOpen(open) {
+      menu.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.textContent = open ? "Close" : "Menu";
+      if (open) {
+        var first = menu.querySelector("a, button");
+        if (first) first.focus();
+      }
+    }
+
+    btn.addEventListener("click", function () {
+      setOpen(btn.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      if (btn.getAttribute("aria-expanded") !== "true") return;
+      setOpen(false);
+      btn.focus();
+    });
+
+    document.addEventListener("click", function (e) {
+      if (btn.getAttribute("aria-expanded") !== "true") return;
+      if (btn.contains(e.target) || menu.contains(e.target)) return;
+      setOpen(false);
+    });
+  })();
+
   window.addEventListener("load", function () {
     if (new URLSearchParams(location.search).get("chat") === "1" && window.SLI.openChat) {
       window.SLI.openChat();
