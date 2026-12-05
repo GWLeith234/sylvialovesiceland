@@ -1,0 +1,13 @@
+/* Iceland365 newsroom: typographic cards and source boxes (no photos of real places) */
+.type-card { background: var(--forest); color: #fff; padding: 28px 30px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; margin: 1.1em 0 6px; }
+.type-card .tc-cat { font: 700 12px/1.2 'Open Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #F28C28; margin: 0 0 10px; }
+.type-card .tc-line { font: 700 26px/1.2 'Newsreader', Georgia, serif; margin: 0; color: #fff; }
+.type-card .tc-sub { font: 400 14px/1.4 'Source Sans 3', sans-serif; margin: 10px 0 0; color: #e4eee8; }
+.article ul.story-list { margin: 0 0 1em 1.2em; padding: 0; }
+.article ul.story-list li { font-size: 16px; line-height: 1.55; margin: 0 0 .4em; }
+.story-note { background: var(--yellow-panel); border-left: 4px solid #F28C28; padding: 10px 14px; font-size: 15px; }
+.story-sources { border-top: 1px solid var(--line); margin-top: 1.4em; padding-top: 12px; }
+.story-sources h2 { font-size: 15px; margin: 0 0 6px; }
+.story-sources ul { margin: 0 0 0 1.1em; padding: 0; }
+.story-sources li { font-size: 13.5px; line-height: 1.5; color: var(--muted); margin: 0 0 .35em; word-break: break-word; }
+.story-sources .rechecked { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
