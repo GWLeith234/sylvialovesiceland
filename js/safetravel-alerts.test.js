@@ -37,6 +37,8 @@ has(src, "writeDismiss");
 has(src, "Never invent or soften");
 has(src, "if (!alerts || !alerts.length) return");
 has(src, "if (shouldHide(alerts)) return");
+has(src, "function cacheIsFresh");
+has(src, "function mountCached");
 lacksDefaultExcerptMount(src);
 
 has(css, "var(--crimson, #a30b37)");

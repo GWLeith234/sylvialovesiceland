@@ -9,9 +9,9 @@
 
   var EVX_COPY = {
     takeover: "Our AI workforce avatars. Get them working for your business today.",
-    wide: "They speak 40 languages, and never take a minute off.",
+    wide: "Our AI workforce avatars. Get them working for your business today.",
     half: "Our AI workforce avatars. Get them working for your business today.",
-    box: "They speak 40 languages, and never take a minute off."
+    box: "Our AI workforce avatars. Get them working for your business today."
   };
   var HOTEL201_IMG = {
     takeover: "img/hotel201-ad-hero.jpg",

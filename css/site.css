@@ -713,9 +713,12 @@ h3 { font-size: 16.4px; line-height: 1.25; }
   padding: 12px 14px;
   margin-top: 12px;
 }
+.roads-mod h2,
 .roads-mod h3,
+.events-mod h2,
 .events-mod h3,
-.info-mod h3 { font-size: 16.4px; margin: 0 0 4px; }
+.info-mod h2,
+.info-mod h3 { font-size: 16.4px; margin: 0 0 4px; font-weight: 700; }
 .roads-mod p,
 .events-mod p,
 .info-mod p { margin: 0 0 6px; font-size: 14px; color: var(--muted); }
@@ -817,6 +820,7 @@ h3 { font-size: 16.4px; line-height: 1.25; }
   border: 3px solid var(--forest);
   box-shadow: none;
 }
+.rail-box.ask-card h2,
 .rail-box.ask-card h3 {
   margin: 0 16px 4px;
   color: var(--forest-ink);
@@ -1059,6 +1063,21 @@ a.tour:not(.muted)::before {
 .preview { font-size: 11px; color: var(--muted); }
 .preview a { color: var(--forest); border-bottom: 1px dotted var(--rule); }
 .preview a.on { color: var(--forest-ink); border-bottom-color: var(--forest); }
+
+.age-note {
+  background: #fff6e8;
+  border: 1px solid #e6d3a8;
+  padding: 8px 12px;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.updated,
+.last-updated,
+.byline-note {
+  margin: 6px 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
 
 /* Chat */
 .sli-launcher {

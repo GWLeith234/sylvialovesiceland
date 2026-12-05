@@ -2,14 +2,14 @@
   var FACE = "sylvia.jpg";
   var WIDGET_ID = "df50fe75-9f19-11f1-b1e3-42c104493bd3";
 
-  function hasVendastaWidget() {
+  function hasChatWidget() {
     return !!(
       document.querySelector('script[src*="webchat-client"]') ||
       document.querySelector('script[data-widget-id="' + WIDGET_ID + '"]')
     );
   }
 
-  function openVendasta() {
+  function openChatWidget() {
     if (window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
       window.webchatAPI.fillMessage("", WIDGET_ID);
       return;
@@ -22,7 +22,7 @@
   }
 
   window.SLI = window.SLI || {};
-  window.SLI.openChat = openVendasta;
+  window.SLI.openChat = openChatWidget;
   window.SLI.closeChat = function () {};
 
   function el(html) {
@@ -32,7 +32,7 @@
   }
 
   function mount() {
-    if (hasVendastaWidget()) return;
+    if (hasChatWidget()) return;
     if (document.getElementById("sli-root")) return;
     var src = window.SLI || { is201: false, label: "Found online" };
     var chipClass = src.is201 ? "sli-chip partner" : "sli-chip";
@@ -85,7 +85,7 @@
     document.getElementById("sli-launcher").style.display = "flex";
   }
 
-  if (!hasVendastaWidget()) {
+  if (!hasChatWidget()) {
     window.SLI.openChat = open;
     window.SLI.closeChat = close;
   }
