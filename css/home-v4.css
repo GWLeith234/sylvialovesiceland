@@ -27,12 +27,15 @@ body[data-ad-plan].takeover-house .takeover-mark { display: none; }
 @media (max-width: 767px) {
   body[data-ad-plan] .ap-t { display: none; }
   body[data-ad-plan] .ap-p { display: block; }
-  body[data-ad-plan] .ad-foot { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1041; height: 110px; padding: 0; background: #eef0ef; border-top: 1px solid var(--line, #dce6e0); width: 100%; max-width: none; }
+  body[data-ad-plan] .ad-foot { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1041; height: 110px; padding: 0; background: #eef0ef; border-top: 1px solid var(--line, #dce6e0); width: 100%; max-width: none; overflow: visible; }
   body[data-ad-plan] .ad-foot[hidden] { display: none !important; }
   body[data-ad-plan] .ad-foot .ad-lbl { position: absolute; left: 8px; top: 1px; margin: 0; font-size: 8px; }
   body[data-ad-plan] .ad-foot a.ap-a { margin-top: 9px; }
   body[data-ad-plan] .ad-foot .ad-lbl { top: 0; padding: 0 4px; line-height: 9px; }
-  body[data-ad-plan] .ap-x { position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: #163528; font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 0 0 1px #c8d4cc; }
+  body[data-ad-plan] .ap-x { position: absolute; top: -36px; right: 8px; width: 28px; height: 28px; border: 0; border-radius: 50%; background: #fff; color: #163528; font-size: 20px; line-height: 1; cursor: pointer; box-shadow: 0 0 0 1px #c8d4cc; }
+  /* Homepage close tab (Kit re-check 8efc986 follow-up): F6 rules from page-ads.css. The close is a tab above the sticky's top right edge and the
+     transparent 44x44 hit area grows up and out against the screen edge, so it covers 0 creative pixels; the 28px circle stays the visible part */
+  body[data-ad-plan] .ap-x::before { content: ""; position: absolute; top: -8px; right: -8px; width: 44px; height: 44px; background: transparent; }
   body[data-ad-plan] { padding-bottom: 120px; }
 }
 /* header fit, ported from story-card.css (KQA-9) */
