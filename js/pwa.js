@@ -56,7 +56,8 @@
       ".i365-pwa button{min-height:44px;padding:8px 14px;border-radius:6px;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer;border:2px solid #1F4D3A;background:#fff;color:#163528}" +
       ".i365-pwa button.go{background:#1F4D3A;color:#fff}" +
       ".i365-pwa button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
-      ".i365-pwa svg{vertical-align:-3px;margin:0 2px}";
+      ".i365-pwa svg{vertical-align:-3px;margin:0 0 0 2px}" +
+      ".i365-pwa.b{top:auto!important;bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px) + 8px)}";
     document.head.appendChild(st);
   }
 
@@ -89,7 +90,7 @@
     shown = true; css();
     var el = document.createElement("aside");
     el.className = "i365-pwa"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Add Iceland365 to your home screen");
-    el.style.top = (headerBottom() + 8) + "px";
+    if (document.documentElement.classList.contains("sy-on")) el.className += " b"; else el.style.top = (headerBottom() + 8) + "px";
     el.innerHTML = "<strong>Add Iceland365 to your home screen</strong>" +
       (android && deferred
         ? "<p>Open Iceland365 like an app, one tap from your home screen.</p><div class=\"row\"><button type=\"button\" class=\"go\" data-a=\"add\">Add</button><button type=\"button\" data-a=\"no\">Not now</button></div>"

@@ -8,7 +8,7 @@
  * - KILL SWITCH: replace this file with sw.kill.js (see docs/PWA.md). It clears every cache and unregisters itself.
  * Bump VERSION whenever this file or offline.html changes in a way you want clients to drop old caches for. */
 "use strict";
-var VERSION = "2026-12-05.1";
+var VERSION = "2026-12-05.2";
 var PREFIX = "iceland365-pwa-";
 var C_SHELL = PREFIX + "shell-" + VERSION;
 var C_PAGES = PREFIX + "pages-" + VERSION;
@@ -94,7 +94,7 @@ function networkFirst(event, cacheName, max, isPage) {
 function staleWhileRevalidate(event) {
   var req = event.request;
   return caches.open(C_ASSETS).then(function (c) {
-    return c.match(req.url).then(function (saved) {
+    return c.match(req.url).then(function (hit) { return hit || caches.open(C_SHELL).then(function (s) { return s.match(req.url); }); }).then(function (saved) {
       var net = fetch(req).then(function (r) {
         var len = parseInt(r.headers.get("content-length") || "0", 10);
         if (cacheable(r) && len <= MAX_ASSET_BYTES) event.waitUntil(store(C_ASSETS, req.url, r, MAX_ASSETS));
