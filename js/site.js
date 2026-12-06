@@ -10,6 +10,8 @@
   var SRC_LABEL = "201 Hotel / Flora lobby";
   var CLOSER_LABEL = "Sylvia";
   var LIVE_ITEM = "https://201hotel.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour";
+  var WHATSON_HELI = "https://whatson.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour";
+  var WHATSON_UTM = "utm_source=iceland365&utm_medium=referral&utm_campaign=tourdesk&utm_content=";
   var FLORA_URL = "https://www.floracollection.is/";
   var FLORA201_URL = "https://201hotel.is/";
 
@@ -64,8 +66,8 @@
     return "?" + q.toString();
   }
 
-  function checkoutHref() {
-    return source === "201" ? "checkout-201.html" + trackQS() : "checkout-evx.html";
+  function checkoutHref(content) {
+    return source === "201" ? LIVE_ITEM + trackQS() : WHATSON_HELI + "?" + WHATSON_UTM + (content || "home-heli-card");
   }
 
   function closerLabel() {
@@ -102,7 +104,11 @@
 
   document.querySelectorAll("[data-ad]").forEach(function (a) {
     var kind = a.getAttribute("data-ad");
-    if (kind === "heli") a.setAttribute("href", checkoutHref());
+    if (kind === "heli") {
+      a.setAttribute("href", checkoutHref());
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener");
+    }
     if (kind === "flora") {
       a.setAttribute("href", FLORA_URL);
       a.setAttribute("target", "_blank");
