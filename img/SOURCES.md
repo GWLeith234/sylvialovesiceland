@@ -55,3 +55,6 @@ Licence page of each file read 2026-12-05. Credit is shown in the hero. Resized 
 - reykjanes: "Blue-Lagoon-Iceland-January-2012.jpg", Acediscovery, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Blue-Lagoon-Iceland-January-2012.jpg
 
 Credits on the page link the title (Commons file page), the author (author page) and the licence (licence deed). Reykjavík credit title shortened to "Reykjavik 037, panorama from Hallgrimskirkja cathedral".
+
+## Iceland Today poster
+- iceland-today-poster-ep1.jpg: Iceland365 own work, episode 1 thumbnail A (1280x720, re-saved JPEG q78 progressive, ~101 KB). Shown as the tap-to-load poster of the homepage Iceland Today player.
