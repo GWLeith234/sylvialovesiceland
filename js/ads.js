@@ -4,7 +4,7 @@
   var FLORA201_URL = "https://201hotel.is/";
   var FLORA201_BOOK = "https://201hotel.tourdesk.is/Tour";
   var HELI_URL = "https://www.helicopter.is/";
-  var HELI_BOOK = "https://201hotel.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour";
+  var HELI_BOOK = "https://whatson.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour?utm_source=iceland365&utm_medium=referral&utm_campaign=tourdesk&utm_content=nordurflug-ad";
   var EVX_URL = "https://www.evolvex360.com/";
 
   var EVX_COPY = {

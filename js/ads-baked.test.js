@@ -13,7 +13,7 @@ function has(hay, needle) {
 has(src, 'var FLORA201_URL = "https://201hotel.is/";');
 has(src, 'var FLORA201_BOOK = "https://201hotel.tourdesk.is/Tour";');
 has(src, 'var HELI_URL = "https://www.helicopter.is/";');
-has(src, 'var HELI_BOOK = "https://201hotel.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour";');
+has(src, 'var HELI_BOOK = "https://whatson.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour?utm_source=iceland365&utm_medium=referral&utm_campaign=tourdesk&utm_content=nordurflug-ad";');
 has(src, "function applyMeta");
 has(src, "if (ad.baked)");
 has(src, 'copy.style.display = "none"');
