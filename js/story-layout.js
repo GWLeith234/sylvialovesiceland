@@ -137,7 +137,7 @@
 
     /* inline units after body paragraphs 5, 10, 15, 20, 24, 29; one at the end of a short body */
     var art = document.querySelector(".article");
-    var paras = art ? art.querySelectorAll(":scope > p:not(.kicker):not(.dek):not(.byline):not(.byline-note):not(.story-note):not(.updated)") : [];
+    var paras = art ? art.querySelectorAll(":scope > p:not(.kicker):not(.dek):not(.byline):not(.byline-note):not(.story-note):not(.updated):not(.last-updated):not(.age-note)") : [];
     var spots = [];
     [5, 10, 15, 20, 24, 29].forEach(function (p) { if (p <= paras.length) spots.push(paras[p - 1]); });
     var atEnd = !spots.length && art;
@@ -179,7 +179,7 @@
     foot.innerHTML = "";
     /* same 320x100 unit as before, now right after the first body paragraph, from an advertiser no other unit on the page holds */
     var art = document.querySelector(".article");
-    var first = art ? art.querySelector(":scope > p:not(.kicker):not(.dek):not(.byline):not(.byline-note):not(.story-note):not(.updated)") : null;
+    var first = art ? art.querySelector(":scope > p:not(.kicker):not(.dek):not(.byline):not(.byline-note):not(.story-note):not(.updated):not(.last-updated):not(.age-note)") : null;
     if (first && first.nextSibling !== foot && first.parentNode) first.parentNode.insertBefore(foot, first.nextSibling);
     var c = pick("320x100", usedAdvs(), 0);
     var u = c ? unit(c, "320x100", "foot") : null;
