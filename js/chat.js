@@ -121,16 +121,16 @@
 
   function evxLink() {
     return (
-      '<a class="td-link" href="checkout-evx.html">' +
+      '<a class="td-link" href="https://whatson.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=sylvia-chat" target="_blank" rel="noopener">' +
         "Open Reykjavík Summit Helicopter Tour, by Norðurflug. About 40 minutes. Book on TourDesk." +
       "</a>"
     );
   }
   function hotelLink() {
-    var href = (window.SLI && window.SLI.checkoutHref) ? window.SLI.checkoutHref() : "checkout-201.html";
+    var href = (window.SLI && window.SLI.checkoutHref) ? window.SLI.checkoutHref("sylvia-chat") : "https://201hotel.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour?src=201&src_name=201-hotel-flora&closer=sylvia";
     var live = (window.SLI && window.SLI.liveItem) ? window.SLI.liveItem : "https://201hotel.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour";
     return (
-      '<a class="td-link" href="' + href + '">' +
+      '<a class="td-link" href="' + href.replace(/&/g, "&amp;") + '" target="_blank" rel="noopener">' +
         "Open on 201 TourDesk" +
         "<small>" + live.replace(/^https:\/\//, "") + "</small>" +
       "</a>"
