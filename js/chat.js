@@ -127,7 +127,7 @@
     );
   }
   function hotelLink() {
-    var href = (window.SLI && window.SLI.checkoutHref) ? window.SLI.checkoutHref("sylvia-chat") : "https://201hotel.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour";
+    var href = (window.SLI && window.SLI.checkoutHref) ? window.SLI.checkoutHref("sylvia-chat") : "https://201hotel.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour?src=201&src_name=201-hotel-flora&closer=sylvia";
     var live = (window.SLI && window.SLI.liveItem) ? window.SLI.liveItem : "https://201hotel.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour";
     return (
       '<a class="td-link" href="' + href.replace(/&/g, "&amp;") + '" target="_blank" rel="noopener">' +
