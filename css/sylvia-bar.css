@@ -71,3 +71,7 @@ iframe.sy-hide-launcher { visibility: hidden !important; pointer-events: none !i
   html.sy-on .site-ft { padding-bottom: 84px; }
   html.sy-on body:not(:has(.site-ft)) { padding-bottom: 84px !important; }
 }
+
+/* live region: announced, never drawn (Kit R1 fix 1) */
+.sy-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.sy-bar.sy-hint .sy-sub { text-wrap: balance; }

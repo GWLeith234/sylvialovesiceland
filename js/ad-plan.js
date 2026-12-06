@@ -110,7 +110,7 @@
     var regions = document.getElementById("regions"), art = document.querySelector(".article");
     if (regions && regions.parentNode) regions.parentNode.insertBefore(foot, regions);
     else if (art) {
-      var paras = art.querySelectorAll(":scope > p:not(.kicker):not(.dek):not(.byline):not(.story-note):not(.updated)");
+      var paras = art.querySelectorAll(":scope > p:not(.kicker):not(.dek):not(.byline):not(.byline-note):not(.story-note):not(.updated)");
       if (paras.length && paras[0].parentNode) paras[0].parentNode.insertBefore(foot, paras[0].nextSibling);
     }
   }
