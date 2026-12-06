@@ -1,234 +1,184 @@
+/* Ask Sylvia sticky bar (preview/sylvia-sticky-footer).
+   The bar is plain markup built here: no third-party script, iframe or request exists on any page until the visitor
+   taps it AND has answered the analytics choice (js/ga.js banner). On that tap this file loads the chat widget SDK,
+   then opens the panel. The widget's own floating launcher is kept hidden; this bar is the launcher.
+   Phones: full-width bar, always reachable, never hides on scroll. 768 and wider: corner pill. */
 (function () {
-  var FACE = "sylvia.jpg";
+  "use strict";
   var WIDGET_ID = "df50fe75-9f19-11f1-b1e3-42c104493bd3";
-
-  function hasChatWidget() {
-    return !!(
-      document.querySelector('script[src*="webchat-client"]') ||
-      document.querySelector('script[data-widget-id="' + WIDGET_ID + '"]')
-    );
-  }
-
-  function openChatWidget() {
-    if (window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
-      window.webchatAPI.fillMessage("", WIDGET_ID);
-      return;
-    }
-    var hash = "#webchat-fill-message?webchat-widgetId=" + encodeURIComponent(WIDGET_ID);
-    if (location.hash === hash) {
-      location.hash = "";
-    }
-    location.hash = hash;
-  }
+  var SDK = "https://cdn.apigateway.co/webchat-client..prod/sdk.js";
+  var CONSENT_KEY = "sli_analytics_consent";
+  var NO_BANNER = { "demo.html": 1, "style.html": 1 }; /* pages js/ga.js skips: no analytics choice is ever asked there */
+  var OPEN_MIN_H = 280; /* the widget iframe is at least this tall when its panel is open; its closed launcher or greeting is shorter */
+  var WAIT_MS = 9000;
+  var FACE = "sylvia.jpg";
 
   window.SLI = window.SLI || {};
-  window.SLI.openChat = openChatWidget;
+  var bar, btn, live, state = "idle"; /* idle | waiting-consent | loading | open | error */
+  var iframe = null, waitTimer = 0, io = null, wasOpen = false;
+
+  function file() { return location.pathname.split("/").pop() || "index.html"; }
+  function consent() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
+  function answered() { return !!NO_BANNER[file()] || consent() === "granted" || consent() === "denied"; }
+
+  function say(msg) { if (live) live.textContent = msg || ""; }
+  function setHint(msg) {
+    var h = bar && bar.querySelector(".sy-sub");
+    if (!h) return;
+    if (!h.hasAttribute("data-html")) h.setAttribute("data-html", h.innerHTML);
+    if (msg) h.textContent = msg; else h.innerHTML = h.getAttribute("data-html");
+    if (bar) bar.classList.toggle("sy-hint", !!msg);
+  }
+
+  function build() {
+    if (document.getElementById("sylvia-bar") || !document.body) return;
+    bar = document.createElement("div");
+    bar.id = "sylvia-bar";
+    bar.className = "sy-bar";
+    bar.innerHTML =
+      '<button type="button" class="sy-btn" id="sylvia-bar-btn" aria-haspopup="dialog" aria-label="Ask Sylvia, your AI travel expert, about Iceland">' +
+        '<img class="sy-face" src="' + FACE + '" alt="" width="40" height="40">' +
+        '<span class="sy-txt"><span class="sy-ttl">Ask Sylvia</span>' +
+        '<span class="sy-sub">Your AI travel expert<span class="sy-where"> · Iceland</span></span></span>' +
+        '<span class="sy-go" aria-hidden="true">Chat</span>' +
+      "</button>" +
+      '<span class="sy-live" role="status" aria-live="polite"></span>';
+    document.body.appendChild(bar);
+    document.documentElement.classList.add("sy-on");
+    btn = bar.querySelector(".sy-btn");
+    live = bar.querySelector(".sy-live");
+    btn.addEventListener("click", function () { tap(); });
+  }
+
+  /* ---- consent gate: the analytics banner is the one choice the visitor makes on this site ---- */
+  function watchConsent() {
+    clearInterval(waitTimer);
+    waitTimer = setInterval(function () {
+      if (!answered()) return;
+      clearInterval(waitTimer);
+      if (state === "waiting-consent") start();
+    }, 250);
+  }
+  function showBanner() {
+    if (document.getElementById("sli-consent")) return;
+    var l = document.querySelector("[data-sli-consent-link]");
+    if (l) l.click();
+  }
+
+  function tap() {
+    if (state === "loading") return;
+    if (!answered()) {
+      state = "waiting-consent";
+      showBanner();
+      var msg = "Answer the choice above to start chat.";
+      setHint(msg); say(msg);
+      watchConsent();
+      return;
+    }
+    start();
+  }
+
+  /* ---- widget: loaded only here ---- */
+  function widgetFrame() { return document.getElementById("webchat-floating-iframe-" + WIDGET_ID); }
+
+  function isOpenSize(f) {
+    var r = f.getBoundingClientRect();
+    return r.height >= OPEN_MIN_H;
+  }
+  function sync() {
+    var f = widgetFrame();
+    if (!f) return;
+    var open = isOpenSize(f);
+    f.classList.toggle("sy-hide-launcher", !open);
+    if (open && !wasOpen) {
+      wasOpen = true; state = "open";
+      bar.classList.add("sy-open"); btn.setAttribute("aria-expanded", "true");
+      setHint(); say("");
+      setTimeout(function () { focusPanel(f); }, 60);
+    } else if (!open && wasOpen) {
+      wasOpen = false; state = "idle";
+      bar.classList.remove("sy-open"); btn.setAttribute("aria-expanded", "false");
+      btn.focus();
+    }
+  }
+  function focusPanel(f) {
+    /* the vendor panel lives in an iframe: put focus on its text box when we can reach it, else on the iframe itself */
+    try {
+      var d = f.contentDocument;
+      var t = d && d.querySelector("textarea, input:not([type=hidden]), [contenteditable=true]");
+      if (t && t.offsetParent !== null) { f.focus(); t.focus(); return; }
+    } catch (e) { /* cross-origin: fall through */ }
+    f.focus();
+  }
+  function observe() {
+    var f = widgetFrame();
+    if (!f) return false;
+    if (io) io.disconnect();
+    if (window.ResizeObserver) { io = new ResizeObserver(sync); io.observe(f); }
+    new MutationObserver(sync).observe(f, { attributes: true, attributeFilter: ["style"] });
+    sync();
+    return true;
+  }
+
+  function openPanel() {
+    var f = widgetFrame();
+    if (f && isOpenSize(f)) { focusPanel(f); return; }
+    if (window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
+      window.webchatAPI.fillMessage("", WIDGET_ID);
+    } else {
+      location.hash = "#webchat-fill-message?webchat-widgetId=" + encodeURIComponent(WIDGET_ID);
+    }
+    /* if the panel has not opened shortly, say so instead of leaving a dead tap */
+    var t0 = Date.now();
+    var chk = setInterval(function () {
+      var fr = widgetFrame();
+      if (fr && isOpenSize(fr)) { clearInterval(chk); return; }
+      if (Date.now() - t0 > WAIT_MS) {
+        clearInterval(chk);
+        if (state === "loading") {
+          state = "idle";
+          var m = "Chat did not open. Tap to try again.";
+          setHint(m); say(m);
+          setTimeout(function () { setHint(); }, 6000);
+        }
+      }
+    }, 300);
+  }
+
+  function start() {
+    state = "loading";
+    setHint("Opening Sylvia…"); say("Opening Sylvia");
+    var ready = function () { observe(); openPanel(); };
+    if (window.webchatAPI) { ready(); return; }
+    var pending = document.querySelector("script[data-sy-sdk]");
+    if (pending) { pending.addEventListener("load", function () { setTimeout(ready, 0); }); return; }
+    var s = document.createElement("script");
+    s.src = SDK;
+    s.defer = true;
+    s.setAttribute("data-widget-id", WIDGET_ID);
+    s.setAttribute("data-sy-sdk", "1");
+    s.onload = function () { setTimeout(ready, 0); };
+    s.onerror = function () {
+      state = "idle";
+      var m = "Chat could not load. Tap to try again.";
+      setHint(m); say(m);
+      s.remove();
+      setTimeout(function () { setHint(); }, 6000);
+    };
+    document.head.appendChild(s);
+  }
+
+  /* header "Ask" link, rail card and any [data-open-chat] link (js/site.js) call this */
+  window.SLI.openChat = function () {
+    if (navigator.userActivation && !navigator.userActivation.isActive) {
+      /* not a tap (for example ?chat=1 on load): nothing loads; the bar just draws the eye */
+      if (bar) { bar.classList.add("sy-nudge"); setTimeout(function () { bar.classList.remove("sy-nudge"); }, 2400); }
+      return;
+    }
+    tap();
+  };
   window.SLI.closeChat = function () {};
 
-  function el(html) {
-    var d = document.createElement("div");
-    d.innerHTML = html.trim();
-    return d.firstChild;
-  }
-
-  function mount() {
-    if (hasChatWidget()) return;
-    if (document.getElementById("sli-root")) return;
-    var src = window.SLI || { is201: false, label: "Found online" };
-    var chipClass = src.is201 ? "sli-chip partner" : "sli-chip";
-    var root = el(
-      '<div id="sli-root">' +
-        '<div class="sli-launcher" id="sli-launcher">' +
-          '<div class="' + chipClass + '" id="sli-chip"><i></i>' + src.label + "</div>" +
-          '<button type="button" class="sli-fab" id="sli-fab" aria-label="Ask Sylvia">' +
-            '<img src="' + FACE + '" alt="Sylvia">' +
-          "</button>" +
-        "</div>" +
-        '<aside class="sli-panel" id="sli-panel" role="dialog" aria-label="Chat with Sylvia">' +
-          '<div class="sli-head">' +
-            '<img src="' + FACE + '" alt="">' +
-            "<div><strong>Sylvia</strong><span>Your AI travel expert · Iceland</span></div>" +
-            '<button type="button" class="x" id="sli-close" aria-label="Close">×</button>' +
-          "</div>" +
-          '<div class="sli-msgs" id="sli-msgs"></div>' +
-          '<div class="sli-replies" id="sli-replies"></div>' +
-          '<form class="sli-input" id="sli-form">' +
-            '<input name="q" autocomplete="off" placeholder="Ask about tomorrow…">' +
-            "<button type=\"submit\">Send</button>" +
-          "</form>" +
-        "</aside>" +
-      "</div>"
-    );
-    document.body.appendChild(root);
-
-    document.getElementById("sli-fab").addEventListener("click", open);
-    document.getElementById("sli-close").addEventListener("click", close);
-    document.getElementById("sli-form").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var v = (e.target.q.value || "").trim();
-      if (!v) return;
-      e.target.q.value = "";
-      onGuest(v);
-    });
-
-    if (!sessionStorage.getItem("sli_greeted")) greet();
-    else greet();
-  }
-
-  function open() {
-    document.getElementById("sli-panel").classList.add("open");
-    document.getElementById("sli-launcher").style.display = "none";
-    if (!document.getElementById("sli-msgs").dataset.ready) greet();
-  }
-  function close() {
-    document.getElementById("sli-panel").classList.remove("open");
-    document.getElementById("sli-launcher").style.display = "flex";
-  }
-
-  if (!hasChatWidget()) {
-    window.SLI.openChat = open;
-    window.SLI.closeChat = close;
-  }
-
-  function msgs() { return document.getElementById("sli-msgs"); }
-  function replies() { return document.getElementById("sli-replies"); }
-
-  function addSylvia(html) {
-    var b = el('<div class="bubble s"><div class="who"><img src="' + FACE + '" alt="">Sylvia</div><div class="body"></div></div>');
-    b.querySelector(".body").innerHTML = html;
-    msgs().appendChild(b);
-    msgs().scrollTop = msgs().scrollHeight;
-  }
-  function addMe(text) {
-    var b = el('<div class="bubble me"></div>');
-    b.textContent = text;
-    msgs().appendChild(b);
-    msgs().scrollTop = msgs().scrollHeight;
-  }
-  function setReplies(items) {
-    var box = replies();
-    box.innerHTML = "";
-    items.forEach(function (it) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.textContent = it.label;
-      btn.addEventListener("click", function () { onGuest(it.value || it.label); });
-      box.appendChild(btn);
-    });
-  }
-
-  var step = "greet";
-
-  function evxLink() {
-    return (
-      '<a class="td-link" href="checkout-evx.html">' +
-        "Open Reykjavík Summit Helicopter Tour, by Norðurflug. About 40 minutes. Book on TourDesk." +
-      "</a>"
-    );
-  }
-  function hotelLink() {
-    var href = (window.SLI && window.SLI.checkoutHref) ? window.SLI.checkoutHref() : "checkout-201.html";
-    var live = (window.SLI && window.SLI.liveItem) ? window.SLI.liveItem : "https://201hotel.tourdesk.is/Tour/Item/1391/1/reykjavik-summit-helicopter-tour";
-    return (
-      '<a class="td-link" href="' + href + '">' +
-        "Open on 201 TourDesk" +
-        "<small>" + live.replace(/^https:\/\//, "") + "</small>" +
-      "</a>"
-    );
-  }
-
-  function greet() {
-    msgs().innerHTML = "";
-    msgs().dataset.ready = "1";
-    step = "greet";
-    if (window.SLI.is201) {
-      addSylvia(
-        "You scanned at <strong>201 Hotel</strong>, Hlíðasmári 5, Kópavogur. I’m Sylvia. Tell me what you want to see. I’ll keep you on things you can actually reach from here."
-      );
-    } else {
-      addSylvia(
-        "I’m Sylvia. Tell me what you want to see in Iceland. I’ll be honest about the hours."
-      );
-    }
-    setReplies([{ label: "Reykjavík from the air tomorrow" }]);
-  }
-
-  function offerOrganic() {
-    step = "offer";
-    addSylvia(
-      "Húsavík is the postcard, and it is about <strong>five hours each way</strong> from Reykjavík (~480 km). From where you are, stay in the capital." +
-      "<br><br>I do not take the card. Checkout is on TourDesk." +
-      evxLink()
-    );
-    setReplies([]);
-  }
-
-  function offer201() {
-    step = "offer";
-    addSylvia(
-      "You are at 201 Hotel in Kópavogur. Reykjavík domestic airport heliport is a short hop. Húsavík is about five hours each way, so plan it as an overnight." +
-      "<br><br>Reykjavík Summit Helicopter Tour, by Norðurflug. About 40 minutes. Book on TourDesk." +
-      hotelLink()
-    );
-    setReplies([]);
-  }
-
-  function onGuest(text) {
-    addMe(text);
-    var t = text.toLowerCase();
-    var wants = /heli|summit|air|nordur|norður|norðurflug|tomorrow|flight|fly|airport/.test(t);
-    var reyk = /reykjav|capital|not sure|don't know|dont know|unknown/.test(t);
-    var north = /húsav|husav|akureyri|north/.test(t);
-    var stay = /hotel|201|flóra|flora|stay|room/.test(t);
-
-    if (stay && !wants) {
-      addSylvia(
-        "A great stay in Iceland starts at 201 Hotel. Comfort, simplicity, and great value in Kópavogur, just minutes from Reykjavík. Flóra: 5 Hotels. One Collection. Hospitality, rooted in Iceland."
-      );
-      setReplies([{ label: "Reykjavík from the air tomorrow" }]);
-      return;
-    }
-
-    if (window.SLI.is201) {
-      if (wants || step === "greet" || step === "ask") {
-        offer201();
-        return;
-      }
-    }
-
-    if (step === "greet" && wants) {
-      step = "ask";
-      addSylvia("Are you in Reykjavík tomorrow, or already up north?");
-      setReplies([{ label: "Reykjavík" }, { label: "Not sure" }]);
-      return;
-    }
-    if (step === "ask" && (reyk || /reykjav/.test(t) || t === "not sure")) {
-      offerOrganic();
-      return;
-    }
-    if (north && !window.SLI.is201) {
-      addSylvia(
-        "If you are already sleeping in the north, Húsavík can wait until you’re there. If you are still in the capital area tomorrow, do not drive ten hours. Take the Norðurflug Summit flight from the domestic airport heliport."
-      );
-      setReplies([{ label: "I’m in Reykjavík" }]);
-      return;
-    }
-    if (wants) {
-      if (window.SLI.is201) offer201();
-      else {
-        step = "ask";
-        addSylvia("Are you in Reykjavík tomorrow, or already up north?");
-        setReplies([{ label: "Reykjavík" }, { label: "Not sure" }]);
-      }
-      return;
-    }
-    addSylvia("Ask me about Reykjavík from the air tomorrow. The bookable tour is Norðurflug’s Summit helicopter.");
-    setReplies([{ label: "Reykjavík from the air tomorrow" }]);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mount);
-  } else {
-    mount();
-  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
 })();

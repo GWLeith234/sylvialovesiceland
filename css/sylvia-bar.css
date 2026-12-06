@@ -1,0 +1,73 @@
+/* Ask Sylvia dock. Phone rules are the Iceland365 Design Director's spec, /workspace/iceland365/design/sylvia-dock-spec.md section 7
+   (dock-work/dock.css, Kit-passed 8:32 PM CST), pasted as is. Static CSS, no requests. Phones: full-width 56 px bar plus the safe-area inset
+   (needs viewport-fit=cover, set on all pages). The 768 and wider corner pill and the widget-launcher rule at the end are this branch's. */
+:root {
+  --sy-h: 56px;
+  --sy-safe: env(safe-area-inset-bottom, 0px);
+  --sy-bg: #1F4D3A;          /* forest, guide line 40 */
+  --sy-bg-active: #163828;   /* forest hover, guide line 42 */
+  --sy-fg: #FFFFFF;          /* guide line 46 */
+  --sy-fg-sub: #E4EEE8;      /* mint 2, guide line 45 */
+  --sy-pill-bg: #FFFFFF;
+  --sy-pill-fg: #163528;     /* forest ink, guide line 41 */
+  --sy-pill-active: #EEF4F0; /* mint, guide line 44 */
+  --sy-ring: #EEF4F0;
+  --sy-focus: #F28C28;       /* orange, guide line 43 */
+  --sy-z: 2147482000;        /* under #sli-consent 2147483000 */
+  --sy-sans: "Open Sans", Arial, Helvetica, sans-serif;
+}
+.sy-bar { display: none; }
+html.sy-on .sy-bar {
+  display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--sy-z);
+  background: var(--sy-bg); padding-bottom: var(--sy-safe);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, .18);
+}
+.sy-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: var(--sy-h);
+  padding: 0 12px; margin: 0; border: 0; background: transparent; color: var(--sy-fg);
+  text-align: left; font: 400 14px/1.2 var(--sy-sans); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation;
+}
+.sy-btn:active { background: var(--sy-bg-active); }
+.sy-btn:active .sy-go { background: var(--sy-pill-active); }
+.sy-btn:focus-visible { outline: 3px solid var(--sy-focus); outline-offset: -5px; }
+.sy-face { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sy-ring); background: var(--sy-ring); box-sizing: content-box; }
+.sy-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.sy-ttl { font: 800 16px/1.15 var(--sy-sans); color: var(--sy-fg); }
+.sy-sub { font: 400 14px/1.2 var(--sy-sans); color: var(--sy-fg-sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sy-go {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  min-width: 72px; height: 44px; padding: 0 16px; border-radius: 22px;
+  background: var(--sy-pill-bg); color: var(--sy-pill-fg); font: 800 15px/1 var(--sy-sans);
+}
+html.sy-on .sy-bar.sy-open { visibility: hidden; pointer-events: none; }
+.sy-bar.sy-nudge .sy-go { animation: sy-nudge .8s ease-in-out 3; }
+@keyframes sy-nudge { 50% { box-shadow: 0 0 0 3px var(--sy-focus); } }
+@media (prefers-reduced-motion: reduce) {
+  .sy-bar.sy-nudge .sy-go { animation: none; box-shadow: 0 0 0 3px var(--sy-focus); }
+  .sy-bar, .sy-bar * { transition: none !important; }
+}
+html.sy-on body { padding-bottom: calc(var(--sy-h) + var(--sy-safe)) !important; }
+@media (max-width: 359px) { .sy-where { display: none; } }
+@media (max-width: 767px) { html.sy-on #sli-consent { bottom: calc(var(--sy-h) + var(--sy-safe) + 8px) !important; } }
+
+/* the chat widget's own floating launcher stays hidden while the panel is closed (the dock is the launcher) */
+iframe.sy-hide-launcher { visibility: hidden !important; pointer-events: none !important; }
+/* hint line (consent first, errors): the title steps aside so the message can wrap to two lines inside the 56 px bar */
+.sy-bar.sy-hint .sy-ttl { display: none; }
+.sy-bar.sy-hint .sy-sub { white-space: normal; font-weight: 600; color: var(--sy-fg); }
+
+/* 768 and wider: a corner pill, same colours and type; content width untouched */
+@media (min-width: 768px) {
+  html.sy-on .sy-bar {
+    left: auto; right: 20px; bottom: 20px; width: auto; max-width: calc(100vw - 40px);
+    border-radius: 30px; padding-bottom: 0; box-shadow: 0 6px 22px rgba(0, 0, 0, .28);
+  }
+  .sy-btn { padding: 0 8px; border-radius: 30px; }
+  .sy-sub { display: none; }
+  .sy-bar.sy-hint .sy-sub { display: block; max-width: 260px; }
+  .sy-go { min-width: 0; }
+  html.sy-on body { padding-bottom: 0 !important; }
+  html.sy-on .site-ft { padding-bottom: 84px; }
+  html.sy-on body:not(:has(.site-ft)) { padding-bottom: 84px !important; }
+}

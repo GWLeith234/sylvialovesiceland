@@ -10,7 +10,7 @@
    Book today cards (.gold[data-adv]) are sponsored partner placements: a card is hidden when its advertiser
    holds any unit in the plan, so no screen shows one advertiser twice.
    1050+: no leaderboard, wallpaper + rail. 768 to 1049: one 728x90, no rail, no sticky. Under 768: one 300x120
-   above the headline, sticky 320x100 with a close button. OzCast and Foundation are not in this rotation.
+   above the headline, 320x100 footer slot in flow (no sticky). OzCast and Foundation are not in this rotation.
    No EvolveX360 unit with client logos is used (ad 1 300x600 and every 970x250 are left out). Ad 6 300x250 (names
    streaming services) is held for George and has no entry here, so no plan can serve it (Kit KQA-11 v5 item 1).
    The static index.html markup equals plan 0 so the no-JS page follows the same rules. */
@@ -32,7 +32,7 @@
     HELI: { g: "Norðurflug", href: "https://www.helicopter.is/", line: "Visit helicopter.is",
       img: { "300x600": "img/heli-ad-half.jpg", "300x250": "img/heli-ad-box.jpg" } }
   };
-  /* wall + half = pair (house art only); box = BottomBlock; feed = HP BigBox (all widths); t728 tablet; ptop phone; foot phone sticky */
+  /* wall + half = pair (house art only); box = BottomBlock; feed = HP BigBox (all widths); t728 tablet; ptop phone;foot phone, in flow (no longer sticky) */
   /* Per width, visible units: 1050+ wall, half, box, feed; 768 to 1049 feed, t728; under 768 ptop, feed, foot.
      Plus whichever Book today card is not held by an advertiser in the plan. */
   var PLANS = [
@@ -100,24 +100,19 @@
   /* leaderboard slot under the masthead: 728x90 on tablet, 300x120 on phone, hidden at 1050+ */
   var lb = document.querySelector(".ad-lb-slot:not(.ad-skin-mobile) .ad-unit");
   fill(lb, '<span class="ap-t">' + anchor(P.t728, "728x90") + '</span><span class="ap-p">' + anchor(P.ptop, "300x120") + "</span>");
-  /* phone sticky anchor with a close button */
+  /* phone footer slot: in flow, not sticky (the Ask Sylvia bar owns the sticky bottom position). Same unit, same creative.
+     Home: before the Regions heading, so it is the second unit in the main column after the Latest Story block.
+     Article pages: right after the first body paragraph. Other pages keep it where the markup puts it, after the main column. */
   var foot = document.querySelector(".ad-foot");
-  var delay = body.hasAttribute("data-sticky-delay");
-  if (foot) foot.hidden = delay;
-  fill(foot, anchor(P.foot, "320x100"), '<button type="button" class="ap-x" aria-label="Close advertisement">×</button>');
-  if (foot) foot.querySelector(".ap-x").addEventListener("click", function () { foot.hidden = true; });
-  /* data-sticky-delay (201.html, Kit 2:28 and 2:41 PM CST): the sticky waits for the first scroll, then shows only
-     while the main offer card's "Open on 201 TourDesk" link sits above the bottom 154px band, steps aside again
-     while that link is back inside the band, and never returns once closed. Band 154 (F7, was 120): the 110px sticky
-     plus the 44px close tab that sits above it since F6, so the link is never under the tab (320x640 overlapped at 120). */
-  if (foot && delay) {
-    var offer = document.querySelector(".tours .tour"), go = offer && offer.querySelector(".go"), closed = false;
-    foot.querySelector(".ap-x").addEventListener("click", function () { closed = true; });
-    window.addEventListener("scroll", function () {
-      var band = window.innerHeight - 154, gr = go ? go.getBoundingClientRect() : null;
-      var show = gr ? gr.bottom < band : window.scrollY > 200;
-      foot.hidden = closed || !show || !!(gr && gr.top < window.innerHeight && gr.bottom > band);
-    }, { passive: true });
+  fill(foot, anchor(P.foot, "320x100"));
+  if (foot) {
+    foot.hidden = false;
+    var regions = document.getElementById("regions"), art = document.querySelector(".article");
+    if (regions && regions.parentNode) regions.parentNode.insertBefore(foot, regions);
+    else if (art) {
+      var paras = art.querySelectorAll(":scope > p:not(.kicker):not(.dek):not(.byline):not(.story-note):not(.updated)");
+      if (paras.length && paras[0].parentNode) paras[0].parentNode.insertBefore(foot, paras[0].nextSibling);
+    }
   }
   /* Book today: hide a sponsored card when its advertiser holds a unit in this plan */
   var held = {};
