@@ -47,8 +47,10 @@
     });
   }
 
+  /* Returns true when analytics had been granted or gtag.js had loaded on this page, so the caller reloads. */
   function revoke() {
-    if (loaded) gtag("consent", "update", { analytics_storage: "denied" });
+    var had = loaded || !!document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+    if (had) window["ga-disable-" + MEASUREMENT_ID] = true; /* stop gtag at once: no denied ping, no unload hit before the reload */
     loaded = false; /* later events are dropped until the visitor accepts again */
     /* Kit FIX 3: remove _ga and _ga_<id> cookies so "sets cookies only if you say yes" stays true after No thanks. */
     document.cookie.split(";").forEach(function (c) {
@@ -58,6 +60,7 @@
         document.cookie = n + "=;Max-Age=0;path=/;domain=." + location.hostname.replace(/^www\./, "");
       }
     });
+    return had;
   }
 
   function ev(name, params) {
@@ -107,8 +110,11 @@
       var c = e.target && e.target.getAttribute && e.target.getAttribute("data-c");
       if (!c) return;
       write(c);
-      if (c === "granted") loadTag(); else revoke();
+      if (c === "granted") { loadTag(); d.remove(); return; }
+      var reload = revoke();
       d.remove();
+      /* George YES 2026-12-05: reload on No thanks so tracking stops straight away, but only if Google Analytics had been running here. */
+      if (reload) location.reload();
     });
     document.body.appendChild(d);
   }
