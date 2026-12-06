@@ -1,0 +1,127 @@
+/* Iceland365 PWA: registers the service worker and shows the "Add to home screen" prompt.
+ * - Does not touch consent, analytics (js/ga.js) or the chat widget. It reads nothing from them except whether the
+ *   #sli-consent banner is on screen, so it never stacks on top of it.
+ * - Prompt: top of the screen under the header (never the bottom, where the consent banner, sticky footer and Ask Sylvia bar live),
+ *   not before 12 s on the page, not while the consent banner is open, once per 14 days at most, never when already installed.
+ * - Only stored value: localStorage "iceland365_pwa_prompt" = {"t": timestamp, "s": "shown"|"dismissed"|"installed"}. Nothing leaves the device.
+ * - KILL SWITCH: set ENABLED to false (or replace sw.js with sw.kill.js). See docs/PWA.md. */
+(function () {
+  "use strict";
+  var ENABLED = true;
+  var KEY = "iceland365_pwa_prompt";
+  var DAYS = 14;
+  var DWELL_MS = 12000;
+  var script = document.currentScript;
+  var base = new URL("../", script && script.src ? script.src : location.href);
+  var swUrl = new URL("sw.js", base).href;
+  var scopeUrl = base.href;
+
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function write(s) { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), s: s })); } catch (e) { /* private mode: prompt may show again next visit */ } }
+  function standalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
+  function allowed() {
+    if (standalone()) return false;
+    var r = read();
+    if (!r) return true;
+    if (r.s === "installed") return false;
+    return Date.now() - r.t > DAYS * 86400000;
+  }
+
+  /* ---- service worker ---- */
+  if ("serviceWorker" in navigator) {
+    if (!ENABLED) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { if (r.scope === scopeUrl) r.unregister(); }); });
+      if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf("iceland365-pwa-") === 0) caches.delete(k); }); });
+      return;
+    }
+    window.addEventListener("load", function () {
+      var go = function () { navigator.serviceWorker.register(swUrl, { scope: scopeUrl, updateViaCache: "none" }).catch(function () {}); };
+      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 1500);
+    });
+  } else if (!ENABLED) { return; }
+
+  /* ---- shared bits ---- */
+  function headerBottom() { var h = document.querySelector(".site-hd"); return h ? Math.round(h.getBoundingClientRect().bottom) : 0; }
+  var styled = false;
+  function css() {
+    if (styled) return; styled = true;
+    var st = document.createElement("style");
+    st.textContent =
+      ".i365-pwa{position:fixed;left:12px;right:12px;z-index:50;max-width:440px;margin:0 auto;box-sizing:border-box;background:#fff;color:#243028;" +
+      "border:1px solid #dce6e0;border-left:4px solid #1F4D3A;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:12px 14px;" +
+      "font:14px/1.45 \"Open Sans\",system-ui,sans-serif}" +
+      ".i365-pwa strong{display:block;font:700 15px/1.3 \"Open Sans\",system-ui,sans-serif;color:#163528;margin:0 0 2px}" +
+      ".i365-pwa p{margin:0}" +
+      ".i365-pwa .row{display:flex;gap:8px;margin-top:10px}" +
+      ".i365-pwa button{min-height:44px;padding:8px 14px;border-radius:6px;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer;border:2px solid #1F4D3A;background:#fff;color:#163528}" +
+      ".i365-pwa button.go{background:#1F4D3A;color:#fff}" +
+      ".i365-pwa button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
+      ".i365-pwa svg{vertical-align:-3px;margin:0 2px}";
+    document.head.appendChild(st);
+  }
+
+  /* ---- offline notice (only when the browser says it is offline) ---- */
+  if (navigator.onLine === false) {
+    window.addEventListener("DOMContentLoaded", function () {
+      css();
+      var n = document.createElement("div");
+      n.className = "i365-pwa"; n.setAttribute("role", "status");
+      n.style.top = (headerBottom() + 8) + "px";
+      n.innerHTML = "<p>You are offline. This is the last copy saved on your device.</p>";
+      document.body.appendChild(n);
+      setTimeout(function () { n.remove(); }, 7000);
+    });
+  }
+
+  /* ---- install prompt ---- */
+  var deferred = null, shown = false, timer = null, android = false, current = null, mo = null;
+  var ua = navigator.userAgent || "";
+  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var SHARE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163528" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9"/></svg>';
+
+  function remove(el) { if (el && el.parentNode) el.parentNode.removeChild(el); document.removeEventListener("keydown", onKey); }
+  function onKey(e) { if (e.key === "Escape" && current) { write("dismissed"); remove(current); current = null; } }
+
+  function show() {
+    if (shown || !allowed() || document.visibilityState === "hidden") return;
+    if (!(android && deferred) && !ios) return;
+    if (document.getElementById("sli-consent")) return waitForConsent();
+    shown = true; css();
+    var el = document.createElement("aside");
+    el.className = "i365-pwa"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Add Iceland365 to your home screen");
+    el.style.top = (headerBottom() + 8) + "px";
+    el.innerHTML = "<strong>Add Iceland365 to your home screen</strong>" +
+      (android && deferred
+        ? "<p>Open Iceland365 like an app, one tap from your home screen.</p><div class=\"row\"><button type=\"button\" class=\"go\" data-a=\"add\">Add</button><button type=\"button\" data-a=\"no\">Not now</button></div>"
+        : "<p>Tap Share " + SHARE + ", then Add to Home Screen.</p><div class=\"row\"><button type=\"button\" data-a=\"no\">Got it</button></div>");
+    el.addEventListener("click", function (e) {
+      var a = e.target && e.target.getAttribute && e.target.getAttribute("data-a");
+      if (!a) return;
+      if (a === "add" && deferred) {
+        var d = deferred; deferred = null;
+        remove(el); current = null;
+        d.prompt();
+        d.userChoice.then(function (c) { write(c && c.outcome === "accepted" ? "installed" : "dismissed"); });
+      } else { write("dismissed"); remove(el); current = null; }
+    });
+    document.body.appendChild(el);
+    current = el;
+    document.addEventListener("keydown", onKey);
+    write("shown"); /* counts as this period's one showing even if the visitor ignores it */
+  }
+
+  function waitForConsent() { /* try again once the consent banner is answered; no polling */
+    if (mo || !window.MutationObserver) return;
+    mo = new MutationObserver(function () { if (!document.getElementById("sli-consent")) { mo.disconnect(); mo = null; show(); } });
+    mo.observe(document.body, { childList: true });
+  }
+  function schedule() {
+    if (timer || shown || !allowed()) return;
+    var start = function () { timer = setTimeout(function () { timer = null; show(); }, DWELL_MS); };
+    if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; android = true; schedule(); });
+  window.addEventListener("appinstalled", function () { write("installed"); if (current) { remove(current); current = null; } });
+  if (ios && !standalone()) schedule();
+})();
