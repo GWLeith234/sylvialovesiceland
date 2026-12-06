@@ -95,7 +95,8 @@
       "background:#fff;color:#163528;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer}" +
       "#sli-consent button:hover{background:#eef4f0}" +
       "#sli-consent button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
-      "@media (max-width:767px){#sli-consent{bottom:166px}}" +
+      "@media (max-width:767px){#sli-consent{bottom:calc(var(--sy-h,56px) + 8px + env(safe-area-inset-bottom,0px))}}" +
+      "@media (min-width:768px){#sli-consent{bottom:92px}}" +
       "#sli-consent a{color:#163528;text-decoration:underline}";
     document.head.appendChild(st);
     var d = document.createElement("div");

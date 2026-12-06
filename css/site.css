@@ -1016,14 +1016,14 @@ a.tour:not(.muted)::before {
 .ad-infeed { margin: 16px auto; }
 .rail .ad-unit { margin: 0; }
 .ad-skin-mobile { display: none; }
+/* Phone footer slot (was a fixed bottom anchor until the Ask Sylvia bar took the sticky position): now an ordinary in-flow unit, phones only. */
 .ad-foot {
   display: none;
-  position: fixed;
-  left: 0; right: 0; bottom: 0;
-  z-index: 35;
+  position: static;
+  width: 100%; max-width: 320px; box-sizing: border-box;
+  margin: 16px auto;
   background: #fff;
-  border: 0;
-  border-top: 1px solid #ddd;
+  border: 1px solid #ddd;
   border-radius: 0;
   padding: 0;
 }
@@ -1264,7 +1264,6 @@ a.tour:not(.muted)::before {
   .ad-half img:not(.ad-lockup), .ad-box img:not(.ad-lockup) { width: 100%; height: 250px; }
   .rail .ad-unit { margin-left: auto; margin-right: auto; }
   .ad-foot { display: block; }
-  body { padding-bottom: 124px; }
   .ask span { display: none; }
   .wordmark { font-size: 28px; letter-spacing: 0.03em; }
   .hd-nav .inner { gap: 10px; overflow-x: auto; }
