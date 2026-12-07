@@ -72,6 +72,9 @@ body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-copy .kicker { color: #E4EE
   body[data-ad-plan] #zone-home:not(.zs-on) .home-hero { height: 270px; }
   body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-title { font-size: 28px; }
 }
+@media (max-width: 600px) {
+  body[data-ad-plan] #zone-home:not(.zs-on) .home-hero { height: 400px; }
+}
 /* v6: Book today cards are text only (no licensed helicopter or clean 201 photo on file) */
 body[data-ad-plan] .gold a { padding: 12px 12px 10px; }
 body[data-ad-plan] .gold .kicker { margin: 0 0 4px; }
