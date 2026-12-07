@@ -14,7 +14,7 @@
   var copy = hero.querySelector(".home-hero-copy");
 
   var Z = {
-    all: { name: "All Iceland", head: "Iceland, all year round", sub: "News, travel tips, and practical information in one place.", kick: kicker.textContent,
+    all: { name: "All Iceland", head: "Everywhere worth visiting in Iceland.", sub: "Thundering waterfalls, black sand beaches, nights when the sky catches fire. Plus the roads, weather and ferries that get you there.", kick: kicker.textContent,
       img: img.getAttribute("src"), srcset: "", alt: img.getAttribute("alt"), pos: "50% 50%", credit: "", map: [64.9, -18.6, 6], href: "" },
     reykjavik: { name: "Reykjavík", head: "Reykjavík", sub: "Capital area.", kick: "Visit Iceland region", pos: "36% 50%", map: [64.10, -21.80, 9], href: "region-reykjavik.html",
       credit: "Photo: “<a href=\"https://commons.wikimedia.org/wiki/File:Iceland_-_Reykjavik_037_-_panorama_from_Hallgrimskirkja_cathedral_%286571020791%29.jpg\">Reykjavik 037, panorama from Hallgrimskirkja cathedral</a>” by <a href=\"https://www.flickr.com/people/56796376@N00\">McKay Savage</a>, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>, cropped.", alt: "Reykjavík rooftops and the bay, seen from Hallgrímskirkja" },
