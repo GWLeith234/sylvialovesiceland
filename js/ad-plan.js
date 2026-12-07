@@ -18,8 +18,7 @@
   var body = document.body;
   if (!body || !body.hasAttribute("data-ad-plan")) return;
   /* CLS: css/page-ads.css holds the unit's space on the first body paragraph (.sx-foot-done ends it); every path below releases it */
-  var reserved = document.querySelector(".article > p:not([class]):not(p:not([class]) ~ p)");
-  function release() { if (reserved) reserved.classList.add("sx-foot-done"); }
+  function release() { body.classList.add("sx-foot-done"); }
   var H = "img/house/";
   var C = {
     EVX1: { g: "EvolveX360", href: "https://www.evolvex360.com/al-solutions/", line: "EvolveX360 AI Workforce",
