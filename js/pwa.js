@@ -2,7 +2,7 @@
  * - Does not touch consent, analytics (js/ga.js) or the chat widget. It reads nothing from them except whether the
  *   #sli-consent banner is on screen, so it never stacks on top of it.
  * - Prompt: top of the screen under the header (never the bottom, where the consent banner, sticky footer and Ask Sylvia bar live),
- *   not before 12 s on the page, not while the consent banner is open, once per 14 days at most, never when already installed.
+ *   not before 12 s on the page AND the reader's first scroll, not while the consent banner is open, once per 14 days at most, never when already installed.
  * - Only stored value: localStorage "iceland365_pwa_prompt" = {"t": timestamp, "s": "shown"|"dismissed"|"installed"}. Nothing leaves the device.
  * - KILL SWITCH: set ENABLED to false (or replace sw.js with sw.kill.js). See docs/PWA.md. */
 (function () {
@@ -83,9 +83,14 @@
   function remove(el) { if (el && el.parentNode) el.parentNode.removeChild(el); document.removeEventListener("keydown", onKey); }
   function onKey(e) { if (e.key === "Escape" && current) { write("dismissed"); remove(current); current = null; } }
 
+  /* first scroll: the prompt (Android) and the add-to-home hint (iOS) wait for it, so neither covers the hero on arrival */
+  var scrolled = (window.pageYOffset || 0) > 0, scrollWait = false;
+  window.addEventListener("scroll", function () { scrolled = true; if (scrollWait) { scrollWait = false; show(); } }, { passive: true, once: true });
+
   function show() {
     if (shown || !allowed() || document.visibilityState === "hidden") return;
     if (!(android && deferred) && !ios) return;
+    if (!scrolled) { scrollWait = true; return; }
     if (document.getElementById("sli-consent")) return waitForConsent();
     shown = true; css();
     var el = document.createElement("aside");
