@@ -24,9 +24,9 @@ var SHOW_SOUTH_TIPS = true;
 (function () {
   var INTEREST_KEY = "iceland365-interest";
   var HOME_ALL = {
-    title: "Iceland, all year round",
+    title: "Everywhere worth visiting in Iceland.",
     kicker: "Travel · live · explore · all year",
-    dek: "News, travel tips, and practical information in one place.",
+    dek: "Thundering waterfalls, black sand beaches, nights when the sky catches fire. Plus the roads, weather and ferries that get you there.",
     photo: "img/kirkjufell.jpg",
     alt: "Kirkjufell and Kirkjufellsfoss on a bright day",
     crop: "50% 50%"

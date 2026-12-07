@@ -26,3 +26,7 @@
   .zs-on .home-hero-title { font-size: 28px; }
   .zs-map { height: 280px; }
 }
+@media (max-width: 600px) {
+  .zs-on .home-hero { height: 400px; }
+  .home-hero-copy p:not(.kicker):not(.home-hero-title) { text-wrap: balance; }
+}
