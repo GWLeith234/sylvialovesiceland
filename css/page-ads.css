@@ -34,3 +34,11 @@ body[data-ad-plan="page"] .ap-unit.ad-half img, body[data-ad-plan="page"] .ap-un
   body[data-ad-plan="page"] .ad-foot { display: block; position: static; width: 100%; max-width: 320px; box-sizing: border-box; height: auto; margin: 16px auto; padding: 0; background: #fff; border: 1px solid #ddd; overflow: hidden; }
   body[data-ad-plan="page"] .ad-foot[hidden] { display: none !important; }
 }
+/* CLS: until js/ad-plan.js drops the 320x100 unit in after the first body paragraph, that paragraph keeps the unit's exact footprint
+   (122.38 + 16 + 16 = 154.38px), so nothing moves when the unit lands. ad-plan.js adds .sx-foot-done in the same frame, which ends the reservation.
+   Phone only, and only where scripting is enabled (no-JS readers see no gap). */
+@media (scripting: enabled) and (max-width: 767px) {
+  /* top unit: the static 970-wide creative is 113px tall on a phone and the 300x120 unit that replaces it is 143px; hold the final height */
+  body[data-ad-plan="page"] .ad-lb-slot:not(.ad-skin-mobile) .ad-unit { min-height: 143px; }
+  body[data-ad-plan="page"] .article > p:not([class]):not(p:not([class]) ~ p) { margin-bottom: 154.38px; }
+}

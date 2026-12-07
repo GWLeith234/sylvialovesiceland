@@ -17,6 +17,9 @@
 (function () {
   var body = document.body;
   if (!body || !body.hasAttribute("data-ad-plan")) return;
+  /* CLS: css/page-ads.css holds the unit's space on the first body paragraph (.sx-foot-done ends it); every path below releases it */
+  var reserved = document.querySelector(".article > p:not([class]):not(p:not([class]) ~ p)");
+  function release() { if (reserved) reserved.classList.add("sx-foot-done"); }
   var H = "img/house/";
   var C = {
     EVX1: { g: "EvolveX360", href: "https://www.evolvex360.com/al-solutions/", line: "EvolveX360 AI Workforce",
@@ -88,7 +91,7 @@
   var hit = document.querySelector(".takeover-hit"), bg = document.querySelector(".takeover-bg");
   body.classList.remove("takeover-flora", "takeover-flora201", "takeover-nordurflug", "takeover-evx", "takeover-heli", "takeover-house");
   var w = C[P.wall];
-  if (!(w.img && w.img.wall && w.img["300x600"]) || P.half !== P.wall) return; /* house wallpaper pairs only */
+  if (!(w.img && w.img.wall && w.img["300x600"]) || P.half !== P.wall) { release(); return; } /* house wallpaper pairs only */
   body.classList.add("takeover-house"); if (bg) bg.style.backgroundImage = "url(" + w.img.wall + ")";
   if (hit) { hit.setAttribute("data-adv", w.g); if (w.href) hit.setAttribute("href", String(w.href).replace("{size}", "1920x1200")); hit.setAttribute("aria-label", "Advertisement: " + (w.line || w.g)); hit.removeAttribute("data-ad"); }
   var marks = document.querySelectorAll(".takeover-mark");
@@ -114,6 +117,7 @@
       if (paras.length && paras[0].parentNode) paras[0].parentNode.insertBefore(foot, paras[0].nextSibling);
     }
   }
+  release();
   /* Book today: hide a sponsored card when its advertiser holds a unit in this plan */
   var held = {};
   ["wall", "half", "box", "feed", "t728", "ptop", "foot"].forEach(function (k) { held[C[P[k]].g] = true; });
