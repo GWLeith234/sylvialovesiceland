@@ -123,6 +123,19 @@ body.story-page .st-alert-details[hidden] { display: none !important; }
   .story-page .sx-foot .ad-lbl { background: transparent; border: 0; padding: 2px 0 2px; font-size: 9px; }
 }
 
+/* CLS: reserve both phone units before the ad script runs, so nothing moves when they fill (dock fix after PR #42 CLS finding).
+   Top unit: the filled box is 123px (101 + label) with the same 12px/4px margins. Footer unit: js/story-layout.js drops the unit in after the
+   first body paragraph; until then that paragraph carries margin-bottom 146.8px (unit 114.8 + 16 margins + 16 gap), and the script adds
+   .sx-foot-done to the paragraph in the same frame, which ends the reservation. Only where JS runs (scripting: enabled), so no-JS readers see no gap. */
+@media (scripting: enabled) {
+  @media (max-width: 727px) {
+    .story-page .sx-top:empty { display: flex; min-height: 123px; }
+  }
+  @media (max-width: 767px) {
+    .story-page .article > figure.story-card + p:not([class]) { margin-bottom: 146.8px; }
+  }
+}
+
 /* At 990 and below the aside stacks without ads; at 991 and up the rail keeps its two units */
 .story-page .rail .sx-slot:empty { display: none; }
 

@@ -181,6 +181,7 @@
     var art = document.querySelector(".article");
     var first = art ? art.querySelector(":scope > p:not(.kicker):not(.dek):not(.byline):not(.byline-note):not(.story-note):not(.updated):not(.last-updated):not(.age-note)") : null;
     if (first && first.nextSibling !== foot && first.parentNode) first.parentNode.insertBefore(foot, first.nextSibling);
+    if (first) first.classList.add("sx-foot-done"); /* ends the CSS space reserved for this unit (css/story-card.css) */
     var c = pick("320x100", usedAdvs(), 0);
     var u = c ? unit(c, "320x100", "foot") : null;
     if (u) foot.appendChild(u);
