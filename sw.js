@@ -2,19 +2,20 @@
  * - Same-origin GET requests inside this scope only (minus js/ga.js, js/chat.js and any consent/cmp/sylvia script: bypassed too).
  *   Everything else (GA/gtag, consent, YouTube, the Sylvia chat widget, ad scripts, any cross-origin URL, any non-GET, any Range request)
  *   returns before respondWith, so the browser handles it exactly as it does without a service worker.
- * - HTML: network first (3 s timeout when a saved copy exists), saved copy only when the network fails, then offline.html.
- * - CSS, JS, data/*.json: network first with the same timeout, so a deploy never mixes new HTML with old CSS or JS.
+ * - HTML (the homepage, every article, every other page): network only. This worker never stores an HTML page and never
+ *   answers a navigation with a page it saved earlier. A new story is whatever the server sends now.
+ *   fetch uses cache:"reload" so the browser HTTP cache cannot satisfy the navigation either.
+ *   The only fallback is offline.html, and only when that fetch fails (offline, DNS, connection reset).
+ * - CSS, JS and data/*.json: network first, revalidated, and a saved copy is used only when the network fails.
+ *   There is no timer that prefers an old file while the network is still working, so a new page is not painted with old CSS.
  * - Images and fonts: stale while revalidate. Ad creatives (img/house/) and video are never cached.
  * - KILL SWITCH: replace this file with sw.kill.js (see docs/PWA.md). It clears every cache and unregisters itself.
  * Bump VERSION whenever this file or offline.html changes in a way you want clients to drop old caches for. */
 "use strict";
-var VERSION = "2026-12-06.1";
+var VERSION = "2026-12-08.1";
 var PREFIX = "iceland365-pwa-";
 var C_SHELL = PREFIX + "shell-" + VERSION;
-var C_PAGES = PREFIX + "pages-" + VERSION;
 var C_ASSETS = PREFIX + "assets-" + VERSION;
-var NET_TIMEOUT_MS = 3000;
-var MAX_PAGES = 40;
 var MAX_ASSETS = 150;
 var MAX_ASSET_BYTES = 1500000;
 var ROOT = new URL("./", self.location.href); /* scope root: works on /sylvialovesiceland/ and on a custom domain root */
@@ -35,28 +36,11 @@ self.addEventListener("activate", function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.filter(function (k) {
-        return k.indexOf(PREFIX) === 0 && k !== C_SHELL && k !== C_PAGES && k !== C_ASSETS;
+        return k.indexOf(PREFIX) === 0 && k !== C_SHELL && k !== C_ASSETS;
       }).map(function (k) { return caches.delete(k); }));
     }).then(function () { return self.clients.claim(); })
   );
 });
-
-function cleanKey(u) { /* one saved copy per page: drop tracking and our own start_url marker, treat /dir/ as /dir/index.html */
-  var url = new URL(u);
-  var drop = [];
-  url.searchParams.forEach(function (v, k) { if (/^(utm_|fbclid$|gclid$)/i.test(k) || (k === "source" && v === "pwa")) drop.push(k); });
-  drop.forEach(function (k) { url.searchParams.delete(k); });
-  url.hash = "";
-  if (/\/$/.test(url.pathname)) url.pathname += "index.html";
-  return url.href;
-}
-
-function withTimeout(promise, ms) {
-  return new Promise(function (resolve, reject) {
-    var t = setTimeout(function () { reject(new Error("timeout")); }, ms);
-    promise.then(function (r) { clearTimeout(t); resolve(r); }, function (e) { clearTimeout(t); reject(e); });
-  });
-}
 
 function trim(cacheName, max) {
   return caches.open(cacheName).then(function (c) {
@@ -71,22 +55,41 @@ function store(cacheName, key, response, max) {
 
 function cacheable(r) { return r && r.ok && r.type === "basic" && r.status === 200; }
 
-function offline() { return caches.open(C_SHELL).then(function (c) { return c.match(OFFLINE_URL); }).then(function (r) { return r || Response.error(); }); }
-
-/* Network first. cache:"no-cache" makes the browser revalidate with the server (a 304 when nothing changed), so even the
- * GitHub Pages 10 minute HTTP cache cannot hand back an old headline through this path. */
-function networkFirst(event, cacheName, max, isPage) {
-  var req = event.request;
-  var key = cleanKey(req.url);
-  return caches.open(cacheName).then(function (c) {
-    return c.match(key).then(function (saved) {
-      var net = fetch(req, { cache: "no-cache" });
-      var done = net.then(function (r) {
-        if (cacheable(r) && (!isPage || /text\/html/i.test(r.headers.get("content-type") || ""))) event.waitUntil(store(cacheName, key, r, max));
-        return r;
+/* Precached offline page, returned as its own response so it is not stored under the article or homepage URL. */
+function offline() {
+  return caches.open(C_SHELL).then(function (c) { return c.match(OFFLINE_URL); }).then(function (cached) {
+    if (!cached) return Response.error();
+    return cached.text().then(function (html) {
+      return new Response(html, {
+        status: 200,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
       });
-      if (!saved) return done.catch(function () { return isPage ? offline() : Response.error(); });
-      return withTimeout(done, NET_TIMEOUT_MS).catch(function () { done.catch(function () {}); return saved; });
+    });
+  });
+}
+
+/* Network only. Never reads or writes an HTML page cache.
+ * A fresh Request (not the navigation Request itself) so cache:"reload" is actually applied.
+ * Passing the navigate Request through and overriding cache can throw, and a throw here would
+ * show the offline page to someone who is online. */
+function networkOnlyPage(event) {
+  return fetch(event.request.url, {
+    cache: "reload",
+    credentials: "same-origin",
+    redirect: "follow"
+  }).catch(function () { return offline(); });
+}
+
+/* Network first with no short timeout. The saved copy is only for a failed network, never for a slow one. */
+function networkFirstAsset(event) {
+  var req = event.request;
+  return caches.open(C_ASSETS).then(function (c) {
+    var net = fetch(req, { cache: "no-cache" }).then(function (r) {
+      if (cacheable(r)) event.waitUntil(store(C_ASSETS, req.url, r, MAX_ASSETS));
+      return r;
+    });
+    return net.catch(function () {
+      return c.match(req.url).then(function (saved) { return saved || Response.error(); });
     });
   });
 }
@@ -117,11 +120,11 @@ self.addEventListener("fetch", function (event) {
   if (rel === "sw.js" || rel === "sw.kill.js") return;
   if (/(^|\/)(ga|chat|consent|cmp|sylvia)[^\/]*\.js$/i.test(rel)) return; /* first-party consent, analytics loader and Sylvia chat scripts: zero interference */
   if (req.mode === "navigate" || (req.headers.get("accept") || "").indexOf("text/html") !== -1) {
-    event.respondWith(networkFirst(event, C_PAGES, MAX_PAGES, true));
+    event.respondWith(networkOnlyPage(event));
     return;
   }
   if (/^img\/house\//.test(rel)) return; /* ad creatives: never cached */
-  if (/^data\/.*\.json$/.test(rel) || /\.(css|js)$/.test(rel)) { event.respondWith(networkFirst(event, C_ASSETS, MAX_ASSETS, false)); return; }
+  if (/^data\/.*\.json$/.test(rel) || /\.(css|js)$/.test(rel)) { event.respondWith(networkFirstAsset(event)); return; }
   if (/\.(png|jpe?g|webp|avif|gif|svg|ico|woff2?|ttf)$/i.test(rel) || rel === "manifest.webmanifest") { event.respondWith(staleWhileRevalidate(event)); return; }
   /* anything else (video, unknown types): straight to the network */
 });

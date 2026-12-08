@@ -1,9 +1,11 @@
 /* Iceland365 PWA: registers the service worker and shows the "Add to home screen" prompt.
- * - Does not touch consent, analytics (js/ga.js) or the chat widget. It reads nothing from them except whether the
- *   #sli-consent banner is on screen, so it never stacks on top of it.
+ * - Does not call gtag and does not read the analytics choice. It only checks whether the #sli-consent banner is on
+ *   screen, so the prompt never stacks on top of it. When the visitor installs, it stores a same-tab note
+ *   (sessionStorage sli_pwa_install_events) that js/ga.js may send after they accept analytics, and never before.
  * - Prompt: top of the screen under the header (never the bottom, where the consent banner, sticky footer and Ask Sylvia bar live),
  *   not before 12 s on the page AND the reader's first scroll, not while the consent banner is open, once per 14 days at most, never when already installed.
- * - Only stored value: localStorage "iceland365_pwa_prompt" = {"t": timestamp, "s": "shown"|"dismissed"|"installed"}. Nothing leaves the device.
+ * - Stored on the device: localStorage "iceland365_pwa_prompt" (shown, dismissed or installed), and, only in this tab,
+ *   sessionStorage "sli_pwa_install_events" until analytics accepts or refuses it. This file sends nothing off the device.
  * - KILL SWITCH: set ENABLED to false (or replace sw.js with sw.kill.js). See docs/PWA.md. */
 (function () {
   "use strict";
@@ -35,8 +37,8 @@
       return;
     }
     window.addEventListener("load", function () {
-      var go = function () { navigator.serviceWorker.register(swUrl, { scope: scopeUrl, updateViaCache: "none" }).catch(function () {}); };
-      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 1500);
+      /* On load, not on an idle timeout: installability checks the worker as soon as the page has loaded. */
+      navigator.serviceWorker.register(swUrl, { scope: scopeUrl, updateViaCache: "none" }).catch(function () {});
     });
   } else if (!ENABLED) { return; }
 
@@ -68,7 +70,7 @@
       var n = document.createElement("div");
       n.className = "i365-pwa"; n.setAttribute("role", "status");
       n.style.top = (headerBottom() + 8) + "px";
-      n.innerHTML = "<p>You are offline. This is the last copy saved on your device.</p>";
+      n.innerHTML = "<p>You are offline. Connect to load the latest stories.</p>";
       document.body.appendChild(n);
       setTimeout(function () { n.remove(); }, 7000);
     });
@@ -107,7 +109,11 @@
         var d = deferred; deferred = null;
         remove(el); current = null;
         d.prompt();
-        d.userChoice.then(function (c) { write(c && c.outcome === "accepted" ? "installed" : "dismissed"); });
+        d.userChoice.then(function (c) {
+          var accepted = c && c.outcome === "accepted";
+          write(accepted ? "installed" : "dismissed");
+          if (accepted) rememberInstall("beforeinstallprompt_accepted");
+        });
       } else { write("dismissed"); remove(el); current = null; }
     });
     document.body.appendChild(el);
@@ -127,7 +133,24 @@
     if (document.readyState === "complete") start(); else window.addEventListener("load", start);
   }
 
+  /* Same-tab note only. js/ga.js sends it after Accept analytics and deletes it on No thanks. Nothing is sent from here. */
+  function rememberInstall(name) {
+    try {
+      var k = "sli_pwa_install_events";
+      var q = [];
+      try { q = JSON.parse(sessionStorage.getItem(k) || "[]"); } catch (e1) { q = []; }
+      if (!Array.isArray(q)) q = [];
+      if (q.indexOf(name) === -1) q.push(name);
+      sessionStorage.setItem(k, JSON.stringify(q));
+    } catch (e2) { /* private mode: the install is not counted */ }
+    try { document.dispatchEvent(new CustomEvent("i365-pwa-event")); } catch (e3) {}
+  }
+
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; android = true; schedule(); });
-  window.addEventListener("appinstalled", function () { write("installed"); if (current) { remove(current); current = null; } });
+  window.addEventListener("appinstalled", function () {
+    write("installed");
+    rememberInstall("appinstalled");
+    if (current) { remove(current); current = null; }
+  });
   if (ios && !standalone()) schedule();
 })();
