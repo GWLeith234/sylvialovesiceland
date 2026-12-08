@@ -2,7 +2,7 @@
  * - Does not call gtag and does not read the analytics choice. It only checks whether the #sli-consent banner is on
  *   screen, so the prompt never stacks on top of it. When the visitor installs, it stores a same-tab note
  *   (sessionStorage sli_pwa_install_events) that js/ga.js may send after they accept analytics, and never before.
- * - Prompt: top of the screen under the header (never the bottom, where the consent banner, sticky footer and Ask Sylvia bar live),
+ * - Prompt: at the bottom of the screen, above the Ask Sylvia dock,
  *   not before 12 s on the page AND the reader's first scroll, not while the consent banner is open, once per 14 days at most, never when already installed.
  * - Stored on the device: localStorage "iceland365_pwa_prompt" (shown, dismissed or installed), and, only in this tab,
  *   sessionStorage "sli_pwa_install_events" until analytics accepts or refuses it. This file sends nothing off the device.
@@ -49,7 +49,7 @@
     if (styled) return; styled = true;
     var st = document.createElement("style");
     st.textContent =
-      ".i365-pwa{position:fixed;left:12px;right:12px;z-index:50;max-width:440px;margin:0 auto;box-sizing:border-box;background:#fff;color:#243028;" +
+      ".i365-pwa{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:50;max-width:440px;margin:0 auto;box-sizing:border-box;background:#fff;color:#243028;" +
       "border:1px solid #dce6e0;border-left:4px solid #1F4D3A;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:12px 14px;" +
       "font:14px/1.45 \"Open Sans\",system-ui,sans-serif}" +
       ".i365-pwa strong{display:block;font:700 15px/1.3 \"Open Sans\",system-ui,sans-serif;color:#163528;margin:0 0 2px}" +
@@ -79,7 +79,8 @@
   /* ---- install prompt ---- */
   var deferred = null, shown = false, timer = null, android = false, current = null, mo = null;
   var ua = navigator.userAgent || "";
-  var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var inApp = /FBAN|FBAV|Instagram/i.test(ua);
+  var ios = !inApp && (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
   var SHARE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163528" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9"/></svg>';
 
   function remove(el) { if (el && el.parentNode) el.parentNode.removeChild(el); document.removeEventListener("keydown", onKey); }
@@ -101,7 +102,7 @@
     el.innerHTML = "<strong>Add Iceland365 to your home screen</strong>" +
       (android && deferred
         ? "<p>Open Iceland365 like an app, one tap from your home screen.</p><div class=\"row\"><button type=\"button\" class=\"go\" data-a=\"add\">Add</button><button type=\"button\" data-a=\"no\">Not now</button></div>"
-        : "<p>Tap Share " + SHARE + ", then Add to Home Screen.</p><div class=\"row\"><button type=\"button\" data-a=\"no\">Got it</button></div>");
+        : "<p>Tap Share&nbsp;" + SHARE + ", then Add&nbsp;to&nbsp;Home&nbsp;Screen.<br>No Share button? Tap the Page&nbsp;Menu button (three&nbsp;dots)&nbsp;first.</p><div class=\"row\"><button type=\"button\" data-a=\"no\">Got it</button></div>");
     el.addEventListener("click", function (e) {
       var a = e.target && e.target.getAttribute && e.target.getAttribute("data-a");
       if (!a) return;

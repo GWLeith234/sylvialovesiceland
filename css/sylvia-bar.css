@@ -57,19 +57,26 @@ iframe.sy-hide-launcher { visibility: hidden !important; pointer-events: none !i
 .sy-bar.sy-hint .sy-ttl { display: none; }
 .sy-bar.sy-hint .sy-sub { white-space: normal; font-weight: 600; color: var(--sy-fg); }
 
-/* 768 and wider: a corner pill, same colours and type; content width untouched */
+/* 768 and wider: a compact corner pill (avatar and Chat only) so it does not cover an ad.
+   From 991 to 1270 the 960px grid puts the right rail under that corner, so the pill is hidden there. */
 @media (min-width: 768px) {
   html.sy-on .sy-bar {
-    left: auto; right: 20px; bottom: 20px; width: auto; max-width: calc(100vw - 40px);
-    border-radius: 30px; padding-bottom: 0; box-shadow: 0 6px 22px rgba(0, 0, 0, .28);
+    left: auto; right: 20px; bottom: 20px; width: max-content; max-width: calc(100vw - 40px);
+    border-radius: 30px; padding-bottom: 0; box-shadow: 0 4px 12px rgba(0,0,0,.16);
   }
-  .sy-btn { padding: 0 8px; border-radius: 30px; }
+  .sy-btn { padding: 0 8px 0 6px; border-radius: 30px; width: auto; gap: 8px; }
+  .sy-ttl { display: none; }
   .sy-sub { display: none; }
+  html.sy-on .sy-bar:not(.sy-hint) .sy-txt { display: none; }
+  .sy-bar.sy-hint .sy-txt { display: flex; }
   .sy-bar.sy-hint .sy-sub { display: block; max-width: 260px; }
-  .sy-go { min-width: 0; }
+  .sy-go { min-width: 0; height: 36px; padding: 0 14px; }
   html.sy-on body { padding-bottom: 0 !important; }
   html.sy-on .site-ft { padding-bottom: 84px; }
   html.sy-on body:not(:has(.site-ft)) { padding-bottom: 84px !important; }
+}
+@media (min-width: 991px) and (max-width: 1270px) {
+  html.sy-on .sy-bar { display: none !important; }
 }
 
 /* live region: announced, never drawn (Kit R1 fix 1) */

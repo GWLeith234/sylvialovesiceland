@@ -31,7 +31,7 @@ body[data-ad-plan="page"] .ap-unit.ad-half img, body[data-ad-plan="page"] .ap-un
 @media (max-width: 767px) {
   body[data-ad-plan="page"] .ap-t { display: none; }
   body[data-ad-plan="page"] .ap-p { display: block; }
-  body[data-ad-plan="page"] .ad-foot { display: block; position: static; width: 100%; max-width: 320px; box-sizing: border-box; height: auto; margin: 16px auto; padding: 0; background: #fff; border: 1px solid #ddd; overflow: hidden; }
+  body[data-ad-plan="page"] .ad-foot { display: block; position: static; width: 100%; max-width: 322px; box-sizing: border-box; height: auto; margin: 16px auto; padding: 0; background: #fff; border: 1px solid #ddd; overflow: hidden; }
   body[data-ad-plan="page"] .ad-foot[hidden] { display: none !important; }
 }
 /* CLS: until js/ad-plan.js drops the 320x100 unit in after the first body paragraph, that paragraph keeps the unit's exact footprint

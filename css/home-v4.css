@@ -27,7 +27,7 @@ body[data-ad-plan].takeover-house .takeover-mark { display: none; }
 @media (max-width: 767px) {
   body[data-ad-plan] .ap-t { display: none; }
   body[data-ad-plan] .ap-p { display: block; }
-  body[data-ad-plan] .ad-foot { display: block; position: static; width: 100%; max-width: 320px; box-sizing: border-box; height: auto; margin: 16px auto; padding: 0; background: #fff; border: 1px solid #ddd; overflow: hidden; }
+  body[data-ad-plan] .ad-foot { display: block; position: static; width: 100%; max-width: 322px; box-sizing: border-box; height: auto; margin: 16px auto; padding: 0; background: #fff; border: 1px solid #ddd; overflow: hidden; }
   body[data-ad-plan] .ad-foot[hidden] { display: none !important; }
 }
 /* header fit, ported from story-card.css (KQA-9) */
