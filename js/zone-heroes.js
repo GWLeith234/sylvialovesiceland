@@ -463,6 +463,9 @@ var SHOW_SOUTH_TIPS = true;
               false
             );
           }
+          /* Site check 2026-12-08: keep focus on the map after the Show map button hides (same as roads and home) */
+          map.setAttribute("tabindex", "-1");
+          map.focus();
         });
         var back = map.parentNode.querySelector(".gmap-back");
         if (back) {
