@@ -49,7 +49,7 @@
     if (styled) return; styled = true;
     var st = document.createElement("style");
     st.textContent =
-      ".i365-pwa{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:50;max-width:440px;margin:0 auto;box-sizing:border-box;background:#fff;color:#243028;" +
+      ".i365-pwa{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));z-index:50;max-width:440px;margin:0 auto;box-sizing:border-box;background:#fff;color:#243028;" +
       "border:1px solid #dce6e0;border-left:4px solid #1F4D3A;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:12px 14px;" +
       "font:14px/1.45 \"Open Sans\",system-ui,sans-serif}" +
       ".i365-pwa strong{display:block;font:700 15px/1.3 \"Open Sans\",system-ui,sans-serif;color:#163528;margin:0 0 2px}" +
@@ -58,7 +58,7 @@
       ".i365-pwa button{min-height:44px;padding:8px 14px;border-radius:6px;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer;border:2px solid #1F4D3A;background:#fff;color:#163528}" +
       ".i365-pwa button.go{background:#1F4D3A;color:#fff}" +
       ".i365-pwa button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
-      ".i365-pwa svg{vertical-align:-3px;margin:0 0 0 2px}" +
+      ".i365-pwa svg{vertical-align:-3px;margin:0}" +
       ".i365-pwa.b{top:auto!important;bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px) + 8px)}";
     document.head.appendChild(st);
   }
