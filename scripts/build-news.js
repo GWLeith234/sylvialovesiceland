@@ -23,8 +23,6 @@ var OLD_AI_LINE = "Stories are AI-drafted from cited official sources. Bylines a
 var GILSI_LINE = "Sponsored profile, drafted with AI assistance.";
 var WEST_ALT = "Búðakirkja, the black church at Búðir on Snæfellsnes";
 var WEST_CREDIT = 'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg">Daniel Oberhaus</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
-var LATEST_ALT = "Reykjavík seen from Hallgrímskirkja";
-var LATEST_CREDIT = 'Photo: <a href="https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk,_view_from_Hallgr%C3%ADmskirkja_(2).jpg">Olga Ernst</a> / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>';
 var BANNED_FILE = ["kirkju", "fell.jpg"].join("");
 var PINNED_DESCRIPTION = {
   "article-2026-12-05-fljotagong-tunnel-siglufjordur.html": "A planned tunnel on the road into Siglufjörður has moved a step closer. Comments on the impact assessment report can be sent until 15 January 2027."
@@ -242,18 +240,29 @@ function catalog() {
   return rows;
 }
 
+function leadPhoto(file) {
+  var html = read(file);
+  var figure = html.match(/<figure(\s[^>]*)?>([\s\S]*?)<\/figure>/);
+  if (!figure || /type-card/.test(figure[0])) return null;
+  var img = figure[2].match(/<img src="([^"]+)" alt="([^"]*)">/);
+  var cap = figure[2].match(/<figcaption>([\s\S]*?)<\/figcaption>/);
+  if (!img) return null;
+  return { src: img[1], alt: img[2], credit: cap ? cap[1] : "" };
+}
+
 function homeHtml(rows) {
   var lead = rows[0];
   var rest = rows.slice(1, 4);
+  var photo = leadPhoto(lead.href);
   var lines = [];
   lines.push('        <article class="latest">');
   lines.push('          <a href="' + esc(lead.href) + '">');
-  lines.push('            <img src="img/reykjavik-from-hallgrimskirkja.jpg" alt="' + LATEST_ALT + '">');
+  if (photo) lines.push('            <img src="' + esc(photo.src) + '" alt="' + esc(photo.alt) + '">');
   lines.push('            <p class="kicker">' + esc(lead.region) + " · " + esc(lead.dateLabel) + "</p>");
   lines.push("            <h1>" + esc(lead.title) + "</h1>");
   lines.push('            <p class="teaser">' + esc(lead.summary) + "</p>");
   lines.push("          </a>");
-  lines.push('          <p class="photo-credit">' + LATEST_CREDIT + "</p>");
+  if (photo && photo.credit) lines.push('          <p class="photo-credit">' + photo.credit + "</p>");
   lines.push('          <p class="byline-note">' + esc(AI_LINE) + "</p>");
   lines.push("        </article>");
   lines.push('        <div class="latest-more">');
