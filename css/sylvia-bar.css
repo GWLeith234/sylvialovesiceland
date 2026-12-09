@@ -31,6 +31,8 @@ html.sy-on .sy-bar {
 .sy-btn:active { background: var(--sy-bg-active); }
 .sy-btn:active .sy-go { background: var(--sy-pill-active); }
 .sy-btn:focus-visible { outline: 3px solid var(--sy-focus); outline-offset: -5px; }
+/* The picture is the flex item. Its box matches the bordered 40px face so the bar does not shift. */
+.sy-btn picture { flex: none; display: block; width: 44px; height: 44px; line-height: 0; }
 .sy-face { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sy-ring); background: var(--sy-ring); box-sizing: content-box; }
 .sy-txt { display: flex; flex-direction: column; flex: 1; min-width: 0; }
 .sy-ttl { font: 800 16px/1.15 var(--sy-sans); color: var(--sy-fg); }
@@ -82,3 +84,39 @@ iframe.sy-hide-launcher { visibility: hidden !important; pointer-events: none !i
 /* live region: announced, never drawn (Kit R1 fix 1) */
 .sy-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .sy-bar.sy-hint .sy-sub { text-wrap: balance; }
+
+/* Instant panel shell, shown on tap until the chat widget is actually open.
+   Sits under the widget iframe (z-index 2147483639) and over the bar. Same footprint the widget uses:
+   full width and up to 600px on a phone, 432px at the right from 601px. Not part of the bar layout. */
+.sy-panel {
+  position: fixed; z-index: 2147483600; left: 0; right: 0; bottom: 0;
+  height: min(600px, 100dvh); display: flex; flex-direction: column;
+  background: #fff; color: #163528; box-shadow: 0 -8px 28px rgba(0, 0, 0, .22);
+  font-family: var(--sy-sans); padding-bottom: var(--sy-safe);
+}
+.sy-panel[hidden] { display: none !important; }
+.sy-panel:focus { outline: none; }
+.sy-panel:focus-visible { outline: 3px solid var(--sy-focus); outline-offset: -3px; }
+.sy-panel-hd {
+  flex: none; display: flex; align-items: center; gap: 10px;
+  min-height: var(--sy-h); padding: 8px 14px; background: var(--sy-bg); color: var(--sy-fg);
+}
+.sy-panel picture { flex: none; display: block; width: 44px; height: 44px; line-height: 0; }
+.sy-panel-ttl { margin: 0; font: 800 16px/1.3 var(--sy-sans); color: var(--sy-fg); }
+.sy-panel-bd {
+  flex: 1; display: flex; align-items: center; justify-content: center;
+  background: #f4f7f5;
+}
+.sy-spin {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid #d5e4dc; border-top-color: var(--sy-bg);
+  animation: sy-spin .8s linear infinite;
+}
+.sy-spin[hidden] { display: none; }
+@keyframes sy-spin { to { transform: rotate(360deg); } }
+@media (min-width: 601px) {
+  .sy-panel { left: auto; width: min(432px, 100vw); border-radius: 16px 16px 0 0; overflow: hidden; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sy-spin { animation: none; }
+}
