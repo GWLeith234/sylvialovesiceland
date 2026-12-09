@@ -72,3 +72,51 @@ body[data-ad-plan] .gold a { padding: 12px 12px 10px; }
 body[data-ad-plan] .gold .kicker { margin: 0 0 4px; }
 body[data-ad-plan] .gold h3 { margin: 0 0 4px; }
 body[data-ad-plan] .gold a.gold-more { padding: 0 12px 12px; }
+/* The copy plate stays off the church. From 768px up it is a left plate. Under 768px the photo is full width and the plate sits under it. object-position stays 85% 50%. */
+@media (min-width: 768px) {
+  .home-hero-copy { max-width: 55%; left: 0; right: auto; margin-left: 0; margin-right: auto; text-align: left; }
+  .zs-on .home-hero-copy,
+  body[data-ad-plan] #zone-home .home-hero-copy {
+    max-width: 55%;
+    left: 0;
+    right: auto;
+    margin-left: 0;
+    margin-right: auto;
+    text-align: left;
+  }
+}
+@media (max-width: 767px) {
+  .zs-on #zone-home .home-hero,
+  body[data-ad-plan] #zone-home:not(.zs-on) .home-hero,
+  body[data-ad-plan] #zone-home .home-hero {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .zs-on #zone-home .home-hero img,
+  body[data-ad-plan] #zone-home .home-hero img {
+    position: static;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: 85% 50%;
+  }
+  .zs-on #zone-home .home-hero-copy,
+  body[data-ad-plan] #zone-home .home-hero-copy {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    margin: 0;
+    max-width: none;
+    width: 100%;
+  }
+  .zs-on #zone-home .zs-credit,
+  body[data-ad-plan] #zone-home .zs-credit {
+    position: static;
+    max-width: none;
+    text-align: left;
+  }
+}
