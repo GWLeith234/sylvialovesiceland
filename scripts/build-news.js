@@ -15,7 +15,15 @@ var path = require("path");
 
 var ROOT = path.join(__dirname, "..");
 var ORIGIN = "https://gwleith234.github.io/sylvialovesiceland/";
-var DEFAULT_IMAGE = ORIGIN + "img/kirkjufell.jpg";
+/* kirkjufell.jpg has no licence on record. banner-east.jpg is Seyðisfjörður, Mustang Joe, CC0. */
+var DEFAULT_PATH = "img/banner-east.jpg";
+var DEFAULT_IMAGE = ORIGIN + DEFAULT_PATH;
+var DEFAULT_ALT = "Seyðisfjörður in East Iceland, with lupins in the foreground";
+var UNLICENSED_SHARE = ORIGIN + "img/kirkjufell.jpg";
+var AI_LINE = "Stories are AI-drafted from cited official sources. Bylines are AI personas.";
+var PINNED_DESCRIPTION = {
+  "article-2026-12-05-fljotagong-tunnel-siglufjordur.html": "A planned tunnel on the road into Siglufjörður has moved a step closer. Comments on the impact assessment report can be sent until 15 January 2027."
+};
 var CHECK = process.argv.indexOf("--check") !== -1;
 var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -65,22 +73,52 @@ function canonicalUrl(file) {
   return file === "index.html" ? ORIGIN : ORIGIN + file;
 }
 
-function leadAbs(html) {
+function leadInfo(html) {
   var art = (html.match(/<article[\s\S]*?<\/article>/) || [""])[0];
   var imgs = art.match(/<img\b[^>]*>/g) || [];
   var i;
   for (i = 0; i < imgs.length; i++) {
-    var src = (imgs[i].match(/\bsrc="([^"]+)"/) || [])[1] || "";
+    var tag = imgs[i];
+    var src = (tag.match(/\bsrc="([^"]+)"/) || [])[1] || "";
     if (!src || /sylvia\.jpg|flora|hotel201|\/ad-|ad-|lockup|qr-/.test(src)) continue;
-    if (/^https?:\/\//.test(src)) return src;
-    return ORIGIN + src.replace(/^\.\//, "");
+    var alt = decode((tag.match(/\balt="([^"]*)"/) || [])[1] || "").replace(/\s+/g, " ").trim();
+    var abs = /^https?:\/\//.test(src) ? src : ORIGIN + src.replace(/^\.\//, "");
+    var rel = abs.indexOf(ORIGIN) === 0 ? abs.slice(ORIGIN.length) : abs;
+    return { abs: abs, path: rel, alt: alt || DEFAULT_ALT };
   }
-  return DEFAULT_IMAGE;
+  return null;
+}
+
+function shareFor(html) {
+  return leadInfo(html) || { abs: DEFAULT_IMAGE, path: DEFAULT_PATH, alt: DEFAULT_ALT };
+}
+
+function upsertMeta(html, attr, key, content) {
+  var re = new RegExp("(<meta " + attr + '="' + key + '" content=")[^"]*(")');
+  if (re.test(html)) return html.replace(re, "$1" + content + "$2");
+  return null;
+}
+
+function insertAfter(html, re, block) {
+  if (!re.test(html)) return html;
+  return html.replace(re, "$1\n" + block);
+}
+
+function dropNewsroomClaim(html) {
+  return html
+    .replace(/Virtual correspondent\. Stories are AI-assisted and edited by the Iceland365 newsroom\./g, AI_LINE)
+    .replace(/Stories are AI-assisted and edited by the Iceland365 newsroom\./g, AI_LINE)
+    .replace(/Stories are AI-assisted and edited by the newsroom\./g, AI_LINE);
 }
 
 function ensureHeads(file, html) {
-  var next = html;
+  var next = dropNewsroomClaim(html);
   var isArticle = /^article.*\.html$/.test(file);
+  if (PINNED_DESCRIPTION[file]) {
+    var pinned = upsertMeta(next, "name", "description", PINNED_DESCRIPTION[file]);
+    if (!pinned) throw new Error(file + " has no meta description to pin.");
+    next = pinned;
+  }
   if (isArticle && !/name="description"/.test(next)) {
     throw new Error(file + " has no meta description. Write one from the story's first paragraph, then run this script again.");
   }
@@ -94,22 +132,49 @@ function ensureHeads(file, html) {
       throw new Error(file + " has no title to attach a canonical link to.");
     }
   }
-  if (isArticle && !/property="og:image"/.test(next)) {
-    var image = leadAbs(next);
-    var block = [
-      '  <meta property="og:image" content="' + image + '">',
-      '  <meta name="twitter:card" content="summary_large_image">',
-      '  <meta name="twitter:image" content="' + image + '">'
-    ].join("\n");
-    if (!/<link rel="canonical" href="[^"]*">/.test(next)) throw new Error(file + " canonical insert failed.");
-    next = next.replace(/(<link rel="canonical" href="[^"]*">)/, "$1\n" + block);
-  } else if (isArticle && !/name="twitter:image"/.test(next)) {
-    var existing = (next.match(/property="og:image" content="([^"]+)"/) || [])[1] || DEFAULT_IMAGE;
-    var tw = [
-      '  <meta name="twitter:card" content="summary_large_image">',
-      '  <meta name="twitter:image" content="' + existing + '">'
-    ].join("\n");
-    next = next.replace(/(<meta property="og:image" content="[^"]*">)/, "$1\n" + tw);
+  if (isArticle) {
+    var share = shareFor(next);
+    var desc = (next.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+    var ogImage = upsertMeta(next, "property", "og:image", share.abs);
+    if (ogImage) {
+      next = ogImage;
+    } else {
+      next = insertAfter(next, /(<link rel="canonical" href="[^"]*">)/, '  <meta property="og:image" content="' + share.abs + '">');
+    }
+    if (!/name="twitter:card"/.test(next)) {
+      next = insertAfter(next, /(<meta property="og:image" content="[^"]*">)/, '  <meta name="twitter:card" content="summary_large_image">');
+    }
+    var twImage = upsertMeta(next, "name", "twitter:image", share.abs);
+    if (twImage) {
+      next = twImage;
+    } else {
+      next = insertAfter(next, /(<meta name="twitter:card" content="[^"]*">)/, '  <meta name="twitter:image" content="' + share.abs + '">');
+    }
+    if (desc) {
+      var ogDesc = upsertMeta(next, "property", "og:description", desc);
+      next = ogDesc || insertAfter(next, /(<meta name="description" content="[^"]*">)/, '  <meta property="og:description" content="' + desc + '">');
+      var twDesc = upsertMeta(next, "name", "twitter:description", desc);
+      next = twDesc || insertAfter(next, /(<meta property="og:description" content="[^"]*">)/, '  <meta name="twitter:description" content="' + desc + '">');
+    }
+    if (share.abs !== UNLICENSED_SHARE && (next.indexOf('property="og:image" content="' + UNLICENSED_SHARE + '"') !== -1 || next.indexOf('name="twitter:image" content="' + UNLICENSED_SHARE + '"') !== -1)) {
+      throw new Error(file + " still shares img/kirkjufell.jpg, which has no licence.");
+    }
+  } else {
+    next = next.replace(
+      /(content=")https:\/\/gwleith234\.github\.io\/sylvialovesiceland\/img\/kirkjufell\.jpg(")/g,
+      "$1" + DEFAULT_IMAGE + "$2"
+    );
+    var pageImage = (next.match(/property="og:image" content="([^"]+)"/) || [])[1] || "";
+    if (pageImage) {
+      if (!/name="twitter:card"/.test(next)) {
+        next = insertAfter(next, /(<meta property="og:image" content="[^"]*">)/, '  <meta name="twitter:card" content="summary_large_image">');
+      }
+      var pageTw = upsertMeta(next, "name", "twitter:image", pageImage);
+      next = pageTw || insertAfter(next, /(<meta name="twitter:card" content="[^"]*">)/, '  <meta name="twitter:image" content="' + pageImage + '">');
+    }
+  }
+  if (/edited by the(?: Iceland365)? newsroom|checked by the(?: Iceland365)? newsroom/i.test(next)) {
+    throw new Error(file + " still says the newsroom edited or checked a story.");
   }
   return next;
 }
@@ -160,6 +225,7 @@ function catalog() {
     if (!title) throw new Error(file + " has no h1.");
     var summary = summaryOf(html);
     if (!summary) throw new Error(file + " has no summary.");
+    var share = shareFor(html);
     return {
       href: file,
       title: title,
@@ -167,7 +233,8 @@ function catalog() {
       dateLabel: dateLabel(iso),
       region: regionOf(file, html),
       summary: summary,
-      image: leadAbs(html).replace(ORIGIN, "")
+      image: share.path,
+      imageAlt: share.alt
     };
   });
   rows.sort(function (a, b) {
@@ -183,11 +250,12 @@ function homeHtml(rows) {
   var lines = [];
   lines.push('        <article class="latest">');
   lines.push('          <a href="' + esc(lead.href) + '">');
-  lines.push('            <img src="' + esc(lead.image) + '" alt="">');
+  lines.push('            <img src="' + esc(lead.image) + '" alt="' + esc(lead.imageAlt) + '">');
   lines.push('            <p class="kicker">' + esc(lead.region) + " · " + esc(lead.dateLabel) + "</p>");
   lines.push("            <h1>" + esc(lead.title) + "</h1>");
   lines.push('            <p class="teaser">' + esc(lead.summary) + "</p>");
   lines.push("          </a>");
+  lines.push('          <p class="byline-note">' + esc(AI_LINE) + "</p>");
   lines.push("        </article>");
   lines.push('        <div class="latest-more">');
   rest.forEach(function (row) {
@@ -202,7 +270,10 @@ function homeHtml(rows) {
 }
 
 function newsHtml(rows) {
-  var lines = ['        <ol class="news-list">'];
+  var lines = [
+    '        <p class="byline-note">' + esc(AI_LINE) + "</p>",
+    '        <ol class="news-list">'
+  ];
   rows.forEach(function (row) {
     lines.push("          <li>");
     lines.push('            <a href="' + esc(row.href) + '">');

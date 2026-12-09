@@ -12,7 +12,7 @@ Give every article the same head block as the 8 December 2026 stories:
 
 - a meta description written from the story
 - a canonical link
-- `og:image` and `twitter:image` (the article's own lead image, or `img/kirkjufell.jpg` when it has none)
+- `og:image` and `twitter:image` (the article's own lead photo, or `img/banner-east.jpg` when it has none; that file is Seyðisfjörður, CC0)
 
 After you add or edit a story:
 
@@ -38,3 +38,9 @@ It also adds a missing canonical link, `og:image`, and `twitter:image`. It stops
 `node scripts/build.js` runs both steps. `node scripts/build.js --check` exits with an error when the generated files do not match the pages. It does not write.
 
 GitHub Actions runs that check on every pull request and on every push to `main` (`.github/workflows/site-build.yml`). The workflow has read permission only. A stale news list or sitemap fails the check. The action never pushes to `main`.
+
+## How to merge
+
+Merge this pull request with a merge commit. Do not squash it and do not rebase it.
+
+`sitemap.xml` stores `lastmod` from each file's git commit date. A squash or rebase merge writes new commits, so those dates would no longer match the history on main and the sitemap check would fail.
