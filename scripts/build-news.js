@@ -241,6 +241,7 @@ function catalog() {
 }
 
 function leadPhoto(file) {
+  if (file === "article-riff.html" || file === "article-west.html") return null;
   var html = read(file);
   var figure = html.match(/<figure(\s[^>]*)?>([\s\S]*?)<\/figure>/);
   if (!figure || /type-card/.test(figure[0])) return null;
