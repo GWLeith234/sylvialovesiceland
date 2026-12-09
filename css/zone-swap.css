@@ -18,7 +18,7 @@
 /* The map keeps its own aspect ratio. The region list sits under it, so the slot grows with the list instead of cropping the drawing. */
 .zs-map { position: relative; background: var(--map-sea); border: 1px solid var(--line); }
 .zs-on .zs-map { height: auto; }
-.zs-map .imap { height: auto; background: var(--map-sea); }
+.zs-map .imap { width: 100%; height: 340px; background: var(--map-sea); }
 .zs-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 990px) {
   .zs-on .zs-stage { grid-template-columns: 1fr; }

@@ -63,6 +63,8 @@ Built by `scripts/build-map.py` and inlined in `index.html` (hero slot and the R
 - Source: OpenStreetMap admin relations, snapshot OSM base 2026-12-09T06:54:26Z, fetched 2026-12-09T06:55:12Z from the Overpass API. [Copyright](https://www.openstreetmap.org/copyright).
 - Licence: ODbL. The map is credited on the page as “© OpenStreetMap contributors”.
 - Grouping: 3881596 Höfuðborgarsvæðið is Reykjavík. 4002388 Suðurnes is Reykjanes. 4002410 Suðurland is South. 4001119 Vesturland is West. 4001093 Vestfirðir is Westfjords. 4001055 Norðurland eystra and 4001076 Norðurland vestra are North. 4001011 Austurland is East.
+- Islands kept despite the 0.0025 square degree filter: Heimaey (Vestmannaeyjar, way 1177258005) in South, Grímsey (way 1165427848) and Hrísey (way 863530467) in North. A short side under 6 user units is scaled about the island's own centre so the mark stays visible at 375px.
+- The Regions map marks 201 Hotel at Hlíðasmári 5, Kópavogur, with the label “you are here.”
 - Colours live in `css/map.css` as `--map-reykjavik`, `--map-reykjanes`, `--map-south`, `--map-west`, `--map-westfjords`, `--map-north`, and `--map-east`.
 
 ## Iceland Today poster

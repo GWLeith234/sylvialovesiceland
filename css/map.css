@@ -405,7 +405,7 @@
 
 /* Region list. Hover and tap mirror with the map. A focused region lights its row like a hover, with no outline. The 3px ink outline is only for a focused row. */
 .rl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0}
-.rl a{font:700 13px/1 "Open Sans",Arial,sans-serif;color:#163528;background:#fff;border:1px solid #163528;border-radius:999px;padding:7px 10px;text-decoration:none;letter-spacing:.01em}
+.rl a{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:44px;min-height:44px;font:700 13px/1 "Open Sans",Arial,sans-serif;color:#163528;background:#fff;border:1px solid #163528;border-radius:999px;padding:0 14px;text-decoration:none;letter-spacing:.01em}
 .rl a:focus{outline:none}
 .rl a:focus-visible{outline:3px solid #163528;outline-offset:2px}
 
@@ -462,6 +462,19 @@
 .rl a:focus-visible{outline:3px solid #163528;outline-offset:2px}
 .map-wrap{margin:0}
 .map-credit{margin:6px 0 0;font:400 12px/1.4 "Open Sans",Arial,sans-serif}
+/* 201 Hotel mark, same colours as the previous regions drawing. */
+.imap .pin{fill:#a30b37;stroke:#fff;stroke-width:1.5}
+.imap .pin-label{fill:var(--forest-ink,#163528);font:700 9px/1 var(--sans,"Open Sans",Arial,sans-serif)}
+/* The viewBox is 400 units wide, so type tracks the slot. These sizes keep the
+   painted labels at least 13px at 375 and at 1440, and at most 18px at 768. */
+.imap .lbl,.imap .pilltxt{font-size:16px}
+@media (min-width:768px) and (max-width:990px){
+  .imap{max-width:480px}
+  .imap .lbl,.imap .pilltxt{font-size:14.5px}
+}
+@media (min-width:991px){
+  .imap .lbl,.imap .pilltxt{font-size:18px}
+}
 /* Direct state fills. These win for the shape that is the region's own path. */
 .imap .region:is(:hover,:active,.is-hover,.is-tap) > .shape{fill:var(--map-hover) !important}
 .imap .region.is-selected > .shape{fill:var(--map-selected) !important}
