@@ -20,7 +20,15 @@ var MAX_ASSETS = 150;
 var MAX_ASSET_BYTES = 1500000;
 var ROOT = new URL("./", self.location.href); /* scope root: works on /sylvialovesiceland/ and on a custom domain root */
 var OFFLINE_URL = new URL("offline.html", ROOT).href;
-var PRECACHE = [OFFLINE_URL, new URL("img/pwa/icon-192.png", ROOT).href, new URL("favicon.svg", ROOT).href];
+var PRECACHE = [
+  OFFLINE_URL,
+  new URL("img/pwa/icon-192.png", ROOT).href,
+  new URL("favicon.svg", ROOT).href,
+  new URL("img/sylvia-bar-96.webp", ROOT).href,
+  new URL("img/sylvia-bar-192.webp", ROOT).href,
+  new URL("img/sylvia-bar-96.jpg", ROOT).href,
+  new URL("img/sylvia-bar-192.jpg", ROOT).href
+];
 
 self.addEventListener("install", function (event) {
   event.waitUntil(
