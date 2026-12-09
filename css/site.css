@@ -300,9 +300,6 @@ a.hd-roads:hover { color: var(--aurora-hover); }
   z-index: 0;
   background: var(--paper-2) center top / cover no-repeat;
 }
-.takeover-heli .takeover-bg {
-  background-image: url("../img/reykjavik-from-hallgrimskirkja.jpg");
-}
 .takeover-flora .takeover-bg {
   background-image: url("../img/flora-lobby.jpg");
 }
