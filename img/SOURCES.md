@@ -58,3 +58,11 @@ Credits on the page link the title (Commons file page), the author (author page)
 
 ## Iceland Today poster
 - iceland-today-poster.jpg: Iceland365 own work, timeless Iceland Today title frame (1280x720, JPEG q78 progressive, ~45 KB): Iceland Today wordmark and mark, "News for visitors to Iceland", "AI-GENERATED PRESENTERS" tag, Iceland365. No dates, times or episode text. Shown as the tap-to-load poster of the homepage Iceland Today player.
+
+## Live CC BY-SA credits (2026-12-09)
+
+These three files were already on the site, resized, not cropped. Each running copy now has a visible linked credit (author to the Commons file page, licence to the deed).
+
+- `img/reykjavik-from-hallgrimskirkja.jpg`: "Reykjavík, view from Hallgrímskirkja (2).jpg". Olga Ernst, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [File](https://commons.wikimedia.org/wiki/File:Reykjav%C3%ADk,_view_from_Hallgr%C3%ADmskirkja_(2).jpg). Taken 18 June 2022. Resized, not cropped.
+- `img/north-highlands.jpg`: "Húsavík.jpg". Ouicoude, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [File](https://commons.wikimedia.org/wiki/File:H%C3%BAsav%C3%ADk.jpg). August 2008. Resized, not cropped. Shows Húsavík, not the highlands.
+- `img/waterfall-skogafoss.jpg`: "2008-05-24 35 Skógafoss.jpg". Hansueli Krapf, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [File](https://commons.wikimedia.org/wiki/File:2008-05-24_35_Sk%C3%B3gafoss.jpg). 24 May 2008. Resized, not cropped.
