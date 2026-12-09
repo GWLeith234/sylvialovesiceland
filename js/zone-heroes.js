@@ -27,9 +27,10 @@ var SHOW_SOUTH_TIPS = true;
     title: "Everywhere worth visiting in Iceland.",
     kicker: "Travel · live · explore · all year",
     dek: "Thundering waterfalls, black sand beaches, nights when the sky catches fire. Plus the roads, weather and ferries that get you there.",
-    photo: "img/kirkjufell.jpg",
-    alt: "Kirkjufell and Kirkjufellsfoss on a bright day",
-    crop: "50% 50%"
+    photo: "img/banner-west.jpg",
+    alt: "Búðakirkja, the black church at Búðir on Snæfellsnes",
+    crop: "62% 50%",
+    credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg">Daniel Oberhaus</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
   };
   var CLASS_ZONE = {
     "z-reykjavik": "reykjavik",
@@ -165,8 +166,10 @@ var SHOW_SOUTH_TIPS = true;
         chip.textContent = "";
         open.hidden = true;
         open.removeAttribute("href");
-        credit.hidden = true;
-        credit.innerHTML = "";
+        if (credit) {
+          credit.hidden = false;
+          credit.innerHTML = HOME_ALL.credit;
+        }
       } else {
         var z = zones[id];
         setPhoto(photo, z.photo, z.srcset, z.sizes, z.alt, z.crop);
