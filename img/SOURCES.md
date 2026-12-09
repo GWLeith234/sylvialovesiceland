@@ -16,7 +16,7 @@ Zone banners used on the seven Visit Iceland region pages and the home map cards
 
 ## Earlier banner notes
 
-The seven `banner-*.jpg` files were replaced by the design pack above. These older credits do not describe the files on disk now. Article stills (`waterfall-skogafoss.jpg`, `reykjavik-from-hallgrimskirkja.jpg`, `kirkjufell.jpg`) were not replaced.
+The seven `banner-*.jpg` files were replaced by the design pack above. These older credits do not describe the files on disk now. Article stills `waterfall-skogafoss.jpg` and `reykjavik-from-hallgrimskirkja.jpg` were not replaced in that pack. `kirkjufell.jpg` had no licence on record, so it was removed from every page on 2026-12-09. Share images are `banner-east.jpg`. The home hero and the west zone use `banner-west.jpg`. Strokkur was not a file on this site.
 
 ## Reused from this repo
 
