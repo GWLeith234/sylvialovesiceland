@@ -20,6 +20,7 @@
   var FAST_WAIT = 20000;
   var SLOW_WAIT = 45000; /* at least 30s once the script is ready; covers a slow open around half a minute */
   var GREET = "Hi, I'm Sylvia. Opening the chat…";
+  var FAIL = "Sylvia could not connect. Try again, or close this.";
   var FACE =
     '<picture>' +
       '<source type="image/webp" srcset="img/sylvia-bar-96.webp 96w, img/sylvia-bar-192.webp 192w" sizes="40px">' +
@@ -144,11 +145,13 @@
     var el = connectPanel();
     el.hidden = false;
     el.setAttribute("aria-busy", retrying ? "false" : "true");
+    var line = el.querySelector(".sy-connect-line");
     var dots = el.querySelector(".sy-connect-dots");
     var again = el.querySelector(".sy-connect-retry");
+    if (line) line.textContent = retrying ? FAIL : GREET;
     if (dots) dots.hidden = !!retrying;
     if (again) again.hidden = !retrying;
-    say(retrying ? "Try again" : GREET);
+    say(retrying ? FAIL : GREET);
     var focusEl = retrying ? again : el.querySelector(".sy-connect-close");
     if (focusEl) {
       try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); }
