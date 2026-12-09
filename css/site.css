@@ -300,9 +300,6 @@ a.hd-roads:hover { color: var(--aurora-hover); }
   z-index: 0;
   background: var(--paper-2) center top / cover no-repeat;
 }
-.takeover-heli .takeover-bg {
-  background-image: url("../img/reykjavik-from-hallgrimskirkja.jpg");
-}
 .takeover-flora .takeover-bg {
   background-image: url("../img/flora-lobby.jpg");
 }
@@ -555,6 +552,11 @@ h3 { font-size: 16.4px; line-height: 1.25; }
 .article figure { margin: 1.1em 0; }
 .article figure img { width: 100%; height: 280px; object-fit: cover; }
 .article figcaption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.photo-credit { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 6px 0 0; }
+.photo-credit a { color: var(--aurora); font-weight: 700; }
+.latest .photo-credit { margin: 8px 0 0; }
+.latest .photo-credit a { display: inline; }
+.tour .photo-credit { margin: 4px 0 0; font-size: 11px; }
 .article a { color: var(--aurora); font-weight: 700; }
 .tour-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .tour-row h3 { font-size: 16.4px; font-weight: 700; margin: 0 0 4px; }
@@ -1193,6 +1195,7 @@ a.tour:not(.muted)::before {
   width: 100%;
   height: 240px;
   object-fit: cover;
+  object-position: 85% 50%;
   display: block;
 }
 .home-hero-copy {
@@ -1480,6 +1483,7 @@ a.tour:not(.muted)::before {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 85% 50%;
 }
 .zone-select {
   position: relative;
