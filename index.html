@@ -6,6 +6,7 @@
   <meta name="google-site-verification" content="BKd87QmKTXiP_nz6yUv1WZJoEKM0VGdfRWuIgl6Lu7Y">
   <title>Iceland365 | Everywhere worth visiting in Iceland</title>
   <meta name="description" content="News, events, roads and weather for visitors to Iceland, with Sylvia, your AI travel expert.">
+  <link rel="canonical" href="https://gwleith234.github.io/sylvialovesiceland/">
   <!-- PWA (preview/iceland365-pwa): manifest, theme, iOS home-screen tags, installer + service worker registration -->
   <link rel="manifest" href="manifest.webmanifest">
   <meta name="theme-color" content="#1F4D3A">
@@ -61,8 +62,8 @@
     </div>
     <nav class="hd-nav">
       <div class="inner">
-        <a href="index.html">Home</a>
-        <a href="index.html" class="on">News</a>
+        <a href="index.html" class="on">Home</a>
+        <a href="news.html">News</a>
         <a href="events.html">Events</a>
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
@@ -170,16 +171,34 @@
       </div>
 
       <div>
-        <h2 class="sec">Latest Story <a href="events.html">More &gt;</a></h2>
+        <h2 class="sec">Latest Story <a href="news.html">More &gt;</a></h2>
+        <!-- BUILD:HOME-LATEST -->
         <article class="latest">
-          <a href="events.html">
-            <img src="img/reykjavik-from-hallgrimskirkja.jpg" alt="Reykjavík seen from Hallgrímskirkja">
-            <h1>Christmas in Reykjavík: markets, Yule Lads, then 24 to 26 December</h1>
-            <p class="teaser">The Austurvöllur market is open on December weekends and daily from 18 to 23 December. Christmas Eve, Christmas Day and Boxing Day follow.</p>
-            <p class="byline"><img src="sylvia.jpg" alt=""> Sylvia · Your AI travel expert · Iceland</p>
+          <a href="article-2026-12-08-wednesday-bright-cold-northern-lights-forecast.html">
+            <img src="img/kirkjufell.jpg" alt="">
+            <p class="kicker">National · 8 December 2026</p>
+            <h1>Northern lights forecast for Iceland: global Kp 3.67 on Wednesday</h1>
+            <p class="teaser">Northern lights forecast for Iceland: NOAA expects a global Kp of 3.67 on Wednesday evening, below storm level. Nobody can promise an aurora; check vedur.is.</p>
           </a>
-          <p class="byline-note">Virtual correspondent. Stories are AI-assisted and edited by the Iceland365 newsroom.</p>
         </article>
+        <div class="latest-more">
+          <a class="news-card" href="article-2026-12-08-iceland-itinerary-landing-day-lagoons.html">
+            <p class="kicker">Capital, Reykjanes, South, North · 8 December 2026</p>
+            <h3>What we're hearing: Iceland itinerary talk on lagoons and backtracking</h3>
+            <p>Iceland itinerary talk on public forums: a lagoon on landing day, two-day tours to stop backtracking, plus Reykjavík pool and airport bus prices checked.</p>
+          </a>
+          <a class="news-card" href="article-2026-12-08-bathing-lagoon-vat-24-percent-tax-bill.html">
+            <p class="kicker">National · 8 December 2026</p>
+            <h3>Lagoon entry VAT rise to 24% reaches second reading in Iceland</h3>
+            <p>Lagoon entry VAT in Iceland: the plan to raise it from 11 to 24 percent reached Alþingi's second reading on 8 December. All three minorities oppose it.</p>
+          </a>
+          <a class="news-card" href="article-2026-12-06-windy-wet-sunday-gusts-vatnajokull.html">
+            <p class="kicker">South, Capital, East · 6 December 2026</p>
+            <h3>Wind eases on Sunday, then rain or sleet in the south on Monday</h3>
+            <p>Icelandic Met Office: gusts south of Vatnajökull until Sunday evening, then breaking cloud, a frosty Monday morning and rain or sleet in the south by evening.</p>
+          </a>
+        </div>
+        <!-- /BUILD:HOME-LATEST -->
 
         <div class="roads-mod">
           <p class="kicker">Road conditions</p>
@@ -238,16 +257,7 @@
           </div>
         </div>
 
-        <h2 class="sec" id="book" style="margin-top:22px">Book today</h2>
-        <div class="gold" data-adv="Norðurflug">
-          <span class="gold-lbl">Sponsored</span>
-          <a data-ad="heli" href="checkout-evx.html">
-            <p class="kicker">Flying · Capital Region · 40 min</p>
-            <h3>Reykjavík Summit Helicopter Tour</h3>
-            <p>Norðurflug. Starts at the Reykjavík domestic airport heliport. Book on TourDesk.</p>
-            <span class="go">Open TourDesk &gt;</span>
-          </a>
-        </div>
+        <h2 class="sec" id="book" style="margin-top:22px" hidden>Book today</h2>
         <div class="gold" data-adv="Flóra Collection" hidden>
           <span class="gold-lbl">Sponsored</span>
           <a data-ad="flora201" href="https://201hotel.is/" target="_blank" rel="noopener">
@@ -279,7 +289,12 @@
       <div>
         <strong><a href="https://www.evolvex360.com/">EvolveX360</a> Iceland</strong>
         <p>Iceland365 · Sylvia, your AI travel expert</p>
-        <p class="ft-info"><a href="about.html">About</a> · <a href="practical.html">Practical information</a> · <a href="https://www.visiticeland.com/article/practical-information1" target="_blank" rel="noopener">Visit Iceland</a></p>
+        <p class="ft-contact">Contact: <a href="mailto:george@evolvex360.com">george@evolvex360.com</a></p>
+        <p class="ft-social">
+          <a href="https://www.youtube.com/@Iceland365" target="_blank" rel="noopener" aria-label="Iceland365 on YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/></svg></a>
+          <a href="https://x.com/iceland365is" target="_blank" rel="noopener" aria-label="Iceland365 on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.7 10.3 22.4 2h-1.8l-6.7 7.2L8.2 2H2l8.1 11.1L2 22h1.8l7.1-7.6L15.8 22H22l-7.3-11.7zm-2.5 2.7-.8-1.1L4.5 3.3h2.8l5.3 7.1.8 1.1 6.9 9.2h-2.8l-5.3-7.7z"/></svg></a>
+        </p>
+        <p class="ft-info"><a href="news.html">News</a> · <a href="about.html">About</a> · <a href="practical.html">Practical information</a> · <a href="https://www.visiticeland.com/article/practical-information1" target="_blank" rel="noopener">Visit Iceland</a></p>
       </div>
       <div class="pay">
         <span>Checkout on TourDesk</span>

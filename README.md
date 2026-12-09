@@ -3,3 +3,38 @@
 Public demo site for Sylvia, the Iceland AI travel expert.
 
 Live site: https://gwleith234.github.io/sylvialovesiceland/
+
+## Updating stories
+
+Article pages (`article*.html`) are the source of truth. The home Latest cards, `news.html`, and `data/articles.json` are generated from those pages. Each new article pull request must regenerate them, or the check fails.
+
+Give every article the same head block as the 8 December 2026 stories:
+
+- a meta description written from the story
+- a canonical link
+- `og:image` and `twitter:image` (the article's own lead image, or `img/kirkjufell.jpg` when it has none)
+
+After you add or edit a story:
+
+```bash
+node scripts/build-news.js
+git add -A
+git commit -m "feat: add the story"
+node scripts/build-sitemap.js
+git add sitemap.xml
+git commit -m "chore: refresh sitemap lastmod"
+```
+
+`scripts/build-news.js` reads every `article*.html` file and rewrites:
+
+- `data/articles.json`
+- the list on `news.html` (newest first: title, date, region, one line summary, link)
+- the Latest cards on `index.html`
+
+It also adds a missing canonical link, `og:image`, and `twitter:image`. It stops if an article has no meta description.
+
+`scripts/build-sitemap.js` rewrites `sitemap.xml` from the HTML pages that are allowed to be indexed. `lastmod` is that file's git commit date (`git log -1 --format=%cs`). Run it after the story commit, then commit `sitemap.xml` by itself. That second commit does not change the HTML dates, so the sitemap stays true. If you amend the story commit afterwards, run the sitemap script again and commit it again.
+
+`node scripts/build.js` runs both steps. `node scripts/build.js --check` exits with an error when the generated files do not match the pages. It does not write.
+
+GitHub Actions runs that check on every pull request and on every push to `main` (`.github/workflows/site-build.yml`). The workflow has read permission only. A stale news list or sitemap fails the check. The action never pushes to `main`.

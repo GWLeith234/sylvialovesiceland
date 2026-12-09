@@ -126,5 +126,5 @@
     cards[j].hidden = off; if (!off) shown++;
   }
   var bookHd = document.getElementById("book");
-  if (bookHd && cards.length && !shown) bookHd.hidden = true;
+  if (bookHd && cards.length) bookHd.hidden = !shown;
 })();

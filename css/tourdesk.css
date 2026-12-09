@@ -126,6 +126,30 @@ input, select {
   justify-content: space-between;
 }
 .foot-td a { color: #94a3b8; }
+.foot-contact {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0 20px 28px;
+  font-size: 13px;
+  color: #334155;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  align-items: center;
+}
+.foot-contact a { color: #1F4D3A; }
+.foot-contact .ft-social { display: flex; gap: 8px; margin: 0; }
+.foot-contact .ft-social a {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  color: #163528;
+}
+.foot-contact .ft-social svg { width: 18px; height: 18px; display: block; }
 @media (max-width: 800px) {
   .td-grid { grid-template-columns: 1fr; }
 }
