@@ -330,29 +330,89 @@ def hotel_markup(project, regs, labels, leaders, pills, view_h) -> str:
     point = Point(lon, lat)
     if not regs["reykjavik"].buffer(0.002).contains(point):
         raise SystemExit("201 Hotel is not on the Reykjavík region")
-    x, y = project(lon, lat)
-    # Two end-anchored lines, centred on y 198, in the sea west of the dot.
-    # 193 and 203 keep an 18 unit em box inside the open water (y 184 to 212).
-    lines = (("you are", 193.0), ("here.", 203.0))
+    pin_x, pin_y = project(lon, lat)
     land = unary_union([project_poly(geom, project) for geom in regs.values()])
-    wide = text_width("you are", FS)
-    label_box = box(96.4 - wide, 193.0 - FS / 2, 96.4, 203.0 + FS / 2)
-    if label_box.intersection(land).area > 1e-6:
-        raise SystemExit("hotel label is not fully in the sea")
-    if label_box.bounds[0] < 4:
-        raise SystemExit("hotel label is closer than 4 units to the map edge")
+    west = project_poly(regs["west"], project)
+    # Top of the Reykjanes callout dot (centre 92.1, 224, radius 3).
+    dot_top = Point(92.1, 221.0)
+    words = ("you are", "here.")
+
+    def line_box(anchor, cy, text, fs):
+        width = text_width(text, fs)
+        return box(anchor - width, cy - fs / 2, anchor, cy + fs / 2)
+
+    def gap_to(shape, geom):
+        if shape.intersects(geom):
+            return 0.0
+        return shape.distance(geom)
+
+    def line_gaps(anchor, y1, fs):
+        """Full-height box of each line. The second baseline is 1.15em below the first."""
+        centres = (y1, y1 + 1.15 * fs)
+        gaps = []
+        for text, cy in zip(words, centres):
+            shape = line_box(anchor, cy, text, fs)
+            gaps.append((shape, gap_to(shape, land), shape.distance(dot_top)))
+        return gaps
+
+    def clears(anchor, y1, fs=FS):
+        # The drawn coast is rounded to a pixel, so the smooth gap needs a little over 4.
+        for shape, land_gap, dot_gap in line_gaps(anchor, y1, fs):
+            if shape.bounds[0] < 4 or land_gap < 4.6 or dot_gap < 4:
+                return False
+        return True
+
+    def seek(start, stop, step, mid_step):
+        trial = start
+        while trial >= stop - 1e-6:
+            mid = 201.0
+            while mid >= 175:
+                trial_y = mid - (1.15 * FS) / 2
+                if clears(trial, trial_y) and all(clears(trial, trial_y, fs) for fs in (16, 14.5)):
+                    return trial, trial_y
+                mid = round(mid - mid_step, 2)
+            trial = round(trial - step, 2)
+        return None
+
+    # Block centred on y 201 at 18px: the two line centres sit 1.15em apart.
+    y1 = 201 - (1.15 * FS) / 2
+    anchor = 96.4
+    top = line_box(anchor, y1, "you are", FS)
+    if gap_to(top, west) < 4:
+        anchor = 94.0
+    if not clears(anchor, y1):
+        # 94.0 still leaves the lower line on Reykjanes. Step west, then lift the
+        # block only as far as the coast requires, so the centre stays near 201.
+        rough = seek(anchor, 60.0, 1.0, 0.5)
+        if rough is None:
+            raise SystemExit("hotel label is closer than 4 units to land or the Reykjanes dot")
+        found = seek(round(rough[0] + 1.0, 1), rough[0], 0.1, 0.1)
+        if found is None:
+            found = rough
+        anchor, y1 = found
+    for fs in (18, 16, 14.5):
+        if not clears(anchor, y1, fs):
+            raise SystemExit(f"hotel label at {fs}px is closer than 4 units to land or the Reykjanes dot")
     hx, hy, hw = 79.0, 188.0, 32.0
+    spans = (
+        f'<tspan x="{anchor:.1f}" dy="0">you are</tspan>'
+        f'<tspan x="{anchor:.1f}" dy="1.15em">here.</tspan>'
+    )
     parts = [
         f'<a class="here" href="201.html" aria-label="201 Hotel, you are here.">',
         f'<rect class="pin-hit" x="{hx:.1f}" y="{hy:.1f}" width="{hw:.1f}" height="{hw:.1f}"></rect>',
-        f'<circle class="pin" cx="{x:.1f}" cy="{y:.1f}" r="5"/>',
+        f'<circle class="pin" cx="{pin_x:.1f}" cy="{pin_y:.1f}" r="5"/>',
+        f'<text class="pin-label" y="{y1:.2f}" text-anchor="end" dominant-baseline="middle">{spans}</text>',
+        "</a>",
     ]
-    for text, ly in lines:
-        parts.append(
-            f'<text class="pin-label" x="96.4" y="{ly:.1f}" text-anchor="end" dominant-baseline="middle">{text}</text>'
-        )
-    parts.append("</a>")
-    print(f"  hotel lines at 96.4, {lines[0][1]:.1f} and {lines[1][1]:.1f}  pin {x:.1f},{y:.1f}")
+    print(f"  hotel anchor {anchor:.1f} first line {y1:.2f}  pin {pin_x:.1f},{pin_y:.1f}")
+    for fs in (14.5, 16, 18):
+        for text, (shape, land_gap, dot_gap) in zip(words, line_gaps(anchor, y1, fs)):
+            left, top, right, bot = shape.bounds
+            print(
+                f"    {fs:4} {text:7} {left:.2f},{top:.2f} {right:.2f},{bot:.2f}"
+                f"  land {land_gap:.2f}  dot {dot_gap:.2f}"
+            )
     return "".join(parts)
 
 

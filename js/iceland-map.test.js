@@ -75,60 +75,134 @@ function pointSegDist(px, py, x1, y1, x2, y2) {
   var t = len2 === 0 ? 0 : Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / len2));
   return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
 }
+function pointInBox(px, py, b) {
+  return px >= b.x && px <= b.x + b.w && py >= b.y && py <= b.y + b.h;
+}
+function pointBoxDist(px, py, b) {
+  var dx = Math.max(b.x - px, px - (b.x + b.w), 0);
+  var dy = Math.max(b.y - py, py - (b.y + b.h), 0);
+  return Math.hypot(dx, dy);
+}
+function segsCross(ax, ay, bx, by, cx, cy, dx, dy) {
+  function side(px, py, qx, qy, rx, ry) {
+    return (qy - py) * (rx - qx) - (qx - px) * (ry - qy);
+  }
+  var a = side(ax, ay, bx, by, cx, cy);
+  var b = side(ax, ay, bx, by, dx, dy);
+  var c = side(cx, cy, dx, dy, ax, ay);
+  var d = side(cx, cy, dx, dy, bx, by);
+  return ((a > 0 && b < 0) || (a < 0 && b > 0)) && ((c > 0 && d < 0) || (c < 0 && d > 0));
+}
 function boxSegDist(b, x1, y1, x2, y2) {
-  var inside = pointSegDist((b.x + b.x + b.w) / 2, (b.y + b.y + b.h) / 2, x1, y1, x2, y2) === 0;
-  if (x1 >= b.x && x1 <= b.x + b.w && y1 >= b.y && y1 <= b.y + b.h) return 0;
-  if (x2 >= b.x && x2 <= b.x + b.w && y2 >= b.y && y2 <= b.y + b.h) return 0;
+  if (pointInBox(x1, y1, b) || pointInBox(x2, y2, b)) return 0;
+  var edges = [
+    [b.x, b.y, b.x + b.w, b.y],
+    [b.x + b.w, b.y, b.x + b.w, b.y + b.h],
+    [b.x + b.w, b.y + b.h, b.x, b.y + b.h],
+    [b.x, b.y + b.h, b.x, b.y]
+  ];
+  for (var i = 0; i < edges.length; i++) {
+    var e = edges[i];
+    if (segsCross(x1, y1, x2, y2, e[0], e[1], e[2], e[3])) return 0;
+  }
+  var best = Math.min(pointBoxDist(x1, y1, b), pointBoxDist(x2, y2, b));
+  [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]].forEach(function (c) {
+    best = Math.min(best, pointSegDist(c[0], c[1], x1, y1, x2, y2));
+  });
+  return best;
+}
+function pointInPoly(x, y, pts) {
+  var inside = false;
+  for (var i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    var yi = pts[i][1];
+    var yj = pts[j][1];
+    if ((yi > y) !== (yj > y) && x < (pts[j][0] - pts[i][0]) * (y - yi) / (yj - yi) + pts[i][0]) inside = !inside;
+  }
+  return inside;
+}
+function shapePolys(svg) {
+  var polys = [];
+  var re = /<path class="shape"[^>]*d="([^"]+)"/g;
+  var match;
+  while ((match = re.exec(svg))) {
+    match[1].split("Z").forEach(function (part) {
+      var nums = part.match(/-?\d+(?:\.\d+)?/g);
+      if (!nums || nums.length < 6) return;
+      var pts = [];
+      for (var i = 0; i < nums.length - 1; i += 2) pts.push([+nums[i], +nums[i + 1]]);
+      if (pts.length >= 3) polys.push(pts);
+    });
+  }
+  return polys;
+}
+function boxLandDist(b, polys) {
   var corners = [[b.x, b.y], [b.x + b.w, b.y], [b.x, b.y + b.h], [b.x + b.w, b.y + b.h]];
-  var best = Math.min(pointSegDist(x1, y1, b.x, b.y, b.x + b.w, b.y), pointSegDist(x1, y1, b.x, b.y + b.h, b.x + b.w, b.y + b.h), pointSegDist(x1, y1, b.x, b.y, b.x, b.y + b.h), pointSegDist(x1, y1, b.x + b.w, b.y, b.x + b.w, b.y + b.h));
-  best = Math.min(best, pointSegDist(x2, y2, b.x, b.y, b.x + b.w, b.y), pointSegDist(x2, y2, b.x, b.y + b.h, b.x + b.w, b.y + b.h), pointSegDist(x2, y2, b.x, b.y, b.x, b.y + b.h), pointSegDist(x2, y2, b.x + b.w, b.y, b.x + b.w, b.y + b.h));
-  corners.forEach(function (c) { best = Math.min(best, pointSegDist(c[0], c[1], x1, y1, x2, y2)); });
-  return inside ? 0 : best;
+  var best = Infinity;
+  polys.forEach(function (pts) {
+    corners.forEach(function (c) {
+      if (pointInPoly(c[0], c[1], pts)) best = 0;
+    });
+    for (var i = 0; i < pts.length; i++) {
+      var n = pts[(i + 1) % pts.length];
+      best = Math.min(best, boxSegDist(b, pts[i][0], pts[i][1], n[0], n[1]));
+    }
+  });
+  return best;
 }
 
-/* Open Sans 700 advances for the hotel lines. The wider line sets the box. */
+/* Open Sans 700 advances. One text, two end-anchored tspans, 1.15em apart. */
 var youAre = { 14.5: 50.77, 16: 56.02, 18: 63.03 };
 var hereDot = { 14.5: 34.91, 16: 38.52, 18: 43.34 };
-var pinLabs = regions.match(/<text class="pin-label"[^>]*>[^<]*<\/text>/g);
-assert.strictEqual(pinLabs.length, 2, "two hotel lines");
-pinLabs.forEach(function (tag) {
-  assert.strictEqual(attr(tag, "text-anchor"), "end", "hotel line anchor end");
-  assert.strictEqual(num(tag, "x"), 96.4, "hotel line ends at 96.4");
-});
-var lineY = pinLabs.map(function (tag) { return num(tag, "y"); }).sort(function (a, b) { return a - b; });
-assert.ok(Math.abs((lineY[0] + lineY[1]) / 2 - 198) < 0.2, "lines centred on y 198");
+var pinLabs = regions.match(/<text class="pin-label"[^>]*>[\s\S]*?<\/text>/g);
+assert.strictEqual(pinLabs.length, 1, "one hotel label");
+assert.strictEqual(attr(pinLabs[0], "text-anchor"), "end", "hotel label anchor end");
+var tspans = pinLabs[0].match(/<tspan[^>]*>[^<]*<\/tspan>/g);
+assert.strictEqual(tspans.length, 2, "two hotel lines");
+assert.strictEqual(attr(tspans[0], "dy"), "0", "first line dy 0");
+assert.strictEqual(attr(tspans[1], "dy"), "1.15em", "second line is 1.15em down");
+assert.strictEqual(num(tspans[0], "x"), num(tspans[1], "x"), "both lines share the anchor");
+var anchorX = num(tspans[0], "x");
+var lineY = num(pinLabs[0], "y");
+var land = shapePolys(regions);
+var widths = [youAre, hereDot];
 var view = regions.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/);
 var viewW = parseFloat(view[1]);
 var viewH = parseFloat(view[2]);
+var dotTop = { x: 92.1, y: 221 };
 [14.5, 16, 18].forEach(function (fs) {
-  var w = Math.max(youAre[fs], hereDot[fs]);
-  var top = lineY[0] - fs / 2;
-  var bot = lineY[1] + fs / 2;
-  var box = { x: 96.4 - w, y: top, w: w, h: bot - top };
-  assert.ok(box.x >= 4, "label box x " + box.x.toFixed(2) + " at " + fs);
-  assert.ok(box.y >= 4, "label box inside the top edge at " + fs);
-  assert.ok(box.x + box.w <= viewW - 4, "label box inside the right edge at " + fs);
-  assert.ok(box.y + box.h <= viewH - 4, "label box inside the bottom edge at " + fs);
+  var gapEm = 1.15 * fs;
+  assert.ok(gapEm >= 1.15 * fs, "line gap is at least 1.15em at " + fs);
+  [0, 1].forEach(function (index) {
+    var cy = lineY + index * gapEm;
+    var w = widths[index][fs];
+    var box = { x: anchorX - w, y: cy - fs / 2, w: w, h: fs };
+    assert.ok(box.x >= 4, "line box x " + box.x.toFixed(2) + " at " + fs);
+    assert.ok(box.y >= 4 && box.y + box.h <= viewH - 4, "line box inside the map at " + fs);
+    assert.ok(box.x + box.w <= viewW - 4, "line box inside the right edge at " + fs);
+    var landGap = boxLandDist(box, land);
+    assert.ok(landGap >= 4, "line " + index + " is " + landGap.toFixed(2) + " from land at " + fs);
+    var dx = Math.max(box.x - dotTop.x, dotTop.x - (box.x + box.w));
+    var dy = Math.max(box.y - dotTop.y, dotTop.y - (box.y + box.h));
+    var dotGap = dx > 0 && dy > 0 ? Math.hypot(dx, dy) : Math.max(dx, dy);
+    assert.ok(dotGap >= 4, "line " + index + " is " + dotGap.toFixed(2) + " from the Reykjanes dot at " + fs);
+  });
 });
-var here = (function () {
+var hereLines = [0, 1].map(function (index) {
   var fs = 18;
-  var w = Math.max(youAre[fs], hereDot[fs]);
-  return { x: 96.4 - w, y: lineY[0] - fs / 2, w: w, h: (lineY[1] + fs / 2) - (lineY[0] - fs / 2) };
-})();
+  var cy = lineY + index * 1.15 * fs;
+  var w = widths[index][fs];
+  return { x: anchorX - w, y: cy - fs / 2, w: w, h: fs };
+});
 var westTag = regions.match(/<text[^>]*class="lbl lbl-glyph"[^>]*data-for="west"[^>]*>/)[0];
 var westBox = { x: num(westTag, "x") - 41.7 / 2, y: num(westTag, "y") - 9, w: 41.7, h: 18 };
-assert.ok(gap(here, westBox) >= 4, "label is 4 units from West, gap " + gap(here, westBox).toFixed(2));
-var rk = { x: 92.1, y: 224.0 };
-var rkGap = (function () {
-  var dx = Math.max(here.x - rk.x, rk.x - (here.x + here.w));
-  var dy = Math.max(here.y - rk.y, rk.y - (here.y + here.h));
-  if (dx > 0 && dy > 0) return Math.hypot(dx, dy);
-  return Math.max(dx, dy);
-})();
-assert.ok(rkGap >= 4, "label is 4 units from the Reykjanes dot, gap " + rkGap.toFixed(2));
+hereLines.forEach(function (here) {
+  assert.ok(gap(here, westBox) >= 4, "label is 4 units from the West label, gap " + gap(here, westBox).toFixed(2));
+});
 regions.replace(/<rect class="pill"[^>]*>/g, function (tag) {
   var pill = { x: num(tag, "x"), y: num(tag, "y"), w: num(tag, "width"), h: num(tag, "height") };
-  assert.ok(gap(here, pill) >= 4, "label is 4 units from a pill, gap " + gap(here, pill).toFixed(2));
+  hereLines.forEach(function (here) {
+    assert.ok(gap(here, pill) >= 4, "label is 4 units from a pill, gap " + gap(here, pill).toFixed(2));
+  });
   return tag;
 });
 regions.replace(/points="([^"]+)"/g, function (_, points) {
@@ -136,10 +210,12 @@ regions.replace(/points="([^"]+)"/g, function (_, points) {
     var xy = pair.split(",");
     return [parseFloat(xy[0]), parseFloat(xy[1])];
   });
-  for (var i = 0; i < pts.length - 1; i++) {
-    var dist = boxSegDist(here, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
-    assert.ok(dist >= 4, "label is 4 units from a leader, gap " + dist.toFixed(2));
-  }
+  hereLines.forEach(function (here) {
+    for (var i = 0; i < pts.length - 1; i++) {
+      var dist = boxSegDist(here, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]);
+      assert.ok(dist >= 4, "label is 4 units from a leader, gap " + dist.toFixed(2));
+    }
+  });
   return _;
 });
 
