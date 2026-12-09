@@ -64,10 +64,6 @@
     return "?" + q.toString();
   }
 
-  function checkoutHref() {
-    return source === "201" ? "checkout-201.html" + trackQS() : "checkout-evx.html";
-  }
-
   function closerLabel() {
     if (!closer) return CLOSER_LABEL;
     return closer === "sylvia" ? CLOSER_LABEL : closer;
@@ -89,7 +85,6 @@
     closerLabel: source === "201" ? closerLabel() : "",
     trackQS: trackQS,
     trackParams: trackParams,
-    checkoutHref: checkoutHref,
     codesText: codesText,
     liveItem: LIVE_ITEM
   };
@@ -102,7 +97,6 @@
 
   document.querySelectorAll("[data-ad]").forEach(function (a) {
     var kind = a.getAttribute("data-ad");
-    if (kind === "heli") a.setAttribute("href", checkoutHref());
     if (kind === "flora") {
       a.setAttribute("href", FLORA_URL);
       a.setAttribute("target", "_blank");
