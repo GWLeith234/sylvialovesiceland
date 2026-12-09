@@ -85,8 +85,8 @@ TOL = 0.006
 MIN_AREA = 0.0025
 # Tighter than the shared borders so a small island does not collapse.
 ISLAND_TOL = 0.0015
-# Shortest side, in user units, so the island is still a mark at 375px.
-MIN_ISLAND_PX = 6
+# One factor for every kept island, so none is drawn larger than the others by scale.
+ISLAND_SCALE = 2.0
 KX = math.cos(math.radians(64.8))
 # One drawing. CSS then sets the painted label size per viewport, because a
 # fixed user-unit size tracks the slot.
@@ -232,33 +232,16 @@ def topo(groups: dict):
         mid = seg.interpolate(0.5, normalized=True)
         hits = [key for key, geom in regs.items() if geom.buffer(0.003).contains(mid)]
         (inner if len(hits) >= 2 else coast).append(seg)
-    preview = [geom for geom in regs.values()]
-    for specs in islands.values():
-        preview.extend(poly for _, poly in specs)
-    lon0, _, lon1, _ = unary_union(preview).bounds
-    px_per_deg = (W - 2 * M) / ((lon1 - lon0) * KX)
     for key, specs in islands.items():
         drawn = []
+        mainland = regs[key]
         for spec, poly in specs:
             simple = poly.simplify(ISLAND_TOL, preserve_topology=True)
             if simple.is_empty or simple.geom_type != "Polygon" or simple.area < poly.area * 0.5:
                 simple = poly
-            minx, miny, maxx, maxy = simple.bounds
-            short = min((maxx - minx) * KX * px_per_deg, (maxy - miny) * px_per_deg)
-            factor = 1.0
-            guard = regs[key].buffer(0.0015)
-            if 0 < short < MIN_ISLAND_PX:
-                factor = MIN_ISLAND_PX / short
-                grown = geom_scale(simple, xfact=factor, yfact=factor, origin="centroid")
-                # A fjord island must not grow into the mainland.
-                while factor > 1.05 and grown.intersects(guard):
-                    factor *= 0.85
-                    grown = geom_scale(simple, xfact=factor, yfact=factor, origin="centroid")
-                if not grown.intersects(regs[key]):
-                    simple = grown
-                else:
-                    factor = 1.0
-            print(f"  island scale {spec['name']} x{factor:.2f}")
+            simple = geom_scale(simple, xfact=ISLAND_SCALE, yfact=ISLAND_SCALE, origin="centroid")
+            if simple.intersects(mainland):
+                raise SystemExit(spec["name"] + " enlarged 2x meets the mainland")
             drawn.append(simple)
             coast.append(LineString(list(simple.exterior.coords)))
         if drawn:
@@ -308,6 +291,46 @@ def fit_label(poly: Polygon, text: str, fs: float):
     return (point.x, point.y), 1.0
 
 
+def place_westfjords(poly: Polygon):
+    """Two lines. One line of Westfjords is wider than the peninsula."""
+    lines = ("West", "fjords")
+    fs = FS
+    # Ink sits in about the middle of the em box. Judging the full em box
+    # rejects every spot, because a fjord always nicks the padding.
+    ink = fs * 0.72
+    widths = [text_width(line, fs) for line in lines]
+    gap = 1
+    step = ink + gap
+    total = step * len(lines) - gap
+    x0, y0, x1, y1 = poly.bounds
+    best = None
+    y = y0 + total / 2
+    while y <= y1 - total / 2:
+        x = x0 + max(widths) / 2
+        while x <= x1 - max(widths) / 2:
+            top = y - total / 2
+            covers = []
+            for width in widths:
+                sample = box(x - width / 2, top, x + width / 2, top + ink)
+                covers.append(sample.intersection(poly).area / max(sample.area, 1e-6))
+                top += step
+            worst = min(covers)
+            rank = (worst, sum(covers) / len(covers))
+            if best is None or rank > best[0]:
+                best = (rank, x, y)
+            x += 1
+        y += 1
+    if best is None:
+        raise SystemExit("no place for the Westfjords label")
+    (worst, _avg), x, y = best
+    top = y - total / 2 + ink / 2
+    placed = []
+    for line in lines:
+        placed.append((x, top, line))
+        top += step
+    return placed, round(worst, 3)
+
+
 def ring_d(coords, project) -> str:
     # Whole pixels. At this drawing size a tenth of a pixel does not move the coast.
     pts = []
@@ -341,54 +364,66 @@ def project_poly(geom, project) -> Polygon:
     return Polygon(shell, holes)
 
 
-def hotel_markup(project, regs, labels) -> str:
+def hotel_markup(project, regs, labels, leaders, pills, view_h) -> str:
     """The regions drawing carries the 201 Hotel mark: same dot, words, and link as before."""
     lon, lat = HOTEL
     point = Point(lon, lat)
     if not regs["reykjavik"].buffer(0.002).contains(point):
         raise SystemExit("201 Hotel is not on the Reykjavík region")
     x, y = project(lon, lat)
-    label = "you are here."
-    size = 9
-    width = text_width(label, size)
-    # Dark fills hide the ink label. Light fills are fine, open water is best.
+    words = "you are here."
+    # Largest painted size. CSS uses the same steps as the region names, so the
+    # words need room for 18 user units. The hit rect is at least 28 units tall.
+    fs = FS
+    tw = text_width(words, fs)
+    hit_h = 28
     dark = unary_union([
         project_poly(regs["reykjavik"], project),
         project_poly(regs["north"], project),
     ])
-    # The old sketch put the words just to the right of the dot. On this coastline
-    # that runs through the South name, so the words sit in the bay when the right side is crowded.
-    options = (
-        (x + 8, y + 4, "start"),
-        (x - 8, y + 4, "end"),
-        (x - 8, y - 10, "end"),
-        (x + 8, y + 18, "start"),
-    )
-
-    def sample_box(tx, ty, anchor):
-        if anchor == "start":
-            return box(tx, ty - size, tx + width, ty + 2)
-        return box(tx - width, ty - size, tx, ty + 2)
-
-    def crowded(tx, ty, anchor):
-        sample = sample_box(tx, ty, anchor)
-        ink = sample.intersection(dark).area / max(sample.area, 1e-6)
-        names = 0.0
-        for key, (lx, ly) in labels.items():
-            tw = text_width(NAMES[key], FS)
-            name = box(lx - tw / 2 - 3, ly - FS / 2 - 3, lx + tw / 2 + 3, ly + FS / 2 + 3)
-            names += sample.intersection(name).area / max(sample.area, 1e-6)
-        return (ink + names, ink, names)
-
-    # Keep the historical right-hand offset when the words stay clear of dark land and other names.
-    chosen = options[0]
-    if crowded(*chosen)[0] > 0.05:
-        chosen = min(options, key=lambda item: crowded(*item))
-    tx, ty, anchor = chosen
+    blocked = [LineString(seg).buffer(2) for seg in leaders]
+    blocked.extend(box(px, py, px + pw, py + PILL_H) for px, py, pw in pills)
+    for lines in labels.values():
+        for lx, ly, text in lines:
+            lw = text_width(text, fs)
+            blocked.append(box(lx - lw / 2 - 4, ly - fs / 2 - 3, lx + lw / 2 + 4, ly + fs / 2 + 3))
+    obstacles = unary_union(blocked)
+    # 28 units tall on the dot. The Reykjavík leader is just to the right of the
+    # dot and the Reykjanes leader starts just below it, so the rect sits in that gap.
+    ends = [(seg[-1][0], seg[-1][1]) for seg in leaders]
+    gap = 3
+    right = min(vx for vx, vy in ends if vy <= y) - gap
+    bottom = min(vy for vx, vy in ends if vy > y) - gap
+    hit = box(right - hit_h, bottom - hit_h, right, bottom)
+    if not hit.contains(Point(x, y)) or hit.intersects(obstacles) or hit.bounds[0] < 1:
+        raise SystemExit("hotel hit rect meets a leader")
+    # Words sit on open water or a light region, clear of those same leaders.
+    best = None
+    yy = hit_h / 2 + 4
+    while yy <= view_h - hit_h / 2 - 4:
+        xx = tw / 2 + 4
+        while xx <= W - tw / 2 - 4:
+            sample = box(xx - tw / 2, yy - hit_h / 2, xx + tw / 2, yy + hit_h / 2)
+            if sample.intersects(obstacles) or sample.intersects(hit):
+                xx += 4
+                continue
+            if sample.intersection(dark).area > 1:
+                xx += 4
+                continue
+            dist = (xx - x) ** 2 + (yy - y) ** 2
+            if best is None or dist < best[0]:
+                best = (dist, xx, yy)
+            xx += 4
+        yy += 4
+    if best is None:
+        raise SystemExit("no room for the hotel label")
+    _dist, tx, ty = best
+    hx0, hy0, hx1, hy1 = hit.bounds
     return (
         f'<a class="here" href="201.html" aria-label="201 Hotel, you are here.">'
+        f'<rect class="pin-hit" x="{hx0:.1f}" y="{hy0:.1f}" width="{hx1 - hx0:.1f}" height="{hy1 - hy0:.1f}"></rect>'
         f'<circle class="pin" cx="{x:.1f}" cy="{y:.1f}" r="5"/>'
-        f'<text class="pin-label" x="{tx:.1f}" y="{ty:.1f}" text-anchor="{anchor}">{label}</text></a>'
+        f'<text class="pin-label" x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" dominant-baseline="middle">{words}</text></a>'
     )
 
 
@@ -402,9 +437,10 @@ def make_svg(regs, inner, coast, prefix: str, title: str, pin: bool) -> str:
 
     scale = (W - 2 * M) / ((lon1 - lon0) * KX)
     land_h = (lat1 - lat0) * scale
-    pill_x = {"reykjanes": M, "reykjavik": M + PW + 8}
+    pill_w = {key: text_width(NAMES[key], FS) + 24 for key in ("reykjanes", "reykjavik")}
+    pill_x = {"reykjanes": M, "reykjavik": M + pill_w["reykjanes"] + 8}
     # Lowest land above the pill row, matching the mock: pills sit under the southwest coast.
-    reach = M + 2 * PW + 8 + 4
+    reach = pill_x["reykjavik"] + pill_w["reykjavik"] + 4
     lon_r = lon0 + (reach - M) / (KX * scale)
     strip = land.intersection(box(lon0 - 1, lat0 - 1, lon_r, lat1 + 1))
     low = project(0, strip.bounds[1])[1]
@@ -421,11 +457,14 @@ def make_svg(regs, inner, coast, prefix: str, title: str, pin: bool) -> str:
     labels = {}
     fit = {}
     for key in ON_LAND:
+        if key == "westfjords":
+            lines, score = place_westfjords(project_poly(regs[key], project))
+            labels[key] = lines
+            fit[key] = score
+            continue
         spot, score = fit_label(project_poly(regs[key], project), NAMES[key], FS)
-        labels[key] = spot
+        labels[key] = [(spot[0], spot[1], NAMES[key])]
         fit[key] = round(score, 3)
-    # Clears the west tip of the Westfjords.
-    labels["westfjords"] = (labels["westfjords"][0] + 2, labels["westfjords"][1])
 
     out = [
         f'<svg class="imap" viewBox="0 0 {W} {view_h:.0f}" width="{W}" height="{view_h:.0f}" role="group" aria-label="{title}" data-islands="Heimaey Grímsey Hrísey">',
@@ -448,13 +487,28 @@ def make_svg(regs, inner, coast, prefix: str, title: str, pin: bool) -> str:
         )
         + "</defs>"
     )
-    out.append('<g class="halos" aria-hidden="true">')
-    for key, (x, y) in labels.items():
-        out.append(
-            f'<text class="lbl lbl-halo" data-for="{key}" clip-path="url(#{prefix}-clip-{key})" '
-            f'x="{x:.1f}" y="{y:.1f}" text-anchor="middle" dominant-baseline="middle" '
-            f'style="--f:var(--map-{key})">{NAMES[key]}</text>'
+    def label_text(key, lines, extra):
+        if len(lines) == 1:
+            lx, ly, text = lines[0]
+            return (
+                f'<text class="lbl {extra}" data-for="{key}" x="{lx:.1f}" y="{ly:.1f}" '
+                f'text-anchor="middle" dominant-baseline="middle" '
+                f'style="--f:var(--map-{key});--t:var(--map-label-{key})">{text}</text>'
+            )
+        spans = "".join(
+            f'<tspan x="{lx:.1f}" y="{ly:.1f}">{text}</tspan>' for lx, ly, text in lines
         )
+        return (
+            f'<text class="lbl {extra}" data-for="{key}" text-anchor="middle" dominant-baseline="middle" '
+            f'style="--f:var(--map-{key});--t:var(--map-label-{key})">{spans}</text>'
+        )
+
+    out.append('<g class="halos" aria-hidden="true">')
+    for key, lines in labels.items():
+        clip = f' clip-path="url(#{prefix}-clip-{key})"'
+        # Halo copy is clipped. Westfjords glyphs are clipped too, so the name stays inside the coast.
+        body = label_text(key, lines, "lbl-halo")
+        out.append(body.replace("<text ", f"<text{clip} ", 1))
     out.append("</g>")
     out.append(f'<path class="inner" d="{lines_d(inner, project)}"></path>')
     out.append(f'<path class="coast" d="{lines_d(coast, project)}"></path>')
@@ -467,29 +521,33 @@ def make_svg(regs, inner, coast, prefix: str, title: str, pin: bool) -> str:
             f'<use class="ol-core" href="#{gid}"></use></g>'
         )
     out.append('</g><g class="labels" aria-hidden="true">')
-    for key, (x, y) in labels.items():
-        out.append(
-            f'<text class="lbl lbl-glyph" data-for="{key}" x="{x:.1f}" y="{y:.1f}" '
-            f'text-anchor="middle" dominant-baseline="middle" '
-            f'style="--f:var(--map-{key});--t:var(--map-label-{key})">{NAMES[key]}</text>'
-        )
+    for key, lines in labels.items():
+        clip = f' clip-path="url(#{prefix}-clip-{key})"' if key == "westfjords" else ""
+        body = label_text(key, lines, "lbl-glyph")
+        out.append(body.replace("<text ", f"<text{clip} ", 1) if clip else body)
     out.append("</g>")
+    leader_segs = []
+    pill_boxes = []
     for key in ("reykjanes", "reykjavik"):
         ax, ay = anchors[key]
         px = pill_x[key]
-        cx = px + PW / 2
-        points = f"{cx:.1f},{y_pill:.1f} {cx:.1f},{y_pill - 12:.1f} {ax:.1f},{y_pill - 12:.1f} {ax:.1f},{ay:.1f}"
+        pw = pill_w[key]
+        cx = px + pw / 2
+        seg = [(cx, y_pill), (cx, y_pill - 12), (ax, y_pill - 12), (ax, ay)]
+        leader_segs.append(seg)
+        pill_boxes.append((px, y_pill, pw))
+        points = " ".join(f"{sx:.1f},{sy:.1f}" for sx, sy in seg)
         out.append(
             f'<a class="callout-link" href="{HREF[key]}" data-region="{key}" aria-label="{ARIA[key]}" tabindex="-1" aria-hidden="true">'
             f'<polyline class="leader-under" points="{points}"></polyline>'
             f'<polyline class="leader" points="{points}"></polyline>'
             f'<circle class="dot" cx="{ax:.1f}" cy="{ay:.1f}" r="3"></circle>'
-            f'<rect class="pill" x="{px}" y="{y_pill:.1f}" width="{PW}" height="{PILL_H}" rx="{PILL_H / 2:.1f}"></rect>'
+            f'<rect class="pill" x="{px:.1f}" y="{y_pill:.1f}" width="{pw:.1f}" height="{PILL_H}" rx="{PILL_H / 2:.1f}"></rect>'
             f'<text class="pilltxt" x="{cx:.1f}" y="{y_pill + PILL_H / 2:.1f}" text-anchor="middle" dominant-baseline="middle">'
             f'{NAMES[key]}</text></a>'
         )
     if pin:
-        out.append(hotel_markup(project, regs, labels))
+        out.append(hotel_markup(project, regs, labels, leader_segs, pill_boxes, view_h))
         for spec in ISLANDS:
             part = take_island(regs[spec["region"]], spec)
             minx, miny, maxx, maxy = project_poly(part, project).bounds

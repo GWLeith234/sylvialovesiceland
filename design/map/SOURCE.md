@@ -24,7 +24,7 @@ Relations:
 | 4001055 and 4001076 | Norðurland eystra and Norðurland vestra | North |
 | 4001011 | Austurland | East |
 
-Polygons under 0.0025 square degrees are dropped. Three islands are whitelisted and drawn anyway: Heimaey (Vestmannaeyjar, coastline way 1177258005) is part of South, and Grímsey (way 1165427848) and Hrísey (way 863530467) are part of North. Those three are simplified at 0.0015 degrees. If the shorter side would draw under 6 user units, the island is scaled about its own centre so it stays visible at 375px. Every other shared border is simplified once at 0.006 degrees and polygonized, so the fills and the inner borders use the same edges.
+Polygons under 0.0025 square degrees are dropped. Three islands are whitelisted and drawn anyway: Heimaey (Vestmannaeyjar, coastline way 1177258005) is part of South, and Grímsey (way 1165427848) and Hrísey (way 863530467) are part of North. Those three are simplified at 0.0015 degrees and drawn enlarged 2x, with the same factor for each island. Every other shared border is simplified once at 0.006 degrees and polygonized, so the fills and the inner borders use the same edges.
 
 The Regions map keeps the 201 Hotel mark. The dot is the hotel at Hlíðasmári 5 in Kópavogur, and the label reads “you are here.”
 

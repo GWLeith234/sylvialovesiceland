@@ -464,16 +464,17 @@
 .map-credit{margin:6px 0 0;font:400 12px/1.4 "Open Sans",Arial,sans-serif}
 /* 201 Hotel mark, same colours as the previous regions drawing. */
 .imap .pin{fill:#a30b37;stroke:#fff;stroke-width:1.5}
-.imap .pin-label{fill:var(--forest-ink,#163528);font:700 9px/1 var(--sans,"Open Sans",Arial,sans-serif)}
+.imap .pin-hit{fill:#000;fill-opacity:0;stroke:none}
+.imap .pin-label{fill:var(--forest-ink,#163528);font-family:var(--sans,"Open Sans",Arial,sans-serif);font-weight:700;line-height:1;pointer-events:none}
 /* The viewBox is 400 units wide, so type tracks the slot. These sizes keep the
    painted labels at least 13px at 375 and at 1440, and at most 18px at 768. */
-.imap .lbl,.imap .pilltxt{font-size:16px}
+.imap .lbl,.imap .pilltxt,.imap .pin-label{font-size:16px}
 @media (min-width:768px) and (max-width:990px){
   .imap{max-width:480px}
-  .imap .lbl,.imap .pilltxt{font-size:14.5px}
+  .imap .lbl,.imap .pilltxt,.imap .pin-label{font-size:14.5px}
 }
 @media (min-width:991px){
-  .imap .lbl,.imap .pilltxt{font-size:18px}
+  .imap .lbl,.imap .pilltxt,.imap .pin-label{font-size:18px}
 }
 /* Direct state fills. These win for the shape that is the region's own path. */
 .imap .region:is(:hover,:active,.is-hover,.is-tap) > .shape{fill:var(--map-hover) !important}
