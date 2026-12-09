@@ -37,7 +37,7 @@ assert.ok(regions.indexOf("you are here.") !== -1, "hotel pin label");
 assert.ok(regions.indexOf('aria-label="201 Hotel, you are here."') !== -1, "hotel pin name");
 assert.ok(regions.indexOf('class="pin"') !== -1, "hotel pin");
 assert.ok(regions.indexOf('class="pin-hit"') !== -1, "hotel hit rect");
-assert.ok(regions.indexOf('height="28.0"') !== -1, "hit rect is 28 units tall");
+assert.ok(regions.indexOf('width="32.0"') !== -1 && regions.indexOf('height="32.0"') !== -1, "hit rect is 32 units square");
 assert.ok(css.indexOf(".imap .pin-label{fill:") !== -1 && css.indexOf("font:700 9px") === -1, "pin label shares the region size");
 assert.ok(hero.indexOf("you are here.") === -1, "pin stays on the regions map");
 assert.ok(hero.indexOf('data-islands="Heimaey Grímsey Hrísey"') !== -1, "islands listed");
@@ -47,11 +47,73 @@ assert.ok(css.indexOf("#F28C28") !== -1 && css.indexOf("#F6AE68") !== -1, "state
 assert.ok(swap.indexOf("a.region[data-region]") !== -1, "zone swap uses regions");
 assert.ok(swap.indexOf("maps.google") === -1, "no Google map");
 assert.ok(sw.indexOf('VERSION = "2026-12-08.1"') !== -1, "service worker version unchanged");
+assert.ok(css.indexOf('.imap .lbl[data-for="westfjords"]{font-size:16px}') !== -1, "westfjords is 16px from 991px");
 assert.ok(svgOnly(hero).length < 42000, "hero svg " + svgOnly(hero).length);
 assert.ok(svgOnly(regions).length < 42000, "regions svg " + svgOnly(regions).length);
 assert.ok(hero.indexOf("\u2013") === -1 && hero.indexOf("\u2014") === -1, "no en or em dash");
 assert.ok(hero.indexOf("openstreetmap.org/copyright") !== -1, "osm credit");
 assert.ok(css.indexOf("Natural Earth") === -1, "map css must not cite Natural Earth");
 assert.ok(fs.existsSync(path.join(root, "scripts", "build-map.py")));
+
+function attr(tag, name) {
+  var m = tag.match(new RegExp("\\b" + name + '="([^"]+)"'));
+  return m ? m[1] : "";
+}
+function num(tag, name) {
+  return parseFloat(attr(tag, name));
+}
+function boxesOverlap(a, b) {
+  return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+}
+
+var pin = regions.match(/<circle class="pin"[^>]*>/)[0];
+var lab = regions.match(/<text class="pin-label"[^>]*>/)[0];
+var hit = regions.match(/<rect class="pin-hit"[^>]*>/)[0];
+assert.strictEqual(attr(lab, "text-anchor"), "end", "hotel label anchor end");
+var dot = { x: num(pin, "cx"), y: num(pin, "cy") };
+var end = { x: num(lab, "x"), y: num(lab, "y") };
+var dist = Math.hypot(end.x - dot.x, end.y - dot.y);
+assert.ok(end.x < dot.x, "hotel label is west of the dot");
+assert.ok(dist <= 30, "hotel label within 30 units, was " + dist.toFixed(1));
+var here = {
+  x: end.x - num(lab, "data-w"),
+  y: end.y - 9,
+  w: num(lab, "data-w"),
+  h: 18
+};
+var others = [];
+["south", "north", "east", "west", "westfjords"].forEach(function (key) {
+  var tag = regions.match(new RegExp('<text[^>]*class="lbl lbl-glyph"[^>]*data-for="' + key + '"[^>]*>'))[0];
+  var word = { south: 45.2, north: 48.6, east: 36.4, west: 41.7, westfjords: 80.1 }[key];
+  var cx = num(tag, "x");
+  var cy = num(tag, "y");
+  others.push({ name: key, x: cx - word / 2, y: cy - 9, w: word, h: 18 });
+});
+regions.replace(/<rect class="pill"[^>]*>/g, function (tag) {
+  others.push({ name: "pill", x: num(tag, "x"), y: num(tag, "y"), w: num(tag, "width"), h: num(tag, "height") });
+  return tag;
+});
+regions.replace(/<circle class="dot"[^>]*>/g, function (tag) {
+  var r = num(tag, "r");
+  others.push({ name: "dot", x: num(tag, "cx") - r, y: num(tag, "cy") - r, w: r * 2, h: r * 2 });
+  return tag;
+});
+others.push({ name: "hotel-dot", x: dot.x - 5, y: dot.y - 5, w: 10, h: 10 });
+others.forEach(function (box) {
+  assert.ok(!boxesOverlap(here, box), "hotel label overlaps " + box.name);
+});
+var hx = num(hit, "x");
+var hy = num(hit, "y");
+assert.strictEqual(num(hit, "width"), 32);
+assert.strictEqual(num(hit, "height"), 32);
+assert.ok(Math.abs(hx + 16 - dot.x) < 0.2 && Math.abs(hy + 16 - dot.y) < 0.2, "hit rect centred on the dot");
+
+["hero", "regions"].forEach(function (which) {
+  var block = which === "hero" ? hero : regions;
+  var glyph = block.match(/<text[^>]*class="lbl lbl-glyph"[^>]*data-for="westfjords"[^>]*>[\s\S]*?<\/text>/);
+  assert.ok(glyph, which + " westfjords glyph");
+  assert.ok(glyph[0].indexOf("<tspan") === -1, which + " westfjords is one line");
+  assert.ok(glyph[0].indexOf("Westfjords") !== -1, which + " westfjords word");
+});
 
 console.log("iceland-map.test.js ok", svgOnly(hero).length, svgOnly(regions).length);

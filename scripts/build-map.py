@@ -291,46 +291,6 @@ def fit_label(poly: Polygon, text: str, fs: float):
     return (point.x, point.y), 1.0
 
 
-def place_westfjords(poly: Polygon):
-    """Two lines. One line of Westfjords is wider than the peninsula."""
-    lines = ("West", "fjords")
-    fs = FS
-    # Ink sits in about the middle of the em box. Judging the full em box
-    # rejects every spot, because a fjord always nicks the padding.
-    ink = fs * 0.72
-    widths = [text_width(line, fs) for line in lines]
-    gap = 1
-    step = ink + gap
-    total = step * len(lines) - gap
-    x0, y0, x1, y1 = poly.bounds
-    best = None
-    y = y0 + total / 2
-    while y <= y1 - total / 2:
-        x = x0 + max(widths) / 2
-        while x <= x1 - max(widths) / 2:
-            top = y - total / 2
-            covers = []
-            for width in widths:
-                sample = box(x - width / 2, top, x + width / 2, top + ink)
-                covers.append(sample.intersection(poly).area / max(sample.area, 1e-6))
-                top += step
-            worst = min(covers)
-            rank = (worst, sum(covers) / len(covers))
-            if best is None or rank > best[0]:
-                best = (rank, x, y)
-            x += 1
-        y += 1
-    if best is None:
-        raise SystemExit("no place for the Westfjords label")
-    (worst, _avg), x, y = best
-    top = y - total / 2 + ink / 2
-    placed = []
-    for line in lines:
-        placed.append((x, top, line))
-        top += step
-    return placed, round(worst, 3)
-
-
 def ring_d(coords, project) -> str:
     # Whole pixels. At this drawing size a tenth of a pixel does not move the coast.
     pts = []
@@ -376,54 +336,52 @@ def hotel_markup(project, regs, labels, leaders, pills, view_h) -> str:
     # words need room for 18 user units. The hit rect is at least 28 units tall.
     fs = FS
     tw = text_width(words, fs)
-    hit_h = 28
-    dark = unary_union([
-        project_poly(regs["reykjavik"], project),
-        project_poly(regs["north"], project),
-    ])
-    blocked = [LineString(seg).buffer(2) for seg in leaders]
+    # 32 units square, centred on the hotel dot.
+    hit = box(x - 16, y - 16, x + 16, y + 16)
+    blocked = [LineString(seg).buffer(1.5) for seg in leaders]
     blocked.extend(box(px, py, px + pw, py + PILL_H) for px, py, pw in pills)
     for lines in labels.values():
         for lx, ly, text in lines:
-            lw = text_width(text, fs)
-            blocked.append(box(lx - lw / 2 - 4, ly - fs / 2 - 3, lx + lw / 2 + 4, ly + fs / 2 + 3))
+            lw = text_width(text, fs if text != "Westfjords" else 16)
+            blocked.append(box(lx - lw / 2, ly - fs / 2, lx + lw / 2, ly + fs / 2))
+    # The callout dots and the hotel dot itself.
+    for ax, ay in ((seg[-1][0], seg[-1][1]) for seg in leaders):
+        blocked.append(Point(ax, ay).buffer(3))
+    blocked.append(Point(x, y).buffer(5))
     obstacles = unary_union(blocked)
-    # 28 units tall on the dot. The Reykjavík leader is just to the right of the
-    # dot and the Reykjanes leader starts just below it, so the rect sits in that gap.
-    ends = [(seg[-1][0], seg[-1][1]) for seg in leaders]
-    gap = 3
-    right = min(vx for vx, vy in ends if vy <= y) - gap
-    bottom = min(vy for vx, vy in ends if vy > y) - gap
-    hit = box(right - hit_h, bottom - hit_h, right, bottom)
-    if not hit.contains(Point(x, y)) or hit.intersects(obstacles) or hit.bounds[0] < 1:
-        raise SystemExit("hotel hit rect meets a leader")
-    # Words sit on open water or a light region, clear of those same leaders.
+    sea = unary_union([project_poly(geom, project) for geom in regs.values()])
+    # End of the words, west of the dot, within 30 units, on the sea.
     best = None
-    yy = hit_h / 2 + 4
-    while yy <= view_h - hit_h / 2 - 4:
-        xx = tw / 2 + 4
-        while xx <= W - tw / 2 - 4:
-            sample = box(xx - tw / 2, yy - hit_h / 2, xx + tw / 2, yy + hit_h / 2)
-            if sample.intersects(obstacles) or sample.intersects(hit):
-                xx += 4
+    step = 1.0
+    ey = y - 30
+    while ey <= y + 30:
+        ex = x - 30
+        while ex < x - 4:
+            dist = math.hypot(ex - x, ey - y)
+            if dist > 30:
+                ex += step
                 continue
-            if sample.intersection(dark).area > 1:
-                xx += 4
+            sample = box(ex - tw, ey - fs / 2, ex, ey + fs / 2)
+            if sample.intersects(obstacles):
+                ex += step
                 continue
-            dist = (xx - x) ** 2 + (yy - y) ** 2
-            if best is None or dist < best[0]:
-                best = (dist, xx, yy)
-            xx += 4
-        yy += 4
+            on_land = sample.intersection(sea).area / max(sample.area, 1e-6)
+            # Prefer open water, then the spot closest to the dot.
+            rank = (on_land, dist)
+            if best is None or rank < best[0]:
+                best = (rank, ex, ey, dist, on_land)
+            ex += step
+        ey += step
     if best is None:
-        raise SystemExit("no room for the hotel label")
-    _dist, tx, ty = best
+        raise SystemExit("no sea west of the hotel for the label")
+    _rank, tx, ty, dist, on_land = best
+    print(f"  hotel label end {tx:.1f},{ty:.1f} dist {dist:.1f} on land {on_land:.2f}")
     hx0, hy0, hx1, hy1 = hit.bounds
     return (
         f'<a class="here" href="201.html" aria-label="201 Hotel, you are here.">'
         f'<rect class="pin-hit" x="{hx0:.1f}" y="{hy0:.1f}" width="{hx1 - hx0:.1f}" height="{hy1 - hy0:.1f}"></rect>'
         f'<circle class="pin" cx="{x:.1f}" cy="{y:.1f}" r="5"/>'
-        f'<text class="pin-label" x="{tx:.1f}" y="{ty:.1f}" text-anchor="middle" dominant-baseline="middle">{words}</text></a>'
+        f'<text class="pin-label" x="{tx:.1f}" y="{ty:.1f}" text-anchor="end" dominant-baseline="middle" data-w="{tw:.1f}">{words}</text></a>'
     )
 
 
@@ -457,12 +415,14 @@ def make_svg(regs, inner, coast, prefix: str, title: str, pin: bool) -> str:
     labels = {}
     fit = {}
     for key in ON_LAND:
+        poly = project_poly(regs[key], project)
         if key == "westfjords":
-            lines, score = place_westfjords(project_poly(regs[key], project))
-            labels[key] = lines
-            fit[key] = score
+            # One line, at the pole of inaccessibility, so the name stays inside the coast.
+            pole = polylabel(poly, 0.5)
+            labels[key] = [(pole.x, pole.y, NAMES[key])]
+            fit[key] = round(poly.exterior.distance(pole), 1)
             continue
-        spot, score = fit_label(project_poly(regs[key], project), NAMES[key], FS)
+        spot, score = fit_label(poly, NAMES[key], FS)
         labels[key] = [(spot[0], spot[1], NAMES[key])]
         fit[key] = round(score, 3)
 
@@ -522,12 +482,11 @@ def make_svg(regs, inner, coast, prefix: str, title: str, pin: bool) -> str:
         )
     out.append('</g><g class="labels" aria-hidden="true">')
     for key, lines in labels.items():
-        clip = f' clip-path="url(#{prefix}-clip-{key})"' if key == "westfjords" else ""
-        body = label_text(key, lines, "lbl-glyph")
-        out.append(body.replace("<text ", f"<text{clip} ", 1) if clip else body)
+        out.append(label_text(key, lines, "lbl-glyph"))
     out.append("</g>")
     leader_segs = []
     pill_boxes = []
+    callouts = []
     for key in ("reykjanes", "reykjavik"):
         ax, ay = anchors[key]
         px = pill_x[key]
@@ -537,7 +496,7 @@ def make_svg(regs, inner, coast, prefix: str, title: str, pin: bool) -> str:
         leader_segs.append(seg)
         pill_boxes.append((px, y_pill, pw))
         points = " ".join(f"{sx:.1f},{sy:.1f}" for sx, sy in seg)
-        out.append(
+        callouts.append(
             f'<a class="callout-link" href="{HREF[key]}" data-region="{key}" aria-label="{ARIA[key]}" tabindex="-1" aria-hidden="true">'
             f'<polyline class="leader-under" points="{points}"></polyline>'
             f'<polyline class="leader" points="{points}"></polyline>'
@@ -547,11 +506,13 @@ def make_svg(regs, inner, coast, prefix: str, title: str, pin: bool) -> str:
             f'{NAMES[key]}</text></a>'
         )
     if pin:
+        # The hotel mark is under the callouts, so a dot that shares the hit square stays clickable.
         out.append(hotel_markup(project, regs, labels, leader_segs, pill_boxes, view_h))
         for spec in ISLANDS:
             part = take_island(regs[spec["region"]], spec)
             minx, miny, maxx, maxy = project_poly(part, project).bounds
             print(f"  island {spec['name']:10} {maxx - minx:.1f} x {maxy - miny:.1f} user px  way {spec['way']}")
+    out.extend(callouts)
     out.append("</svg>")
     svg = "".join(out)
     meta = {"fit": fit, "view_h": view_h, "bytes": len(svg.encode())}
