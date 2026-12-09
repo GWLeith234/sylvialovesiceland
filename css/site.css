@@ -1198,6 +1198,7 @@ a.tour:not(.muted)::before {
   width: 100%;
   height: 240px;
   object-fit: cover;
+  object-position: 85% 50%;
   display: block;
 }
 .home-hero-copy {
@@ -1485,6 +1486,7 @@ a.tour:not(.muted)::before {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 85% 50%;
 }
 .zone-select {
   position: relative;

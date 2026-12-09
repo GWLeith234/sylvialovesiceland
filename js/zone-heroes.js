@@ -29,7 +29,7 @@ var SHOW_SOUTH_TIPS = true;
     dek: "Thundering waterfalls, black sand beaches, nights when the sky catches fire. Plus the roads, weather and ferries that get you there.",
     photo: "img/banner-west.jpg",
     alt: "The black church at Búðir on Snæfellsnes",
-    crop: "62% 50%",
+    crop: "85% 50%",
     credit: "Photo: <a href=\"https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg\">Daniel Oberhaus</a> / Wikimedia Commons, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>"
   };
   var CLASS_ZONE = {
