@@ -1,0 +1,468 @@
+/* Iceland365 region map r2: design tokens and states. */
+:root{
+  --map-reykjavik:#163528; --map-reykjanes:#89A498; --map-south:#DCE7E1; --map-west:#829E91;
+  --map-westfjords:#C9D9D0; --map-north:#1F4D3A; --map-east:#85A194;
+  --map-label-reykjavik:#FFFFFF; --map-label-reykjanes:#163528; --map-label-south:#163528; --map-label-west:#163528;
+  --map-label-westfjords:#163528; --map-label-north:#FFFFFF; --map-label-east:#163528;
+  --map-sea:#F6F8F6; --map-stroke:#163528; --map-stroke-w:1px; --map-coast:#5C6B64; --map-coast-w:1.25px;
+  --map-hover:#F6AE68; --map-selected:#F28C28; --map-hl-stroke:#163528;
+  --map-ring:#163528; --map-ring-core:#FFFFFF;
+}
+@media (min-width:768px){:root{--map-stroke-w:1.25px}}
+.imap{display:block;width:100%;height:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.imap .sea{fill:var(--map-sea)}
+.imap .region{cursor:pointer;outline:none}
+.imap .shape{fill:var(--f);stroke:none;transition:fill .12s}
+/* inner borders: one shared path, forest ink, non scaling */
+.imap .inner{fill:none;stroke:var(--map-stroke);stroke-width:var(--map-stroke-w);vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.imap .coast{fill:none;stroke:var(--map-coast);stroke-width:var(--map-coast-w);vector-effect:non-scaling-stroke;stroke-linejoin:round;pointer-events:none}
+/* Glyphs only. The halo is a second copy, clipped to the region and painted under the borders. */
+.imap .lbl{font:700 13px/1 "Open Sans",Arial,sans-serif;fill:var(--t);stroke:none;pointer-events:none;letter-spacing:.01em}
+.imap .lbl-halo{fill:none;stroke:var(--f);stroke-width:2px;stroke-linejoin:round}
+@media (min-width:768px){.imap .lbl-halo{stroke-width:3px}}
+.imap .ol{display:none;pointer-events:none}
+.imap .ol path,.imap .ol use{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.imap .ol-ring{stroke:var(--map-hl-stroke);stroke-width:2.25px}
+.imap .ol-core{display:none;stroke:var(--map-ring-core);stroke-width:2.5px}
+.imap .leader{fill:none;stroke:var(--map-hl-stroke);stroke-width:1.25}
+.imap .leader-under{fill:none;stroke:#fff;stroke-width:3.5;stroke-linejoin:round}
+.imap .dot{fill:#fff;stroke:var(--map-hl-stroke);stroke-width:1.75}
+.imap .pill{fill:#fff;stroke:var(--map-hl-stroke);stroke-width:1.5}
+.imap .pilltxt{font:700 13px/1 "Open Sans",Arial,sans-serif;fill:var(--map-hl-stroke);pointer-events:none}
+.map-credit a{color:#5C6B64;text-decoration:underline;text-underline-offset:2px}
+@media (prefers-reduced-motion:reduce){.imap .shape{transition:none}}
+
+/* States, pure CSS with :has(). Hover and tap mirror between a region and its pill. */
+
+/* Reykjavík */
+.imap:has(.region[data-region="reykjavik"]:hover) .region[data-region="reykjavik"] .shape,
+.imap:has(.region[data-region="reykjavik"]:active) .region[data-region="reykjavik"] .shape,
+.imap:has(.region[data-region="reykjavik"].is-hover) .region[data-region="reykjavik"] .shape,
+.imap:has(.region[data-region="reykjavik"].is-tap) .region[data-region="reykjavik"] .shape,
+.imap:has(.callout-link[data-region="reykjavik"]:hover) .region[data-region="reykjavik"] .shape,
+.imap:has(.callout-link[data-region="reykjavik"]:active) .region[data-region="reykjavik"] .shape,
+.imap:has(.callout-link[data-region="reykjavik"].is-hover) .region[data-region="reykjavik"] .shape,
+.imap:has(.callout-link[data-region="reykjavik"].is-tap) .region[data-region="reykjavik"] .shape{fill:var(--map-hover)}
+.imap:has(.region[data-region="reykjavik"]:hover) .ol[data-for="reykjavik"],
+.imap:has(.region[data-region="reykjavik"]:active) .ol[data-for="reykjavik"],
+.imap:has(.region[data-region="reykjavik"].is-hover) .ol[data-for="reykjavik"],
+.imap:has(.region[data-region="reykjavik"].is-tap) .ol[data-for="reykjavik"],
+.imap:has(.callout-link[data-region="reykjavik"]:hover) .ol[data-for="reykjavik"],
+.imap:has(.callout-link[data-region="reykjavik"]:active) .ol[data-for="reykjavik"],
+.imap:has(.callout-link[data-region="reykjavik"].is-hover) .ol[data-for="reykjavik"],
+.imap:has(.callout-link[data-region="reykjavik"].is-tap) .ol[data-for="reykjavik"]{display:block}
+.imap:has(.region[data-region="reykjavik"]:hover) .lbl[data-for="reykjavik"],
+.imap:has(.region[data-region="reykjavik"]:active) .lbl[data-for="reykjavik"],
+.imap:has(.region[data-region="reykjavik"].is-hover) .lbl[data-for="reykjavik"],
+.imap:has(.region[data-region="reykjavik"].is-tap) .lbl[data-for="reykjavik"],
+.imap:has(.callout-link[data-region="reykjavik"]:hover) .lbl[data-for="reykjavik"],
+.imap:has(.callout-link[data-region="reykjavik"]:active) .lbl[data-for="reykjavik"],
+.imap:has(.callout-link[data-region="reykjavik"].is-hover) .lbl[data-for="reykjavik"],
+.imap:has(.callout-link[data-region="reykjavik"].is-tap) .lbl[data-for="reykjavik"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.imap:has(.region[data-region="reykjavik"]:hover) .callout-link[data-region="reykjavik"] .pill,
+.imap:has(.region[data-region="reykjavik"]:active) .callout-link[data-region="reykjavik"] .pill,
+.imap:has(.region[data-region="reykjavik"].is-hover) .callout-link[data-region="reykjavik"] .pill,
+.imap:has(.region[data-region="reykjavik"].is-tap) .callout-link[data-region="reykjavik"] .pill,
+.imap:has(.callout-link[data-region="reykjavik"]:hover) .callout-link[data-region="reykjavik"] .pill,
+.imap:has(.callout-link[data-region="reykjavik"]:active) .callout-link[data-region="reykjavik"] .pill,
+.imap:has(.callout-link[data-region="reykjavik"].is-hover) .callout-link[data-region="reykjavik"] .pill,
+.imap:has(.callout-link[data-region="reykjavik"].is-tap) .callout-link[data-region="reykjavik"] .pill{fill:var(--map-hover)}
+.imap:has(.region[data-region="reykjavik"][aria-current="page"]) .region[data-region="reykjavik"] .shape,
+.imap:has(.region[data-region="reykjavik"].is-selected) .region[data-region="reykjavik"] .shape{fill:var(--map-selected)}
+.imap:has(.region[data-region="reykjavik"][aria-current="page"]) .ol[data-for="reykjavik"],
+.imap:has(.region[data-region="reykjavik"].is-selected) .ol[data-for="reykjavik"]{display:block}
+.imap:has(.region[data-region="reykjavik"][aria-current="page"]) .ol[data-for="reykjavik"] .ol-ring,
+.imap:has(.region[data-region="reykjavik"].is-selected) .ol[data-for="reykjavik"] .ol-ring{stroke-width:3px}
+.imap:has(.region[data-region="reykjavik"][aria-current="page"]) .lbl[data-for="reykjavik"],
+.imap:has(.region[data-region="reykjavik"].is-selected) .lbl[data-for="reykjavik"]{fill:var(--map-hl-stroke);stroke:var(--map-selected)}
+.imap:has(.region[data-region="reykjavik"][aria-current="page"]) .callout-link[data-region="reykjavik"] .pill,
+.imap:has(.region[data-region="reykjavik"].is-selected) .callout-link[data-region="reykjavik"] .pill{fill:var(--map-selected)}
+.imap:has(.region[data-region="reykjavik"]:focus-visible) .ol[data-for="reykjavik"],
+.imap:has(.region[data-region="reykjavik"].is-focus) .ol[data-for="reykjavik"]{display:block}
+.imap:has(.region[data-region="reykjavik"]:focus-visible) .ol[data-for="reykjavik"] .ol-ring,
+.imap:has(.region[data-region="reykjavik"].is-focus) .ol[data-for="reykjavik"] .ol-ring{stroke:var(--map-ring);stroke-width:7px}
+.imap:has(.region[data-region="reykjavik"]:focus-visible) .ol[data-for="reykjavik"] .ol-core,
+.imap:has(.region[data-region="reykjavik"].is-focus) .ol[data-for="reykjavik"] .ol-core{display:block}
+.imap:has(.region[data-region="reykjavik"]:focus-visible) .callout-link[data-region="reykjavik"] .pill,
+.imap:has(.region[data-region="reykjavik"].is-focus) .callout-link[data-region="reykjavik"] .pill{stroke:var(--map-ring);stroke-width:3}
+
+/* Reykjanes */
+.imap:has(.region[data-region="reykjanes"]:hover) .region[data-region="reykjanes"] .shape,
+.imap:has(.region[data-region="reykjanes"]:active) .region[data-region="reykjanes"] .shape,
+.imap:has(.region[data-region="reykjanes"].is-hover) .region[data-region="reykjanes"] .shape,
+.imap:has(.region[data-region="reykjanes"].is-tap) .region[data-region="reykjanes"] .shape,
+.imap:has(.callout-link[data-region="reykjanes"]:hover) .region[data-region="reykjanes"] .shape,
+.imap:has(.callout-link[data-region="reykjanes"]:active) .region[data-region="reykjanes"] .shape,
+.imap:has(.callout-link[data-region="reykjanes"].is-hover) .region[data-region="reykjanes"] .shape,
+.imap:has(.callout-link[data-region="reykjanes"].is-tap) .region[data-region="reykjanes"] .shape{fill:var(--map-hover)}
+.imap:has(.region[data-region="reykjanes"]:hover) .ol[data-for="reykjanes"],
+.imap:has(.region[data-region="reykjanes"]:active) .ol[data-for="reykjanes"],
+.imap:has(.region[data-region="reykjanes"].is-hover) .ol[data-for="reykjanes"],
+.imap:has(.region[data-region="reykjanes"].is-tap) .ol[data-for="reykjanes"],
+.imap:has(.callout-link[data-region="reykjanes"]:hover) .ol[data-for="reykjanes"],
+.imap:has(.callout-link[data-region="reykjanes"]:active) .ol[data-for="reykjanes"],
+.imap:has(.callout-link[data-region="reykjanes"].is-hover) .ol[data-for="reykjanes"],
+.imap:has(.callout-link[data-region="reykjanes"].is-tap) .ol[data-for="reykjanes"]{display:block}
+.imap:has(.region[data-region="reykjanes"]:hover) .lbl[data-for="reykjanes"],
+.imap:has(.region[data-region="reykjanes"]:active) .lbl[data-for="reykjanes"],
+.imap:has(.region[data-region="reykjanes"].is-hover) .lbl[data-for="reykjanes"],
+.imap:has(.region[data-region="reykjanes"].is-tap) .lbl[data-for="reykjanes"],
+.imap:has(.callout-link[data-region="reykjanes"]:hover) .lbl[data-for="reykjanes"],
+.imap:has(.callout-link[data-region="reykjanes"]:active) .lbl[data-for="reykjanes"],
+.imap:has(.callout-link[data-region="reykjanes"].is-hover) .lbl[data-for="reykjanes"],
+.imap:has(.callout-link[data-region="reykjanes"].is-tap) .lbl[data-for="reykjanes"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.imap:has(.region[data-region="reykjanes"]:hover) .callout-link[data-region="reykjanes"] .pill,
+.imap:has(.region[data-region="reykjanes"]:active) .callout-link[data-region="reykjanes"] .pill,
+.imap:has(.region[data-region="reykjanes"].is-hover) .callout-link[data-region="reykjanes"] .pill,
+.imap:has(.region[data-region="reykjanes"].is-tap) .callout-link[data-region="reykjanes"] .pill,
+.imap:has(.callout-link[data-region="reykjanes"]:hover) .callout-link[data-region="reykjanes"] .pill,
+.imap:has(.callout-link[data-region="reykjanes"]:active) .callout-link[data-region="reykjanes"] .pill,
+.imap:has(.callout-link[data-region="reykjanes"].is-hover) .callout-link[data-region="reykjanes"] .pill,
+.imap:has(.callout-link[data-region="reykjanes"].is-tap) .callout-link[data-region="reykjanes"] .pill{fill:var(--map-hover)}
+.imap:has(.region[data-region="reykjanes"][aria-current="page"]) .region[data-region="reykjanes"] .shape,
+.imap:has(.region[data-region="reykjanes"].is-selected) .region[data-region="reykjanes"] .shape{fill:var(--map-selected)}
+.imap:has(.region[data-region="reykjanes"][aria-current="page"]) .ol[data-for="reykjanes"],
+.imap:has(.region[data-region="reykjanes"].is-selected) .ol[data-for="reykjanes"]{display:block}
+.imap:has(.region[data-region="reykjanes"][aria-current="page"]) .ol[data-for="reykjanes"] .ol-ring,
+.imap:has(.region[data-region="reykjanes"].is-selected) .ol[data-for="reykjanes"] .ol-ring{stroke-width:3px}
+.imap:has(.region[data-region="reykjanes"][aria-current="page"]) .lbl[data-for="reykjanes"],
+.imap:has(.region[data-region="reykjanes"].is-selected) .lbl[data-for="reykjanes"]{fill:var(--map-hl-stroke);stroke:var(--map-selected)}
+.imap:has(.region[data-region="reykjanes"][aria-current="page"]) .callout-link[data-region="reykjanes"] .pill,
+.imap:has(.region[data-region="reykjanes"].is-selected) .callout-link[data-region="reykjanes"] .pill{fill:var(--map-selected)}
+.imap:has(.region[data-region="reykjanes"]:focus-visible) .ol[data-for="reykjanes"],
+.imap:has(.region[data-region="reykjanes"].is-focus) .ol[data-for="reykjanes"]{display:block}
+.imap:has(.region[data-region="reykjanes"]:focus-visible) .ol[data-for="reykjanes"] .ol-ring,
+.imap:has(.region[data-region="reykjanes"].is-focus) .ol[data-for="reykjanes"] .ol-ring{stroke:var(--map-ring);stroke-width:7px}
+.imap:has(.region[data-region="reykjanes"]:focus-visible) .ol[data-for="reykjanes"] .ol-core,
+.imap:has(.region[data-region="reykjanes"].is-focus) .ol[data-for="reykjanes"] .ol-core{display:block}
+.imap:has(.region[data-region="reykjanes"]:focus-visible) .callout-link[data-region="reykjanes"] .pill,
+.imap:has(.region[data-region="reykjanes"].is-focus) .callout-link[data-region="reykjanes"] .pill{stroke:var(--map-ring);stroke-width:3}
+
+/* South */
+.imap:has(.region[data-region="south"]:hover) .region[data-region="south"] .shape,
+.imap:has(.region[data-region="south"]:active) .region[data-region="south"] .shape,
+.imap:has(.region[data-region="south"].is-hover) .region[data-region="south"] .shape,
+.imap:has(.region[data-region="south"].is-tap) .region[data-region="south"] .shape,
+.imap:has(.callout-link[data-region="south"]:hover) .region[data-region="south"] .shape,
+.imap:has(.callout-link[data-region="south"]:active) .region[data-region="south"] .shape,
+.imap:has(.callout-link[data-region="south"].is-hover) .region[data-region="south"] .shape,
+.imap:has(.callout-link[data-region="south"].is-tap) .region[data-region="south"] .shape{fill:var(--map-hover)}
+.imap:has(.region[data-region="south"]:hover) .ol[data-for="south"],
+.imap:has(.region[data-region="south"]:active) .ol[data-for="south"],
+.imap:has(.region[data-region="south"].is-hover) .ol[data-for="south"],
+.imap:has(.region[data-region="south"].is-tap) .ol[data-for="south"],
+.imap:has(.callout-link[data-region="south"]:hover) .ol[data-for="south"],
+.imap:has(.callout-link[data-region="south"]:active) .ol[data-for="south"],
+.imap:has(.callout-link[data-region="south"].is-hover) .ol[data-for="south"],
+.imap:has(.callout-link[data-region="south"].is-tap) .ol[data-for="south"]{display:block}
+.imap:has(.region[data-region="south"]:hover) .lbl[data-for="south"],
+.imap:has(.region[data-region="south"]:active) .lbl[data-for="south"],
+.imap:has(.region[data-region="south"].is-hover) .lbl[data-for="south"],
+.imap:has(.region[data-region="south"].is-tap) .lbl[data-for="south"],
+.imap:has(.callout-link[data-region="south"]:hover) .lbl[data-for="south"],
+.imap:has(.callout-link[data-region="south"]:active) .lbl[data-for="south"],
+.imap:has(.callout-link[data-region="south"].is-hover) .lbl[data-for="south"],
+.imap:has(.callout-link[data-region="south"].is-tap) .lbl[data-for="south"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.imap:has(.region[data-region="south"]:hover) .callout-link[data-region="south"] .pill,
+.imap:has(.region[data-region="south"]:active) .callout-link[data-region="south"] .pill,
+.imap:has(.region[data-region="south"].is-hover) .callout-link[data-region="south"] .pill,
+.imap:has(.region[data-region="south"].is-tap) .callout-link[data-region="south"] .pill,
+.imap:has(.callout-link[data-region="south"]:hover) .callout-link[data-region="south"] .pill,
+.imap:has(.callout-link[data-region="south"]:active) .callout-link[data-region="south"] .pill,
+.imap:has(.callout-link[data-region="south"].is-hover) .callout-link[data-region="south"] .pill,
+.imap:has(.callout-link[data-region="south"].is-tap) .callout-link[data-region="south"] .pill{fill:var(--map-hover)}
+.imap:has(.region[data-region="south"][aria-current="page"]) .region[data-region="south"] .shape,
+.imap:has(.region[data-region="south"].is-selected) .region[data-region="south"] .shape{fill:var(--map-selected)}
+.imap:has(.region[data-region="south"][aria-current="page"]) .ol[data-for="south"],
+.imap:has(.region[data-region="south"].is-selected) .ol[data-for="south"]{display:block}
+.imap:has(.region[data-region="south"][aria-current="page"]) .ol[data-for="south"] .ol-ring,
+.imap:has(.region[data-region="south"].is-selected) .ol[data-for="south"] .ol-ring{stroke-width:3px}
+.imap:has(.region[data-region="south"][aria-current="page"]) .lbl[data-for="south"],
+.imap:has(.region[data-region="south"].is-selected) .lbl[data-for="south"]{fill:var(--map-hl-stroke);stroke:var(--map-selected)}
+.imap:has(.region[data-region="south"][aria-current="page"]) .callout-link[data-region="south"] .pill,
+.imap:has(.region[data-region="south"].is-selected) .callout-link[data-region="south"] .pill{fill:var(--map-selected)}
+.imap:has(.region[data-region="south"]:focus-visible) .ol[data-for="south"],
+.imap:has(.region[data-region="south"].is-focus) .ol[data-for="south"]{display:block}
+.imap:has(.region[data-region="south"]:focus-visible) .ol[data-for="south"] .ol-ring,
+.imap:has(.region[data-region="south"].is-focus) .ol[data-for="south"] .ol-ring{stroke:var(--map-ring);stroke-width:7px}
+.imap:has(.region[data-region="south"]:focus-visible) .ol[data-for="south"] .ol-core,
+.imap:has(.region[data-region="south"].is-focus) .ol[data-for="south"] .ol-core{display:block}
+.imap:has(.region[data-region="south"]:focus-visible) .callout-link[data-region="south"] .pill,
+.imap:has(.region[data-region="south"].is-focus) .callout-link[data-region="south"] .pill{stroke:var(--map-ring);stroke-width:3}
+
+/* West */
+.imap:has(.region[data-region="west"]:hover) .region[data-region="west"] .shape,
+.imap:has(.region[data-region="west"]:active) .region[data-region="west"] .shape,
+.imap:has(.region[data-region="west"].is-hover) .region[data-region="west"] .shape,
+.imap:has(.region[data-region="west"].is-tap) .region[data-region="west"] .shape,
+.imap:has(.callout-link[data-region="west"]:hover) .region[data-region="west"] .shape,
+.imap:has(.callout-link[data-region="west"]:active) .region[data-region="west"] .shape,
+.imap:has(.callout-link[data-region="west"].is-hover) .region[data-region="west"] .shape,
+.imap:has(.callout-link[data-region="west"].is-tap) .region[data-region="west"] .shape{fill:var(--map-hover)}
+.imap:has(.region[data-region="west"]:hover) .ol[data-for="west"],
+.imap:has(.region[data-region="west"]:active) .ol[data-for="west"],
+.imap:has(.region[data-region="west"].is-hover) .ol[data-for="west"],
+.imap:has(.region[data-region="west"].is-tap) .ol[data-for="west"],
+.imap:has(.callout-link[data-region="west"]:hover) .ol[data-for="west"],
+.imap:has(.callout-link[data-region="west"]:active) .ol[data-for="west"],
+.imap:has(.callout-link[data-region="west"].is-hover) .ol[data-for="west"],
+.imap:has(.callout-link[data-region="west"].is-tap) .ol[data-for="west"]{display:block}
+.imap:has(.region[data-region="west"]:hover) .lbl[data-for="west"],
+.imap:has(.region[data-region="west"]:active) .lbl[data-for="west"],
+.imap:has(.region[data-region="west"].is-hover) .lbl[data-for="west"],
+.imap:has(.region[data-region="west"].is-tap) .lbl[data-for="west"],
+.imap:has(.callout-link[data-region="west"]:hover) .lbl[data-for="west"],
+.imap:has(.callout-link[data-region="west"]:active) .lbl[data-for="west"],
+.imap:has(.callout-link[data-region="west"].is-hover) .lbl[data-for="west"],
+.imap:has(.callout-link[data-region="west"].is-tap) .lbl[data-for="west"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.imap:has(.region[data-region="west"]:hover) .callout-link[data-region="west"] .pill,
+.imap:has(.region[data-region="west"]:active) .callout-link[data-region="west"] .pill,
+.imap:has(.region[data-region="west"].is-hover) .callout-link[data-region="west"] .pill,
+.imap:has(.region[data-region="west"].is-tap) .callout-link[data-region="west"] .pill,
+.imap:has(.callout-link[data-region="west"]:hover) .callout-link[data-region="west"] .pill,
+.imap:has(.callout-link[data-region="west"]:active) .callout-link[data-region="west"] .pill,
+.imap:has(.callout-link[data-region="west"].is-hover) .callout-link[data-region="west"] .pill,
+.imap:has(.callout-link[data-region="west"].is-tap) .callout-link[data-region="west"] .pill{fill:var(--map-hover)}
+.imap:has(.region[data-region="west"][aria-current="page"]) .region[data-region="west"] .shape,
+.imap:has(.region[data-region="west"].is-selected) .region[data-region="west"] .shape{fill:var(--map-selected)}
+.imap:has(.region[data-region="west"][aria-current="page"]) .ol[data-for="west"],
+.imap:has(.region[data-region="west"].is-selected) .ol[data-for="west"]{display:block}
+.imap:has(.region[data-region="west"][aria-current="page"]) .ol[data-for="west"] .ol-ring,
+.imap:has(.region[data-region="west"].is-selected) .ol[data-for="west"] .ol-ring{stroke-width:3px}
+.imap:has(.region[data-region="west"][aria-current="page"]) .lbl[data-for="west"],
+.imap:has(.region[data-region="west"].is-selected) .lbl[data-for="west"]{fill:var(--map-hl-stroke);stroke:var(--map-selected)}
+.imap:has(.region[data-region="west"][aria-current="page"]) .callout-link[data-region="west"] .pill,
+.imap:has(.region[data-region="west"].is-selected) .callout-link[data-region="west"] .pill{fill:var(--map-selected)}
+.imap:has(.region[data-region="west"]:focus-visible) .ol[data-for="west"],
+.imap:has(.region[data-region="west"].is-focus) .ol[data-for="west"]{display:block}
+.imap:has(.region[data-region="west"]:focus-visible) .ol[data-for="west"] .ol-ring,
+.imap:has(.region[data-region="west"].is-focus) .ol[data-for="west"] .ol-ring{stroke:var(--map-ring);stroke-width:7px}
+.imap:has(.region[data-region="west"]:focus-visible) .ol[data-for="west"] .ol-core,
+.imap:has(.region[data-region="west"].is-focus) .ol[data-for="west"] .ol-core{display:block}
+.imap:has(.region[data-region="west"]:focus-visible) .callout-link[data-region="west"] .pill,
+.imap:has(.region[data-region="west"].is-focus) .callout-link[data-region="west"] .pill{stroke:var(--map-ring);stroke-width:3}
+
+/* Westfjords */
+.imap:has(.region[data-region="westfjords"]:hover) .region[data-region="westfjords"] .shape,
+.imap:has(.region[data-region="westfjords"]:active) .region[data-region="westfjords"] .shape,
+.imap:has(.region[data-region="westfjords"].is-hover) .region[data-region="westfjords"] .shape,
+.imap:has(.region[data-region="westfjords"].is-tap) .region[data-region="westfjords"] .shape,
+.imap:has(.callout-link[data-region="westfjords"]:hover) .region[data-region="westfjords"] .shape,
+.imap:has(.callout-link[data-region="westfjords"]:active) .region[data-region="westfjords"] .shape,
+.imap:has(.callout-link[data-region="westfjords"].is-hover) .region[data-region="westfjords"] .shape,
+.imap:has(.callout-link[data-region="westfjords"].is-tap) .region[data-region="westfjords"] .shape{fill:var(--map-hover)}
+.imap:has(.region[data-region="westfjords"]:hover) .ol[data-for="westfjords"],
+.imap:has(.region[data-region="westfjords"]:active) .ol[data-for="westfjords"],
+.imap:has(.region[data-region="westfjords"].is-hover) .ol[data-for="westfjords"],
+.imap:has(.region[data-region="westfjords"].is-tap) .ol[data-for="westfjords"],
+.imap:has(.callout-link[data-region="westfjords"]:hover) .ol[data-for="westfjords"],
+.imap:has(.callout-link[data-region="westfjords"]:active) .ol[data-for="westfjords"],
+.imap:has(.callout-link[data-region="westfjords"].is-hover) .ol[data-for="westfjords"],
+.imap:has(.callout-link[data-region="westfjords"].is-tap) .ol[data-for="westfjords"]{display:block}
+.imap:has(.region[data-region="westfjords"]:hover) .lbl[data-for="westfjords"],
+.imap:has(.region[data-region="westfjords"]:active) .lbl[data-for="westfjords"],
+.imap:has(.region[data-region="westfjords"].is-hover) .lbl[data-for="westfjords"],
+.imap:has(.region[data-region="westfjords"].is-tap) .lbl[data-for="westfjords"],
+.imap:has(.callout-link[data-region="westfjords"]:hover) .lbl[data-for="westfjords"],
+.imap:has(.callout-link[data-region="westfjords"]:active) .lbl[data-for="westfjords"],
+.imap:has(.callout-link[data-region="westfjords"].is-hover) .lbl[data-for="westfjords"],
+.imap:has(.callout-link[data-region="westfjords"].is-tap) .lbl[data-for="westfjords"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.imap:has(.region[data-region="westfjords"]:hover) .callout-link[data-region="westfjords"] .pill,
+.imap:has(.region[data-region="westfjords"]:active) .callout-link[data-region="westfjords"] .pill,
+.imap:has(.region[data-region="westfjords"].is-hover) .callout-link[data-region="westfjords"] .pill,
+.imap:has(.region[data-region="westfjords"].is-tap) .callout-link[data-region="westfjords"] .pill,
+.imap:has(.callout-link[data-region="westfjords"]:hover) .callout-link[data-region="westfjords"] .pill,
+.imap:has(.callout-link[data-region="westfjords"]:active) .callout-link[data-region="westfjords"] .pill,
+.imap:has(.callout-link[data-region="westfjords"].is-hover) .callout-link[data-region="westfjords"] .pill,
+.imap:has(.callout-link[data-region="westfjords"].is-tap) .callout-link[data-region="westfjords"] .pill{fill:var(--map-hover)}
+.imap:has(.region[data-region="westfjords"][aria-current="page"]) .region[data-region="westfjords"] .shape,
+.imap:has(.region[data-region="westfjords"].is-selected) .region[data-region="westfjords"] .shape{fill:var(--map-selected)}
+.imap:has(.region[data-region="westfjords"][aria-current="page"]) .ol[data-for="westfjords"],
+.imap:has(.region[data-region="westfjords"].is-selected) .ol[data-for="westfjords"]{display:block}
+.imap:has(.region[data-region="westfjords"][aria-current="page"]) .ol[data-for="westfjords"] .ol-ring,
+.imap:has(.region[data-region="westfjords"].is-selected) .ol[data-for="westfjords"] .ol-ring{stroke-width:3px}
+.imap:has(.region[data-region="westfjords"][aria-current="page"]) .lbl[data-for="westfjords"],
+.imap:has(.region[data-region="westfjords"].is-selected) .lbl[data-for="westfjords"]{fill:var(--map-hl-stroke);stroke:var(--map-selected)}
+.imap:has(.region[data-region="westfjords"][aria-current="page"]) .callout-link[data-region="westfjords"] .pill,
+.imap:has(.region[data-region="westfjords"].is-selected) .callout-link[data-region="westfjords"] .pill{fill:var(--map-selected)}
+.imap:has(.region[data-region="westfjords"]:focus-visible) .ol[data-for="westfjords"],
+.imap:has(.region[data-region="westfjords"].is-focus) .ol[data-for="westfjords"]{display:block}
+.imap:has(.region[data-region="westfjords"]:focus-visible) .ol[data-for="westfjords"] .ol-ring,
+.imap:has(.region[data-region="westfjords"].is-focus) .ol[data-for="westfjords"] .ol-ring{stroke:var(--map-ring);stroke-width:7px}
+.imap:has(.region[data-region="westfjords"]:focus-visible) .ol[data-for="westfjords"] .ol-core,
+.imap:has(.region[data-region="westfjords"].is-focus) .ol[data-for="westfjords"] .ol-core{display:block}
+.imap:has(.region[data-region="westfjords"]:focus-visible) .callout-link[data-region="westfjords"] .pill,
+.imap:has(.region[data-region="westfjords"].is-focus) .callout-link[data-region="westfjords"] .pill{stroke:var(--map-ring);stroke-width:3}
+
+/* North */
+.imap:has(.region[data-region="north"]:hover) .region[data-region="north"] .shape,
+.imap:has(.region[data-region="north"]:active) .region[data-region="north"] .shape,
+.imap:has(.region[data-region="north"].is-hover) .region[data-region="north"] .shape,
+.imap:has(.region[data-region="north"].is-tap) .region[data-region="north"] .shape,
+.imap:has(.callout-link[data-region="north"]:hover) .region[data-region="north"] .shape,
+.imap:has(.callout-link[data-region="north"]:active) .region[data-region="north"] .shape,
+.imap:has(.callout-link[data-region="north"].is-hover) .region[data-region="north"] .shape,
+.imap:has(.callout-link[data-region="north"].is-tap) .region[data-region="north"] .shape{fill:var(--map-hover)}
+.imap:has(.region[data-region="north"]:hover) .ol[data-for="north"],
+.imap:has(.region[data-region="north"]:active) .ol[data-for="north"],
+.imap:has(.region[data-region="north"].is-hover) .ol[data-for="north"],
+.imap:has(.region[data-region="north"].is-tap) .ol[data-for="north"],
+.imap:has(.callout-link[data-region="north"]:hover) .ol[data-for="north"],
+.imap:has(.callout-link[data-region="north"]:active) .ol[data-for="north"],
+.imap:has(.callout-link[data-region="north"].is-hover) .ol[data-for="north"],
+.imap:has(.callout-link[data-region="north"].is-tap) .ol[data-for="north"]{display:block}
+.imap:has(.region[data-region="north"]:hover) .lbl[data-for="north"],
+.imap:has(.region[data-region="north"]:active) .lbl[data-for="north"],
+.imap:has(.region[data-region="north"].is-hover) .lbl[data-for="north"],
+.imap:has(.region[data-region="north"].is-tap) .lbl[data-for="north"],
+.imap:has(.callout-link[data-region="north"]:hover) .lbl[data-for="north"],
+.imap:has(.callout-link[data-region="north"]:active) .lbl[data-for="north"],
+.imap:has(.callout-link[data-region="north"].is-hover) .lbl[data-for="north"],
+.imap:has(.callout-link[data-region="north"].is-tap) .lbl[data-for="north"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.imap:has(.region[data-region="north"]:hover) .callout-link[data-region="north"] .pill,
+.imap:has(.region[data-region="north"]:active) .callout-link[data-region="north"] .pill,
+.imap:has(.region[data-region="north"].is-hover) .callout-link[data-region="north"] .pill,
+.imap:has(.region[data-region="north"].is-tap) .callout-link[data-region="north"] .pill,
+.imap:has(.callout-link[data-region="north"]:hover) .callout-link[data-region="north"] .pill,
+.imap:has(.callout-link[data-region="north"]:active) .callout-link[data-region="north"] .pill,
+.imap:has(.callout-link[data-region="north"].is-hover) .callout-link[data-region="north"] .pill,
+.imap:has(.callout-link[data-region="north"].is-tap) .callout-link[data-region="north"] .pill{fill:var(--map-hover)}
+.imap:has(.region[data-region="north"][aria-current="page"]) .region[data-region="north"] .shape,
+.imap:has(.region[data-region="north"].is-selected) .region[data-region="north"] .shape{fill:var(--map-selected)}
+.imap:has(.region[data-region="north"][aria-current="page"]) .ol[data-for="north"],
+.imap:has(.region[data-region="north"].is-selected) .ol[data-for="north"]{display:block}
+.imap:has(.region[data-region="north"][aria-current="page"]) .ol[data-for="north"] .ol-ring,
+.imap:has(.region[data-region="north"].is-selected) .ol[data-for="north"] .ol-ring{stroke-width:3px}
+.imap:has(.region[data-region="north"][aria-current="page"]) .lbl[data-for="north"],
+.imap:has(.region[data-region="north"].is-selected) .lbl[data-for="north"]{fill:var(--map-hl-stroke);stroke:var(--map-selected)}
+.imap:has(.region[data-region="north"][aria-current="page"]) .callout-link[data-region="north"] .pill,
+.imap:has(.region[data-region="north"].is-selected) .callout-link[data-region="north"] .pill{fill:var(--map-selected)}
+.imap:has(.region[data-region="north"]:focus-visible) .ol[data-for="north"],
+.imap:has(.region[data-region="north"].is-focus) .ol[data-for="north"]{display:block}
+.imap:has(.region[data-region="north"]:focus-visible) .ol[data-for="north"] .ol-ring,
+.imap:has(.region[data-region="north"].is-focus) .ol[data-for="north"] .ol-ring{stroke:var(--map-ring);stroke-width:7px}
+.imap:has(.region[data-region="north"]:focus-visible) .ol[data-for="north"] .ol-core,
+.imap:has(.region[data-region="north"].is-focus) .ol[data-for="north"] .ol-core{display:block}
+.imap:has(.region[data-region="north"]:focus-visible) .callout-link[data-region="north"] .pill,
+.imap:has(.region[data-region="north"].is-focus) .callout-link[data-region="north"] .pill{stroke:var(--map-ring);stroke-width:3}
+
+/* East */
+.imap:has(.region[data-region="east"]:hover) .region[data-region="east"] .shape,
+.imap:has(.region[data-region="east"]:active) .region[data-region="east"] .shape,
+.imap:has(.region[data-region="east"].is-hover) .region[data-region="east"] .shape,
+.imap:has(.region[data-region="east"].is-tap) .region[data-region="east"] .shape,
+.imap:has(.callout-link[data-region="east"]:hover) .region[data-region="east"] .shape,
+.imap:has(.callout-link[data-region="east"]:active) .region[data-region="east"] .shape,
+.imap:has(.callout-link[data-region="east"].is-hover) .region[data-region="east"] .shape,
+.imap:has(.callout-link[data-region="east"].is-tap) .region[data-region="east"] .shape{fill:var(--map-hover)}
+.imap:has(.region[data-region="east"]:hover) .ol[data-for="east"],
+.imap:has(.region[data-region="east"]:active) .ol[data-for="east"],
+.imap:has(.region[data-region="east"].is-hover) .ol[data-for="east"],
+.imap:has(.region[data-region="east"].is-tap) .ol[data-for="east"],
+.imap:has(.callout-link[data-region="east"]:hover) .ol[data-for="east"],
+.imap:has(.callout-link[data-region="east"]:active) .ol[data-for="east"],
+.imap:has(.callout-link[data-region="east"].is-hover) .ol[data-for="east"],
+.imap:has(.callout-link[data-region="east"].is-tap) .ol[data-for="east"]{display:block}
+.imap:has(.region[data-region="east"]:hover) .lbl[data-for="east"],
+.imap:has(.region[data-region="east"]:active) .lbl[data-for="east"],
+.imap:has(.region[data-region="east"].is-hover) .lbl[data-for="east"],
+.imap:has(.region[data-region="east"].is-tap) .lbl[data-for="east"],
+.imap:has(.callout-link[data-region="east"]:hover) .lbl[data-for="east"],
+.imap:has(.callout-link[data-region="east"]:active) .lbl[data-for="east"],
+.imap:has(.callout-link[data-region="east"].is-hover) .lbl[data-for="east"],
+.imap:has(.callout-link[data-region="east"].is-tap) .lbl[data-for="east"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.imap:has(.region[data-region="east"]:hover) .callout-link[data-region="east"] .pill,
+.imap:has(.region[data-region="east"]:active) .callout-link[data-region="east"] .pill,
+.imap:has(.region[data-region="east"].is-hover) .callout-link[data-region="east"] .pill,
+.imap:has(.region[data-region="east"].is-tap) .callout-link[data-region="east"] .pill,
+.imap:has(.callout-link[data-region="east"]:hover) .callout-link[data-region="east"] .pill,
+.imap:has(.callout-link[data-region="east"]:active) .callout-link[data-region="east"] .pill,
+.imap:has(.callout-link[data-region="east"].is-hover) .callout-link[data-region="east"] .pill,
+.imap:has(.callout-link[data-region="east"].is-tap) .callout-link[data-region="east"] .pill{fill:var(--map-hover)}
+.imap:has(.region[data-region="east"][aria-current="page"]) .region[data-region="east"] .shape,
+.imap:has(.region[data-region="east"].is-selected) .region[data-region="east"] .shape{fill:var(--map-selected)}
+.imap:has(.region[data-region="east"][aria-current="page"]) .ol[data-for="east"],
+.imap:has(.region[data-region="east"].is-selected) .ol[data-for="east"]{display:block}
+.imap:has(.region[data-region="east"][aria-current="page"]) .ol[data-for="east"] .ol-ring,
+.imap:has(.region[data-region="east"].is-selected) .ol[data-for="east"] .ol-ring{stroke-width:3px}
+.imap:has(.region[data-region="east"][aria-current="page"]) .lbl[data-for="east"],
+.imap:has(.region[data-region="east"].is-selected) .lbl[data-for="east"]{fill:var(--map-hl-stroke);stroke:var(--map-selected)}
+.imap:has(.region[data-region="east"][aria-current="page"]) .callout-link[data-region="east"] .pill,
+.imap:has(.region[data-region="east"].is-selected) .callout-link[data-region="east"] .pill{fill:var(--map-selected)}
+.imap:has(.region[data-region="east"]:focus-visible) .ol[data-for="east"],
+.imap:has(.region[data-region="east"].is-focus) .ol[data-for="east"]{display:block}
+.imap:has(.region[data-region="east"]:focus-visible) .ol[data-for="east"] .ol-ring,
+.imap:has(.region[data-region="east"].is-focus) .ol[data-for="east"] .ol-ring{stroke:var(--map-ring);stroke-width:7px}
+.imap:has(.region[data-region="east"]:focus-visible) .ol[data-for="east"] .ol-core,
+.imap:has(.region[data-region="east"].is-focus) .ol[data-for="east"] .ol-core{display:block}
+.imap:has(.region[data-region="east"]:focus-visible) .callout-link[data-region="east"] .pill,
+.imap:has(.region[data-region="east"].is-focus) .callout-link[data-region="east"] .pill{stroke:var(--map-ring);stroke-width:3}
+
+
+/* Kit: the halo stroke stays under the borders. The glyph has no stroke, so a selected label is ink on orange. */
+.imap .lbl:not(.lbl-halo){stroke:none !important}
+.imap .lbl-halo{fill:none !important}
+
+/* Region list. Hover and tap mirror with the map. A focused region lights its row like a hover, with no outline. The 3px ink outline is only for a focused row. */
+.rl{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0}
+.rl a{font:700 13px/1 "Open Sans",Arial,sans-serif;color:#163528;background:#fff;border:1px solid #163528;border-radius:999px;padding:7px 10px;text-decoration:none;letter-spacing:.01em}
+.rl a:focus{outline:none}
+.rl a:focus-visible{outline:3px solid #163528;outline-offset:2px}
+
+.map-wrap:has(.region[data-region="reykjavik"]:hover) .rl a[data-region="reykjavik"],.map-wrap:has(.region[data-region="reykjavik"]:active) .rl a[data-region="reykjavik"],.map-wrap:has(.region[data-region="reykjavik"]:focus-visible) .rl a[data-region="reykjavik"],.map-wrap:has(.region[data-region="reykjavik"].is-focus) .rl a[data-region="reykjavik"],.map-wrap:has(.callout-link[data-region="reykjavik"]:hover) .rl a[data-region="reykjavik"],.map-wrap:has(.callout-link[data-region="reykjavik"]:active) .rl a[data-region="reykjavik"],.map-wrap:has(.rl a[data-region="reykjavik"]:hover) .rl a[data-region="reykjavik"],.map-wrap:has(.rl a[data-region="reykjavik"]:active) .rl a[data-region="reykjavik"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.rl a[data-region="reykjavik"]:hover) .region[data-region="reykjavik"] .shape,.map-wrap:has(.rl a[data-region="reykjavik"]:active) .region[data-region="reykjavik"] .shape{fill:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="reykjavik"]:hover) .ol[data-for="reykjavik"],.map-wrap:has(.rl a[data-region="reykjavik"]:active) .ol[data-for="reykjavik"]{display:block}
+.map-wrap:has(.rl a[data-region="reykjavik"]:hover) .lbl[data-for="reykjavik"],.map-wrap:has(.rl a[data-region="reykjavik"]:active) .lbl[data-for="reykjavik"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="reykjavik"]:hover) .callout-link[data-region="reykjavik"] .pill,.map-wrap:has(.rl a[data-region="reykjavik"]:active) .callout-link[data-region="reykjavik"] .pill{fill:var(--map-hover)}
+.map-wrap:has(.region[data-region="reykjavik"].is-selected) .rl a[data-region="reykjavik"]{background:#F28C28;color:#163528;outline:3px solid #163528;outline-offset:2px}
+.map-wrap:has(.region[data-region="reykjavik"]:focus-visible) .rl a[data-region="reykjavik"],.map-wrap:has(.region[data-region="reykjavik"].is-focus) .rl a[data-region="reykjavik"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.region[data-region="reykjanes"]:hover) .rl a[data-region="reykjanes"],.map-wrap:has(.region[data-region="reykjanes"]:active) .rl a[data-region="reykjanes"],.map-wrap:has(.region[data-region="reykjanes"]:focus-visible) .rl a[data-region="reykjanes"],.map-wrap:has(.region[data-region="reykjanes"].is-focus) .rl a[data-region="reykjanes"],.map-wrap:has(.callout-link[data-region="reykjanes"]:hover) .rl a[data-region="reykjanes"],.map-wrap:has(.callout-link[data-region="reykjanes"]:active) .rl a[data-region="reykjanes"],.map-wrap:has(.rl a[data-region="reykjanes"]:hover) .rl a[data-region="reykjanes"],.map-wrap:has(.rl a[data-region="reykjanes"]:active) .rl a[data-region="reykjanes"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.rl a[data-region="reykjanes"]:hover) .region[data-region="reykjanes"] .shape,.map-wrap:has(.rl a[data-region="reykjanes"]:active) .region[data-region="reykjanes"] .shape{fill:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="reykjanes"]:hover) .ol[data-for="reykjanes"],.map-wrap:has(.rl a[data-region="reykjanes"]:active) .ol[data-for="reykjanes"]{display:block}
+.map-wrap:has(.rl a[data-region="reykjanes"]:hover) .lbl[data-for="reykjanes"],.map-wrap:has(.rl a[data-region="reykjanes"]:active) .lbl[data-for="reykjanes"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="reykjanes"]:hover) .callout-link[data-region="reykjanes"] .pill,.map-wrap:has(.rl a[data-region="reykjanes"]:active) .callout-link[data-region="reykjanes"] .pill{fill:var(--map-hover)}
+.map-wrap:has(.region[data-region="reykjanes"].is-selected) .rl a[data-region="reykjanes"]{background:#F28C28;color:#163528;outline:3px solid #163528;outline-offset:2px}
+.map-wrap:has(.region[data-region="reykjanes"]:focus-visible) .rl a[data-region="reykjanes"],.map-wrap:has(.region[data-region="reykjanes"].is-focus) .rl a[data-region="reykjanes"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.region[data-region="south"]:hover) .rl a[data-region="south"],.map-wrap:has(.region[data-region="south"]:active) .rl a[data-region="south"],.map-wrap:has(.region[data-region="south"]:focus-visible) .rl a[data-region="south"],.map-wrap:has(.region[data-region="south"].is-focus) .rl a[data-region="south"],.map-wrap:has(.callout-link[data-region="south"]:hover) .rl a[data-region="south"],.map-wrap:has(.callout-link[data-region="south"]:active) .rl a[data-region="south"],.map-wrap:has(.rl a[data-region="south"]:hover) .rl a[data-region="south"],.map-wrap:has(.rl a[data-region="south"]:active) .rl a[data-region="south"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.rl a[data-region="south"]:hover) .region[data-region="south"] .shape,.map-wrap:has(.rl a[data-region="south"]:active) .region[data-region="south"] .shape{fill:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="south"]:hover) .ol[data-for="south"],.map-wrap:has(.rl a[data-region="south"]:active) .ol[data-for="south"]{display:block}
+.map-wrap:has(.rl a[data-region="south"]:hover) .lbl[data-for="south"],.map-wrap:has(.rl a[data-region="south"]:active) .lbl[data-for="south"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="south"]:hover) .callout-link[data-region="south"] .pill,.map-wrap:has(.rl a[data-region="south"]:active) .callout-link[data-region="south"] .pill{fill:var(--map-hover)}
+.map-wrap:has(.region[data-region="south"].is-selected) .rl a[data-region="south"]{background:#F28C28;color:#163528;outline:3px solid #163528;outline-offset:2px}
+.map-wrap:has(.region[data-region="south"]:focus-visible) .rl a[data-region="south"],.map-wrap:has(.region[data-region="south"].is-focus) .rl a[data-region="south"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.region[data-region="west"]:hover) .rl a[data-region="west"],.map-wrap:has(.region[data-region="west"]:active) .rl a[data-region="west"],.map-wrap:has(.region[data-region="west"]:focus-visible) .rl a[data-region="west"],.map-wrap:has(.region[data-region="west"].is-focus) .rl a[data-region="west"],.map-wrap:has(.callout-link[data-region="west"]:hover) .rl a[data-region="west"],.map-wrap:has(.callout-link[data-region="west"]:active) .rl a[data-region="west"],.map-wrap:has(.rl a[data-region="west"]:hover) .rl a[data-region="west"],.map-wrap:has(.rl a[data-region="west"]:active) .rl a[data-region="west"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.rl a[data-region="west"]:hover) .region[data-region="west"] .shape,.map-wrap:has(.rl a[data-region="west"]:active) .region[data-region="west"] .shape{fill:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="west"]:hover) .ol[data-for="west"],.map-wrap:has(.rl a[data-region="west"]:active) .ol[data-for="west"]{display:block}
+.map-wrap:has(.rl a[data-region="west"]:hover) .lbl[data-for="west"],.map-wrap:has(.rl a[data-region="west"]:active) .lbl[data-for="west"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="west"]:hover) .callout-link[data-region="west"] .pill,.map-wrap:has(.rl a[data-region="west"]:active) .callout-link[data-region="west"] .pill{fill:var(--map-hover)}
+.map-wrap:has(.region[data-region="west"].is-selected) .rl a[data-region="west"]{background:#F28C28;color:#163528;outline:3px solid #163528;outline-offset:2px}
+.map-wrap:has(.region[data-region="west"]:focus-visible) .rl a[data-region="west"],.map-wrap:has(.region[data-region="west"].is-focus) .rl a[data-region="west"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.region[data-region="westfjords"]:hover) .rl a[data-region="westfjords"],.map-wrap:has(.region[data-region="westfjords"]:active) .rl a[data-region="westfjords"],.map-wrap:has(.region[data-region="westfjords"]:focus-visible) .rl a[data-region="westfjords"],.map-wrap:has(.region[data-region="westfjords"].is-focus) .rl a[data-region="westfjords"],.map-wrap:has(.callout-link[data-region="westfjords"]:hover) .rl a[data-region="westfjords"],.map-wrap:has(.callout-link[data-region="westfjords"]:active) .rl a[data-region="westfjords"],.map-wrap:has(.rl a[data-region="westfjords"]:hover) .rl a[data-region="westfjords"],.map-wrap:has(.rl a[data-region="westfjords"]:active) .rl a[data-region="westfjords"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.rl a[data-region="westfjords"]:hover) .region[data-region="westfjords"] .shape,.map-wrap:has(.rl a[data-region="westfjords"]:active) .region[data-region="westfjords"] .shape{fill:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="westfjords"]:hover) .ol[data-for="westfjords"],.map-wrap:has(.rl a[data-region="westfjords"]:active) .ol[data-for="westfjords"]{display:block}
+.map-wrap:has(.rl a[data-region="westfjords"]:hover) .lbl[data-for="westfjords"],.map-wrap:has(.rl a[data-region="westfjords"]:active) .lbl[data-for="westfjords"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="westfjords"]:hover) .callout-link[data-region="westfjords"] .pill,.map-wrap:has(.rl a[data-region="westfjords"]:active) .callout-link[data-region="westfjords"] .pill{fill:var(--map-hover)}
+.map-wrap:has(.region[data-region="westfjords"].is-selected) .rl a[data-region="westfjords"]{background:#F28C28;color:#163528;outline:3px solid #163528;outline-offset:2px}
+.map-wrap:has(.region[data-region="westfjords"]:focus-visible) .rl a[data-region="westfjords"],.map-wrap:has(.region[data-region="westfjords"].is-focus) .rl a[data-region="westfjords"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.region[data-region="north"]:hover) .rl a[data-region="north"],.map-wrap:has(.region[data-region="north"]:active) .rl a[data-region="north"],.map-wrap:has(.region[data-region="north"]:focus-visible) .rl a[data-region="north"],.map-wrap:has(.region[data-region="north"].is-focus) .rl a[data-region="north"],.map-wrap:has(.callout-link[data-region="north"]:hover) .rl a[data-region="north"],.map-wrap:has(.callout-link[data-region="north"]:active) .rl a[data-region="north"],.map-wrap:has(.rl a[data-region="north"]:hover) .rl a[data-region="north"],.map-wrap:has(.rl a[data-region="north"]:active) .rl a[data-region="north"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.rl a[data-region="north"]:hover) .region[data-region="north"] .shape,.map-wrap:has(.rl a[data-region="north"]:active) .region[data-region="north"] .shape{fill:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="north"]:hover) .ol[data-for="north"],.map-wrap:has(.rl a[data-region="north"]:active) .ol[data-for="north"]{display:block}
+.map-wrap:has(.rl a[data-region="north"]:hover) .lbl[data-for="north"],.map-wrap:has(.rl a[data-region="north"]:active) .lbl[data-for="north"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="north"]:hover) .callout-link[data-region="north"] .pill,.map-wrap:has(.rl a[data-region="north"]:active) .callout-link[data-region="north"] .pill{fill:var(--map-hover)}
+.map-wrap:has(.region[data-region="north"].is-selected) .rl a[data-region="north"]{background:#F28C28;color:#163528;outline:3px solid #163528;outline-offset:2px}
+.map-wrap:has(.region[data-region="north"]:focus-visible) .rl a[data-region="north"],.map-wrap:has(.region[data-region="north"].is-focus) .rl a[data-region="north"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.region[data-region="east"]:hover) .rl a[data-region="east"],.map-wrap:has(.region[data-region="east"]:active) .rl a[data-region="east"],.map-wrap:has(.region[data-region="east"]:focus-visible) .rl a[data-region="east"],.map-wrap:has(.region[data-region="east"].is-focus) .rl a[data-region="east"],.map-wrap:has(.callout-link[data-region="east"]:hover) .rl a[data-region="east"],.map-wrap:has(.callout-link[data-region="east"]:active) .rl a[data-region="east"],.map-wrap:has(.rl a[data-region="east"]:hover) .rl a[data-region="east"],.map-wrap:has(.rl a[data-region="east"]:active) .rl a[data-region="east"]{background:#F6AE68;color:#163528;outline:none}
+.map-wrap:has(.rl a[data-region="east"]:hover) .region[data-region="east"] .shape,.map-wrap:has(.rl a[data-region="east"]:active) .region[data-region="east"] .shape{fill:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="east"]:hover) .ol[data-for="east"],.map-wrap:has(.rl a[data-region="east"]:active) .ol[data-for="east"]{display:block}
+.map-wrap:has(.rl a[data-region="east"]:hover) .lbl[data-for="east"],.map-wrap:has(.rl a[data-region="east"]:active) .lbl[data-for="east"]{fill:var(--map-hl-stroke);stroke:var(--map-hover)}
+.map-wrap:has(.rl a[data-region="east"]:hover) .callout-link[data-region="east"] .pill,.map-wrap:has(.rl a[data-region="east"]:active) .callout-link[data-region="east"] .pill{fill:var(--map-hover)}
+.map-wrap:has(.region[data-region="east"].is-selected) .rl a[data-region="east"]{background:#F28C28;color:#163528;outline:3px solid #163528;outline-offset:2px}
+.map-wrap:has(.region[data-region="east"]:focus-visible) .rl a[data-region="east"],.map-wrap:has(.region[data-region="east"].is-focus) .rl a[data-region="east"]{background:#F6AE68;color:#163528;outline:none}
+
+.rl a:focus-visible{outline:3px solid #163528;outline-offset:2px}
+.map-wrap{margin:0}
+.map-credit{margin:6px 0 0;font:400 12px/1.4 "Open Sans",Arial,sans-serif}
+/* Direct state fills. These win for the shape that is the region's own path. */
+.imap .region:is(:hover,:active,.is-hover,.is-tap) > .shape{fill:var(--map-hover) !important}
+.imap .region.is-selected > .shape{fill:var(--map-selected) !important}
+

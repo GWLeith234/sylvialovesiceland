@@ -31,7 +31,7 @@ The seven `banner-*.jpg` files were replaced by the design pack above. These old
 - `banner-reykjanes.jpg` — Blue Lagoon overview. Ivan Sabljak, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). [File:Blue Lagoon Overview.JPG](https://commons.wikimedia.org/wiki/File:Blue_Lagoon_Overview.JPG)
 - `banner-north.jpg` — Húsavík harbour. Steven Lek, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). [File:Húsavík harbour 2019.jpg](https://commons.wikimedia.org/wiki/File:H%C3%BAsav%C3%ADk_harbour_2019.jpg)
 
-The homepage region map is drawn from Natural Earth 10m admin-1 boundaries (public domain), not from Visit Iceland artwork and not from GADM. See the next section and `design/map/SOURCE.md`.
+The homepage region map is drawn from OpenStreetMap boundary relations (ODbL). The page credits OpenStreetMap under the map. See `design/map/SOURCE.md`.
 
 ## September 2026 content freshen (reuse, not new festival stills)
 
@@ -58,13 +58,12 @@ Credits on the page link the title (Commons file page), the author (author page)
 
 ## Homepage region map (inline SVG)
 
-Built by `design/map/build_iceland_map.py` and inlined in `index.html` (hero slot and the Regions section). A copy of the hero drawing is `design/map/iceland-regions.svg`.
+Built by `scripts/build-map.py` and inlined in `index.html` (hero slot and the Regions section). A copy of the hero drawing is `design/map/iceland-regions.svg`.
 
-- Source: Natural Earth 1:10m cultural vectors, Admin 1 – States and Provinces, version 5.1.0, commit `117488dc884bad03366ff727eca013e434615127` (2022-05-05). [Download page](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/). File `ne_10m_admin_1_states_provinces.geojson`.
-- Licence: public domain. Natural Earth places all versions in the public domain. No permission, no attribution requirement. This map does not use GADM (non-commercial) and does not use OpenStreetMap boundaries, so it does not carry an OpenStreetMap credit.
-- Grouping: IS-0 Reykjavík and IS-1 Höfuðborgarsvæði are the Capital Region (Reykjavík page). IS-2 Suðurnes is Reykjanes. IS-8 Suðurland is South. IS-3 Vesturland is West. IS-4 Vestfirðir is Westfjords. IS-5 Norðurland vestra and IS-6 Norðurland eystra are North. IS-7 Austurland is East.
-- The 201 Hotel dot is a site marker at Hlíðasmári, Kópavogur (64.098, -21.889), inside the Capital Region. It is not a boundary.
-- Colours live in `css/site.css` as `--map-reykjavik`, `--map-reykjanes`, `--map-south`, `--map-west`, `--map-westfjords`, `--map-north`, and `--map-east`.
+- Source: OpenStreetMap admin relations, snapshot OSM base 2026-12-09T06:54:26Z, fetched 2026-12-09T06:55:12Z from the Overpass API. [Copyright](https://www.openstreetmap.org/copyright).
+- Licence: ODbL. The map is credited on the page as “© OpenStreetMap contributors”.
+- Grouping: 3881596 Höfuðborgarsvæðið is Reykjavík. 4002388 Suðurnes is Reykjanes. 4002410 Suðurland is South. 4001119 Vesturland is West. 4001093 Vestfirðir is Westfjords. 4001055 Norðurland eystra and 4001076 Norðurland vestra are North. 4001011 Austurland is East.
+- Colours live in `css/map.css` as `--map-reykjavik`, `--map-reykjanes`, `--map-south`, `--map-west`, `--map-westfjords`, `--map-north`, and `--map-east`.
 
 ## Iceland Today poster
 - iceland-today-poster.jpg: Iceland365 own work, timeless Iceland Today title frame (1280x720, JPEG q78 progressive, ~45 KB): Iceland Today wordmark and mark, "News for visitors to Iceland", "AI-GENERATED PRESENTERS" tag, Iceland365. No dates, times or episode text. Shown as the tap-to-load poster of the homepage Iceland Today player.

@@ -1,40 +1,43 @@
-/* Homepage region map: real coastline, seven links, no Google frame. Run: node js/iceland-map.test.js */
+/* Homepage region map: OpenStreetMap regions, r2 tokens, clipped halos. Run: node js/iceland-map.test.js */
 var fs = require("fs");
 var path = require("path");
 var assert = require("assert");
 
 var root = path.join(__dirname, "..");
 var html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-var css = fs.readFileSync(path.join(root, "css", "site.css"), "utf8");
+var css = fs.readFileSync(path.join(root, "css", "map.css"), "utf8");
 var swap = fs.readFileSync(path.join(root, "js", "zone-swap.js"), "utf8");
+var sw = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 var hero = html.split("<!-- MAP:hero -->")[1].split("<!-- /MAP:hero -->")[0];
 var regions = html.split("<!-- MAP:regions -->")[1].split("<!-- /MAP:regions -->")[0];
 
-function has(hay, needle) {
-  assert.ok(hay.indexOf(needle) !== -1, "missing " + needle);
+function svgOnly(block) {
+  return block.split("<nav")[0];
 }
 
 ["reykjavik", "reykjanes", "south", "west", "westfjords", "north", "east"].forEach(function (zone) {
-  has(css, "--map-" + zone + ":");
-  has(hero, 'data-zone="' + zone + '"');
-  has(hero, 'href="region-' + zone + '.html"');
-  has(regions, 'data-zone="' + zone + '"');
-  has(regions, 'href="region-' + zone + '.html"');
-  has(hero, 'aria-label="');
+  assert.ok(css.indexOf("--map-" + zone + ":") !== -1, "missing token " + zone);
+  assert.ok(hero.indexOf('data-region="' + zone + '"') !== -1, "hero missing " + zone);
+  assert.ok(hero.indexOf('href="region-' + zone + '.html"') !== -1, "hero link " + zone);
+  assert.ok(regions.indexOf('data-region="' + zone + '"') !== -1, "regions missing " + zone);
 });
 
-has(regions, 'href="201.html"');
-has(regions, "you are here.");
-has(swap, "a.map-region[data-zone]");
-has(swap, 'aria-current", "location"');
-assert.ok(hero.indexOf("<iframe") === -1, "hero map must not be an iframe");
-assert.ok(swap.indexOf("maps.google") === -1, "zone swap must not load Google Maps");
-assert.ok(swap.indexOf("gmap-show") === -1, "zone swap must not keep the Show map hold");
-assert.ok(html.indexOf("about:blank") === -1, "homepage must not keep the blank map frame");
-assert.ok(hero.length < 60000, "hero svg is " + hero.length);
-assert.ok(regions.length < 60000, "regions svg is " + regions.length);
-assert.ok(fs.existsSync(path.join(root, "design", "map", "build_iceland_map.py")));
-assert.ok(fs.existsSync(path.join(root, "design", "map", "SOURCE.md")));
-assert.ok(css.indexOf("GADM") === -1 && html.indexOf("GADM") === -1);
+assert.ok(hero.indexOf('class="lbl lbl-halo"') !== -1, "halo copy");
+assert.ok(hero.indexOf('class="lbl lbl-glyph"') !== -1, "glyph copy");
+assert.ok(hero.indexOf('class="inner"') !== -1 && hero.indexOf('class="coast"') !== -1, "borders");
+assert.ok(hero.indexOf("clip-path=\"url(#h-clip-westfjords)\"") !== -1, "westfjords clip");
+assert.ok(hero.indexOf('class="callout-link"') !== -1, "pills");
+assert.ok(hero.indexOf('class="rl"') !== -1, "region list");
+assert.ok(css.indexOf("paint-order") === -1, "no paint-order halo");
+assert.ok(css.indexOf("#F28C28") !== -1 && css.indexOf("#F6AE68") !== -1, "state colours");
+assert.ok(swap.indexOf("a.region[data-region]") !== -1, "zone swap uses regions");
+assert.ok(swap.indexOf("maps.google") === -1, "no Google map");
+assert.ok(sw.indexOf('VERSION = "2026-12-08.1"') !== -1, "service worker version unchanged");
+assert.ok(svgOnly(hero).length < 42000, "hero svg " + svgOnly(hero).length);
+assert.ok(svgOnly(regions).length < 42000, "regions svg " + svgOnly(regions).length);
+assert.ok(hero.indexOf("\u2013") === -1 && hero.indexOf("\u2014") === -1, "no en or em dash");
+assert.ok(hero.indexOf("openstreetmap.org/copyright") !== -1, "osm credit");
+assert.ok(css.indexOf("Natural Earth") === -1, "map css must not cite Natural Earth");
+assert.ok(fs.existsSync(path.join(root, "scripts", "build-map.py")));
 
-console.log("iceland-map.test.js ok");
+console.log("iceland-map.test.js ok", svgOnly(hero).length, svgOnly(regions).length);

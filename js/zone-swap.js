@@ -35,12 +35,10 @@
   var open = document.createElement("a"); open.className = "zs-open"; open.hidden = true; copy.appendChild(open);
 
   function markMap(key) {
-    var regions = document.querySelectorAll("a.map-region[data-zone]");
+    var regions = document.querySelectorAll("a.region[data-region]");
     for (var i = 0; i < regions.length; i++) {
-      var on = key !== "all" && regions[i].getAttribute("data-zone") === key;
+      var on = key !== "all" && regions[i].getAttribute("data-region") === key;
       regions[i].classList.toggle("is-selected", on);
-      if (on) regions[i].setAttribute("aria-current", "location");
-      else regions[i].removeAttribute("aria-current");
     }
   }
 
@@ -67,13 +65,7 @@
   chips.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-zone]"); if (b) select(b.getAttribute("data-zone"), false);
   });
-  /* Focusing a region previews it in the hero. The link itself still opens the region page. */
-  document.addEventListener("focusin", function (e) {
-    var a = e.target && e.target.closest ? e.target.closest("a.map-region[data-zone]") : null;
-    if (!a) return;
-    var key = a.getAttribute("data-zone");
-    if (Z[key]) select(key, false);
-  });
+  /* Keyboard focus is drawn by the map CSS. It does not mark a region selected. */
   root.classList.add("zs-on"); chips.hidden = false;
   if (mapWrap) mapWrap.hidden = false;
   select("all", false);
