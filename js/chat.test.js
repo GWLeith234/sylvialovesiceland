@@ -20,6 +20,7 @@ assert.ok(chat.indexOf('sy-connect-face" src="sylvia.jpg"') !== -1, "opening pan
 assert.ok(chat.indexOf("requestIdleCallback") !== -1, "idle load");
 assert.ok(chat.indexOf("saveData") !== -1 && chat.indexOf('"2g"') !== -1, "save-data and 2g stay on tap");
 assert.ok(chat.indexOf("Hi, I'm Sylvia. Opening the chat\u2026") !== -1, "greeting line");
+assert.ok(chat.indexOf("Sylvia could not connect. Try again, or close this.") !== -1, "error line");
 assert.ok(chat.indexOf(">Try again<") !== -1, "retry control is a button");
 assert.ok(chat.indexOf(">Close chat<") !== -1, "close control is a button");
 assert.ok(chat.indexOf("Chat did not open") === -1, "retry is a button, not a dead sentence");
@@ -37,7 +38,9 @@ assert.ok(block.length > 200, "opening panel CSS is one named block");
 assert.ok(block.indexOf(".sy-connect-dots") !== -1, "typing dots");
 assert.ok(block.indexOf("prefers-reduced-motion") !== -1, "dots respect reduced motion");
 assert.ok(block.indexOf("min-height: 44px") !== -1, "controls are at least 44px");
-assert.ok(block.indexOf("var(--paper)") !== -1 && block.indexOf("var(--forest)") !== -1, "panel uses site tokens");
+assert.ok(block.indexOf("var(--paper, #ffffff)") !== -1, "paper has a fallback");
+assert.ok(block.indexOf("var(--line, #dce6e0)") !== -1, "line has a fallback");
+assert.ok(block.indexOf("var(--forest, #1F4D3A)") !== -1, "forest has a fallback");
 assert.ok(block.indexOf("0 4px 12px") !== -1, "panel uses the dock shadow");
 assert.ok(css.indexOf(".sy-btn picture") !== -1, "picture does not change the bar");
 
@@ -47,6 +50,8 @@ assert.ok(sw.indexOf("function networkOnlyPage") !== -1, "HTML stays network onl
 assert.ok(sw.indexOf('req.mode === "navigate"') !== -1, "navigations still network only");
 
 assert.ok(privacy.indexOf("does not load when a page opens") !== -1, "privacy page matches the load rule");
+assert.ok(privacy.indexOf("shows that choice first") !== -1, "a tap with no answer shows the choice first");
+assert.ok(privacy.indexOf('If you click "No thanks", the chat code loads only when you tap') !== -1, "no thanks loads on tap");
 assert.ok(privacy.indexOf("No thanks") !== -1 && privacy.indexOf("Accept analytics") !== -1, "privacy page names both choices");
 
 var html = fs.readdirSync(root).filter(function (f) { return f.endsWith(".html"); });
