@@ -331,58 +331,29 @@ def hotel_markup(project, regs, labels, leaders, pills, view_h) -> str:
     if not regs["reykjavik"].buffer(0.002).contains(point):
         raise SystemExit("201 Hotel is not on the Reykjavík region")
     x, y = project(lon, lat)
-    words = "you are here."
-    # Largest painted size. CSS uses the same steps as the region names, so the
-    # words need room for 18 user units. The hit rect is at least 28 units tall.
-    fs = FS
-    tw = text_width(words, fs)
-    # 32 units square, centred on the hotel dot.
-    hit = box(x - 16, y - 16, x + 16, y + 16)
-    blocked = [LineString(seg).buffer(1.5) for seg in leaders]
-    blocked.extend(box(px, py, px + pw, py + PILL_H) for px, py, pw in pills)
-    for lines in labels.values():
-        for lx, ly, text in lines:
-            lw = text_width(text, fs if text != "Westfjords" else 16)
-            blocked.append(box(lx - lw / 2, ly - fs / 2, lx + lw / 2, ly + fs / 2))
-    # The callout dots and the hotel dot itself.
-    for ax, ay in ((seg[-1][0], seg[-1][1]) for seg in leaders):
-        blocked.append(Point(ax, ay).buffer(3))
-    blocked.append(Point(x, y).buffer(5))
-    obstacles = unary_union(blocked)
-    sea = unary_union([project_poly(geom, project) for geom in regs.values()])
-    # End of the words, west of the dot, within 30 units, on the sea.
-    best = None
-    step = 1.0
-    ey = y - 30
-    while ey <= y + 30:
-        ex = x - 30
-        while ex < x - 4:
-            dist = math.hypot(ex - x, ey - y)
-            if dist > 30:
-                ex += step
-                continue
-            sample = box(ex - tw, ey - fs / 2, ex, ey + fs / 2)
-            if sample.intersects(obstacles):
-                ex += step
-                continue
-            on_land = sample.intersection(sea).area / max(sample.area, 1e-6)
-            # Prefer open water, then the spot closest to the dot.
-            rank = (on_land, dist)
-            if best is None or rank < best[0]:
-                best = (rank, ex, ey, dist, on_land)
-            ex += step
-        ey += step
-    if best is None:
-        raise SystemExit("no sea west of the hotel for the label")
-    _rank, tx, ty, dist, on_land = best
-    print(f"  hotel label end {tx:.1f},{ty:.1f} dist {dist:.1f} on land {on_land:.2f}")
-    hx0, hy0, hx1, hy1 = hit.bounds
-    return (
-        f'<a class="here" href="201.html" aria-label="201 Hotel, you are here.">'
-        f'<rect class="pin-hit" x="{hx0:.1f}" y="{hy0:.1f}" width="{hx1 - hx0:.1f}" height="{hy1 - hy0:.1f}"></rect>'
-        f'<circle class="pin" cx="{x:.1f}" cy="{y:.1f}" r="5"/>'
-        f'<text class="pin-label" x="{tx:.1f}" y="{ty:.1f}" text-anchor="end" dominant-baseline="middle" data-w="{tw:.1f}">{words}</text></a>'
-    )
+    # Two end-anchored lines, centred on y 198, in the sea west of the dot.
+    # 193 and 203 keep an 18 unit em box inside the open water (y 184 to 212).
+    lines = (("you are", 193.0), ("here.", 203.0))
+    land = unary_union([project_poly(geom, project) for geom in regs.values()])
+    wide = text_width("you are", FS)
+    label_box = box(96.4 - wide, 193.0 - FS / 2, 96.4, 203.0 + FS / 2)
+    if label_box.intersection(land).area > 1e-6:
+        raise SystemExit("hotel label is not fully in the sea")
+    if label_box.bounds[0] < 4:
+        raise SystemExit("hotel label is closer than 4 units to the map edge")
+    hx, hy, hw = 79.0, 188.0, 32.0
+    parts = [
+        f'<a class="here" href="201.html" aria-label="201 Hotel, you are here.">',
+        f'<rect class="pin-hit" x="{hx:.1f}" y="{hy:.1f}" width="{hw:.1f}" height="{hw:.1f}"></rect>',
+        f'<circle class="pin" cx="{x:.1f}" cy="{y:.1f}" r="5"/>',
+    ]
+    for text, ly in lines:
+        parts.append(
+            f'<text class="pin-label" x="96.4" y="{ly:.1f}" text-anchor="end" dominant-baseline="middle">{text}</text>'
+        )
+    parts.append("</a>")
+    print(f"  hotel lines at 96.4, {lines[0][1]:.1f} and {lines[1][1]:.1f}  pin {x:.1f},{y:.1f}")
+    return "".join(parts)
 
 
 def make_svg(regs, inner, coast, prefix: str, title: str, pin: bool) -> str:
