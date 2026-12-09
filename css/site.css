@@ -558,6 +558,7 @@ h3 { font-size: 16.4px; line-height: 1.25; }
 .photo-credit { font-size: 12px; line-height: 1.4; color: var(--muted); margin: 6px 0 0; }
 .photo-credit a { color: var(--aurora); font-weight: 700; }
 .latest .photo-credit { margin: 8px 0 0; }
+.latest .photo-credit a { display: inline; }
 .tour .photo-credit { margin: 4px 0 0; font-size: 11px; }
 .article a { color: var(--aurora); font-weight: 700; }
 .tour-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
