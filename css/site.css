@@ -34,6 +34,16 @@
   --rule: #c8d4cc;
   --crimson: #a30b37;
   --footer: #f3f6f4;
+  /* Region map. One palette for both homepage maps. Swap these to recolor the land. */
+  --map-reykjavik: #1F4D3A;
+  --map-reykjanes: #E07A3D;
+  --map-south: #1A7A78;
+  --map-west: #6AA344;
+  --map-westfjords: #2C6B9A;
+  --map-north: #C4922A;
+  --map-east: #8E4585;
+  --map-sea: #D7E6EA;
+  --map-coast: #163528;
   --serif: "Newsreader", Georgia, "Times New Roman", serif;
   --sans: "Open Sans", Arial, Helvetica, sans-serif;
   --hd-blue: 92px;
@@ -618,35 +628,85 @@ h3 { font-size: 16.4px; line-height: 1.25; }
 .iceland-map {
   margin: 0 0 10px;
 }
-.iceland-map svg {
+.iceland-svg {
   width: 100%;
   height: auto;
   display: block;
-  background: #eef8f4;
+  background: var(--map-sea);
   border: 1px solid var(--line);
 }
-.iceland-map .z {
-  fill: #cfe8de;
-  stroke: #127a5b;
-  stroke-width: 1.2;
+.iceland-svg .map-sea { fill: var(--map-sea); }
+.iceland-svg .map-coast {
+  fill: var(--map-coast);
+  stroke: var(--map-coast);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+.iceland-svg .map-region path {
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
   cursor: pointer;
 }
-.iceland-map .z:hover,
-.iceland-map .z:focus {
-  fill: #1db584;
+.iceland-svg .z-reykjavik path { fill: var(--map-reykjavik); }
+.iceland-svg .z-reykjanes path { fill: var(--map-reykjanes); }
+.iceland-svg .z-south path { fill: var(--map-south); }
+.iceland-svg .z-west path { fill: var(--map-west); }
+.iceland-svg .z-westfjords path { fill: var(--map-westfjords); }
+.iceland-svg .z-north path { fill: var(--map-north); }
+.iceland-svg .z-east path { fill: var(--map-east); }
+.iceland-svg .map-region:hover path,
+.iceland-svg .map-region:focus path,
+.iceland-svg .map-region:focus-visible path,
+.iceland-svg .map-region:active path {
+  stroke: #9A3412;
+  stroke-width: 5;
+  filter: brightness(1.08);
+}
+.iceland-svg .map-region.is-selected path {
+  stroke: #F28C28;
+  stroke-width: 6;
+  filter: brightness(1.12);
+}
+.iceland-svg .map-region.is-selected:hover path,
+.iceland-svg .map-region.is-selected:focus path,
+.iceland-svg .map-region.is-selected:focus-visible path,
+.iceland-svg .map-region.is-selected:active path {
+  stroke: #9A3412;
+  filter: brightness(1.18);
+}
+/* The focus indicator is the region stroke. A box around the link would cover neighbouring land, because a region's box is wider than the shape. */
+.iceland-svg .map-region:focus,
+.iceland-svg .map-you:focus {
   outline: none;
 }
-.iceland-map .pin {
-  fill: #a30b37;
-  stroke: #fff;
-  stroke-width: 1.5;
-}
-.iceland-map .pin-label {
-  fill: var(--forest-ink);
-  font-size: 9px;
+.iceland-svg .map-label {
   font-family: var(--sans);
   font-weight: 700;
+  fill: #fff;
+  stroke: var(--map-coast);
+  stroke-width: 6px;
+  paint-order: stroke fill;
 }
+.iceland-svg .map-leader {
+  stroke: var(--map-coast);
+  stroke-width: 2;
+  pointer-events: none;
+}
+.iceland-svg .pin {
+  fill: var(--crimson);
+  stroke: #fff;
+  stroke-width: 2.5;
+}
+.iceland-svg .pin-label {
+  fill: var(--forest-ink);
+  font-family: var(--sans);
+  font-weight: 700;
+  stroke: #fff;
+  stroke-width: 5px;
+  paint-order: stroke fill;
+}
+.iceland-svg .map-you { cursor: pointer; }
 .map-tip {
   min-height: 2.6em;
   margin: 8px 0 0;
@@ -656,20 +716,30 @@ h3 { font-size: 16.4px; line-height: 1.25; }
 }
 .map-tip span { display: none; }
 .map-tip .tip-default { display: inline; }
-.iceland-map:has(.z-reykjavik:hover) .tip-reykjavik,
-.iceland-map:has(.z-south:hover) .tip-south,
-.iceland-map:has(.z-westfjords:hover) .tip-westfjords,
-.iceland-map:has(.z-east:hover) .tip-east,
-.iceland-map:has(.z-north:hover) .tip-north,
-.iceland-map:has(.z-west:hover) .tip-west,
-.iceland-map:has(.z-reykjanes:hover) .tip-reykjanes { display: inline; }
-.iceland-map:has(.z-reykjavik:hover) .tip-default,
-.iceland-map:has(.z-south:hover) .tip-default,
-.iceland-map:has(.z-westfjords:hover) .tip-default,
-.iceland-map:has(.z-east:hover) .tip-default,
-.iceland-map:has(.z-north:hover) .tip-default,
-.iceland-map:has(.z-west:hover) .tip-default,
-.iceland-map:has(.z-reykjanes:hover) .tip-default { display: none; }
+.iceland-map:has(.z-reykjavik.is-selected) .tip-reykjavik,
+.iceland-map:has(.z-south.is-selected) .tip-south,
+.iceland-map:has(.z-westfjords.is-selected) .tip-westfjords,
+.iceland-map:has(.z-east.is-selected) .tip-east,
+.iceland-map:has(.z-north.is-selected) .tip-north,
+.iceland-map:has(.z-west.is-selected) .tip-west,
+.iceland-map:has(.z-reykjanes.is-selected) .tip-reykjanes { display: inline; }
+.iceland-map:has(.is-selected) .tip-default { display: none; }
+.iceland-map:has(.z:hover) .map-tip > span,
+.iceland-map:has(.z:focus) .map-tip > span { display: none; }
+.iceland-map:has(.z-reykjavik:hover) .map-tip > .tip-reykjavik,
+.iceland-map:has(.z-reykjavik:focus) .map-tip > .tip-reykjavik,
+.iceland-map:has(.z-south:hover) .map-tip > .tip-south,
+.iceland-map:has(.z-south:focus) .map-tip > .tip-south,
+.iceland-map:has(.z-westfjords:hover) .map-tip > .tip-westfjords,
+.iceland-map:has(.z-westfjords:focus) .map-tip > .tip-westfjords,
+.iceland-map:has(.z-east:hover) .map-tip > .tip-east,
+.iceland-map:has(.z-east:focus) .map-tip > .tip-east,
+.iceland-map:has(.z-north:hover) .map-tip > .tip-north,
+.iceland-map:has(.z-north:focus) .map-tip > .tip-north,
+.iceland-map:has(.z-west:hover) .map-tip > .tip-west,
+.iceland-map:has(.z-west:focus) .map-tip > .tip-west,
+.iceland-map:has(.z-reykjanes:hover) .map-tip > .tip-reykjanes,
+.iceland-map:has(.z-reykjanes:focus) .map-tip > .tip-reykjanes { display: inline; }
 .zone-cards { display: none; }
 .zone-cards a {
   display: block;

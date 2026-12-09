@@ -5,7 +5,7 @@
 .zs-chips button { flex: 0 0 auto; border: 0; border-bottom: 4px solid transparent; background: transparent; color: #fff; font: 700 13px/1 var(--sans, "Open Sans", Arial, sans-serif); padding: 12px 14px; cursor: pointer; white-space: nowrap; }
 .zs-chips button[aria-pressed="true"] { border-bottom-color: #F28C28; background: rgba(0, 0, 0, .28); }
 .zs-chips button:first-child { color: #E4EEE8; font-weight: 600; border-right: 1px solid rgba(255, 255, 255, .25); }
-.zs-chips button:focus-visible, .zs-on .iceland-map a.z:focus-visible { outline: 3px solid #F28C28; outline-offset: -3px; }
+.zs-chips button:focus-visible { outline: 3px solid #F28C28; outline-offset: -3px; }
 .zs-on .zs-stage { display: grid; grid-template-columns: 1.55fr 1fr; gap: 10px; margin-top: 0; }
 .zs-on .home-hero { margin: 0; height: 340px; }
 .zs-on .home-hero img { height: 100%; transition: opacity .2s; }
@@ -15,16 +15,17 @@
 .zs-on .zs-open { display: inline-block; margin: 8px 0 0; color: #fff; font-weight: 700; font-size: 13px; text-decoration: underline; }
 .zs-credit a { color: #fff; text-decoration: underline; }
 .zs-credit { position: absolute; right: 0; bottom: 0; margin: 0; max-width: 100%; padding: 5px 10px; background: rgba(0, 0, 0, .66); color: #fff; font-size: 10.5px; line-height: 1.35; text-align: right; }
-.zs-map { position: relative; height: 340px; background: #E4EEE8; border: 1px solid #DCE6E0; }
-.zs-map iframe { display: block; width: 100%; height: 100%; border: 0; }
-.zs-map:not(.is-live) iframe { display: none; }
-.zs-map.is-live .gmap-hold { display: none; }
+/* The map keeps the drawing's aspect ratio. On a wide screen the slot matches the hero height and the drawing letterboxes on the sea color. */
+.zs-map { position: relative; background: var(--map-sea); border: 1px solid var(--line); }
+.zs-on .zs-map { height: 340px; }
+.zs-map .iceland-svg { height: 100%; border: 0; background: var(--map-sea); }
 .zs-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media (max-width: 990px) {
   .zs-on .zs-stage { grid-template-columns: 1fr; }
   .zs-on .home-hero { height: 270px; }
   .zs-on .home-hero-title { font-size: 28px; }
-  .zs-map { height: 280px; }
+  .zs-on .zs-map { height: auto; }
+  .zs-map .iceland-svg { height: auto; }
 }
 @media (max-width: 600px) {
   .zs-on .home-hero { height: 400px; }
