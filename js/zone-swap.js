@@ -15,7 +15,7 @@
 
   var Z = {
     all: { name: "All Iceland", head: "Everywhere worth visiting in Iceland.", sub: "Thundering waterfalls, black sand beaches, nights when the sky catches fire. Plus the roads, weather and ferries that get you there.", kick: kicker.textContent,
-      img: img.getAttribute("src"), srcset: "", alt: img.getAttribute("alt"), pos: "50% 50%", credit: "", map: [64.9, -18.6, 6], href: "" },
+      img: "img/banner-west.jpg", srcset: "", alt: "Búðakirkja, the black church at Búðir on Snæfellsnes", pos: "62% 50%", credit: "Photo: Daniel Oberhaus, CC BY 4.0", map: [64.9, -18.6, 6], href: "" },
     reykjavik: { name: "Reykjavík", head: "Reykjavík", sub: "Capital area.", kick: "Visit Iceland region", pos: "36% 50%", map: [64.10, -21.80, 9], href: "region-reykjavik.html",
       credit: "Photo: “<a href=\"https://commons.wikimedia.org/wiki/File:Iceland_-_Reykjavik_037_-_panorama_from_Hallgrimskirkja_cathedral_%286571020791%29.jpg\">Reykjavik 037, panorama from Hallgrimskirkja cathedral</a>” by <a href=\"https://www.flickr.com/people/56796376@N00\">McKay Savage</a>, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>, cropped.", alt: "Reykjavík rooftops and the bay, seen from Hallgrímskirkja" },
     south: { name: "South", head: "The South", sub: "A day from 201 Hotel.", kick: "Visit Iceland region", pos: "50% 62%", map: [63.9, -19.4, 7], href: "region-south.html",
@@ -31,7 +31,8 @@
     reykjanes: { name: "Reykjanes", head: "Reykjanes Peninsula", sub: "A day from 201 Hotel.", kick: "Visit Iceland region", pos: "58% 50%", map: [63.92, -22.4, 8], href: "region-reykjanes.html",
       credit: "Photo: “<a href=\"https://commons.wikimedia.org/wiki/File:Blue-Lagoon-Iceland-January-2012.jpg\">Blue Lagoon Iceland January 2012</a>” by <a href=\"https://commons.wikimedia.org/wiki/User:Acediscovery\">Acediscovery</a>, <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a>, cropped.", alt: "Blue Lagoon, pale blue water beside black lava rock" }
   };
-  var cred = document.createElement("p"); cred.className = "zs-credit"; hero.appendChild(cred);
+  var cred = hero.querySelector(".zs-credit");
+  if (!cred) { cred = document.createElement("p"); cred.className = "zs-credit"; hero.appendChild(cred); }
   var open = document.createElement("a"); open.className = "zs-open"; open.hidden = true; copy.appendChild(open);
   /* George 11:28 AM CST Dec 5 card pick: load the map only on tap. Same "Show map" hold as the region pages;
      no Google request until the reader taps it. After that, chip and map clicks move the live map. */

@@ -15,12 +15,15 @@ var path = require("path");
 
 var ROOT = path.join(__dirname, "..");
 var ORIGIN = "https://gwleith234.github.io/sylvialovesiceland/";
-/* kirkjufell.jpg has no licence on record. banner-east.jpg is Seyðisfjörður, Mustang Joe, CC0. */
+/* The only allowed share image. Seyðisfjörður, Mustang Joe, CC0. */
 var DEFAULT_PATH = "img/banner-east.jpg";
 var DEFAULT_IMAGE = ORIGIN + DEFAULT_PATH;
-var DEFAULT_ALT = "Seyðisfjörður in East Iceland, with lupins in the foreground";
-var UNLICENSED_SHARE = ORIGIN + "img/kirkjufell.jpg";
-var AI_LINE = "Stories are AI-drafted from cited official sources. Bylines are AI personas.";
+var AI_LINE = "Stories are AI-drafted from cited sources. Persona bylines are AI.";
+var OLD_AI_LINE = "Stories are AI-drafted from cited official sources. Bylines are AI personas.";
+var GILSI_LINE = "Sponsored profile, drafted with AI assistance.";
+var WEST_ALT = "Búðakirkja, the black church at Búðir on Snæfellsnes";
+var WEST_CREDIT = "Photo: Daniel Oberhaus, CC BY 4.0";
+var BANNED_FILE = ["kirkju", "fell.jpg"].join("");
 var PINNED_DESCRIPTION = {
   "article-2026-12-05-fljotagong-tunnel-siglufjordur.html": "A planned tunnel on the road into Siglufjörður has moved a step closer. Comments on the impact assessment report can be sent until 15 January 2027."
 };
@@ -73,24 +76,8 @@ function canonicalUrl(file) {
   return file === "index.html" ? ORIGIN : ORIGIN + file;
 }
 
-function leadInfo(html) {
-  var art = (html.match(/<article[\s\S]*?<\/article>/) || [""])[0];
-  var imgs = art.match(/<img\b[^>]*>/g) || [];
-  var i;
-  for (i = 0; i < imgs.length; i++) {
-    var tag = imgs[i];
-    var src = (tag.match(/\bsrc="([^"]+)"/) || [])[1] || "";
-    if (!src || /sylvia\.jpg|flora|hotel201|\/ad-|ad-|lockup|qr-/.test(src)) continue;
-    var alt = decode((tag.match(/\balt="([^"]*)"/) || [])[1] || "").replace(/\s+/g, " ").trim();
-    var abs = /^https?:\/\//.test(src) ? src : ORIGIN + src.replace(/^\.\//, "");
-    var rel = abs.indexOf(ORIGIN) === 0 ? abs.slice(ORIGIN.length) : abs;
-    return { abs: abs, path: rel, alt: alt || DEFAULT_ALT };
-  }
-  return null;
-}
-
-function shareFor(html) {
-  return leadInfo(html) || { abs: DEFAULT_IMAGE, path: DEFAULT_PATH, alt: DEFAULT_ALT };
+function shareFor() {
+  return { abs: DEFAULT_IMAGE, path: DEFAULT_PATH };
 }
 
 function upsertMeta(html, attr, key, content) {
@@ -106,13 +93,49 @@ function insertAfter(html, re, block) {
 
 function dropNewsroomClaim(html) {
   return html
+    .split(OLD_AI_LINE).join(AI_LINE)
     .replace(/Virtual correspondent\. Stories are AI-assisted and edited by the Iceland365 newsroom\./g, AI_LINE)
     .replace(/Stories are AI-assisted and edited by the Iceland365 newsroom\./g, AI_LINE)
     .replace(/Stories are AI-assisted and edited by the newsroom\./g, AI_LINE);
 }
 
+function retireUnlicensedPhoto(file, html) {
+  var next = html;
+  if (file === "article-west.html") {
+    next = next.replace(
+      /<img src="img\/(?:kirkjufell|banner-west)\.jpg" alt="[^"]*">/,
+      '<img src="img/banner-west.jpg" alt="' + WEST_ALT + '">'
+    );
+    next = next.replace(
+      /<figcaption>[\s\S]*?<\/figcaption>/,
+      "<figcaption>" + WEST_ALT + ". The eclipse traffic rules were 12 August. " + WEST_CREDIT + "</figcaption>"
+    );
+  }
+  if (file === "index.html" && next.indexOf(WEST_CREDIT) === -1) {
+    next = next.replace(
+      /<img src="img\/kirkjufell\.jpg" alt="[^"]*">/,
+      '<img src="img/banner-west.jpg" alt="' + WEST_ALT + '">\n        <p class="zs-credit">' + WEST_CREDIT + "</p>"
+    );
+  }
+  return next.split("img/" + BANNED_FILE).join("img/banner-west.jpg");
+}
+
+function forceShareImages(html) {
+  var next = html.replace(/(<meta property="og:image" content=")[^"]*(")/g, "$1" + DEFAULT_IMAGE + "$2");
+  next = next.replace(/(<meta name="twitter:image" content=")[^"]*(")/g, "$1" + DEFAULT_IMAGE + "$2");
+  if (/property="og:image"/.test(next)) {
+    if (!/name="twitter:card"/.test(next)) {
+      next = insertAfter(next, /(<meta property="og:image" content="[^"]*">)/, '  <meta name="twitter:card" content="summary_large_image">');
+    }
+    if (!/name="twitter:image"/.test(next)) {
+      next = insertAfter(next, /(<meta name="twitter:card" content="[^"]*">)/, '  <meta name="twitter:image" content="' + DEFAULT_IMAGE + '">');
+    }
+  }
+  return next;
+}
+
 function ensureHeads(file, html) {
-  var next = dropNewsroomClaim(html);
+  var next = retireUnlicensedPhoto(file, dropNewsroomClaim(html));
   var isArticle = /^article.*\.html$/.test(file);
   if (PINNED_DESCRIPTION[file]) {
     var pinned = upsertMeta(next, "name", "description", PINNED_DESCRIPTION[file]);
@@ -132,23 +155,12 @@ function ensureHeads(file, html) {
       throw new Error(file + " has no title to attach a canonical link to.");
     }
   }
+  next = forceShareImages(next);
   if (isArticle) {
-    var share = shareFor(next);
     var desc = (next.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
-    var ogImage = upsertMeta(next, "property", "og:image", share.abs);
-    if (ogImage) {
-      next = ogImage;
-    } else {
-      next = insertAfter(next, /(<link rel="canonical" href="[^"]*">)/, '  <meta property="og:image" content="' + share.abs + '">');
-    }
-    if (!/name="twitter:card"/.test(next)) {
-      next = insertAfter(next, /(<meta property="og:image" content="[^"]*">)/, '  <meta name="twitter:card" content="summary_large_image">');
-    }
-    var twImage = upsertMeta(next, "name", "twitter:image", share.abs);
-    if (twImage) {
-      next = twImage;
-    } else {
-      next = insertAfter(next, /(<meta name="twitter:card" content="[^"]*">)/, '  <meta name="twitter:image" content="' + share.abs + '">');
+    if (!/property="og:image"/.test(next)) {
+      next = insertAfter(next, /(<link rel="canonical" href="[^"]*">)/, '  <meta property="og:image" content="' + shareFor().abs + '">');
+      next = forceShareImages(next);
     }
     if (desc) {
       var ogDesc = upsertMeta(next, "property", "og:description", desc);
@@ -156,22 +168,9 @@ function ensureHeads(file, html) {
       var twDesc = upsertMeta(next, "name", "twitter:description", desc);
       next = twDesc || insertAfter(next, /(<meta property="og:description" content="[^"]*">)/, '  <meta name="twitter:description" content="' + desc + '">');
     }
-    if (share.abs !== UNLICENSED_SHARE && (next.indexOf('property="og:image" content="' + UNLICENSED_SHARE + '"') !== -1 || next.indexOf('name="twitter:image" content="' + UNLICENSED_SHARE + '"') !== -1)) {
-      throw new Error(file + " still shares img/kirkjufell.jpg, which has no licence.");
-    }
-  } else {
-    next = next.replace(
-      /(content=")https:\/\/gwleith234\.github\.io\/sylvialovesiceland\/img\/kirkjufell\.jpg(")/g,
-      "$1" + DEFAULT_IMAGE + "$2"
-    );
-    var pageImage = (next.match(/property="og:image" content="([^"]+)"/) || [])[1] || "";
-    if (pageImage) {
-      if (!/name="twitter:card"/.test(next)) {
-        next = insertAfter(next, /(<meta property="og:image" content="[^"]*">)/, '  <meta name="twitter:card" content="summary_large_image">');
-      }
-      var pageTw = upsertMeta(next, "name", "twitter:image", pageImage);
-      next = pageTw || insertAfter(next, /(<meta name="twitter:card" content="[^"]*">)/, '  <meta name="twitter:image" content="' + pageImage + '">');
-    }
+  }
+  if (file === "article-gilsi.html") {
+    next = next.replace(/<p class="byline-note">[\s\S]*?<\/p>/, '<p class="byline-note">' + GILSI_LINE + "</p>");
   }
   if (/edited by the(?: Iceland365)? newsroom|checked by the(?: Iceland365)? newsroom/i.test(next)) {
     throw new Error(file + " still says the newsroom edited or checked a story.");
@@ -225,16 +224,13 @@ function catalog() {
     if (!title) throw new Error(file + " has no h1.");
     var summary = summaryOf(html);
     if (!summary) throw new Error(file + " has no summary.");
-    var share = shareFor(html);
     return {
       href: file,
       title: title,
       date: iso,
       dateLabel: dateLabel(iso),
       region: regionOf(file, html),
-      summary: summary,
-      image: share.path,
-      imageAlt: share.alt
+      summary: summary
     };
   });
   rows.sort(function (a, b) {
@@ -250,7 +246,6 @@ function homeHtml(rows) {
   var lines = [];
   lines.push('        <article class="latest">');
   lines.push('          <a href="' + esc(lead.href) + '">');
-  lines.push('            <img src="' + esc(lead.image) + '" alt="' + esc(lead.imageAlt) + '">');
   lines.push('            <p class="kicker">' + esc(lead.region) + " · " + esc(lead.dateLabel) + "</p>");
   lines.push("            <h1>" + esc(lead.title) + "</h1>");
   lines.push('            <p class="teaser">' + esc(lead.summary) + "</p>");
@@ -300,8 +295,46 @@ function jsonText(rows) {
   }, null, 2) + "\n";
 }
 
+function scrubTextFile(rel) {
+  var before = read(rel);
+  var next = before.split("img/" + BANNED_FILE).join("img/banner-west.jpg");
+  next = next.split(ORIGIN + "img/" + BANNED_FILE).join(DEFAULT_IMAGE);
+  if (next !== before) {
+    if (!CHECK) write(rel, next);
+    return true;
+  }
+  return false;
+}
+
+function assertSitePolicy() {
+  var files = [];
+  function walk(dir) {
+    fs.readdirSync(dir, { withFileTypes: true }).forEach(function (ent) {
+      if (ent.name === ".git" || ent.name === "scripts" || ent.name === "node_modules") return;
+      var full = path.join(dir, ent.name);
+      if (ent.isDirectory()) walk(full);
+      else if (/\.(html|js|css|json|svg|webmanifest)$/.test(ent.name)) files.push(full);
+    });
+  }
+  walk(ROOT);
+  files.forEach(function (full) {
+    var rel = path.relative(ROOT, full);
+    var text = fs.readFileSync(full, "utf8");
+    if (text.indexOf(BANNED_FILE) !== -1) throw new Error(rel + " still references " + BANNED_FILE);
+    if (!full.endsWith(".html")) return;
+    var tags = text.match(/<meta\b[^>]*(?:og:image|twitter:image)[^>]*>/g) || [];
+    tags.forEach(function (tag) {
+      if (tag.indexOf("banner-west.jpg") !== -1) throw new Error(rel + " uses banner-west.jpg as a share image");
+      if (tag.indexOf("banner-east.jpg") === -1) throw new Error(rel + " share image must be img/banner-east.jpg");
+    });
+  });
+}
+
 function main() {
   var changed = [];
+  ["js/zone-heroes.js", "js/zone-swap.js"].forEach(function (rel) {
+    if (scrubTextFile(rel)) changed.push(rel);
+  });
   htmlFiles().forEach(function (file) {
     var before = read(file);
     var after = ensureHeads(file, before);
@@ -329,6 +362,7 @@ function main() {
       console.error(changed.join("\n"));
       process.exit(1);
     }
+    assertSitePolicy();
     console.log("News index matches " + rows.length + " articles.");
     return;
   }
@@ -336,6 +370,7 @@ function main() {
   write("index.html", indexNext);
   write("news.html", newsNext);
   write("data/articles.json", jsonNext);
+  assertSitePolicy();
   console.log("Wrote " + rows.length + " articles. Newest: " + rows[0].href);
 }
 

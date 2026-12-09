@@ -12,7 +12,7 @@ Give every article the same head block as the 8 December 2026 stories:
 
 - a meta description written from the story
 - a canonical link
-- `og:image` and `twitter:image` (the article's own lead photo, or `img/banner-east.jpg` when it has none; that file is Seyðisfjörður, CC0)
+- `og:image` and `twitter:image`, both `img/banner-east.jpg` (Seyðisfjörður, CC0). That is the only share image. The home Latest card is text.
 
 After you add or edit a story:
 
