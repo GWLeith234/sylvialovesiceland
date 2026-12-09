@@ -22,7 +22,7 @@ var AI_LINE = "Stories are AI-drafted from cited sources. Persona bylines are AI
 var OLD_AI_LINE = "Stories are AI-drafted from cited official sources. Bylines are AI personas.";
 var GILSI_LINE = "Sponsored profile, drafted with AI assistance.";
 var WEST_ALT = "Búðakirkja, the black church at Búðir on Snæfellsnes";
-var WEST_CREDIT = "Photo: Daniel Oberhaus, CC BY 4.0";
+var WEST_CREDIT = 'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg">Daniel Oberhaus</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>';
 var BANNED_FILE = ["kirkju", "fell.jpg"].join("");
 var PINNED_DESCRIPTION = {
   "article-2026-12-05-fljotagong-tunnel-siglufjordur.html": "A planned tunnel on the road into Siglufjörður has moved a step closer. Comments on the impact assessment report can be sent until 15 January 2027."
@@ -99,11 +99,11 @@ function dropNewsroomClaim(html) {
     .replace(/Stories are AI-assisted and edited by the newsroom\./g, AI_LINE);
 }
 
-function retireUnlicensedPhoto(file, html) {
+function applyWestCredit(file, html) {
   var next = html;
   if (file === "article-west.html") {
     next = next.replace(
-      /<img src="img\/(?:kirkjufell|banner-west)\.jpg" alt="[^"]*">/,
+      /<img src="img\/banner-west\.jpg" alt="[^"]*">/,
       '<img src="img/banner-west.jpg" alt="' + WEST_ALT + '">'
     );
     next = next.replace(
@@ -111,13 +111,13 @@ function retireUnlicensedPhoto(file, html) {
       "<figcaption>" + WEST_ALT + ". The eclipse traffic rules were 12 August. " + WEST_CREDIT + "</figcaption>"
     );
   }
-  if (file === "index.html" && next.indexOf(WEST_CREDIT) === -1) {
+  if (file === "index.html") {
     next = next.replace(
-      /<img src="img\/kirkjufell\.jpg" alt="[^"]*">/,
-      '<img src="img/banner-west.jpg" alt="' + WEST_ALT + '">\n        <p class="zs-credit">' + WEST_CREDIT + "</p>"
+      /<p class="zs-credit">[\s\S]*?<\/p>/,
+      '<p class="zs-credit">' + WEST_CREDIT + "</p>"
     );
   }
-  return next.split("img/" + BANNED_FILE).join("img/banner-west.jpg");
+  return next;
 }
 
 function forceShareImages(html) {
@@ -135,7 +135,7 @@ function forceShareImages(html) {
 }
 
 function ensureHeads(file, html) {
-  var next = retireUnlicensedPhoto(file, dropNewsroomClaim(html));
+  var next = applyWestCredit(file, dropNewsroomClaim(html));
   var isArticle = /^article.*\.html$/.test(file);
   if (PINNED_DESCRIPTION[file]) {
     var pinned = upsertMeta(next, "name", "description", PINNED_DESCRIPTION[file]);
@@ -295,19 +295,9 @@ function jsonText(rows) {
   }, null, 2) + "\n";
 }
 
-function scrubTextFile(rel) {
-  var before = read(rel);
-  var next = before.split("img/" + BANNED_FILE).join("img/banner-west.jpg");
-  next = next.split(ORIGIN + "img/" + BANNED_FILE).join(DEFAULT_IMAGE);
-  if (next !== before) {
-    if (!CHECK) write(rel, next);
-    return true;
-  }
-  return false;
-}
-
 function assertSitePolicy() {
   var files = [];
+  var problems = [];
   function walk(dir) {
     fs.readdirSync(dir, { withFileTypes: true }).forEach(function (ent) {
       if (ent.name === ".git" || ent.name === "scripts" || ent.name === "node_modules") return;
@@ -320,21 +310,24 @@ function assertSitePolicy() {
   files.forEach(function (full) {
     var rel = path.relative(ROOT, full);
     var text = fs.readFileSync(full, "utf8");
-    if (text.indexOf(BANNED_FILE) !== -1) throw new Error(rel + " still references " + BANNED_FILE);
+    if (text.indexOf(BANNED_FILE) !== -1) problems.push(rel + " references " + BANNED_FILE);
     if (!full.endsWith(".html")) return;
     var tags = text.match(/<meta\b[^>]*(?:og:image|twitter:image)[^>]*>/g) || [];
     tags.forEach(function (tag) {
-      if (tag.indexOf("banner-west.jpg") !== -1) throw new Error(rel + " uses banner-west.jpg as a share image");
-      if (tag.indexOf("banner-east.jpg") === -1) throw new Error(rel + " share image must be img/banner-east.jpg");
+      if (tag.indexOf("banner-west.jpg") !== -1) problems.push(rel + " uses banner-west.jpg as a share image");
+      else if (tag.indexOf("banner-east.jpg") === -1) problems.push(rel + " share image must be img/banner-east.jpg");
     });
   });
+  if (problems.length) {
+    console.error("Build failed.");
+    problems.forEach(function (line) { console.error(line); });
+    process.exit(1);
+  }
 }
 
 function main() {
+  assertSitePolicy();
   var changed = [];
-  ["js/zone-heroes.js", "js/zone-swap.js"].forEach(function (rel) {
-    if (scrubTextFile(rel)) changed.push(rel);
-  });
   htmlFiles().forEach(function (file) {
     var before = read(file);
     var after = ensureHeads(file, before);

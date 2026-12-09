@@ -30,7 +30,7 @@ var SHOW_SOUTH_TIPS = true;
     photo: "img/banner-west.jpg",
     alt: "Búðakirkja, the black church at Búðir on Snæfellsnes",
     crop: "62% 50%",
-    credit: "Photo: Daniel Oberhaus, CC BY 4.0"
+    credit: 'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg">Daniel Oberhaus</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>'
   };
   var CLASS_ZONE = {
     "z-reykjavik": "reykjavik",
@@ -168,7 +168,7 @@ var SHOW_SOUTH_TIPS = true;
         open.removeAttribute("href");
         if (credit) {
           credit.hidden = false;
-          credit.textContent = HOME_ALL.credit;
+          credit.innerHTML = HOME_ALL.credit;
         }
       } else {
         var z = zones[id];
