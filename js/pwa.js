@@ -13,10 +13,9 @@
   var KEY = "iceland365_pwa_prompt";
   var DAYS = 14;
   var DWELL_MS = 12000;
-  var script = document.currentScript;
-  var base = new URL("../", script && script.src ? script.src : location.href);
-  var swUrl = new URL("sw.js", base).href;
-  var scopeUrl = base.href;
+  /* Apex domain: the worker and its scope are the origin root (/sw.js, scope /). */
+  var swUrl = new URL("/sw.js", location.href).href;
+  var scopeUrl = new URL("/", location.href).href;
 
   function read() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
   function write(s) { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), s: s })); } catch (e) { /* private mode: prompt may show again next visit */ } }
