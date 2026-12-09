@@ -2,9 +2,32 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Privacy | Iceland365</title>
   <meta name="description" content="How Iceland365 handles analytics, the Ask Sylvia chat and other services, in plain English.">
+  <!-- PWA (preview/iceland365-pwa): manifest, theme, iOS home-screen tags, installer + service worker registration -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#1F4D3A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Iceland365">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="img/pwa/apple-touch-icon.png">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-1398x2034.png" media="(device-width: 466px) and (device-height: 678px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <link rel="apple-touch-startup-image" href="img/pwa/splash-2007x2853.png" media="(device-width: 669px) and (device-height: 951px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+  <script src="js/pwa.js" defer></script>
   <meta property="og:title" content="Privacy | Iceland365">
   <meta property="og:description" content="How Iceland365 handles analytics, the Ask Sylvia chat and other services, in plain English.">
   <meta property="og:type" content="website">
@@ -13,11 +36,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <style>.article ul{padding-left:22px;margin:0 0 18px}.article li{font-size:16px;line-height:1.6;margin:0 0 10px}.article code{font-size:14px;background:#eef4f0;padding:1px 5px;border-radius:4px}</style>
-<script
-  src="https://cdn.apigateway.co/webchat-client..prod/sdk.js"
-  data-widget-id="df50fe75-9f19-11f1-b1e3-42c104493bd3"
-  defer
-></script>
+<link rel="stylesheet" href="css/sylvia-bar.css">
 </head>
 <body>
   <header class="site-hd">
@@ -62,15 +81,16 @@
         <p class="kicker">Privacy</p>
         <h1>Privacy at Iceland365</h1>
         <p class="dek">What this site collects, what it does not, and the choices you have.</p>
-        <p class="byline-note">Last updated: 5 December 2026</p>
+        <p class="byline-note">Last updated: 8 December 2026</p>
 
         <h2>The short version</h2>
         <p>Iceland365 is a news and travel site. You do not need an account to read it. We ask before we turn on Google Analytics. If you say no, our Google Analytics sends nothing. We do not use it for advertising.</p>
 
         <h2>Google Analytics</h2>
-        <p>On your first visit, a box near the bottom of your screen asks if we may use Google Analytics to count visits and clicks.</p>
+        <p>On your first visit, a box near the bottom of your screen asks if we may use Google Analytics to count visits, clicks and home screen opens.</p>
         <ul>
-          <li><strong>If you click "Accept analytics":</strong> the page loads Google Analytics. Google counts things like page views, scrolling and clicks on links to other sites, and it can set its own cookies in your browser.</li>
+          <li><strong>If you click "Accept analytics":</strong> the page loads Google Analytics. Google counts things like page views, scrolling, clicks on links to other sites, and whether you installed Iceland365 or opened it from your home screen. It can set its own cookies in your browser.</li>
+          <li><strong>Home screen:</strong> if you add Iceland365 to your home screen, or open it from there, we count that only after you accept analytics. Until you answer, a note of the install stays in this browser tab. If you click No thanks, that note is deleted and nothing is sent.</li>
           <li><strong>If you click "No thanks":</strong> Google Analytics is not loaded and nothing is sent to it.</li>
           <li><strong>Clicks we count:</strong> clicks on Tourdesk booking links and clicks on ads. For these we record the website and page the link goes to, the ad's name, and which Iceland365 page you were on. We do not record your name, your email or anything you type.</li>
           <li><strong>Advertising features are off:</strong> Google signals and ad personalization are turned off, and the advertising settings stay at "denied".</li>

@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Iceland365",
+  "short_name": "Iceland365",
+  "description": "News, events, roads and weather for visitors to Iceland, with Sylvia, your AI travel expert.",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["news", "travel"],
+  "theme_color": "#1F4D3A",
+  "background_color": "#ffffff",
+  "icons": [
+    { "src": "img/pwa/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/pwa/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

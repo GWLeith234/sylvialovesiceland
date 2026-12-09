@@ -114,25 +114,26 @@ body.story-page .st-alert-details[hidden] { display: none !important; }
   .story-page .takeover-bg, .story-page .takeover-hit, .story-page .takeover-mark { display: none; }
 }
 
-/* Sticky bottom anchor: 320x100 inside a strip, visible x, phone only (0-767), may overlay content */
+/* Footer slot: the 320x100 unit that used to be a sticky bottom anchor now sits in flow after the first body paragraph, phone only (0-767).
+   The Ask Sylvia bar (css/sylvia-bar.css) owns the sticky bottom position. */
 .story-page .sx-foot { display: none; }
 @media (max-width: 767px) {
-  .story-page .sx-foot:not(:empty):not(.sx-closed):not(.sx-hold) {
-    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1041;
-    background: #ececec; border-top: 1px solid #cfcfcf; padding: 0 0 5px;
-  }
-  .story-page .sx-foot .sx-ad { width: 320px; margin: 0 auto; border: 0; background: transparent; }
+  .story-page .sx-foot:not(:empty) { display: block; margin: 16px auto; }
+  .story-page .sx-foot .sx-ad { width: 100%; max-width: 320px; margin: 0 auto; border: 0; background: transparent; }
   .story-page .sx-foot .ad-lbl { background: transparent; border: 0; padding: 2px 0 2px; font-size: 9px; }
-  .story-page .sx-close {
-    position: absolute; right: 6px; top: 6px; z-index: 2; width: 30px; height: 30px; padding: 0;
-    border: 1px solid #9a9a9a; border-radius: 50%; background: #fff; color: #222;
-    font: 700 22px/26px Arial, sans-serif; text-align: center; cursor: pointer;
-  }
-  body.story-page { padding-bottom: 130px; }
-  body.story-page.sx-foot-closed { padding-bottom: 12px; }
 }
-@media (min-width: 768px) {
-  body.story-page { padding-bottom: 0; }
+
+/* CLS: reserve both phone units before the ad script runs, so nothing moves when they fill (dock fix after PR #42 CLS finding).
+   Top unit: the filled box is 123px (101 + label) with the same 12px/4px margins. Footer unit: js/story-layout.js drops the unit in after the
+   first body paragraph; until then that paragraph carries margin-bottom 146.8px (unit 114.8 + 16 margins + 16 gap), and the script adds
+   .sx-foot-done to the paragraph in the same frame, which ends the reservation. Only where JS runs (scripting: enabled), so no-JS readers see no gap. */
+@media (scripting: enabled) {
+  @media (max-width: 727px) {
+    .story-page .sx-top:empty { display: flex; min-height: 123px; }
+  }
+  @media (max-width: 767px) {
+    .story-page .article > figure.story-card + p:not([class]) { margin-bottom: 146.8px; }
+  }
 }
 
 /* At 990 and below the aside stacks without ads; at 991 and up the rail keeps its two units */

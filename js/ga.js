@@ -38,6 +38,10 @@
     var s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
+    /* Flush only after gtag.js has run. Events pushed into the queue before it runs,
+       behind the consent update, are dropped while analytics_storage is still the default deny.
+       onload means the grant is in effect, so these hits are real consent hits, not denied pings. */
+    s.onload = function () { tagReady = true; flushPwaEvents(); };
     document.head.appendChild(s);
     gtag("js", new Date());
     gtag("config", MEASUREMENT_ID, {
@@ -70,6 +74,43 @@
     gtag("event", name, params);
   }
 
+  /* Home screen measurement. Nothing here runs until loadTag() sets loaded, which happens only after Accept analytics.
+   * js/pwa.js leaves install names in sessionStorage. We send them after consent, and delete them on No thanks.
+   * standalone_launch is one per tab session, and only while the page is actually in standalone display mode. */
+  var INSTALL_KEY = "sli_pwa_install_events";
+  var STANDALONE_KEY = "sli_pwa_standalone_sent";
+  var tagReady = false;
+
+  function standaloneNow() {
+    try {
+      if (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) return true;
+    } catch (e) {}
+    return window.navigator.standalone === true;
+  }
+  function clearInstallQueue() {
+    try { sessionStorage.removeItem(INSTALL_KEY); } catch (e) {}
+  }
+  function flushPwaEvents() {
+    /* Not before consent, and not before gtag.js has applied the grant. Clearing the note earlier would drop the hit. */
+    if (!loaded || !tagReady) return;
+    var q = [];
+    try { q = JSON.parse(sessionStorage.getItem(INSTALL_KEY) || "[]"); } catch (e) { q = []; }
+    if (!Array.isArray(q)) q = [];
+    q.forEach(function (name) {
+      if (name === "appinstalled" || name === "beforeinstallprompt_accepted") {
+        ev(name, { page_path: location.pathname });
+      }
+    });
+    clearInstallQueue();
+    if (!standaloneNow()) return;
+    var sent = false;
+    try { sent = sessionStorage.getItem(STANDALONE_KEY) === "1"; } catch (e2) { sent = true; }
+    if (sent) return;
+    ev("standalone_launch", { page_path: location.pathname, display_mode: "standalone" });
+    try { sessionStorage.setItem(STANDALONE_KEY, "1"); } catch (e3) {}
+  }
+  document.addEventListener("i365-pwa-event", function () { flushPwaEvents(); });
+
   /* Events worth having for the goal. Enhanced Measurement already gives page_view, scroll and outbound click. */
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
@@ -95,7 +136,8 @@
       "background:#fff;color:#163528;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer}" +
       "#sli-consent button:hover{background:#eef4f0}" +
       "#sli-consent button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
-      "@media (max-width:767px){#sli-consent{bottom:166px}}" +
+      "@media (max-width:767px){#sli-consent{bottom:calc(var(--sy-h,56px) + 8px + env(safe-area-inset-bottom,0px))}}" +
+      "@media (min-width:768px){#sli-consent{bottom:92px}}" +
       "#sli-consent a{color:#163528;text-decoration:underline}";
     document.head.appendChild(st);
     var d = document.createElement("div");
@@ -103,7 +145,7 @@
     d.setAttribute("role", "region");
     d.setAttribute("aria-label", "Analytics choice");
     d.innerHTML =
-      "<p>May we use Google Analytics to count visits and clicks on Iceland365? It sets cookies only if you say yes. " +
+      "<p>May we use Google Analytics to count visits, clicks and home screen opens on Iceland365? It sets cookies only if you say yes. " +
       'We do not use it for advertising. <a href="privacy.html">Privacy</a></p>' +
       '<div class="row"><button type="button" data-c="granted">Accept analytics</button>' +
       '<button type="button" data-c="denied">No thanks</button></div>';
@@ -112,6 +154,7 @@
       if (!c) return;
       write(c);
       if (c === "granted") { loadTag(); d.remove(); return; }
+      clearInstallQueue(); /* No thanks: drop any install note, send nothing */
       var reload = revoke();
       d.remove();
       /* George YES 2026-12-05: reload on No thanks so tracking stops straight away, but only if Google Analytics had been running here. */

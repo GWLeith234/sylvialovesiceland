@@ -1,8 +1,8 @@
 /* Iceland365 story pages only (body.story-page). Builds every ad slot to Kit's SooToday
    baseline (SOOTODAY-BASELINE.md section 5, plus Kit KQA-9 r2c list):
    - phone (<=727): one 320x100 above the headline, inline 300x250 after body paragraphs
-     5, 10, 15, 20, 24, 29 (or one at the end of a short body), sticky 320x100 bottom anchor
-     (<=767) with a working x close, no rail ads
+     5, 10, 15, 20, 24, 29 (or one at the end of a short body), 320x100 footer slot
+     (<=767), now in flow after the first body paragraph (no sticky), no rail ads
    - tablet (728 to 990): one 728x90 billboard, inline 300x250, no rail ads, no anchor (768+)
    - 991 to 1049: 728x90 billboard plus right rail
    - desktop (1050+): no leaderboard, right rail only (300x600, 300x250), page skin
@@ -137,7 +137,7 @@
 
     /* inline units after body paragraphs 5, 10, 15, 20, 24, 29; one at the end of a short body */
     var art = document.querySelector(".article");
-    var paras = art ? art.querySelectorAll(":scope > p:not(.kicker):not(.dek):not(.byline):not(.story-note)") : [];
+    var paras = art ? art.querySelectorAll(":scope > p:not(.kicker):not(.dek):not(.byline):not(.byline-note):not(.story-note):not(.updated):not(.last-updated):not(.age-note)") : [];
     var spots = [];
     [5, 10, 15, 20, 24, 29].forEach(function (p) { if (p <= paras.length) spots.push(paras[p - 1]); });
     var atEnd = !spots.length && art;
@@ -162,65 +162,29 @@
       last = c.adv;
     }
     buildFoot(foot);
-    updateFoot();
   }
 
-  /* ---------- sticky anchor ---------- */
-  var footClosed = false;
-  function buildFoot(foot) {
-    if (!foot) return;
-    foot.innerHTML = "";
-    var shown = visibleAdvs();
-    var c = pick("320x100", shown, 0);
-    var u = c ? unit(c, "320x100", "foot") : null;
-    if (u) foot.appendChild(u);
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "sx-close";
-    btn.setAttribute("aria-label", "Close advertisement");
-    btn.textContent = "\u00d7";
-    btn.addEventListener("click", function () {
-      footClosed = true;
-      foot.classList.add("sx-closed");
-      body.classList.add("sx-foot-closed");
-    });
-    foot.appendChild(btn);
-    if (footClosed) { foot.classList.add("sx-closed"); body.classList.add("sx-foot-closed"); }
-  }
-
-  function inView(el) {
-    var r = el.getBoundingClientRect();
-    var cs = getComputedStyle(el);
-    if (cs.display === "none" || cs.visibility === "hidden" || r.width === 0 || r.height === 0) return false;
-    return r.bottom > 0 && r.top < window.innerHeight;
-  }
-
-  function visibleAdvs(skipFoot) {
+  /* ---------- phone footer slot (in flow; the Ask Sylvia bar owns the sticky bottom position) ---------- */
+  function usedAdvs() {
     var out = [];
     Array.prototype.forEach.call(document.querySelectorAll(".sx-ad"), function (el) {
-      if (skipFoot && el.getAttribute("data-kind") === "foot") return;
-      if (inView(el)) out.push(el.getAttribute("data-adv"));
+      if (el.getAttribute("data-kind") === "foot") return;
+      if (getComputedStyle(el).display !== "none" && el.getBoundingClientRect().width > 0) out.push(el.getAttribute("data-adv"));
     });
     if (mode() === "desktop") out.push(API.skin);
     return out;
   }
-
-  function footDisplayed(foot) {
-    return !!foot && !foot.classList.contains("sx-closed") && getComputedStyle(foot).display !== "none";
-  }
-
-  function updateFoot() {
-    var foot = document.querySelector('[data-sx="foot"]');
-    if (!footDisplayed(foot)) return;
-    var u = foot.querySelector(".sx-ad");
-    var vis = visibleAdvs(true);
-    var cur = u ? u.getAttribute("data-adv") : "";
-    if (u && vis.indexOf(cur) === -1) { foot.classList.remove("sx-hold"); return; }
-    var c = pick("320x100", vis, 1);
-    if (!c) { foot.classList.add("sx-hold"); return; }
-    foot.classList.remove("sx-hold");
-    var nu = unit(c, "320x100", "foot");
-    if (u) foot.replaceChild(nu, u); else foot.insertBefore(nu, foot.firstChild);
+  function buildFoot(foot) {
+    if (!foot) return;
+    foot.innerHTML = "";
+    /* same 320x100 unit as before, now right after the first body paragraph, from an advertiser no other unit on the page holds */
+    var art = document.querySelector(".article");
+    var first = art ? art.querySelector(":scope > p:not(.kicker):not(.dek):not(.byline):not(.byline-note):not(.story-note):not(.updated):not(.last-updated):not(.age-note)") : null;
+    if (first && first.nextSibling !== foot && first.parentNode) first.parentNode.insertBefore(foot, first.nextSibling);
+    if (first) first.classList.add("sx-foot-done"); /* ends the CSS space reserved for this unit (css/story-card.css) */
+    var c = pick("320x100", usedAdvs(), 0);
+    var u = c ? unit(c, "320x100", "foot") : null;
+    if (u) foot.appendChild(u);
   }
 
   /* ---------- masthead: hamburger at 990 and below, hides on scroll down ---------- */
@@ -255,7 +219,6 @@
       body.classList.remove("hd-away", "nav-open");
     }
     lastY = y;
-    updateFoot();
   }
 
   var raf = 0;
@@ -272,7 +235,7 @@
     window.addEventListener("resize", function () {
       if (mode() !== curMode) build(); else sched();
     });
-    window.SLI_STORY = { build: build, updateFoot: updateFoot, visibleAdvs: visibleAdvs };
+    window.SLI_STORY = { build: build, usedAdvs: usedAdvs };
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

@@ -1,0 +1,157 @@
+/* Iceland365 PWA: registers the service worker and shows the "Add to home screen" prompt.
+ * - Does not call gtag and does not read the analytics choice. It only checks whether the #sli-consent banner is on
+ *   screen, so the prompt never stacks on top of it. When the visitor installs, it stores a same-tab note
+ *   (sessionStorage sli_pwa_install_events) that js/ga.js may send after they accept analytics, and never before.
+ * - Prompt: at the bottom of the screen, above the Ask Sylvia dock,
+ *   not before 12 s on the page AND the reader's first scroll, not while the consent banner is open, once per 14 days at most, never when already installed.
+ * - Stored on the device: localStorage "iceland365_pwa_prompt" (shown, dismissed or installed), and, only in this tab,
+ *   sessionStorage "sli_pwa_install_events" until analytics accepts or refuses it. This file sends nothing off the device.
+ * - KILL SWITCH: set ENABLED to false (or replace sw.js with sw.kill.js). See docs/PWA.md. */
+(function () {
+  "use strict";
+  var ENABLED = true;
+  var KEY = "iceland365_pwa_prompt";
+  var DAYS = 14;
+  var DWELL_MS = 12000;
+  var script = document.currentScript;
+  var base = new URL("../", script && script.src ? script.src : location.href);
+  var swUrl = new URL("sw.js", base).href;
+  var scopeUrl = base.href;
+
+  function read() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
+  function write(s) { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), s: s })); } catch (e) { /* private mode: prompt may show again next visit */ } }
+  function standalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
+  function allowed() {
+    if (standalone()) return false;
+    var r = read();
+    if (!r) return true;
+    if (r.s === "installed") return false;
+    return Date.now() - r.t > DAYS * 86400000;
+  }
+
+  /* ---- service worker ---- */
+  if ("serviceWorker" in navigator) {
+    if (!ENABLED) {
+      navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { if (r.scope === scopeUrl) r.unregister(); }); });
+      if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf("iceland365-pwa-") === 0) caches.delete(k); }); });
+      return;
+    }
+    window.addEventListener("load", function () {
+      /* On load, not on an idle timeout: installability checks the worker as soon as the page has loaded. */
+      navigator.serviceWorker.register(swUrl, { scope: scopeUrl, updateViaCache: "none" }).catch(function () {});
+    });
+  } else if (!ENABLED) { return; }
+
+  /* ---- shared bits ---- */
+  function headerBottom() { var h = document.querySelector(".site-hd"); return h ? Math.round(h.getBoundingClientRect().bottom) : 0; }
+  var styled = false;
+  function css() {
+    if (styled) return; styled = true;
+    var st = document.createElement("style");
+    st.textContent =
+      ".i365-pwa{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));z-index:50;max-width:440px;margin:0 auto;box-sizing:border-box;background:#fff;color:#243028;" +
+      "border:1px solid #dce6e0;border-left:4px solid #1F4D3A;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);padding:12px 14px;" +
+      "font:14px/1.45 \"Open Sans\",system-ui,sans-serif}" +
+      ".i365-pwa strong{display:block;font:700 15px/1.3 \"Open Sans\",system-ui,sans-serif;color:#163528;margin:0 0 2px}" +
+      ".i365-pwa p{margin:0}" +
+      ".i365-pwa .row{display:flex;gap:8px;margin-top:10px}" +
+      ".i365-pwa button{min-height:44px;padding:8px 14px;border-radius:6px;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer;border:2px solid #1F4D3A;background:#fff;color:#163528}" +
+      ".i365-pwa button.go{background:#1F4D3A;color:#fff}" +
+      ".i365-pwa button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
+      ".i365-pwa svg{vertical-align:-3px;margin:0 0 0 2px}" +
+      ".i365-pwa.b{top:auto!important;bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px) + 8px)}";
+    document.head.appendChild(st);
+  }
+
+  /* ---- offline notice (only when the browser says it is offline) ---- */
+  if (navigator.onLine === false) {
+    window.addEventListener("DOMContentLoaded", function () {
+      css();
+      var n = document.createElement("div");
+      n.className = "i365-pwa"; n.setAttribute("role", "status");
+      n.style.top = (headerBottom() + 8) + "px";
+      n.innerHTML = "<p>You are offline. Connect to load the latest stories.</p>";
+      document.body.appendChild(n);
+      setTimeout(function () { n.remove(); }, 7000);
+    });
+  }
+
+  /* ---- install prompt ---- */
+  var deferred = null, shown = false, timer = null, android = false, current = null, mo = null;
+  var ua = navigator.userAgent || "";
+  var inApp = /FBAN|FBAV|Instagram/i.test(ua);
+  var ios = !inApp && (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1));
+  var SHARE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163528" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9"/></svg>';
+
+  function remove(el) { if (el && el.parentNode) el.parentNode.removeChild(el); document.removeEventListener("keydown", onKey); }
+  function onKey(e) { if (e.key === "Escape" && current) { write("dismissed"); remove(current); current = null; } }
+
+  /* first scroll: the prompt (Android) and the add-to-home hint (iOS) wait for it, so neither covers the hero on arrival */
+  var scrolled = (window.pageYOffset || 0) > 0, scrollWait = false;
+  window.addEventListener("scroll", function () { scrolled = true; if (scrollWait) { scrollWait = false; show(); } }, { passive: true, once: true });
+
+  function show() {
+    if (shown || !allowed() || document.visibilityState === "hidden") return;
+    if (!(android && deferred) && !ios) return;
+    if (!scrolled) { scrollWait = true; return; }
+    if (document.getElementById("sli-consent")) return waitForConsent();
+    shown = true; css();
+    var el = document.createElement("aside");
+    el.className = "i365-pwa"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Add Iceland365 to your home screen");
+    if (document.documentElement.classList.contains("sy-on")) el.className += " b"; else el.style.top = (headerBottom() + 8) + "px";
+    el.innerHTML = "<strong>Add Iceland365 to your home screen</strong>" +
+      (android && deferred
+        ? "<p>Open Iceland365 like an app, one tap from your home screen.</p><div class=\"row\"><button type=\"button\" class=\"go\" data-a=\"add\">Add</button><button type=\"button\" data-a=\"no\">Not now</button></div>"
+        : "<p>Tap Share&nbsp;" + SHARE + ", then Add&nbsp;to&nbsp;Home&nbsp;Screen.<br>No Share button? Tap the Page&nbsp;Menu button (three&nbsp;dots)&nbsp;first.</p><div class=\"row\"><button type=\"button\" data-a=\"no\">Got it</button></div>");
+    el.addEventListener("click", function (e) {
+      var a = e.target && e.target.getAttribute && e.target.getAttribute("data-a");
+      if (!a) return;
+      if (a === "add" && deferred) {
+        var d = deferred; deferred = null;
+        remove(el); current = null;
+        d.prompt();
+        d.userChoice.then(function (c) {
+          var accepted = c && c.outcome === "accepted";
+          write(accepted ? "installed" : "dismissed");
+          if (accepted) rememberInstall("beforeinstallprompt_accepted");
+        });
+      } else { write("dismissed"); remove(el); current = null; }
+    });
+    document.body.appendChild(el);
+    current = el;
+    document.addEventListener("keydown", onKey);
+    write("shown"); /* counts as this period's one showing even if the visitor ignores it */
+  }
+
+  function waitForConsent() { /* try again once the consent banner is answered; no polling */
+    if (mo || !window.MutationObserver) return;
+    mo = new MutationObserver(function () { if (!document.getElementById("sli-consent")) { mo.disconnect(); mo = null; show(); } });
+    mo.observe(document.body, { childList: true });
+  }
+  function schedule() {
+    if (timer || shown || !allowed()) return;
+    var start = function () { timer = setTimeout(function () { timer = null; show(); }, DWELL_MS); };
+    if (document.readyState === "complete") start(); else window.addEventListener("load", start);
+  }
+
+  /* Same-tab note only. js/ga.js sends it after Accept analytics and deletes it on No thanks. Nothing is sent from here. */
+  function rememberInstall(name) {
+    try {
+      var k = "sli_pwa_install_events";
+      var q = [];
+      try { q = JSON.parse(sessionStorage.getItem(k) || "[]"); } catch (e1) { q = []; }
+      if (!Array.isArray(q)) q = [];
+      if (q.indexOf(name) === -1) q.push(name);
+      sessionStorage.setItem(k, JSON.stringify(q));
+    } catch (e2) { /* private mode: the install is not counted */ }
+    try { document.dispatchEvent(new CustomEvent("i365-pwa-event")); } catch (e3) {}
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; android = true; schedule(); });
+  window.addEventListener("appinstalled", function () {
+    write("installed");
+    rememberInstall("appinstalled");
+    if (current) { remove(current); current = null; }
+  });
+  if (ios && !standalone()) schedule();
+})();
