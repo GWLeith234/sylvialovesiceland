@@ -46,7 +46,7 @@ assert.ok(regions.indexOf('data-islands="Heimaey Grímsey Hrísey"') !== -1, "is
 assert.ok(css.indexOf("paint-order") === -1, "no paint-order halo");
 assert.ok(css.indexOf("#F28C28") !== -1 && css.indexOf("#F6AE68") !== -1, "state colours");
 assert.ok(swap.indexOf("a.region[data-region]") !== -1, "zone swap uses regions");
-assert.ok(sw.indexOf('VERSION = "2026-12-08.1"') !== -1, "service worker version unchanged");
+assert.ok(sw.indexOf('VERSION = "2026-12-09.5"') !== -1, "service worker version is 2026-12-09.5");
 assert.ok(swap.indexOf("maps.google") === -1, "no Google map");
 assert.ok(css.indexOf('.imap .lbl[data-for="westfjords"]{font-size:16px}') !== -1, "westfjords is 16px from 991px");
 assert.ok(svgOnly(hero).length < 42000, "hero svg " + svgOnly(hero).length);
