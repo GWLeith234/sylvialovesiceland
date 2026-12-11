@@ -120,11 +120,41 @@
   /* Book today: hide a sponsored card when its advertiser holds a unit in this plan */
   var held = {};
   ["wall", "half", "box", "feed", "t728", "ptop", "foot"].forEach(function (k) { held[C[P[k]].g] = true; });
-  var cards = document.querySelectorAll(".gold[data-adv]"), shown = 0;
-  for (var j = 0; j < cards.length; j++) {
-    var off = !!held[cards[j].getAttribute("data-adv")];
-    cards[j].hidden = off; if (!off) shown++;
+  function cardsFor() {
+    var cards = document.querySelectorAll(".gold[data-adv]"), shown = 0;
+    for (var j = 0; j < cards.length; j++) {
+      var off = !!held[cards[j].getAttribute("data-adv")];
+      cards[j].hidden = off; if (!off) shown++;
+    }
+    var bookHd = document.getElementById("book");
+    if (bookHd && cards.length) bookHd.hidden = !shown;
   }
-  var bookHd = document.getElementById("book");
-  if (bookHd && cards.length) bookHd.hidden = !shown;
+  cardsFor();
+  /* Load failure guard (Dec 10, George's iPhone: the in feed 300x250 showed the label over an empty box with a broken
+     image icon). If a creative fails to load on the device, swap once per advertiser to a creative of the same size
+     whose advertiser holds no unit in this plan (so the one advertiser per screen rule still holds). If none is left,
+     the unit collapses with its label. A failed image in a size hidden at this width is ignored. */
+  function guard(unit) {
+    if (!unit) return;
+    var tried = {};
+    unit.addEventListener("error", function (ev) {
+      var im = ev.target;
+      if (!im || im.tagName !== "IMG") return;
+      var a = im.closest("a.ap-a");
+      if (!a || !im.getBoundingClientRect().width) return;
+      var size = im.getAttribute("width") + "x" + im.getAttribute("height");
+      tried[a.getAttribute("data-cre")] = true;
+      var alt = Object.keys(C).filter(function (id) { return C[id].img[size] && !tried[id] && !held[C[id].g]; })[0];
+      if (alt) {
+        held[C[alt].g] = true;
+        a.outerHTML = anchor(alt, size);
+        cardsFor();
+        return;
+      }
+      unit.style.setProperty("display", "none", "important");
+      unit.setAttribute("data-ad-failed", "1");
+    }, true);
+  }
+  [".rail .ad-half", ".rail .ad-box", ".ad-infeed", ".ad-foot"].forEach(function (q) { guard(document.querySelector(q)); });
+  guard(lb);
 })();
