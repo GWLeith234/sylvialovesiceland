@@ -118,8 +118,12 @@
   }
   release();
   /* Book today: hide a sponsored card when its advertiser holds a unit in this plan */
-  var held = {};
-  ["wall", "half", "box", "feed", "t728", "ptop", "foot"].forEach(function (k) { held[C[P[k]].g] = true; });
+  /* live: the creative each plan slot shows now (null once collapsed). held (advertisers holding a unit) is always
+     rebuilt from it, so a swap or a collapse rolls back by itself and Book today cards follow. */
+  var live = {}, held = {};
+  ["wall", "half", "box", "feed", "t728", "ptop", "foot"].forEach(function (k) { live[k] = P[k]; });
+  function rebuildHeld() { held = {}; for (var k in live) if (live[k]) held[C[live[k]].g] = true; }
+  rebuildHeld();
   function cardsFor() {
     var cards = document.querySelectorAll(".gold[data-adv]"), shown = 0;
     for (var j = 0; j < cards.length; j++) {
@@ -131,30 +135,66 @@
   }
   cardsFor();
   /* Load failure guard (Dec 10, George's iPhone: the in feed 300x250 showed the label over an empty box with a broken
-     image icon). If a creative fails to load on the device, swap once per advertiser to a creative of the same size
-     whose advertiser holds no unit in this plan (so the one advertiser per screen rule still holds). If none is left,
-     the unit collapses with its label. A failed image in a size hidden at this width is ignored. */
-  function guard(unit) {
+     image icon; Kit FIX round 2). A failed creative in a size shown at this width:
+     - 300x600 (.rail .ad-half): never swaps alone. It collapses and the wallpaper it is paired with is dropped too
+       (SOOTODAY-BASELINE 5a), so the pair can never split.
+     - any other unit: at most one swap, to a same size creative whose advertiser holds no unit and is not in
+       body[data-ad-exclude]. If there is none, or the one fallback fails too, the unit collapses with its label
+       (the phone leaderboard takes its .ad-lb-slot wrapper with it). A failed image in a size hidden at this width
+       is ignored. */
+  function hide(el) { if (el) el.style.setProperty("display", "none", "important"); }
+  function dropWallpaper() {
+    live.wall = null;
+    body.classList.remove("takeover-house");
+    if (bg) { bg.style.backgroundImage = "none"; hide(bg); }
+    hide(hit);
+    for (var m = 0; m < marks.length; m++) hide(marks[m]);
+  }
+  function guard(unit, keyFor) {
     if (!unit) return;
-    var tried = {};
-    unit.addEventListener("error", function (ev) {
-      var im = ev.target;
-      if (!im || im.tagName !== "IMG") return;
+    var swapped = false, done = false;
+    function collapse() {
+      done = true;
+      unit.querySelectorAll("a.ap-a").forEach(function (a2) { var k2 = keyFor(a2); if (k2) live[k2] = null; });
+      hide(unit);
+      unit.setAttribute("data-ad-failed", "1");
+      if (unit === lb && unit.parentNode && unit.parentNode.classList.contains("ad-lb-slot")) hide(unit.parentNode);
+    }
+    function onFail(im) {
+      if (done || !im || im.tagName !== "IMG") return;
       var a = im.closest("a.ap-a");
       if (!a || !im.getBoundingClientRect().width) return;
-      var size = im.getAttribute("width") + "x" + im.getAttribute("height");
-      tried[a.getAttribute("data-cre")] = true;
-      var alt = Object.keys(C).filter(function (id) { return C[id].img[size] && !tried[id] && !held[C[id].g]; })[0];
-      if (alt) {
-        held[C[alt].g] = true;
-        a.outerHTML = anchor(alt, size);
-        cardsFor();
-        return;
-      }
-      unit.style.setProperty("display", "none", "important");
-      unit.setAttribute("data-ad-failed", "1");
-    }, true);
+      var key = keyFor(a), size = im.getAttribute("width") + "x" + im.getAttribute("height");
+      if (key === "half") { collapse(); dropWallpaper(); }
+      else if (!swapped && key) {
+        swapped = true;
+        var block = {}; rebuildHeld();
+        for (var g in held) block[g] = true;
+        EX.forEach(function (x) { block[x] = true; });
+        var alt = Object.keys(C).filter(function (id) { return C[id].img[size] && !block[C[id].g]; })[0];
+        if (alt) {
+          live[key] = alt;
+          var tmp = document.createElement("span");
+          tmp.innerHTML = anchor(alt, size);
+          var na = tmp.firstChild;
+          a.parentNode.replaceChild(na, a);
+          check(na);
+        } else collapse();
+      } else collapse();
+      rebuildHeld();
+      cardsFor();
+    }
+    function check(root) {
+      var ims = root.tagName === "IMG" ? [root] : root.querySelectorAll("img");
+      for (var q = 0; q < ims.length; q++) if (ims[q].complete && ims[q].naturalWidth === 0 && ims[q].getAttribute("src")) onFail(ims[q]);
+    }
+    unit.addEventListener("error", function (ev) { onFail(ev.target); }, true);
+    check(unit); /* a cached failure can resolve before the listener is attached */
   }
-  [".rail .ad-half", ".rail .ad-box", ".ad-infeed", ".ad-foot"].forEach(function (q) { guard(document.querySelector(q)); });
-  guard(lb);
+  function fixed(k) { return function () { return k; }; }
+  guard(document.querySelector(".rail .ad-half"), fixed("half"));
+  guard(document.querySelector(".rail .ad-box"), fixed("box"));
+  guard(document.querySelector(".ad-infeed"), fixed("feed"));
+  guard(foot, fixed("foot"));
+  guard(lb, function (a) { return a.closest(".ap-t") ? "t728" : a.closest(".ap-p") ? "ptop" : null; });
 })();
