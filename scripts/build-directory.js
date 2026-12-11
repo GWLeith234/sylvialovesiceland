@@ -162,6 +162,11 @@ function readDate(item) {
 function whereOf(item) {
   return item.settlement_relation === "near" ? "near " + item.city_town_village : item.city_town_village;
 }
+function placed(item) {
+  var where = whereOf(item);
+  if (item.settlement_relation === "near") return where;
+  return "in " + where;
+}
 function lineOf(item) { return item.region_name + " · " + whereOf(item); }
 function listingRel(item) {
   return "directory/" + item.region_slug + "/" + item.town_slug + "/" + item.url_slug + "/";
@@ -979,7 +984,7 @@ function buildListings(model) {
     } else {
       body = '<section class="wrap biz-hd"><div><div class="badges"><span class="badge badge-free">Free listing</span><span class="badge badge-free">Unclaimed</span></div>' +
         '<p class="kicker" style="margin-top:16px">' + esc(item.category_name + " · " + bits) + "</p><h1>" + esc(item.display_name) + "</h1>" +
-        '<p class="dek">' + esc(item.category_name) + " in " + esc(whereOf(item)) + ", " + esc(item.region_name) + ".</p></div></section>" +
+        '<p class="dek">' + esc(item.category_name) + " " + esc(placed(item)) + ", " + esc(item.region_name) + ".</p></div></section>" +
         '<div class="wrap free-grid"><section class="free-map" aria-labelledby="fm-h"><h2 id="fm-h" class="sr">Location</h2>' + mapFrame(root, item) + "</section><div>" +
         '<section class="side-card" aria-labelledby="det-h"><h2 id="det-h">Listing details</h2><dl class="dl">' +
         "<div>" + icon(PIN_I) + "<span><dt>Town and region</dt><dd>" + esc(whereOf(item) + ", " + item.region_name) + "</dd></span></div>" +
@@ -1000,7 +1005,7 @@ function buildListings(model) {
     var titleName = item.display_name.length > 90 ? item.display_name.slice(0, 87).replace(/\s+\S*$/, "") + "..." : item.display_name;
     page(rel, {
       title: titleName + " | Iceland365",
-      description: item.display_name + " in " + whereOf(item) + ", " + item.region_name + ". " + item.category_name + " on the Iceland365 directory.",
+      description: item.display_name + " " + placed(item) + ", " + item.region_name + ". " + item.category_name + " on the Iceland365 directory.",
       crumbs: [
         { href: root + "directory/", label: "Directory", abs: ORIGIN + "directory/" },
         { href: root + "directory/" + item.region_slug + "/", label: item.region_name, abs: ORIGIN + "directory/" + item.region_slug + "/" },
@@ -1038,7 +1043,7 @@ function buildClaim(model) {
     "<li><div><b>Staff review</b>Staff check the proof, the rights tick and the photos. A contested claim is decided within 5 working days.</div></li></ol>" +
     "<h2>How a claimed listing looks</h2>" + preview +
     '<div class="sla" id="remove"><b>Removal and corrections.</b> A reported image is hidden within 2 working days, and within 1 working day for a copyright notice or personal data. A whole listing is hidden within 5 working days of the request. Use Remove or correct on this form. Nothing on this preview is sent.</div></div></div>' +
-    '<form class="formcard claim-form" action="#claim" method="post" data-endpoint="" novalidate><h2 id="form-h">Your listing</h2>' +
+    '<form class="formcard claim-form" action="" method="get" data-endpoint="" novalidate><h2 id="form-h">Your listing</h2>' +
     '<p class="sub">Fields marked <span class="req">*</span> are required. This preview sends nothing and uploads nothing.</p>' +
     '<fieldset class="seg modes"><legend class="sr">What would you like to do?</legend>' +
     '<input type="radio" name="mode" id="mode-claim" value="claim" checked><label class="seg-opt" for="mode-claim">Claim a listing</label>' +

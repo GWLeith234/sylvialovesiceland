@@ -13,13 +13,13 @@ var fs = require("fs");
 var path = require("path");
 
 var ROOT = path.join(__dirname, "..");
-var FORBIDDEN = ["phone", "email", "kennitala", "kennitala_internal", "legal_name", "address"];
+var FORBIDDEN = ["phone", "email", "kennitala", "kennitala_internal", "legal_name", "address", "postal_code"];
 var PHONE = /(?<![\d.])(?:\+?354[\s-]?)?[4-8]\d{2}[\s-]?\d{4}(?![\d.])/;
 var PLUS354 = /\+354/;
 var KENNITALA = /(?<!\d)\d{6}-\d{4}(?!\d)/;
 var PHONE_LABEL = /(?:\b(?:sími|simi|tel)\b\s*[:.]?\s*\d|\bS:\s*\d)/i;
 var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-var HOST_EXACT = ["ja.is", "t.co", "bit.ly", "business.site"];
+var HOST_EXACT = ["ja.is", "t.co", "bit.ly", "business.site", "fb.me", "abnb.me"];
 var HOST_PREFIX = ["facebook.", "instagram.", "twitter.", "tiktok.", "linkedin.", "booking.", "airbnb.", "tripadvisor.", "yelp."];
 var CREDITS = [
   "Byggt á gögnum frá Ferðamálastofu",
@@ -191,6 +191,9 @@ function selfTest() {
   assert(badHost("https://t.co/abc") === true, "t.co");
   assert(badHost("http://helicopter.is/") === false, "helicopter.is");
   assert(badHost("https://www.facebook.com/x") === true, "facebook");
+  assert(badHost("https://fb.me/x") === true, "fb.me");
+  assert(badHost("https://abnb.me/x") === true, "abnb.me");
+  assert(FORBIDDEN.indexOf("postal_code") !== -1, "postal_code");
   assert(PHONE.test("call 699-2010 today") === true, "bare phone");
   assert(PHONE.test("64.129601") === false, "coordinate");
   assert(skipValue("overture_id", "aa49a40e-f695-4871-8083-a6931c0a6ff0") === true, "uuid skip");
