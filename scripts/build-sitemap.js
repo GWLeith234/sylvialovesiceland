@@ -16,7 +16,7 @@ var path = require("path");
 var spawnSync = require("child_process").spawnSync;
 
 var ROOT = path.join(__dirname, "..");
-var ORIGIN = "https://gwleith234.github.io/sylvialovesiceland/";
+var ORIGIN = "https://iceland365.is/";
 var CHECK = process.argv.indexOf("--check") !== -1;
 
 function gitDates() {

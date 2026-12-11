@@ -2,7 +2,7 @@
 
 Public demo site for Sylvia, the Iceland AI travel expert.
 
-Live site: https://gwleith234.github.io/sylvialovesiceland/
+Live site: https://iceland365.is/
 
 ## Updating stories
 

@@ -15,7 +15,7 @@ var fs = require("fs");
 var path = require("path");
 
 var ROOT = path.join(__dirname, "..");
-var ORIGIN = "https://gwleith234.github.io/sylvialovesiceland/";
+var ORIGIN = "https://iceland365.is/";
 var args = process.argv.slice(2);
 var CHECK = args.indexOf("--check") !== -1;
 var importAt = args.indexOf("--import");

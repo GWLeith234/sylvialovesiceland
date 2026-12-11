@@ -12,13 +12,13 @@
  * - KILL SWITCH: replace this file with sw.kill.js (see docs/PWA.md). It clears every cache and unregisters itself.
  * Bump VERSION whenever this file or offline.html changes in a way you want clients to drop old caches for. */
 "use strict";
-var VERSION = "2026-12-09.1";
+var VERSION = "2026-12-11.1";
 var PREFIX = "iceland365-pwa-";
 var C_SHELL = PREFIX + "shell-" + VERSION;
 var C_ASSETS = PREFIX + "assets-" + VERSION;
 var MAX_ASSETS = 150;
 var MAX_ASSET_BYTES = 1500000;
-var ROOT = new URL("./", self.location.href); /* scope root: works on /sylvialovesiceland/ and on a custom domain root */
+var ROOT = new URL("./", self.location.href); /* scope root: the directory that serves this worker, https://iceland365.is/ on the apex */
 var OFFLINE_URL = new URL("offline.html", ROOT).href;
 var PRECACHE = [OFFLINE_URL, new URL("img/pwa/icon-192.png", ROOT).href, new URL("favicon.svg", ROOT).href];
 
