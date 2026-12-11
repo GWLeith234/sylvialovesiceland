@@ -1,0 +1,1284 @@
+{
+  "places": [
+    {
+      "region_slug": "capital-area",
+      "region_name": "Capital Area",
+      "region_name_is": "Höfuðborgarsvæðið",
+      "town_slug": "alftanes",
+      "city_town_village": "Álftanes",
+      "v1_count": 13
+    },
+    {
+      "region_slug": "capital-area",
+      "region_name": "Capital Area",
+      "region_name_is": "Höfuðborgarsvæðið",
+      "town_slug": "gardabaer",
+      "city_town_village": "Garðabær",
+      "v1_count": 137
+    },
+    {
+      "region_slug": "capital-area",
+      "region_name": "Capital Area",
+      "region_name_is": "Höfuðborgarsvæðið",
+      "town_slug": "grundarhverfi",
+      "city_town_village": "Grundarhverfi",
+      "v1_count": 15
+    },
+    {
+      "region_slug": "capital-area",
+      "region_name": "Capital Area",
+      "region_name_is": "Höfuðborgarsvæðið",
+      "town_slug": "hafnarfjordur",
+      "city_town_village": "Hafnarfjörður",
+      "v1_count": 353
+    },
+    {
+      "region_slug": "capital-area",
+      "region_name": "Capital Area",
+      "region_name_is": "Höfuðborgarsvæðið",
+      "town_slug": "hafnarfjordur-rural",
+      "city_town_village": "Hafnarfjörður (rural)",
+      "v1_count": 1
+    },
+    {
+      "region_slug": "capital-area",
+      "region_name": "Capital Area",
+      "region_name_is": "Höfuðborgarsvæðið",
+      "town_slug": "kjosarhreppur-rural",
+      "city_town_village": "Kjósarhreppur (rural)",
+      "v1_count": 14
+    },
+    {
+      "region_slug": "capital-area",
+      "region_name": "Capital Area",
+      "region_name_is": "Höfuðborgarsvæðið",
+      "town_slug": "kopavogur",
+      "city_town_village": "Kópavogur",
+      "v1_count": 497
+    },
+    {
+      "region_slug": "capital-area",
+      "region_name": "Capital Area",
+      "region_name_is": "Höfuðborgarsvæðið",
+      "town_slug": "mosfellsbaer",
+      "city_town_village": "Mosfellsbær",
+      "v1_count": 98
+    },
+    {
+      "region_slug": "capital-area",
+      "region_name": "Capital Area",
+      "region_name_is": "Höfuðborgarsvæðið",
+      "town_slug": "reykjavik",
+      "city_town_village": "Reykjavík",
+      "v1_count": 2931
+    },
+    {
+      "region_slug": "capital-area",
+      "region_name": "Capital Area",
+      "region_name_is": "Höfuðborgarsvæðið",
+      "town_slug": "seltjarnarnes",
+      "city_town_village": "Seltjarnarnes",
+      "v1_count": 35
+    },
+    {
+      "region_slug": "reykjanes",
+      "region_name": "Reykjanes",
+      "region_name_is": "Suðurnes",
+      "town_slug": "brunnastadahverfi",
+      "city_town_village": "Brunnastaðahverfi",
+      "v1_count": 3
+    },
+    {
+      "region_slug": "reykjanes",
+      "region_name": "Reykjanes",
+      "region_name_is": "Suðurnes",
+      "town_slug": "gardur",
+      "city_town_village": "Garður",
+      "v1_count": 12
+    },
+    {
+      "region_slug": "reykjanes",
+      "region_name": "Reykjanes",
+      "region_name_is": "Suðurnes",
+      "town_slug": "grindavik",
+      "city_town_village": "Grindavík",
+      "v1_count": 67
+    },
+    {
+      "region_slug": "reykjanes",
+      "region_name": "Reykjanes",
+      "region_name_is": "Suðurnes",
+      "town_slug": "grindavik-rural",
+      "city_town_village": "Grindavík (rural)",
+      "v1_count": 0
+    },
+    {
+      "region_slug": "reykjanes",
+      "region_name": "Reykjanes",
+      "region_name_is": "Suðurnes",
+      "town_slug": "hafnir",
+      "city_town_village": "Hafnir",
+      "v1_count": 3
+    },
+    {
+      "region_slug": "reykjanes",
+      "region_name": "Reykjanes",
+      "region_name_is": "Suðurnes",
+      "town_slug": "keflavik",
+      "city_town_village": "Keflavík",
+      "v1_count": 189
+    },
+    {
+      "region_slug": "reykjanes",
+      "region_name": "Reykjanes",
+      "region_name_is": "Suðurnes",
+      "town_slug": "njardvik",
+      "city_town_village": "Njarðvík",
+      "v1_count": 104
+    },
+    {
+      "region_slug": "reykjanes",
+      "region_name": "Reykjanes",
+      "region_name_is": "Suðurnes",
+      "town_slug": "sandgerdi",
+      "city_town_village": "Sandgerði",
+      "v1_count": 73
+    },
+    {
+      "region_slug": "reykjanes",
+      "region_name": "Reykjanes",
+      "region_name_is": "Suðurnes",
+      "town_slug": "vogar",
+      "city_town_village": "Vogar",
+      "v1_count": 18
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "arbaejarhverfi",
+      "city_town_village": "Árbæjarhverfi",
+      "v1_count": 2
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "arnes",
+      "city_town_village": "Árnes",
+      "v1_count": 8
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "asahreppur-rural",
+      "city_town_village": "Ásahreppur (rural)",
+      "v1_count": 5
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "blaskogabyggd-rural",
+      "city_town_village": "Bláskógabyggð (rural)",
+      "v1_count": 3
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "borg-i-grimsnesi",
+      "city_town_village": "Borg í Grímsnesi",
+      "v1_count": 44
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "brautarholt-skeida-og-gnupverjahreppur",
+      "city_town_village": "Brautarholt (Skeiða- og Gnúpverjahreppur)",
+      "v1_count": 17
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "eyrarbakki",
+      "city_town_village": "Eyrarbakki",
+      "v1_count": 16
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "floahreppur-rural",
+      "city_town_village": "Flóahreppur (rural)",
+      "v1_count": 26
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "fludir",
+      "city_town_village": "Flúðir",
+      "v1_count": 34
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "gljufurarholt",
+      "city_town_village": "Gljúfurárholt",
+      "v1_count": 9
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "hella",
+      "city_town_village": "Hella",
+      "v1_count": 58
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "hof",
+      "city_town_village": "Hof",
+      "v1_count": 31
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "hornafjordur-rural",
+      "city_town_village": "Hornafjörður (rural)",
+      "v1_count": 22
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "hrunamannahreppur-rural",
+      "city_town_village": "Hrunamannahreppur (rural)",
+      "v1_count": 2
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "hveragerdi",
+      "city_town_village": "Hveragerði",
+      "v1_count": 69
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "hvolsvollur",
+      "city_town_village": "Hvolsvöllur",
+      "v1_count": 88
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "hofn",
+      "city_town_village": "Höfn",
+      "v1_count": 90
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "kirkjubaejarklaustur",
+      "city_town_village": "Kirkjubæjarklaustur",
+      "v1_count": 43
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "laugaras",
+      "city_town_village": "Laugarás",
+      "v1_count": 10
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "laugarvatn",
+      "city_town_village": "Laugarvatn",
+      "v1_count": 39
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "nesjahverfi",
+      "city_town_village": "Nesjahverfi",
+      "v1_count": 32
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "rangarthing-eystra-rural",
+      "city_town_village": "Rangárþing eystra (rural)",
+      "v1_count": 1
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "rangarthing-ytra-rural",
+      "city_town_village": "Rangárþing ytra (rural)",
+      "v1_count": 8
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "raudalaekur",
+      "city_town_village": "Rauðalækur",
+      "v1_count": 19
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "reykholt-blaskogabyggd",
+      "city_town_village": "Reykholt (Bláskógabyggð)",
+      "v1_count": 71
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "selfoss",
+      "city_town_village": "Selfoss",
+      "v1_count": 174
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "skaftarhreppur-rural",
+      "city_town_village": "Skaftárhreppur (rural)",
+      "v1_count": 8
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "skeida-og-gnupverjahreppur-rural",
+      "city_town_village": "Skeiða- og Gnúpverjahreppur (rural)",
+      "v1_count": 2
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "skogar",
+      "city_town_village": "Skógar",
+      "v1_count": 35
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "solheimar",
+      "city_town_village": "Sólheimar",
+      "v1_count": 5
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "solheimaskali",
+      "city_town_village": "Sólheimaskáli",
+      "v1_count": 5
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "stokkseyri",
+      "city_town_village": "Stokkseyri",
+      "v1_count": 22
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "tjarnabyggd",
+      "city_town_village": "Tjarnabyggð",
+      "v1_count": 3
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "vellir",
+      "city_town_village": "Vellir",
+      "v1_count": 11
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "vestmannaeyjar",
+      "city_town_village": "Vestmannaeyjar",
+      "v1_count": 100
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "vik",
+      "city_town_village": "Vík",
+      "v1_count": 77
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "thorlakshofn",
+      "city_town_village": "Þorlákshöfn",
+      "v1_count": 34
+    },
+    {
+      "region_slug": "south-iceland",
+      "region_name": "South Iceland",
+      "region_name_is": "Suðurland",
+      "town_slug": "thykkvibaer",
+      "city_town_village": "Þykkvibær",
+      "v1_count": 4
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "akranes",
+      "city_town_village": "Akranes",
+      "v1_count": 86
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "arnarstapi",
+      "city_town_village": "Arnarstapi",
+      "v1_count": 19
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "bifrost",
+      "city_town_village": "Bifröst",
+      "v1_count": 10
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "borgarbyggd-rural",
+      "city_town_village": "Borgarbyggð (rural)",
+      "v1_count": 6
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "borgarnes",
+      "city_town_village": "Borgarnes",
+      "v1_count": 67
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "budardalur",
+      "city_town_village": "Búðardalur",
+      "v1_count": 30
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "dalabyggd-rural",
+      "city_town_village": "Dalabyggð (rural)",
+      "v1_count": 6
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "eyja-og-miklaholtshreppur-rural",
+      "city_town_village": "Eyja- og Miklaholtshreppur (rural)",
+      "v1_count": 16
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "grundarfjordur",
+      "city_town_village": "Grundarfjörður",
+      "v1_count": 55
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "gufuskalar",
+      "city_town_village": "Gufuskálar",
+      "v1_count": 1
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "hellissandur",
+      "city_town_village": "Hellissandur",
+      "v1_count": 17
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "hellnar",
+      "city_town_village": "Hellnar",
+      "v1_count": 3
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "hlidarbaer",
+      "city_town_village": "Hlíðarbær",
+      "v1_count": 11
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "hvanneyri",
+      "city_town_village": "Hvanneyri",
+      "v1_count": 21
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "kleppjarnsreykir",
+      "city_town_village": "Kleppjárnsreykir",
+      "v1_count": 10
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "melahverfi",
+      "city_town_village": "Melahverfi",
+      "v1_count": 8
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "olafsvik",
+      "city_town_village": "Ólafsvík",
+      "v1_count": 20
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "reykholt-borgarbyggd",
+      "city_town_village": "Reykholt (Borgarbyggð)",
+      "v1_count": 27
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "rif",
+      "city_town_village": "Rif",
+      "v1_count": 3
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "snaefellsbaer-rural",
+      "city_town_village": "Snæfellsbær (rural)",
+      "v1_count": 2
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "stykkisholmur",
+      "city_town_village": "Stykkishólmur",
+      "v1_count": 51
+    },
+    {
+      "region_slug": "west-iceland",
+      "region_name": "West Iceland",
+      "region_name_is": "Vesturland",
+      "town_slug": "varmaland",
+      "city_town_village": "Varmaland",
+      "v1_count": 22
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "bildudalur",
+      "city_town_village": "Bíldudalur",
+      "v1_count": 18
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "bolungarvik",
+      "city_town_village": "Bolungarvík",
+      "v1_count": 16
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "brautarholt-vesturbyggd",
+      "city_town_village": "Brautarholt (Vesturbyggð)",
+      "v1_count": 1
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "drangsnes",
+      "city_town_village": "Drangsnes",
+      "v1_count": 14
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "flatey",
+      "city_town_village": "Flatey",
+      "v1_count": 1
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "flateyri",
+      "city_town_village": "Flateyri",
+      "v1_count": 18
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "hnifsdalur",
+      "city_town_village": "Hnífsdalur",
+      "v1_count": 6
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "holmavik",
+      "city_town_village": "Hólmavík",
+      "v1_count": 23
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "isafjordur",
+      "city_town_village": "Ísafjörður",
+      "v1_count": 90
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "isafjordur-rural",
+      "city_town_village": "Ísafjörður (rural)",
+      "v1_count": 3
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "kroksfjardarnes",
+      "city_town_village": "Króksfjarðarnes",
+      "v1_count": 1
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "nordurfjordur",
+      "city_town_village": "Norðurfjörður",
+      "v1_count": 11
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "patreksfjordur",
+      "city_town_village": "Patreksfjörður",
+      "v1_count": 30
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "reykholar",
+      "city_town_village": "Reykhólar",
+      "v1_count": 11
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "strandabyggd-rural",
+      "city_town_village": "Strandabyggð (rural)",
+      "v1_count": 1
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "sudureyri",
+      "city_town_village": "Suðureyri",
+      "v1_count": 6
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "sudavik",
+      "city_town_village": "Súðavík",
+      "v1_count": 15
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "sudavikurhreppur-rural",
+      "city_town_village": "Súðavíkurhreppur (rural)",
+      "v1_count": 4
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "talknafjordur",
+      "city_town_village": "Tálknafjörður",
+      "v1_count": 11
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "vesturbyggd-rural",
+      "city_town_village": "Vesturbyggð (rural)",
+      "v1_count": 2
+    },
+    {
+      "region_slug": "westfjords",
+      "region_name": "Westfjords",
+      "region_name_is": "Vestfirðir",
+      "town_slug": "thingeyri",
+      "city_town_village": "Þingeyri",
+      "v1_count": 28
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "akureyri",
+      "city_town_village": "Akureyri",
+      "v1_count": 360
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "arskogssandur",
+      "city_town_village": "Árskógssandur",
+      "v1_count": 8
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "bakkafjordur",
+      "city_town_village": "Bakkafjörður",
+      "v1_count": 3
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "blonduos",
+      "city_town_village": "Blönduós",
+      "v1_count": 47
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "bordeyri",
+      "city_town_village": "Borðeyri",
+      "v1_count": 4
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "brunahlid",
+      "city_town_village": "Brúnahlíð",
+      "v1_count": 11
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "dalvik",
+      "city_town_village": "Dalvík",
+      "v1_count": 38
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "eyjafjardarsveit-rural",
+      "city_town_village": "Eyjafjarðarsveit (rural)",
+      "v1_count": 0
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "grenivik",
+      "city_town_village": "Grenivík",
+      "v1_count": 16
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "grimsey",
+      "city_town_village": "Grímsey",
+      "v1_count": 3
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "hauganes",
+      "city_town_village": "Hauganes",
+      "v1_count": 5
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "hjalteyri",
+      "city_town_village": "Hjalteyri",
+      "v1_count": 10
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "hofsos",
+      "city_town_village": "Hofsós",
+      "v1_count": 21
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "holar",
+      "city_town_village": "Hólar",
+      "v1_count": 3
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "hrafnagil",
+      "city_town_village": "Hrafnagil",
+      "v1_count": 24
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "hrisey",
+      "city_town_village": "Hrísey",
+      "v1_count": 5
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "hunabyggd-rural",
+      "city_town_village": "Húnabyggð (rural)",
+      "v1_count": 5
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "hunathing-vestra-rural",
+      "city_town_village": "Húnaþing vestra (rural)",
+      "v1_count": 2
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "husavik",
+      "city_town_village": "Húsavík",
+      "v1_count": 86
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "hvammstangi",
+      "city_town_village": "Hvammstangi",
+      "v1_count": 38
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "horgarsveit-rural",
+      "city_town_village": "Hörgársveit (rural)",
+      "v1_count": 1
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "kopasker",
+      "city_town_village": "Kópasker",
+      "v1_count": 11
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "kristnes",
+      "city_town_village": "Kristnes",
+      "v1_count": 2
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "laugar",
+      "city_town_village": "Laugar",
+      "v1_count": 53
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "laugarbakki",
+      "city_town_village": "Laugarbakki",
+      "v1_count": 16
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "lonsbakki",
+      "city_town_village": "Lónsbakki",
+      "v1_count": 17
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "nordurthing-rural",
+      "city_town_village": "Norðurþing (rural)",
+      "v1_count": 16
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "olafsfjordur",
+      "city_town_village": "Ólafsfjörður",
+      "v1_count": 17
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "raufarhofn",
+      "city_town_village": "Raufarhöfn",
+      "v1_count": 9
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "reykjahlid",
+      "city_town_village": "Reykjahlíð",
+      "v1_count": 25
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "saudarkrokur",
+      "city_town_village": "Sauðárkrókur",
+      "v1_count": 67
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "siglufjordur",
+      "city_town_village": "Siglufjörður",
+      "v1_count": 46
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "skagafjordur-rural",
+      "city_town_village": "Skagafjörður (rural)",
+      "v1_count": 0
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "skagastrond",
+      "city_town_village": "Skagaströnd",
+      "v1_count": 18
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "solberg",
+      "city_town_village": "Sólberg",
+      "v1_count": 2
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "svalbardseyri",
+      "city_town_village": "Svalbarðseyri",
+      "v1_count": 7
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "tjorneshreppur-rural",
+      "city_town_village": "Tjörneshreppur (rural)",
+      "v1_count": 4
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "varmahlid",
+      "city_town_village": "Varmahlíð",
+      "v1_count": 23
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "veigastadir",
+      "city_town_village": "Veigastaðir",
+      "v1_count": 6
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "vogar-vid-myvatn",
+      "city_town_village": "Vogar við Mývatn",
+      "v1_count": 23
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "thingeyjarsveit-rural",
+      "city_town_village": "Þingeyjarsveit (rural)",
+      "v1_count": 2
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "thorshofn",
+      "city_town_village": "Þórshöfn",
+      "v1_count": 18
+    },
+    {
+      "region_slug": "north-iceland",
+      "region_name": "North Iceland",
+      "region_name_is": "Norðurland",
+      "town_slug": "ongulsstadir",
+      "city_town_village": "Öngulsstaðir",
+      "v1_count": 5
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "bakkagerdi",
+      "city_town_village": "Bakkagerði",
+      "v1_count": 14
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "breiddalsvik",
+      "city_town_village": "Breiðdalsvík",
+      "v1_count": 11
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "brekka",
+      "city_town_village": "Brekka",
+      "v1_count": 2
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "djupivogur",
+      "city_town_village": "Djúpivogur",
+      "v1_count": 30
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "egilsstadir",
+      "city_town_village": "Egilsstaðir",
+      "v1_count": 59
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "eidar",
+      "city_town_village": "Eiðar",
+      "v1_count": 8
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "eskifjordur",
+      "city_town_village": "Eskifjörður",
+      "v1_count": 28
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "faskrudsfjordur",
+      "city_town_village": "Fáskrúðsfjörður",
+      "v1_count": 13
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "fellabaer",
+      "city_town_village": "Fellabær",
+      "v1_count": 19
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "fljotsdalshreppur-rural",
+      "city_town_village": "Fljótsdalshreppur (rural)",
+      "v1_count": 8
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "hallormsstadur",
+      "city_town_village": "Hallormsstaður",
+      "v1_count": 8
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "mulathing-rural",
+      "city_town_village": "Múlaþing (rural)",
+      "v1_count": 12
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "neskaupstadur",
+      "city_town_village": "Neskaupstaður",
+      "v1_count": 30
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "reydarfjordur",
+      "city_town_village": "Reyðarfjörður",
+      "v1_count": 25
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "seydisfjordur",
+      "city_town_village": "Seyðisfjörður",
+      "v1_count": 52
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "stodvarfjordur",
+      "city_town_village": "Stöðvarfjörður",
+      "v1_count": 6
+    },
+    {
+      "region_slug": "east-iceland",
+      "region_name": "East Iceland",
+      "region_name_is": "Austurland",
+      "town_slug": "vopnafjordur",
+      "city_town_village": "Vopnafjörður",
+      "v1_count": 18
+    }
+  ]
+}

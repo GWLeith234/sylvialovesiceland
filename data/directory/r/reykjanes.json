@@ -1,0 +1,4696 @@
+{
+  "region_slug": "reykjanes",
+  "region_name": "Reykjanes",
+  "listings": [
+    {
+      "s": "golfklubbur-vatnsleysustrandar",
+      "n": "Golfklúbbur Vatnsleysustrandar",
+      "c": "activities",
+      "t": "brunnastadahverfi",
+      "tn": "Brunnastaðahverfi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kalfatjarnarvollur",
+      "n": "Kálfatjarnarvöllur",
+      "c": "activities",
+      "t": "brunnastadahverfi",
+      "tn": "Brunnastaðahverfi",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vatnsleysustrandarvegur",
+      "n": "Vatnsleysustrandarvegur",
+      "c": "activities",
+      "t": "brunnastadahverfi",
+      "tn": "Brunnastaðahverfi",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "byggdasafnid-a-gardskaga",
+      "n": "Byggðasafnið á Garðskaga",
+      "c": "museums-attractions",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gardur-lighthouse-inn",
+      "n": "Gardur Lighthouse Inn",
+      "c": "accommodation",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gardur-apartments",
+      "n": "Garður Apartments",
+      "c": "accommodation",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "golfklubbur-sandgerdis",
+      "n": "Golfklúbbur Sandgerðis",
+      "c": "activities",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grillid-i-gardi-adur-doddagrill",
+      "n": "Grillið í Garði áður Doddagrill",
+      "c": "restaurants-cafes",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "holmsvollur",
+      "n": "Hólmsvöllur",
+      "c": "activities",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "iceland-limousine",
+      "n": "Iceland Limousine",
+      "c": "tours",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "kirkjubolsvollur",
+      "n": "Kirkjubólsvöllur",
+      "c": "activities",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "litla-brugghusid",
+      "n": "Litla Brugghúsið",
+      "c": "restaurants-cafes",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "rostin-restaurant",
+      "n": "Röstin Restaurant",
+      "c": "restaurants-cafes",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "okukennsla-sigurbjargar",
+      "n": "Ökukennsla Sigurbjargar",
+      "c": "activities",
+      "t": "gardur",
+      "tn": "Garður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "4-4-adventures-iceland",
+      "n": "4×4 Adventures Iceland",
+      "c": "tours",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "4x4-adventures-iceland",
+      "n": "4x4 Adventures Iceland",
+      "c": "tours",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "918-bistro",
+      "n": "918 Bistro",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "adalbraut",
+      "n": "Aðalbraut",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "anita-s-guest-house",
+      "n": "Anita's Guest House",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "arctic-horses",
+      "n": "Arctic Horses",
+      "c": "activities",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "art-helga",
+      "n": "Art Helga",
+      "c": "museums-attractions",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "artistica-tours",
+      "n": "Artistica Tours",
+      "c": "tours",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "atv-adventure",
+      "n": "ATV Adventure",
+      "c": "tours",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blomakot",
+      "n": "Blómakot",
+      "c": "shops",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blue-lagoon",
+      "n": "Blue Lagoon",
+      "c": "wellness-pools",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "blue-lagoon-iceland",
+      "n": "Blue Lagoon Iceland",
+      "c": "wellness-pools",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blue-lagoon-resort",
+      "n": "Blue Lagoon Resort",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blue-lagoon-spa-i-hreyfingu",
+      "n": "Blue Lagoon spa í Hreyfingu",
+      "c": "wellness-pools",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bruin-restaurant",
+      "n": "Brúin Restaurant",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bryggjan-grindavik",
+      "n": "Bryggjan Grindavik",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "einhamar-seafood",
+      "n": "Einhamar Seafood",
+      "c": "shops",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fish-house-bar-and-grill",
+      "n": "Fish House Bar and Grill",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fjallafjor-selfoss-adventures",
+      "n": "Fjallafjör / Selfoss Adventures",
+      "c": "travel-agencies",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "geo-hotel-grindavik",
+      "n": "Geo Hotel Grindavík",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "golfklubbur-grindavikur",
+      "n": "Golfklúbbur Grindavíkur",
+      "c": "activities",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gottmeti-flotin-mathus",
+      "n": "Gottmeti Flötin Mathús",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grindavik-guesthouse",
+      "n": "Grindavik Guesthouse",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grindavik-campsite",
+      "n": "Grindavík Campsite",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grund-guesthouse",
+      "n": "Grund guesthouse",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-borg",
+      "n": "Guesthouse Borg",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-grindavik",
+      "n": "Guesthouse Grindavik",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gunnuhver",
+      "n": "Gunnuhver",
+      "c": "wellness-pools",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "harbour-view",
+      "n": "Harbour View",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "harbour-view-cottages-grindavik",
+      "n": "Harbour View Cottages Grindavik",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "herastubbur-bakari",
+      "n": "Hérastubbur Bakarí",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hidda-design-collection",
+      "n": "Hidda design Collection",
+      "c": "shops",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hja-hollu",
+      "n": "hjá höllu",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hraun-lava-ehf",
+      "n": "Hraun Lava ehf.",
+      "c": "tours",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hraun-lava-ehf-2",
+      "n": "Hraun Lava ehf.",
+      "c": "tours",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "islenskar-aevintyraferdir",
+      "n": "Íslenskar ævintýraferðir",
+      "c": "travel-agencies",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "kanturinn",
+      "n": "Kanturinn",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kvika-travel",
+      "n": "Kvika Travel",
+      "c": "tours",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "kvikan",
+      "n": "Kvikan",
+      "c": "museums-attractions",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lava-restaurant",
+      "n": "Lava Restaurant",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "lyfja-grindavik",
+      "n": "Lyfja Grindavík",
+      "c": "shops",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "mar-guesthouse",
+      "n": "Mar Guesthouse",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "max-s-restaurant",
+      "n": "Max's Restaurant",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1",
+      "n": "N1",
+      "c": "transport",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "neskja-chocolate-confectionery",
+      "n": "Neskja Chocolate Confectionery",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "netto",
+      "n": "Nettó",
+      "c": "shops",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "njottu",
+      "n": "Njóttu",
+      "c": "travel-agencies",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "northern-light-inn",
+      "n": "Northern Light Inn",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ob",
+      "n": "ÓB",
+      "c": "transport",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "papas-restaurant",
+      "n": "Papas' Restaurant",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "r-j-guesthouse",
+      "n": "R&J Guesthouse",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "reykjanes-guesthouse",
+      "n": "Reykjanes Guesthouse",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "silica-hotel-blue-lagoon-iceland",
+      "n": "Silica Hotel Blue Lagoon Iceland",
+      "c": "accommodation",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "sjomannastofan-vor",
+      "n": "Sjómannastofan Vör",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stakkavik",
+      "n": "Stakkavík",
+      "c": "shops",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sundlaug-grindavikur",
+      "n": "Sundlaug Grindavíkur",
+      "c": "wellness-pools",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "soluturninn-skeifan",
+      "n": "Söluturninn skeifan",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "te-kaffi",
+      "n": "Te & Kaffi",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "the-icelandic-saltfish-museum",
+      "n": "The Icelandic Saltfish Museum",
+      "c": "museums-attractions",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vip-lounge-the-blue-lagoon-iceland",
+      "n": "Vip Lounge the Blue Lagoon Iceland",
+      "c": "restaurants-cafes",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "visit-grindavik",
+      "n": "Visit Grindavík",
+      "c": "tours",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "viking-sjavarfang",
+      "n": "Víking Sjávarfang",
+      "c": "shops",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "visir-hf",
+      "n": "Vísir hf.",
+      "c": "shops",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "thorbjorn-hf",
+      "n": "Þorbjörn hf",
+      "c": "shops",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "listing",
+      "n": "冰島藍湖溫泉",
+      "c": "wellness-pools",
+      "t": "grindavik",
+      "tn": "Grindavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gunnuhver-geothermal-area",
+      "n": "Gunnuhver Geothermal Area",
+      "c": "wellness-pools",
+      "t": "hafnir",
+      "tn": "Hafnir",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gunnuhver-hot-springs-reykjanesbaer-iceland",
+      "n": "Gunnuhver Hot Springs, Reykjanesbær, Iceland.",
+      "c": "wellness-pools",
+      "t": "hafnir",
+      "tn": "Hafnir",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-hafnir",
+      "n": "Hótel Hafnir",
+      "c": "tours",
+      "t": "hafnir",
+      "tn": "Hafnir",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "3g-guesthouse",
+      "n": "3G Guesthouse",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "a-bernhard-bed-and-breakfast",
+      "n": "A. Bernhard Bed and Breakfast",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ab-varahlutir",
+      "n": "AB Varahlutir",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ace-car-rental-iceland",
+      "n": "ACE Car Rental Iceland",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ace-rent-a-car",
+      "n": "ACE Rent A Car",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "akademian-fyrirlestrasalur",
+      "n": "Akademían fyrirlestrasalur",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "alamo",
+      "n": "Alamo",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "antons-mamma-mia",
+      "n": "Antons Mamma Mia",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "atlantsolia",
+      "n": "Atlantsolía",
+      "c": "transport",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "auroracarrental",
+      "n": "Auroracarrental",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "b-b-guesthouse-keflavik",
+      "n": "B&B Guesthouse Keflavik",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bardagahollin",
+      "n": "Bardagahöllin",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bergnet-umbodskrifstofa",
+      "n": "Bergnet Umboðskrifstofa",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "best-travel",
+      "n": "Best Travel",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "biryani",
+      "n": "Biryani",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bitinn",
+      "n": "Bitinn",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bilaleiga-reykjavik-althjodaflugvollurinn-i-keflavik",
+      "n": "Bílaleiga Reykjavík Alþjóðaflugvöllurinn Í Keflavík",
+      "c": "transport",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blomaskur-villu",
+      "n": "Blomaskur Villu",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blomahus-mogdu",
+      "n": "Blómahús Mögdu",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blomaverkstaedi-finnu-disar",
+      "n": "Blómaverkstæði Finnu Dísar",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blueviking-is",
+      "n": "Blueviking.is",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bonus",
+      "n": "Bónus",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "brons",
+      "n": "Brons",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bus4u-iceland",
+      "n": "Bus4u Iceland",
+      "c": "transport",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "bustod",
+      "n": "Bústoð",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "byggdasafn-reykjanesbaejar",
+      "n": "Byggðasafn Reykjanesbæjar",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "byko",
+      "n": "BYKO",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bz66",
+      "n": "BZ66",
+      "c": "travel-agencies",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "cafe-petite",
+      "n": "Cafe Petite",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "cafe-idno",
+      "n": "Café Iðnó",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "campeasy-iceland",
+      "n": "CampEasy Iceland",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "campervan-iceland",
+      "n": "Campervan Iceland",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "campervan-reykjavik-iceland-camper-rental",
+      "n": "Campervan Reykjavik Iceland Camper Rental",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "cargoflutningar",
+      "n": "Cargoflutningar",
+      "c": "transport",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "cargoflutningar-2",
+      "n": "Cargoflutningar",
+      "c": "transport",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "casablanca-apartments",
+      "n": "Casablanca Apartments",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "circle-car-rental",
+      "n": "Circle Car Rental",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "comfort-4",
+      "n": "Comfort 4",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "courtyard-by-marriott",
+      "n": "Courtyard By Marriott",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dagsferdir",
+      "n": "Dagsferðir",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "diamond-suites-luxury-boutique-hotel",
+      "n": "Diamond Suites Luxury Boutique Hotel",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dmc-n",
+      "n": "DMC N",
+      "c": "travel-agencies",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "domino-s-pizza",
+      "n": "Domino's Pizza",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "draumaland",
+      "n": "Draumaland",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "duus-handverk",
+      "n": "Duus Handverk",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "duus-museum",
+      "n": "Duus Museum",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ellidavelir-guesthouse",
+      "n": "Ellidavelir Guesthouse",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "enterprise",
+      "n": "Enterprise",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "firefly-car-rental",
+      "n": "Firefly Car Rental",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fiskbud-reykjaness",
+      "n": "Fiskbúð Reykjaness",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fjolskylduhjalp-islands",
+      "n": "Fjolskylduhjalp Íslands",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fjola-gullsmidur-ehf",
+      "n": "Fjóla Gullsmiður Ehf",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "flugger-litir",
+      "n": "Flügger litir",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "frumleikhusid",
+      "n": "Frumleikhúsið",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "g-g-guesthouse",
+      "n": "G&G Guesthouse",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "galleri-keflavik",
+      "n": "Gallerí Keflavík",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gardar-olafs-roam-iceland",
+      "n": "Garðar Ólafs / Roam Iceland",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "geimsteinn",
+      "n": "Geimsteinn",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "geocamp-iceland",
+      "n": "GeoCamp Iceland",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "georg-v-hannah",
+      "n": "Georg V. Hannah",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "geosilica-iceland",
+      "n": "GeoSilica Iceland",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "go-car-rental-iceland-keflavik-airport",
+      "n": "Go Car Rental Iceland Keflavik Airport",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "go-iceland-car-rental",
+      "n": "Go Iceland Car Rental",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "green-motion",
+      "n": "Green Motion",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "green-motion-car-rental",
+      "n": "Green Motion Car Rental",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "green-motion-keflavik",
+      "n": "Green Motion Keflavik",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grill-hornid",
+      "n": "Grill Hornið",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-1x6",
+      "n": "Guesthouse 1x6",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-eir",
+      "n": "Guesthouse EIR",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hafnargatan",
+      "n": "Hafnargatan",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hamborgarabulla-tomasar",
+      "n": "Hamborgarabúlla Tómasar",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hljomaholl",
+      "n": "Hljómahöll",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "home-guesthouse",
+      "n": "Home Guesthouse",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-berg",
+      "n": "Hotel Berg",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-duus",
+      "n": "Hotel Duus",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-jazz",
+      "n": "Hotel Jazz",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-keflavik",
+      "n": "Hotel Keflavik",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-keilir-by-reykjavik-keflavik-airport",
+      "n": "Hotel Keilir by Reykjavik Keflavik Airport",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-service-kef-airport",
+      "n": "Hotel Service Kef Airport",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-service-kef-airport-2",
+      "n": "Hotel Service KEF Airport",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "holmgardur",
+      "n": "Hólmgarður",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "icebike",
+      "n": "IceBike",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "iceland-cars",
+      "n": "Iceland Cars",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "iceland-planet",
+      "n": "Iceland Planet",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "icelandair-hotel-in-keflavik",
+      "n": "Icelandair Hotel in Keflavik",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "icemar",
+      "n": "IceMar",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "i-holtunum-heima",
+      "n": "Í holtunum heima",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "joe-the-juice",
+      "n": "Joe & The Juice",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kaffi-duus",
+      "n": "Kaffi Duus",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kast-is",
+      "n": "Kast.is",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kef-restaurant",
+      "n": "KEF Restaurant",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kef-service",
+      "n": "KEF Service",
+      "c": "travel-agencies",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "kefcar",
+      "n": "KEFCAR",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "keflavic-harbour",
+      "n": "Keflavic Harbour",
+      "c": "transport",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "keflavik-cafe",
+      "n": "Keflavík Café",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "key-car-rental",
+      "n": "Key Car Rental",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kfc",
+      "n": "KFC",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kina-panda",
+      "n": "Kína Panda",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kjorbudin",
+      "n": "Kjörbúðin",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "korriro",
+      "n": "Korriró",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "koda",
+      "n": "Kóda",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "krambud",
+      "n": "Krambúð",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "krossmoi",
+      "n": "Krossmói",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "langbest",
+      "n": "Langbest",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lava-car-rental",
+      "n": "Lava Car Rental",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "leikfelag-keflavikur",
+      "n": "Leikfélag Keflavíkur",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "library-bistro-bar",
+      "n": "Library Bistro Bar",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lindex",
+      "n": "Lindex",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "listasafn-reykjanesbaejar",
+      "n": "Listasafn Reykjanesbaejar",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "little-white-castle",
+      "n": "Little White Castle",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ljos-i-tilveruna",
+      "n": "Ljós í tilveruna",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ljosanott-2014-a-icelandair-hotel-i-keflavik",
+      "n": "Ljósanótt 2014 á Icelandair hótel í Keflavík",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lotus-car-rental-iceland",
+      "n": "Lotus Car Rental Iceland",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lyfja",
+      "n": "Lyfja",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "malai-thai",
+      "n": "Malai Thai",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "mcrent-iceland",
+      "n": "McRent Iceland",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "mex-rent-a-car",
+      "n": "MEX Rent A Car",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "mimosa-is",
+      "n": "MIMOSA.is",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "moontours-moontours-is",
+      "n": "Moontours / Moontours.is",
+      "c": "travel-agencies",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "motorhome-iceland",
+      "n": "Motorhome Iceland",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "mountain-explorer-iceland",
+      "n": "Mountain Explorer Iceland",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "mycar-rental",
+      "n": "MYCAR Rental",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n66-tours",
+      "n": "N66 Tours",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "nan-den-shawarma",
+      "n": "NAN DEN Shawarma",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "national",
+      "n": "National",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "netto",
+      "n": "Nettó",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "netto-2",
+      "n": "Nettó",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "nupan-deluxe",
+      "n": "Nupan Deluxe",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "old-charm-apartment-keflavik-downtown",
+      "n": "Old Charm Apartment Keflavík Downtown",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "olis",
+      "n": "Olís",
+      "c": "transport",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "olsen-olsen",
+      "n": "Olsen Olsen",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "omnis-reykjanesbae",
+      "n": "Omnis Reykjanesbæ",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "oriento",
+      "n": "Oriento",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ob-adalgotu",
+      "n": "ÓB Aðalgötu",
+      "c": "transport",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "oskar-ingi-heilsunuddari",
+      "n": "Óskar Ingi heilsunuddari",
+      "c": "wellness-pools",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "paddy-s-beach-pub",
+      "n": "Paddy's Beach Pub",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "park-inn-by-radisson",
+      "n": "Park Inn by Radisson",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "partout-bmw-bilapartasala",
+      "n": "Partout BMW bílapartasala",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "penninn-eymundsson-keflavik",
+      "n": "Penninn Eymundsson Keflavík",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "piknik-reykjanesbaer",
+      "n": "Piknik Reykjanesbær",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "polskur-matur",
+      "n": "Polskur Matur",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "prjonasystur-ehf",
+      "n": "Prjónasystur ehf",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "procar-car-rental",
+      "n": "Procar Car Rental",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "promoda",
+      "n": "ProModa",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "pulsuvagninn",
+      "n": "Pulsuvagninn",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "r-r",
+      "n": "R&R",
+      "c": "travel-agencies",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "rent-is",
+      "n": "Rent.is",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "reykjanes-optikk",
+      "n": "Reykjanes Optikk",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "reykjanes-tours-iceland",
+      "n": "Reykjanes Tours Iceland",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "retturinn",
+      "n": "Rétturinn",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "roam-iceland-roam-tours",
+      "n": "Roam Iceland/Roam Tours",
+      "c": "travel-agencies",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "roku-restaurant-and-bar",
+      "n": "ROKU Restaurant and Bar",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "royal-indian-restaurant",
+      "n": "Royal Indian restaurant",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sa-iceland",
+      "n": "SA. Iceland",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sbarro",
+      "n": "Sbarro",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "scooter-rental-iceland",
+      "n": "Scooter rental Iceland",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sea-view-apartments",
+      "n": "Sea View Apartments",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "serrano",
+      "n": "Serrano",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ship-o-hoj-reykjanesbae",
+      "n": "Ship O Hoj Reykjanesbæ",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "shuttle-iceland",
+      "n": "Shuttle Iceland",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "sigurjonsbakari",
+      "n": "Sigurjónsbakarí",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sixt",
+      "n": "Sixt",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skobudin-i-keflavik",
+      "n": "Skóbúðin í keflavík",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "south-west-guesthouse",
+      "n": "South West Guesthouse",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sport-24",
+      "n": "Sport 24",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stapafell",
+      "n": "Stapafell",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "star-car-rental",
+      "n": "Star Car Rental",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "subway",
+      "n": "Subway",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "supermarket-kostur",
+      "n": "Supermarket Kostur",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "svens",
+      "n": "Svens",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "svitan-guesthouse-apartments",
+      "n": "Svitan Guesthouse & Apartments",
+      "c": "accommodation",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "svo-margt-fallegt",
+      "n": "Svo Margt Fallegt",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "taco-bless",
+      "n": "Taco Bless",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "the-icelandic-museum-of-rock-n-roll",
+      "n": "The Icelandic Museum of rock'n'roll",
+      "c": "museums-attractions",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "thrifty-car-rental",
+      "n": "Thrifty Car Rental",
+      "c": "car-rental",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tommi-s-burger-joint",
+      "n": "Tommi's Burger Joint",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "totu-pottar",
+      "n": "Tótu pottar",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "travice",
+      "n": "Travice",
+      "c": "tours",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "ungo",
+      "n": "Ungó",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vatnaverold-waterworld",
+      "n": "Vatnaveröld/Waterworld",
+      "c": "wellness-pools",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "veitingastadurinn-rain",
+      "n": "Veitingastadurinn Rain",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "verzlunarfelagid",
+      "n": "Verzlunarfélagið",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "viney",
+      "n": "Viney",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vikurbasar",
+      "n": "Víkurbásar",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vinbudin",
+      "n": "Vínbúðin",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "wheesh-burger",
+      "n": "Wheesh Burger",
+      "c": "restaurants-cafes",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "zolo-ilmoliulampar",
+      "n": "ZOLO Ilmoliulampar",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "zoz-vape",
+      "n": "ZOZ VAPE",
+      "c": "shops",
+      "t": "keflavik",
+      "tn": "Keflavík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "313",
+      "n": "313",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ace-car-rental",
+      "n": "Ace Car Rental",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "airport-inn-keflavik",
+      "n": "Airport Inn Keflavik",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "airport-taxi",
+      "n": "Airport Taxi",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "andrews-theater",
+      "n": "Andrews Theater",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "arctic-riders",
+      "n": "Arctic Riders",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "asahi-sushi-wok",
+      "n": "Asahi sushi & wok",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "asbru-ibudir-ehf",
+      "n": "Asbru Ibudir ehf.",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "atlantic-studios",
+      "n": "Atlantic Studios",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "atlantsolia",
+      "n": "Atlantsolía",
+      "c": "transport",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "b-dottir-phothography",
+      "n": "B.DÓTTIR Phothography",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "b-b-hotel-keflavik-airport",
+      "n": "B&B Hotel Keflavik Airport",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bikevik-broscustom",
+      "n": "Bikevík & BrosCustom",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blue-lagoon-iceland",
+      "n": "Blue Lagoon, Iceland",
+      "c": "wellness-pools",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bokalind",
+      "n": "Bokalind",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bonus",
+      "n": "Bónus",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "brimarsbru-sleep-inn-art-gallery",
+      "n": "Brimarsbrú sleep inn art Gallery",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "campeasy-iceland-camper-rental",
+      "n": "CampEasy Iceland Camper Rental",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "camping-cars",
+      "n": "Camping Cars",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "cheap-campervans",
+      "n": "Cheap Campervans",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dominos",
+      "n": "Dominos",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "downtown-njardvik",
+      "n": "Downtown Njarðvík",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "economy-rent-a-car",
+      "n": "Economy Rent a Car",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "eldey-airport-hotel",
+      "n": "Eldey Airport Hotel",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "eldey-frumkvodlasetur",
+      "n": "Eldey frumkvöðlasetur",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "eldey-frumkvodlasetur-2",
+      "n": "Eldey frumkvöðlasetur",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fataverslun-rauda-krossins-a-sudurnesjum",
+      "n": "Fataverslun Rauða Krossins á Suðurnesjum",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fitjar",
+      "n": "Fitjar",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fjallagarpar-ferdathjonusta",
+      "n": "Fjallagarpar ferðaþjónusta",
+      "c": "travel-agencies",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "folda-ferdir-folda-travel-folda-travel-iceland-folda-travel-",
+      "n": "Folda Ferðir Folda Travel Folda Travel Iceland Folda Travel Færeyjar Folda Travel Scotland",
+      "c": "travel-agencies",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "gardsala-asbru",
+      "n": "Garðsala Ásbrú",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gistiheimilid-njardvik",
+      "n": "Gistiheimilið Njarðvík",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "greenbean-1979",
+      "n": "Greenbean_1979",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grjotgardar",
+      "n": "Grjótgarðar",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hafnargatan",
+      "n": "Hafnargatan",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "happy-campsite-keflavik",
+      "n": "Happy Campsite Keflavik",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "harpa-yachts",
+      "n": "Harpa Yachts",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "hasso-car-rental",
+      "n": "Hasso car rental",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "henny",
+      "n": "Henny",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hi-iceland-njardvik-hostel-fithostel",
+      "n": "HI Iceland Njarðvík Hostel Fithostel",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hundahotelid-asbru",
+      "n": "Hundahótelið Ásbrú",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "husasmidjan",
+      "n": "Húsasmiðjan",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "iceland-insights",
+      "n": "Iceland Insights",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "iceland-motorcycle-tours",
+      "n": "Iceland Motorcycle Tours",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "iceland-transver",
+      "n": "Iceland Transver",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "icepol-car-rental",
+      "n": "IcePol Car Rental",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "icerental-4x4",
+      "n": "Icerental 4x4",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "issi-fish-and-chips",
+      "n": "Issi fish and chips",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "js-rentals",
+      "n": "JS Rentals",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "k13-cosmic-observatory",
+      "n": "K13 Cosmic Observatory",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kap-ferdir",
+      "n": "KAP Ferðir",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "kef-guesthouse",
+      "n": "Kef Guesthouse",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "keflavik-airport-car-rental",
+      "n": "Keflavik Airport Car Rental",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "komfort",
+      "n": "Komfort",
+      "c": "wellness-pools",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "konvin-hotel",
+      "n": "Konvin Hotel",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kornid-bakari",
+      "n": "Kornið bakarí",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kronan",
+      "n": "Kronan",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kuku-campervan",
+      "n": "KuKu Campervan",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "landnamsdyragardurinn",
+      "n": "Landnámsdýragarðurinn",
+      "c": "activities",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "langbest",
+      "n": "Langbest",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lyfja-reykjanesbae",
+      "n": "Lyfja Reykjanesbæ",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "magical-sky-iceland",
+      "n": "Magical Sky Iceland",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "marion",
+      "n": "Marion",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "mk-car-rental",
+      "n": "MK Car Rental",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "motorhome-is-motorhome-and-campervan-rental-in-iceland",
+      "n": "Motorhome.is Motorhome and Campervan rental in Iceland",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "mycar-rental",
+      "n": "MyCar Rental",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "nextcar",
+      "n": "NEXTCAR",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "nitjanda-bistro-grill",
+      "n": "Nítjánda / Bistro & Grill",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "nordix-nordix-tours-nordix-adventure-nordix-expeditions",
+      "n": "Nordix / Nordix Tours / Nordix Adventure / Nordix Expeditions",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "northern-lights-car-rental",
+      "n": "Northern Lights Car Rental",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ocean-view-guesthouse",
+      "n": "Ocean View Guesthouse",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "omar-travel",
+      "n": "Omar Travel",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ob",
+      "n": "ÓB",
+      "c": "transport",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ob-2",
+      "n": "ÓB",
+      "c": "transport",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "phemmy-taxi-adventure-services",
+      "n": "PHEMMY Taxi & Adventure Services",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "public-deli",
+      "n": "Public Deli",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "quiet-cozy",
+      "n": "Quiet & Cozy",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "raven-s-bnb",
+      "n": "Raven's BnB",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "rvk-asian",
+      "n": "RVK Asian",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sadcars-car-rental",
+      "n": "SADcars Car Rental",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skipasmidastod-njardvikur",
+      "n": "Skipasmidastod Njardvikur",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "small-cozy-nest",
+      "n": "Small Cozy Nest.",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stapakot-bed-and-breakfast",
+      "n": "Stapakot Bed and Breakfast",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stapakot-bed-and-breakfast-2",
+      "n": "Stapakot Bed and Breakfast",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "start-keflavik-airport",
+      "n": "Start Keflavik Airport",
+      "c": "accommodation",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stekkjarkot",
+      "n": "Stekkjarkot",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "subway",
+      "n": "Subway",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tertur-kotu",
+      "n": "Tertur Kötu",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "thai-keflavik",
+      "n": "Thai Keflavík",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tjarnagrill",
+      "n": "Tjarnagrill",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "toppgolf",
+      "n": "Toppgolf",
+      "c": "activities",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "topptjald",
+      "n": "Topptjald",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "touring-cars-iceland",
+      "n": "Touring Cars Iceland",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "touring-cars-keflavik-motorhome-rental-station",
+      "n": "Touring Cars Keflavik Motorhome Rental Station",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "travice",
+      "n": "Travice",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "trippy-travel-iceland-tippytravel",
+      "n": "Trippy Travel Iceland / Tippytravel",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "tynda-bakariid",
+      "n": "Týnda Bakaríið",
+      "c": "restaurants-cafes",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ungbarnasund-reykjanesbae",
+      "n": "Ungbarnasund Reykjanesbæ",
+      "c": "wellness-pools",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "utsynispallur",
+      "n": "Utsynispallur",
+      "c": "activities",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "viking-world",
+      "n": "Viking World",
+      "c": "museums-attractions",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vikurbasar",
+      "n": "Víkurbásar",
+      "c": "shops",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "whale-iceland",
+      "n": "Whale Iceland",
+      "c": "tours",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "yolo-campers-car-rental-iceland",
+      "n": "Yolo Campers Car Rental Iceland",
+      "c": "car-rental",
+      "t": "njardvik",
+      "tn": "Njarðvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "10-11-keflavik-airport",
+      "n": "10 11 Keflavik Airport",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "66-north",
+      "n": "66 North",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "alamo-rent-a-car",
+      "n": "Alamo Rent A Car",
+      "c": "tours",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "aurora-hotel-at-keflavik-international-airport",
+      "n": "Aurora Hotel at Keflavík International Airport",
+      "c": "accommodation",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "avis",
+      "n": "Avis",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "avis-car-rental",
+      "n": "Avis Car Rental",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "atak-car-rental-kef-airport",
+      "n": "Átak Car Rental Kef. airport",
+      "c": "tours",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "black-diamond",
+      "n": "Black Diamond",
+      "c": "travel-agencies",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "blue-car-rental-iceland",
+      "n": "Blue Car Rental Iceland",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "blue-lagoon-skin-science",
+      "n": "Blue Lagoon Skin Science",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "baejarins-beztu",
+      "n": "Bæjarins Beztu",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "comfort-and-rest",
+      "n": "Comfort And Rest",
+      "c": "accommodation",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dollar-rent-a-car",
+      "n": "Dollar Rent A Car",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dunkin",
+      "n": "Dunkin'",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "duty-free",
+      "n": "Duty Free",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "elegant-tours-reykjavik-elegant-private-tours",
+      "n": "Elegant Tours / Reykjavik Elegant Private Tours",
+      "c": "tours",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "elko",
+      "n": "ELKO",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "enterprise-rent-a-car-iceland",
+      "n": "Enterprise Rent A Car Iceland",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "europcar",
+      "n": "Europcar",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "europcar-return-station",
+      "n": "Europcar Return Station",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "firefly-iceland-kef-airport-station",
+      "n": "Firefly Iceland KEF airport station",
+      "c": "tours",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fms-sandgerdi",
+      "n": "FMS Sandgerði",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fox-rent-a-car",
+      "n": "Fox rent a car",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fyrir-island",
+      "n": "Fyrir Ísland",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "galgar-hengingarklettar",
+      "n": "Gálgar. (Hengingarklettar)",
+      "c": "museums-attractions",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "galgar-hengingarklettar-2",
+      "n": "Gálgar. (Hengingarklettar)",
+      "c": "museums-attractions",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "geirland-guest-house-sandgerdi-iceland",
+      "n": "Geirland Guest House, Sandgerði, Iceland",
+      "c": "accommodation",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "geysir-bilaleiga-car-rental-iceland",
+      "n": "Geysir Bílaleiga Car Rental Iceland",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "go-car-rental-iceland-reykjavik",
+      "n": "Go Car Rental Iceland Reykjavik",
+      "c": "tours",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "goldcar",
+      "n": "Goldcar",
+      "c": "tours",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hertz",
+      "n": "Hertz",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hertz-car-rental-keflavik-international-airport",
+      "n": "Hertz Car Rental Keflavik International Airport",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hja-hollu",
+      "n": "Hjá Höllu",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "husavik",
+      "n": "Husavik",
+      "c": "activities",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "iceland-camper-van-rental-camper-rental-iceland",
+      "n": "Iceland Camper Van Rental Camper Rental Iceland",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "iceland-car-rental",
+      "n": "Iceland Car Rental",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "iceland-diamond",
+      "n": "Iceland Diamond",
+      "c": "travel-agencies",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "iceland-gift-store",
+      "n": "Iceland Gift Store",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "icelandair-keflavik-office",
+      "n": "Icelandair Keflavik Office",
+      "c": "transport",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "icelandair-saga-lounge",
+      "n": "Icelandair Saga Lounge",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "interrent-keflavik-airport",
+      "n": "Interrent Keflavík Airport",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "istay-cottages",
+      "n": "iStay Cottages",
+      "c": "accommodation",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kaffi-gola",
+      "n": "Kaffi Gola",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "keflavik-air-station",
+      "n": "Keflavik Air Station",
+      "c": "tours",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "key-car-rental-self-service",
+      "n": "Key Car Rental Self Service",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lagoon-car-rental",
+      "n": "Lagoon Car Rental",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "loksins-cafe-bar",
+      "n": "Loksins Café & Bar",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "national-car-rental",
+      "n": "National Car Rental",
+      "c": "tours",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "northern-lights-viewing-area",
+      "n": "Northern Lights Viewing Area",
+      "c": "museums-attractions",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan-2",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan-3",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "penninn-eymundsson",
+      "n": "Penninn Eymundsson",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "penninn-eymundsson-2",
+      "n": "Penninn Eymundsson",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "penninn-eymundsson-leifsstod",
+      "n": "Penninn Eymundsson Leifsstöð",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "prir-frakka",
+      "n": "Prir Frakka",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "rent-a-car-in-iceland-dollar-rent-a-car",
+      "n": "Rent A Car in Iceland Dollar Rent A Car",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "reykjavik-rent-a-car",
+      "n": "Reykjavik rent a car",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sadcars-by-keflavik-airport",
+      "n": "SADcars by Keflavik airport",
+      "c": "tours",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sandgerdi-cottages",
+      "n": "Sandgerdi Cottages",
+      "c": "accommodation",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sbarro",
+      "n": "Sbarro",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sixt",
+      "n": "Sixt",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sixt-2",
+      "n": "Sixt",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skalinn",
+      "n": "Skálinn",
+      "c": "transport",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "smoking-area",
+      "n": "Smoking Area",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "smoking-room",
+      "n": "Smoking Room",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stafnes-hardfiskur",
+      "n": "Stafnes Harðfiskur",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tjaldsvaedi-sandgerdis",
+      "n": "Tjaldsvæði Sandgerðis",
+      "c": "accommodation",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "weekend-max-mara",
+      "n": "Weekend Max Mara",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "weekend-max-mara-2",
+      "n": "Weekend Max Mara",
+      "c": "shops",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "yuzu",
+      "n": "Yuzu",
+      "c": "restaurants-cafes",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "zero-car",
+      "n": "Zero Car",
+      "c": "car-rental",
+      "t": "sandgerdi",
+      "tn": "Sandgerði",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blue-lagoon-iceland",
+      "n": "Blue Lagoon, Iceland",
+      "c": "wellness-pools",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bus2u",
+      "n": "Bus2u",
+      "c": "tours",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "gamla-posthusid-vogar-vatnsleysustrond",
+      "n": "Gamla Pósthúsið Vogar Vatnsleysuströnd",
+      "c": "restaurants-cafes",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gjafakot-skart-og-gjafavara",
+      "n": "Gjafakot skart og gjafavara",
+      "c": "shops",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-vogar",
+      "n": "Hotel Vogar",
+      "c": "accommodation",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kim-yong-wings",
+      "n": "Kim Yong Wings",
+      "c": "restaurants-cafes",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "motel-arctic-wind-double-or-twin-room-with-bathroom",
+      "n": "Motel Arctic Wind Double or Twin Room with Bathroom",
+      "c": "accommodation",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "nordisnowmobile-nordis-adventures-hispana-tours-internationa",
+      "n": "NordiSnowmobile / Nordis Adventures / Hispana Tours International / Nordis International",
+      "c": "tours",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "pizza-vogar",
+      "n": "Pizza Vogar",
+      "c": "restaurants-cafes",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "polar-bear-rental-car",
+      "n": "Polar Bear Rental Car",
+      "c": "car-rental",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "reykjanes-seakayak",
+      "n": "Reykjanes Seakayak",
+      "c": "tours",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "reykjavik-private-tours-and-transfer",
+      "n": "Reykjavik Private Tours and Transfer",
+      "c": "tours",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "tjaldsvaedi-vogum",
+      "n": "Tjaldsvæði Vogum",
+      "c": "accommodation",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "varmamot-afgreidsla",
+      "n": "Varmamót Afgreiðsla",
+      "c": "shops",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vogar-campsite",
+      "n": "Vogar Campsite",
+      "c": "accommodation",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vogaseatours",
+      "n": "Vogaseatours",
+      "c": "activities",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "vogus-market",
+      "n": "Vogus Market",
+      "c": "shops",
+      "t": "vogar",
+      "tn": "Vogar",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    }
+  ]
+}

@@ -1,0 +1,938 @@
+{
+  "version": 1,
+  "listing_count": 8011,
+  "place_count": 160,
+  "note": "Public search manifest. Listing rows are sharded by region.",
+  "shards": [
+    {
+      "region_slug": "capital-area",
+      "file": "data/directory/r/capital-area.json",
+      "count": 4094
+    },
+    {
+      "region_slug": "reykjanes",
+      "file": "data/directory/r/reykjanes.json",
+      "count": 469
+    },
+    {
+      "region_slug": "south-iceland",
+      "file": "data/directory/r/south-iceland.json",
+      "count": 1227
+    },
+    {
+      "region_slug": "west-iceland",
+      "file": "data/directory/r/west-iceland.json",
+      "count": 491
+    },
+    {
+      "region_slug": "westfjords",
+      "file": "data/directory/r/westfjords.json",
+      "count": 310
+    },
+    {
+      "region_slug": "north-iceland",
+      "file": "data/directory/r/north-iceland.json",
+      "count": 1077
+    },
+    {
+      "region_slug": "east-iceland",
+      "file": "data/directory/r/east-iceland.json",
+      "count": 343
+    }
+  ],
+  "categories": [
+    {
+      "slug": "tours",
+      "name": "Tours",
+      "count": 919
+    },
+    {
+      "slug": "activities",
+      "name": "Activities",
+      "count": 209
+    },
+    {
+      "slug": "accommodation",
+      "name": "Accommodation",
+      "count": 1569
+    },
+    {
+      "slug": "restaurants-cafes",
+      "name": "Restaurants and cafes",
+      "count": 1574
+    },
+    {
+      "slug": "car-rental",
+      "name": "Car rental",
+      "count": 128
+    },
+    {
+      "slug": "transport",
+      "name": "Transport",
+      "count": 335
+    },
+    {
+      "slug": "shops",
+      "name": "Shops",
+      "count": 2102
+    },
+    {
+      "slug": "museums-attractions",
+      "name": "Museums and attractions",
+      "count": 638
+    },
+    {
+      "slug": "travel-agencies",
+      "name": "Travel agencies",
+      "count": 307
+    },
+    {
+      "slug": "wellness-pools",
+      "name": "Wellness and pools",
+      "count": 230
+    }
+  ],
+  "regions": [
+    {
+      "slug": "capital-area",
+      "name": "Capital Area",
+      "name_is": "Höfuðborgarsvæðið",
+      "count": 4094,
+      "towns": [
+        {
+          "slug": "alftanes",
+          "name": "Álftanes",
+          "count": 13
+        },
+        {
+          "slug": "gardabaer",
+          "name": "Garðabær",
+          "count": 137
+        },
+        {
+          "slug": "grundarhverfi",
+          "name": "Grundarhverfi",
+          "count": 15
+        },
+        {
+          "slug": "hafnarfjordur",
+          "name": "Hafnarfjörður",
+          "count": 353
+        },
+        {
+          "slug": "hafnarfjordur-rural",
+          "name": "Hafnarfjörður (rural)",
+          "count": 1
+        },
+        {
+          "slug": "kjosarhreppur-rural",
+          "name": "Kjósarhreppur (rural)",
+          "count": 14
+        },
+        {
+          "slug": "kopavogur",
+          "name": "Kópavogur",
+          "count": 497
+        },
+        {
+          "slug": "mosfellsbaer",
+          "name": "Mosfellsbær",
+          "count": 98
+        },
+        {
+          "slug": "reykjavik",
+          "name": "Reykjavík",
+          "count": 2931
+        },
+        {
+          "slug": "seltjarnarnes",
+          "name": "Seltjarnarnes",
+          "count": 35
+        }
+      ]
+    },
+    {
+      "slug": "reykjanes",
+      "name": "Reykjanes",
+      "name_is": "Suðurnes",
+      "count": 469,
+      "towns": [
+        {
+          "slug": "brunnastadahverfi",
+          "name": "Brunnastaðahverfi",
+          "count": 3
+        },
+        {
+          "slug": "gardur",
+          "name": "Garður",
+          "count": 12
+        },
+        {
+          "slug": "grindavik",
+          "name": "Grindavík",
+          "count": 67
+        },
+        {
+          "slug": "hafnir",
+          "name": "Hafnir",
+          "count": 3
+        },
+        {
+          "slug": "keflavik",
+          "name": "Keflavík",
+          "count": 189
+        },
+        {
+          "slug": "njardvik",
+          "name": "Njarðvík",
+          "count": 104
+        },
+        {
+          "slug": "sandgerdi",
+          "name": "Sandgerði",
+          "count": 73
+        },
+        {
+          "slug": "vogar",
+          "name": "Vogar",
+          "count": 18
+        }
+      ]
+    },
+    {
+      "slug": "south-iceland",
+      "name": "South Iceland",
+      "name_is": "Suðurland",
+      "count": 1227,
+      "towns": [
+        {
+          "slug": "arbaejarhverfi",
+          "name": "Árbæjarhverfi",
+          "count": 2
+        },
+        {
+          "slug": "arnes",
+          "name": "Árnes",
+          "count": 8
+        },
+        {
+          "slug": "asahreppur-rural",
+          "name": "Ásahreppur (rural)",
+          "count": 5
+        },
+        {
+          "slug": "blaskogabyggd-rural",
+          "name": "Bláskógabyggð (rural)",
+          "count": 3
+        },
+        {
+          "slug": "borg-i-grimsnesi",
+          "name": "Borg í Grímsnesi",
+          "count": 44
+        },
+        {
+          "slug": "brautarholt-skeida-og-gnupverjahreppur",
+          "name": "Brautarholt (Skeiða- og Gnúpverjahreppur)",
+          "count": 17
+        },
+        {
+          "slug": "eyrarbakki",
+          "name": "Eyrarbakki",
+          "count": 16
+        },
+        {
+          "slug": "floahreppur-rural",
+          "name": "Flóahreppur (rural)",
+          "count": 26
+        },
+        {
+          "slug": "fludir",
+          "name": "Flúðir",
+          "count": 34
+        },
+        {
+          "slug": "gljufurarholt",
+          "name": "Gljúfurárholt",
+          "count": 9
+        },
+        {
+          "slug": "hella",
+          "name": "Hella",
+          "count": 58
+        },
+        {
+          "slug": "hof",
+          "name": "Hof",
+          "count": 31
+        },
+        {
+          "slug": "hornafjordur-rural",
+          "name": "Hornafjörður (rural)",
+          "count": 22
+        },
+        {
+          "slug": "hrunamannahreppur-rural",
+          "name": "Hrunamannahreppur (rural)",
+          "count": 2
+        },
+        {
+          "slug": "hveragerdi",
+          "name": "Hveragerði",
+          "count": 69
+        },
+        {
+          "slug": "hvolsvollur",
+          "name": "Hvolsvöllur",
+          "count": 88
+        },
+        {
+          "slug": "hofn",
+          "name": "Höfn",
+          "count": 90
+        },
+        {
+          "slug": "kirkjubaejarklaustur",
+          "name": "Kirkjubæjarklaustur",
+          "count": 43
+        },
+        {
+          "slug": "laugaras",
+          "name": "Laugarás",
+          "count": 10
+        },
+        {
+          "slug": "laugarvatn",
+          "name": "Laugarvatn",
+          "count": 39
+        },
+        {
+          "slug": "nesjahverfi",
+          "name": "Nesjahverfi",
+          "count": 32
+        },
+        {
+          "slug": "rangarthing-eystra-rural",
+          "name": "Rangárþing eystra (rural)",
+          "count": 1
+        },
+        {
+          "slug": "rangarthing-ytra-rural",
+          "name": "Rangárþing ytra (rural)",
+          "count": 8
+        },
+        {
+          "slug": "raudalaekur",
+          "name": "Rauðalækur",
+          "count": 19
+        },
+        {
+          "slug": "reykholt-blaskogabyggd",
+          "name": "Reykholt (Bláskógabyggð)",
+          "count": 71
+        },
+        {
+          "slug": "selfoss",
+          "name": "Selfoss",
+          "count": 174
+        },
+        {
+          "slug": "skaftarhreppur-rural",
+          "name": "Skaftárhreppur (rural)",
+          "count": 8
+        },
+        {
+          "slug": "skeida-og-gnupverjahreppur-rural",
+          "name": "Skeiða- og Gnúpverjahreppur (rural)",
+          "count": 2
+        },
+        {
+          "slug": "skogar",
+          "name": "Skógar",
+          "count": 35
+        },
+        {
+          "slug": "solheimar",
+          "name": "Sólheimar",
+          "count": 5
+        },
+        {
+          "slug": "solheimaskali",
+          "name": "Sólheimaskáli",
+          "count": 5
+        },
+        {
+          "slug": "stokkseyri",
+          "name": "Stokkseyri",
+          "count": 22
+        },
+        {
+          "slug": "tjarnabyggd",
+          "name": "Tjarnabyggð",
+          "count": 3
+        },
+        {
+          "slug": "vellir",
+          "name": "Vellir",
+          "count": 11
+        },
+        {
+          "slug": "vestmannaeyjar",
+          "name": "Vestmannaeyjar",
+          "count": 100
+        },
+        {
+          "slug": "vik",
+          "name": "Vík",
+          "count": 77
+        },
+        {
+          "slug": "thorlakshofn",
+          "name": "Þorlákshöfn",
+          "count": 34
+        },
+        {
+          "slug": "thykkvibaer",
+          "name": "Þykkvibær",
+          "count": 4
+        }
+      ]
+    },
+    {
+      "slug": "west-iceland",
+      "name": "West Iceland",
+      "name_is": "Vesturland",
+      "count": 491,
+      "towns": [
+        {
+          "slug": "akranes",
+          "name": "Akranes",
+          "count": 86
+        },
+        {
+          "slug": "arnarstapi",
+          "name": "Arnarstapi",
+          "count": 19
+        },
+        {
+          "slug": "bifrost",
+          "name": "Bifröst",
+          "count": 10
+        },
+        {
+          "slug": "borgarbyggd-rural",
+          "name": "Borgarbyggð (rural)",
+          "count": 6
+        },
+        {
+          "slug": "borgarnes",
+          "name": "Borgarnes",
+          "count": 67
+        },
+        {
+          "slug": "budardalur",
+          "name": "Búðardalur",
+          "count": 30
+        },
+        {
+          "slug": "dalabyggd-rural",
+          "name": "Dalabyggð (rural)",
+          "count": 6
+        },
+        {
+          "slug": "eyja-og-miklaholtshreppur-rural",
+          "name": "Eyja- og Miklaholtshreppur (rural)",
+          "count": 16
+        },
+        {
+          "slug": "grundarfjordur",
+          "name": "Grundarfjörður",
+          "count": 55
+        },
+        {
+          "slug": "gufuskalar",
+          "name": "Gufuskálar",
+          "count": 1
+        },
+        {
+          "slug": "hellissandur",
+          "name": "Hellissandur",
+          "count": 17
+        },
+        {
+          "slug": "hellnar",
+          "name": "Hellnar",
+          "count": 3
+        },
+        {
+          "slug": "hlidarbaer",
+          "name": "Hlíðarbær",
+          "count": 11
+        },
+        {
+          "slug": "hvanneyri",
+          "name": "Hvanneyri",
+          "count": 21
+        },
+        {
+          "slug": "kleppjarnsreykir",
+          "name": "Kleppjárnsreykir",
+          "count": 10
+        },
+        {
+          "slug": "melahverfi",
+          "name": "Melahverfi",
+          "count": 8
+        },
+        {
+          "slug": "olafsvik",
+          "name": "Ólafsvík",
+          "count": 20
+        },
+        {
+          "slug": "reykholt-borgarbyggd",
+          "name": "Reykholt (Borgarbyggð)",
+          "count": 27
+        },
+        {
+          "slug": "rif",
+          "name": "Rif",
+          "count": 3
+        },
+        {
+          "slug": "snaefellsbaer-rural",
+          "name": "Snæfellsbær (rural)",
+          "count": 2
+        },
+        {
+          "slug": "stykkisholmur",
+          "name": "Stykkishólmur",
+          "count": 51
+        },
+        {
+          "slug": "varmaland",
+          "name": "Varmaland",
+          "count": 22
+        }
+      ]
+    },
+    {
+      "slug": "westfjords",
+      "name": "Westfjords",
+      "name_is": "Vestfirðir",
+      "count": 310,
+      "towns": [
+        {
+          "slug": "bildudalur",
+          "name": "Bíldudalur",
+          "count": 18
+        },
+        {
+          "slug": "bolungarvik",
+          "name": "Bolungarvík",
+          "count": 16
+        },
+        {
+          "slug": "brautarholt-vesturbyggd",
+          "name": "Brautarholt (Vesturbyggð)",
+          "count": 1
+        },
+        {
+          "slug": "drangsnes",
+          "name": "Drangsnes",
+          "count": 14
+        },
+        {
+          "slug": "flatey",
+          "name": "Flatey",
+          "count": 1
+        },
+        {
+          "slug": "flateyri",
+          "name": "Flateyri",
+          "count": 18
+        },
+        {
+          "slug": "hnifsdalur",
+          "name": "Hnífsdalur",
+          "count": 6
+        },
+        {
+          "slug": "holmavik",
+          "name": "Hólmavík",
+          "count": 23
+        },
+        {
+          "slug": "isafjordur",
+          "name": "Ísafjörður",
+          "count": 90
+        },
+        {
+          "slug": "isafjordur-rural",
+          "name": "Ísafjörður (rural)",
+          "count": 3
+        },
+        {
+          "slug": "kroksfjardarnes",
+          "name": "Króksfjarðarnes",
+          "count": 1
+        },
+        {
+          "slug": "nordurfjordur",
+          "name": "Norðurfjörður",
+          "count": 11
+        },
+        {
+          "slug": "patreksfjordur",
+          "name": "Patreksfjörður",
+          "count": 30
+        },
+        {
+          "slug": "reykholar",
+          "name": "Reykhólar",
+          "count": 11
+        },
+        {
+          "slug": "strandabyggd-rural",
+          "name": "Strandabyggð (rural)",
+          "count": 1
+        },
+        {
+          "slug": "sudureyri",
+          "name": "Suðureyri",
+          "count": 6
+        },
+        {
+          "slug": "sudavik",
+          "name": "Súðavík",
+          "count": 15
+        },
+        {
+          "slug": "sudavikurhreppur-rural",
+          "name": "Súðavíkurhreppur (rural)",
+          "count": 4
+        },
+        {
+          "slug": "talknafjordur",
+          "name": "Tálknafjörður",
+          "count": 11
+        },
+        {
+          "slug": "vesturbyggd-rural",
+          "name": "Vesturbyggð (rural)",
+          "count": 2
+        },
+        {
+          "slug": "thingeyri",
+          "name": "Þingeyri",
+          "count": 28
+        }
+      ]
+    },
+    {
+      "slug": "north-iceland",
+      "name": "North Iceland",
+      "name_is": "Norðurland",
+      "count": 1077,
+      "towns": [
+        {
+          "slug": "akureyri",
+          "name": "Akureyri",
+          "count": 360
+        },
+        {
+          "slug": "arskogssandur",
+          "name": "Árskógssandur",
+          "count": 8
+        },
+        {
+          "slug": "bakkafjordur",
+          "name": "Bakkafjörður",
+          "count": 3
+        },
+        {
+          "slug": "blonduos",
+          "name": "Blönduós",
+          "count": 47
+        },
+        {
+          "slug": "bordeyri",
+          "name": "Borðeyri",
+          "count": 4
+        },
+        {
+          "slug": "brunahlid",
+          "name": "Brúnahlíð",
+          "count": 11
+        },
+        {
+          "slug": "dalvik",
+          "name": "Dalvík",
+          "count": 38
+        },
+        {
+          "slug": "grenivik",
+          "name": "Grenivík",
+          "count": 16
+        },
+        {
+          "slug": "grimsey",
+          "name": "Grímsey",
+          "count": 3
+        },
+        {
+          "slug": "hauganes",
+          "name": "Hauganes",
+          "count": 5
+        },
+        {
+          "slug": "hjalteyri",
+          "name": "Hjalteyri",
+          "count": 10
+        },
+        {
+          "slug": "hofsos",
+          "name": "Hofsós",
+          "count": 21
+        },
+        {
+          "slug": "holar",
+          "name": "Hólar",
+          "count": 3
+        },
+        {
+          "slug": "hrafnagil",
+          "name": "Hrafnagil",
+          "count": 24
+        },
+        {
+          "slug": "hrisey",
+          "name": "Hrísey",
+          "count": 5
+        },
+        {
+          "slug": "hunabyggd-rural",
+          "name": "Húnabyggð (rural)",
+          "count": 5
+        },
+        {
+          "slug": "hunathing-vestra-rural",
+          "name": "Húnaþing vestra (rural)",
+          "count": 2
+        },
+        {
+          "slug": "husavik",
+          "name": "Húsavík",
+          "count": 86
+        },
+        {
+          "slug": "hvammstangi",
+          "name": "Hvammstangi",
+          "count": 38
+        },
+        {
+          "slug": "horgarsveit-rural",
+          "name": "Hörgársveit (rural)",
+          "count": 1
+        },
+        {
+          "slug": "kopasker",
+          "name": "Kópasker",
+          "count": 11
+        },
+        {
+          "slug": "kristnes",
+          "name": "Kristnes",
+          "count": 2
+        },
+        {
+          "slug": "laugar",
+          "name": "Laugar",
+          "count": 53
+        },
+        {
+          "slug": "laugarbakki",
+          "name": "Laugarbakki",
+          "count": 16
+        },
+        {
+          "slug": "lonsbakki",
+          "name": "Lónsbakki",
+          "count": 17
+        },
+        {
+          "slug": "nordurthing-rural",
+          "name": "Norðurþing (rural)",
+          "count": 16
+        },
+        {
+          "slug": "olafsfjordur",
+          "name": "Ólafsfjörður",
+          "count": 17
+        },
+        {
+          "slug": "raufarhofn",
+          "name": "Raufarhöfn",
+          "count": 9
+        },
+        {
+          "slug": "reykjahlid",
+          "name": "Reykjahlíð",
+          "count": 25
+        },
+        {
+          "slug": "saudarkrokur",
+          "name": "Sauðárkrókur",
+          "count": 67
+        },
+        {
+          "slug": "siglufjordur",
+          "name": "Siglufjörður",
+          "count": 46
+        },
+        {
+          "slug": "skagastrond",
+          "name": "Skagaströnd",
+          "count": 18
+        },
+        {
+          "slug": "solberg",
+          "name": "Sólberg",
+          "count": 2
+        },
+        {
+          "slug": "svalbardseyri",
+          "name": "Svalbarðseyri",
+          "count": 7
+        },
+        {
+          "slug": "tjorneshreppur-rural",
+          "name": "Tjörneshreppur (rural)",
+          "count": 4
+        },
+        {
+          "slug": "varmahlid",
+          "name": "Varmahlíð",
+          "count": 23
+        },
+        {
+          "slug": "veigastadir",
+          "name": "Veigastaðir",
+          "count": 6
+        },
+        {
+          "slug": "vogar-vid-myvatn",
+          "name": "Vogar við Mývatn",
+          "count": 23
+        },
+        {
+          "slug": "thingeyjarsveit-rural",
+          "name": "Þingeyjarsveit (rural)",
+          "count": 2
+        },
+        {
+          "slug": "thorshofn",
+          "name": "Þórshöfn",
+          "count": 18
+        },
+        {
+          "slug": "ongulsstadir",
+          "name": "Öngulsstaðir",
+          "count": 5
+        }
+      ]
+    },
+    {
+      "slug": "east-iceland",
+      "name": "East Iceland",
+      "name_is": "Austurland",
+      "count": 343,
+      "towns": [
+        {
+          "slug": "bakkagerdi",
+          "name": "Bakkagerði",
+          "count": 14
+        },
+        {
+          "slug": "breiddalsvik",
+          "name": "Breiðdalsvík",
+          "count": 11
+        },
+        {
+          "slug": "brekka",
+          "name": "Brekka",
+          "count": 2
+        },
+        {
+          "slug": "djupivogur",
+          "name": "Djúpivogur",
+          "count": 30
+        },
+        {
+          "slug": "egilsstadir",
+          "name": "Egilsstaðir",
+          "count": 59
+        },
+        {
+          "slug": "eidar",
+          "name": "Eiðar",
+          "count": 8
+        },
+        {
+          "slug": "eskifjordur",
+          "name": "Eskifjörður",
+          "count": 28
+        },
+        {
+          "slug": "faskrudsfjordur",
+          "name": "Fáskrúðsfjörður",
+          "count": 13
+        },
+        {
+          "slug": "fellabaer",
+          "name": "Fellabær",
+          "count": 19
+        },
+        {
+          "slug": "fljotsdalshreppur-rural",
+          "name": "Fljótsdalshreppur (rural)",
+          "count": 8
+        },
+        {
+          "slug": "hallormsstadur",
+          "name": "Hallormsstaður",
+          "count": 8
+        },
+        {
+          "slug": "mulathing-rural",
+          "name": "Múlaþing (rural)",
+          "count": 12
+        },
+        {
+          "slug": "neskaupstadur",
+          "name": "Neskaupstaður",
+          "count": 30
+        },
+        {
+          "slug": "reydarfjordur",
+          "name": "Reyðarfjörður",
+          "count": 25
+        },
+        {
+          "slug": "seydisfjordur",
+          "name": "Seyðisfjörður",
+          "count": 52
+        },
+        {
+          "slug": "stodvarfjordur",
+          "name": "Stöðvarfjörður",
+          "count": 6
+        },
+        {
+          "slug": "vopnafjordur",
+          "name": "Vopnafjörður",
+          "count": 18
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1861 @@
+{
+  "region_slug": "westfjords",
+  "region_name": "Westfjords",
+  "region_name_is": "Vestfirðir",
+  "scope": "v2",
+  "towns": [
+    {
+      "town_slug": "bildudalur",
+      "city_town_village": "Bíldudalur",
+      "listings": [
+        {
+          "id": "i365-8b43e9805458",
+          "slug": "arnarlax",
+          "url_slug": "arnarlax",
+          "name": "Arnarlax",
+          "display_name": "Arnarlax",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bíldudalur",
+          "town_slug": "bildudalur",
+          "settlement_relation": "in",
+          "lat": 65.685402,
+          "lon": -23.599024,
+          "official_website": "http://www.arnarlax.is/",
+          "website_domain": "arnarlax.is",
+          "overture_id": "c3f66e7b-51ec-4a50-9269-ca3d9f1b7d85",
+          "overture_category": "fish_farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-e5c056e417f9",
+          "slug": "golfklubbur-bildudals",
+          "url_slug": "golfklubbur-bildudals",
+          "name": "Golfklúbbur Bíldudals",
+          "display_name": "Golfklúbbur Bíldudals",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bíldudalur",
+          "town_slug": "bildudalur",
+          "settlement_relation": "in",
+          "lat": 65.678905,
+          "lon": -23.609392,
+          "official_website": "http://www.golf.is/gbb",
+          "website_domain": "golf.is",
+          "overture_id": "c7a7f6fb-dfca-4cd9-ba3b-9a57523c4dea",
+          "overture_category": "sport_or_fitness_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-177a711dfadf",
+          "slug": "islenska-kalkthorungafelagid",
+          "url_slug": "islenska-kalkthorungafelagid",
+          "name": "Íslenska kalkþörungafélagið",
+          "display_name": "Íslenska kalkþörungafélagið",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bíldudalur",
+          "town_slug": "bildudalur",
+          "settlement_relation": "in",
+          "lat": 65.685618,
+          "lon": -23.597131,
+          "official_website": "http://www.iskalk.is/",
+          "website_domain": "iskalk.is",
+          "overture_id": "aed5a61f-d965-49bc-a1c6-29d28a1e83ed",
+          "overture_category": "manufacturer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "bolungarvik",
+      "city_town_village": "Bolungarvík",
+      "listings": [
+        {
+          "id": "i365-7dae22b33323",
+          "slug": "fiskmarkadur-vestfjarda",
+          "url_slug": "fiskmarkadur-vestfjarda",
+          "name": "Fiskmarkaður Vestfjarða",
+          "display_name": "Fiskmarkaður Vestfjarða",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bolungarvík",
+          "town_slug": "bolungarvik",
+          "settlement_relation": "in",
+          "lat": 66.15614,
+          "lon": -23.24838,
+          "official_website": "http://fms.is/",
+          "website_domain": "fms.is",
+          "overture_id": "ac13c2f4-85eb-481b-8671-50b55a720ed5",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-55f36f4e831d",
+          "slug": "harstofan",
+          "url_slug": "harstofan",
+          "name": "Hárstofan",
+          "display_name": "Hárstofan",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bolungarvík",
+          "town_slug": "bolungarvik",
+          "settlement_relation": "in",
+          "lat": 66.157683,
+          "lon": -23.250807,
+          "overture_id": "658bbaf5-5e93-46ba-875b-756fc4621484",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-cf8b62d39d99",
+          "slug": "heilsustofan-frigg-bolungarvik",
+          "url_slug": "heilsustofan-frigg-bolungarvik",
+          "name": "Heilsustofan Frigg - Bolungarvík",
+          "display_name": "Heilsustofan Frigg Bolungarvík",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bolungarvík",
+          "town_slug": "bolungarvik",
+          "settlement_relation": "in",
+          "lat": 66.15785,
+          "lon": -23.250265,
+          "overture_id": "4ee9502e-c950-4dda-aefb-4e7753217dc3",
+          "overture_category": "health_care",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1be3d974e7b9",
+          "slug": "klippikompani",
+          "url_slug": "klippikompani",
+          "name": "Klippikompaní",
+          "display_name": "Klippikompaní",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bolungarvík",
+          "town_slug": "bolungarvik",
+          "settlement_relation": "in",
+          "lat": 66.15736,
+          "lon": -23.24978,
+          "overture_id": "959112f3-6c2e-4d10-9b45-4cc790f3b367",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-979c97278088",
+          "slug": "sjukrathjalfun-heilsueflig",
+          "url_slug": "sjukrathjalfun-heilsueflig",
+          "name": "Sjúkraþjálfun Heilsueflig",
+          "display_name": "Sjúkraþjálfun Heilsueflig",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bolungarvík",
+          "town_slug": "bolungarvik",
+          "settlement_relation": "in",
+          "lat": 66.157893,
+          "lon": -23.250309,
+          "overture_id": "b4c644bc-e69a-40ed-a722-fc68f19f3207",
+          "overture_category": "physical_therapy",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-33800ac3419b",
+          "slug": "snyrtistofan-managull",
+          "url_slug": "snyrtistofan-managull",
+          "name": "Snyrtistofan Mánagull",
+          "display_name": "Snyrtistofan Mánagull",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bolungarvík",
+          "town_slug": "bolungarvik",
+          "settlement_relation": "in",
+          "lat": 66.156391,
+          "lon": -23.248894,
+          "overture_id": "b39ae0a2-6f79-4760-87a7-c7a72678fe21",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f95dffa88ffb",
+          "slug": "tonlistarskoli-bolungarvikur",
+          "url_slug": "tonlistarskoli-bolungarvikur",
+          "name": "Tónlistarskóli Bolungarvíkur",
+          "display_name": "Tónlistarskóli Bolungarvíkur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bolungarvík",
+          "town_slug": "bolungarvik",
+          "settlement_relation": "in",
+          "lat": 66.157276,
+          "lon": -23.249874,
+          "official_website": "https://ts.bolungarvik.is/",
+          "website_domain": "ts.bolungarvik.is",
+          "overture_id": "e15b064c-5b38-4bd7-a33a-2f5c089c539f",
+          "overture_category": "music_school",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-385b29e1c187",
+          "slug": "vesturbros",
+          "url_slug": "vesturbros",
+          "name": "Vesturbros",
+          "display_name": "Vesturbros",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Bolungarvík",
+          "town_slug": "bolungarvik",
+          "settlement_relation": "in",
+          "lat": 66.156256,
+          "lon": -23.256092,
+          "overture_id": "57d191b0-e421-45bb-8175-fd4b859679c6",
+          "overture_category": "dental_clinic",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "drangsnes",
+      "city_town_village": "Drangsnes",
+      "listings": [
+        {
+          "id": "i365-f0603e2f9fb7",
+          "slug": "asmundarnes",
+          "url_slug": "asmundarnes",
+          "name": "Àsmundarnes",
+          "display_name": "Àsmundarnes",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Drangsnes",
+          "town_slug": "drangsnes",
+          "settlement_relation": "near",
+          "lat": 65.77322,
+          "lon": -21.45386,
+          "overture_id": "b8815587-5a1c-4a6f-b7c9-41b8e4953abe",
+          "overture_category": "fish_farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "hnifsdalur",
+      "city_town_village": "Hnífsdalur",
+      "listings": [
+        {
+          "id": "i365-a0df81b5302e",
+          "slug": "arnardalur-fjosid-veitingasalur",
+          "url_slug": "arnardalur-fjosid-veitingasalur",
+          "name": "Arnardalur - Fjósið, veitingasalur",
+          "display_name": "Arnardalur Fjósið, veitingasalur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Hnífsdalur",
+          "town_slug": "hnifsdalur",
+          "settlement_relation": "near",
+          "lat": 66.095929,
+          "lon": -23.048873,
+          "overture_id": "38a13157-7d38-47b3-a96c-81f1f0a46852",
+          "overture_category": "caterer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "holmavik",
+      "city_town_village": "Hólmavík",
+      "listings": [
+        {
+          "id": "i365-4a27a2ec2e8f",
+          "slug": "langadalsa-isafjardardjupi",
+          "url_slug": "langadalsa-isafjardardjupi",
+          "name": "Langadalsá Ísafjarðardjúpi",
+          "display_name": "Langadalsá Ísafjarðardjúpi",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Hólmavík",
+          "town_slug": "holmavik",
+          "settlement_relation": "in",
+          "lat": 65.70238,
+          "lon": -21.68046,
+          "overture_id": "66c7ee53-c024-4d20-971f-ce30cc3d68e2",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-099bbc8a29f9",
+          "slug": "midhusabuid-a-strondum",
+          "url_slug": "midhusabuid-a-strondum",
+          "name": "Miðhúsabúið á Ströndum",
+          "display_name": "Miðhúsabúið á Ströndum",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Hólmavík",
+          "town_slug": "holmavik",
+          "settlement_relation": "in",
+          "lat": 65.7167,
+          "lon": -21.6833,
+          "overture_id": "6349e38d-06aa-48f3-9eaa-9ee46e495225",
+          "overture_category": "agriculture",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "isafjordur",
+      "city_town_village": "Ísafjörður",
+      "listings": [
+        {
+          "id": "i365-af642d924b0b",
+          "slug": "amsterdam-in-isafjordur",
+          "url_slug": "amsterdam-in-isafjordur",
+          "name": "Amsterdam in Isafjordur",
+          "display_name": "Amsterdam in Isafjordur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.07156,
+          "lon": -23.11582,
+          "overture_id": "eb28e9d2-72f2-4d74-8323-f70a012f24c2",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-47fbd30386ad",
+          "slug": "arctic-fish",
+          "url_slug": "arctic-fish",
+          "name": "Arctic Fish",
+          "display_name": "Arctic Fish",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.069038,
+          "lon": -23.121841,
+          "official_website": "http://www.arcticfish.is/",
+          "website_domain": "arcticfish.is",
+          "overture_id": "a185c69a-71f7-45a3-af05-a173e789b217",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-5c0d10322021",
+          "slug": "artunga-2",
+          "url_slug": "artunga-2",
+          "name": "Ártunga 2",
+          "display_name": "Ártunga 2",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.05972,
+          "lon": -23.17726,
+          "overture_id": "a4b1019c-d4ca-4431-8579-c82843fe85e0",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7ef685c70320",
+          "slug": "bilasmidja-sgb",
+          "url_slug": "bilasmidja-sgb",
+          "name": "Bílasmiðja SGB",
+          "display_name": "Bílasmiðja SGB",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.070807,
+          "lon": -23.148032,
+          "overture_id": "e7fa98db-e5fb-4e2b-b012-195d97ef7d5d",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7493840a8ce1",
+          "slug": "bilaverkstaedi-sb",
+          "url_slug": "bilaverkstaedi-sb",
+          "name": "Bílaverkstæði SB",
+          "display_name": "Bílaverkstæði SB",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.070501,
+          "lon": -23.117507,
+          "official_website": "http://bsb.is/",
+          "website_domain": "bsb.is",
+          "overture_id": "1468b768-4b0a-4e53-96e7-12f337582f4c",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4ffeda257560",
+          "slug": "efnalaugin-albert",
+          "url_slug": "efnalaugin-albert",
+          "name": "Efnalaugin Albert",
+          "display_name": "Efnalaugin Albert",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.068571,
+          "lon": -23.123196,
+          "overture_id": "7a8127ff-3049-4237-b368-877d3333dadd",
+          "overture_category": "dry_cleaning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-24797ec69f70",
+          "slug": "falda-verslun",
+          "url_slug": "falda-verslun",
+          "name": "Falda verslun",
+          "display_name": "Falda verslun",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.071174,
+          "lon": -23.11986,
+          "official_website": "http://falda.is/",
+          "website_domain": "falda.is",
+          "overture_id": "50433de0-2918-485a-b3cb-99c4b008db79",
+          "overture_category": "sewing_and_alterations",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ce4aec898ec6",
+          "slug": "fasteignasala-vestfjarda",
+          "url_slug": "fasteignasala-vestfjarda",
+          "name": "Fasteignasala Vestfjarða",
+          "display_name": "Fasteignasala Vestfjarða",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.072362,
+          "lon": -23.118923,
+          "official_website": "http://www.fsv.is/",
+          "website_domain": "fsv.is",
+          "overture_id": "9b5e8996-dbe9-4441-8e95-d0e642b7ba33",
+          "overture_category": "real_estate_agent",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-da3b08c47ee1",
+          "slug": "fanasmidjan",
+          "url_slug": "fanasmidjan",
+          "name": "Fánasmiðjan",
+          "display_name": "Fánasmiðjan",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.065244,
+          "lon": -23.125338,
+          "official_website": "http://www.fanar.is/",
+          "website_domain": "fanar.is",
+          "overture_id": "e4643965-49c3-407d-b756-da818addb362",
+          "overture_category": "printing_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-c2d07019c1e3",
+          "slug": "fossavatnsgangan",
+          "url_slug": "fossavatnsgangan",
+          "name": "Fossavatnsgangan",
+          "display_name": "Fossavatnsgangan",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.05681,
+          "lon": -23.17003,
+          "official_website": "http://www.fossavatn.is/",
+          "website_domain": "fossavatn.is",
+          "overture_id": "f3987b35-1e15-466d-bebf-d50590459633",
+          "overture_category": "travel_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1b8c8141aada",
+          "slug": "hampidjan-isafirdi",
+          "url_slug": "hampidjan-isafirdi",
+          "name": "Hampiðjan Ísafirði",
+          "display_name": "Hampiðjan Ísafirði",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.06442,
+          "lon": -23.12611,
+          "official_website": "http://www.hampidjan.is/",
+          "website_domain": "hampidjan.is",
+          "overture_id": "ff5d2bd3-b06e-4892-ad3c-f9f38dea1ed8",
+          "overture_category": "industrial_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f1f905f69814",
+          "slug": "icelandic-courses",
+          "url_slug": "icelandic-courses",
+          "name": "Icelandic Courses",
+          "display_name": "Icelandic Courses",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.0689,
+          "lon": -23.12624,
+          "official_website": "http://www.uw.is/icelandic_courses/",
+          "website_domain": "uw.is",
+          "overture_id": "712d3151-1656-463d-97c6-3603c8ae441c",
+          "overture_category": "language_school",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f6c278f5da0b",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.07435,
+          "lon": -23.12262,
+          "official_website": "https://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "520d835d-967c-4761-bcda-e1fb90237eb7",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7582dd06d756",
+          "slug": "punt-snyrtistofa",
+          "url_slug": "punt-snyrtistofa",
+          "name": "Punt snyrtistofa",
+          "display_name": "Punt snyrtistofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.073275,
+          "lon": -23.11964,
+          "overture_id": "c81ea0bd-811d-42d7-a8e2-c7ef740799c6",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-32ea396949eb",
+          "slug": "rafskaut",
+          "url_slug": "rafskaut",
+          "name": "Rafskaut",
+          "display_name": "Rafskaut",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.065337,
+          "lon": -23.125214,
+          "official_website": "http://www.rafskaut.is/",
+          "website_domain": "rafskaut.is",
+          "overture_id": "f35abb9d-28f4-45d3-8642-dbd98a6e8e86",
+          "overture_category": "electrician",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-86b8a7eebbe4",
+          "slug": "regus",
+          "url_slug": "regus",
+          "name": "Regus",
+          "display_name": "Regus",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.074209,
+          "lon": -23.120787,
+          "official_website": "https://www.regus.com/is-is/iceland/isafjordur/isafjordur-bank-5919",
+          "website_domain": "regus.com",
+          "overture_id": "5ff6c414-3781-4324-bad8-a805cc066fae",
+          "overture_category": "rental_service",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-dddd81d51f7a",
+          "slug": "silfurtorg-joga-studio",
+          "url_slug": "silfurtorg-joga-studio",
+          "name": "Silfurtorg jóga studíó",
+          "display_name": "Silfurtorg jóga studíó",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.069632,
+          "lon": -23.114784,
+          "overture_id": "6a2b834f-7d56-452f-81e6-ea7234696bc7",
+          "overture_category": "yoga_studio",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-aa5c6bda094a",
+          "slug": "sjukrathjalfun-vestfjarda",
+          "url_slug": "sjukrathjalfun-vestfjarda",
+          "name": "Sjúkraþjálfun Vestfjarða",
+          "display_name": "Sjúkraþjálfun Vestfjarða",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.076494,
+          "lon": -23.123172,
+          "official_website": "https://sjukvestblog.wordpress.com/",
+          "website_domain": "sjukvestblog.wordpress.com",
+          "overture_id": "9209c782-8fa9-4a42-9dc9-a6c97497728f",
+          "overture_category": "physical_therapy",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-fc6020641815",
+          "slug": "snerpa-ehf",
+          "url_slug": "snerpa-ehf",
+          "name": "Snerpa ehf",
+          "display_name": "Snerpa ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.074489,
+          "lon": -23.121532,
+          "official_website": "https://www.snerpa.is/",
+          "website_domain": "snerpa.is",
+          "overture_id": "d25c3251-15c9-4c1b-9c03-98a9eea79fc2",
+          "overture_category": "internet_service_provider",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-3cbc19138628",
+          "slug": "snyrtistofan-lena",
+          "url_slug": "snyrtistofan-lena",
+          "name": "Snyrtistofan Lena",
+          "display_name": "Snyrtistofan Lena",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.07299,
+          "lon": -23.11939,
+          "official_website": "http://sinna.is/snyrtistofanlena",
+          "website_domain": "sinna.is",
+          "overture_id": "65cd3999-273c-4a97-bb7b-e82d4c47dfda",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-e98cefc91aa6",
+          "slug": "solbardar",
+          "url_slug": "solbardar",
+          "name": "Sólbarðar",
+          "display_name": "Sólbarðar",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.068268,
+          "lon": -23.122945,
+          "overture_id": "6a5acd00-b60e-4600-b2de-6e6634961207",
+          "overture_category": "tire_dealer_and_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-13fc721680b0",
+          "slug": "stodin-heilsuraekt",
+          "url_slug": "stodin-heilsuraekt",
+          "name": "Stöðin heilsurækt",
+          "display_name": "Stöðin heilsurækt",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.070974,
+          "lon": -23.118741,
+          "official_website": "http://www.stodinheilsuraekt.is/",
+          "website_domain": "stodinheilsuraekt.is",
+          "overture_id": "aa5295c0-183f-418e-ada0-4aa27b61e94c",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7f7ed59fcf2f",
+          "slug": "the-fjord-hub",
+          "url_slug": "the-fjord-hub",
+          "name": "The Fjord Hub",
+          "display_name": "The Fjord Hub",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.071844,
+          "lon": -23.119473,
+          "official_website": "http://thefjordhub.is/",
+          "website_domain": "thefjordhub.is",
+          "overture_id": "f9763bda-1931-43e8-b4e4-e55ddb6fad54",
+          "overture_category": "bike_repair_maintenance",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "ferdamalastofa_id": "2023-117",
+          "sources": [
+            "overture_maps_places",
+            "ferdamalastofa_licence_register"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0",
+            "Ferðamálastofa public register (credit: Byggt á gögnum frá Ferðamálastofu)"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST",
+            "2026-12-10 22:33 MST"
+          ],
+          "status": "seeded",
+          "licence_line": "Licensed by Ferðamálastofa"
+        },
+        {
+          "id": "i365-2893d556c862",
+          "slug": "tonlistarskoli-isafjardar",
+          "url_slug": "tonlistarskoli-isafjardar",
+          "name": "Tónlistarskóli Ísafjarðar",
+          "display_name": "Tónlistarskóli Ísafjarðar",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.073455,
+          "lon": -23.117589,
+          "official_website": "http://www.tonis.is/",
+          "website_domain": "tonis.is",
+          "overture_id": "2808a5e5-018c-4eaa-973e-22c9c111e44b",
+          "overture_category": "music_school",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-91c0e5e0ab70",
+          "slug": "v-barbershop",
+          "url_slug": "v-barbershop",
+          "name": "V Barbershop",
+          "display_name": "V Barbershop",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.074532,
+          "lon": -23.121449,
+          "overture_id": "e5f7ae5d-d9e7-492a-a047-45261f516796",
+          "overture_category": "barber",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-9ea863444c50",
+          "slug": "vela-og-taekjaleigan",
+          "url_slug": "vela-og-taekjaleigan",
+          "name": "Véla og Tækjaleigan",
+          "display_name": "Véla og Tækjaleigan",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.07324,
+          "lon": -23.11407,
+          "official_website": "http://velaogtaekja.com/",
+          "website_domain": "velaogtaekja.com",
+          "overture_id": "f5de0ad6-1d7c-4328-a9c7-a43535387610",
+          "overture_category": "industrial_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ba4e0ee95ab9",
+          "slug": "thrymur-hf-velsmidja",
+          "url_slug": "thrymur-hf-velsmidja",
+          "name": "Þrymur HF - vélsmiðja",
+          "display_name": "Þrymur HF vélsmiðja",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Ísafjörður",
+          "town_slug": "isafjordur",
+          "settlement_relation": "in",
+          "lat": 66.069286,
+          "lon": -23.124726,
+          "overture_id": "daa5038f-98f3-48b0-b7be-2a50f6d95c98",
+          "overture_category": "engineering_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "nordurfjordur",
+      "city_town_village": "Norðurfjörður",
+      "listings": [
+        {
+          "id": "i365-9bcf8eb0f796",
+          "slug": "krossnes",
+          "url_slug": "krossnes",
+          "name": "Krossnes",
+          "display_name": "Krossnes",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Norðurfjörður",
+          "town_slug": "nordurfjordur",
+          "settlement_relation": "near",
+          "lat": 65.944467,
+          "lon": -21.558708,
+          "overture_id": "e41b9adc-78c1-4255-978e-be58d444b199",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "patreksfjordur",
+      "city_town_village": "Patreksfjörður",
+      "listings": [
+        {
+          "id": "i365-d0d5753d2b6a",
+          "slug": "dixon-fasteigna-jardasala",
+          "url_slug": "dixon-fasteigna-jardasala",
+          "name": "DIXON Fasteigna & Jarðasala",
+          "display_name": "DIXON Fasteigna & Jarðasala",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Patreksfjörður",
+          "town_slug": "patreksfjordur",
+          "settlement_relation": "in",
+          "lat": 65.59649,
+          "lon": -23.99962,
+          "official_website": "http://www.dixon.is/",
+          "website_domain": "dixon.is",
+          "overture_id": "08071c1d-d0b2-499f-8954-5b60bec6c774",
+          "overture_category": "commercial_real_estate",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a66018d7ecc2",
+          "slug": "haenuvik",
+          "url_slug": "haenuvik",
+          "name": "Hænuvík",
+          "display_name": "Hænuvík",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Patreksfjörður",
+          "town_slug": "patreksfjordur",
+          "settlement_relation": "in",
+          "lat": 65.597004,
+          "lon": -23.998984,
+          "overture_id": "a767e366-1276-4af5-b1bf-5c8e9a0ef82c",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d91b3abbfdbb",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Patreksfjörður",
+          "town_slug": "patreksfjordur",
+          "settlement_relation": "in",
+          "lat": 65.597972,
+          "lon": -23.996779,
+          "official_website": "http://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "8cb13d88-7156-4abd-8183-a5eda018d1ad",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4999d4b609e5",
+          "slug": "velaverkstaedi-patreksfjardar",
+          "url_slug": "velaverkstaedi-patreksfjardar",
+          "name": "Vélaverkstæði Patreksfjarðar",
+          "display_name": "Vélaverkstæði Patreksfjarðar",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Patreksfjörður",
+          "town_slug": "patreksfjordur",
+          "settlement_relation": "in",
+          "lat": 65.597004,
+          "lon": -23.998984,
+          "overture_id": "24af533b-597f-471d-b797-b4a8de1ee587",
+          "overture_category": "engineering_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "reykholar",
+      "city_town_village": "Reykhólar",
+      "listings": [
+        {
+          "id": "i365-941386635ff4",
+          "slug": "gufudalur",
+          "url_slug": "gufudalur",
+          "name": "Gufudalur",
+          "display_name": "Gufudalur",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Reykhólar",
+          "town_slug": "reykholar",
+          "settlement_relation": "near",
+          "lat": 65.56613,
+          "lon": -22.420521,
+          "overture_id": "03f178e8-386d-4a07-b83c-37141fcf75ef",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "strandabyggd-rural",
+      "city_town_village": "Strandabyggð (rural)",
+      "listings": [
+        {
+          "id": "i365-fbd9f4f642ac",
+          "slug": "kirkjubol-langadal",
+          "url_slug": "kirkjubol-langadal",
+          "name": "Kirkjuból Langadal",
+          "display_name": "Kirkjuból Langadal",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Strandabyggð (rural)",
+          "town_slug": "strandabyggd-rural",
+          "settlement_relation": "rural_municipality",
+          "lat": 65.825419,
+          "lon": -22.351552,
+          "official_website": "http://www.strandir.is/kirkjubol",
+          "website_domain": "strandir.is",
+          "overture_id": "fb710bc4-55df-4f0c-8f2c-7f13f860fb8f",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "sudavikurhreppur-rural",
+      "city_town_village": "Súðavíkurhreppur (rural)",
+      "listings": [
+        {
+          "id": "i365-be91649f9f5f",
+          "slug": "saltverk",
+          "url_slug": "saltverk",
+          "name": "Saltverk",
+          "display_name": "Saltverk",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Súðavíkurhreppur (rural)",
+          "town_slug": "sudavikurhreppur-rural",
+          "settlement_relation": "rural_municipality",
+          "lat": 65.927252,
+          "lon": -22.422894,
+          "official_website": "http://www.saltverk.is/",
+          "website_domain": "saltverk.is",
+          "overture_id": "91806dbe-d25a-4294-8b39-f5ef0408f207",
+          "overture_category": "food_beverage_distributor",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "talknafjordur",
+      "city_town_village": "Tálknafjörður",
+      "listings": [
+        {
+          "id": "i365-d14113b936be",
+          "slug": "eysteinseyri-guesthouse-and-farm-talknafjordur",
+          "url_slug": "eysteinseyri-guesthouse-and-farm-talknafjordur",
+          "name": "Eysteinseyri - guesthouse and farm - Tálknafjörður",
+          "display_name": "Eysteinseyri guesthouse and farm Tálknafjörður",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Tálknafjörður",
+          "town_slug": "talknafjordur",
+          "settlement_relation": "in",
+          "lat": 65.6333,
+          "lon": -23.85,
+          "overture_id": "7a05bdac-9675-4937-a46e-2c8c783628c8",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "thingeyri",
+      "city_town_village": "Þingeyri",
+      "listings": [
+        {
+          "id": "i365-1b58158351db",
+          "slug": "klippikot",
+          "url_slug": "klippikot",
+          "name": "Klippikot",
+          "display_name": "Klippikot",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "westfjords",
+          "region_name": "Westfjords",
+          "region_name_is": "Vestfirðir",
+          "city_town_village": "Þingeyri",
+          "town_slug": "thingeyri",
+          "settlement_relation": "in",
+          "lat": 65.87315,
+          "lon": -23.48801,
+          "overture_id": "031bd46f-489b-4038-aaf4-5ade58e5a821",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    }
+  ]
+}
