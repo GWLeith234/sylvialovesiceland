@@ -1,0 +1,4938 @@
+{
+  "region_slug": "west-iceland",
+  "region_name": "West Iceland",
+  "region_name_is": "Vesturland",
+  "scope": "v2",
+  "towns": [
+    {
+      "town_slug": "akranes",
+      "city_town_village": "Akranes",
+      "listings": [
+        {
+          "id": "i365-9f80ff65180b",
+          "slug": "axelsbud",
+          "url_slug": "axelsbud",
+          "name": "Axelsbúð",
+          "display_name": "Axelsbúð",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.3167,
+          "lon": -22.1,
+          "official_website": "https://axelsbud.is/",
+          "website_domain": "axelsbud.is",
+          "overture_id": "c4b98df1-b56f-41dd-b4f2-0bc87c101a5d",
+          "overture_category": "bike_repair_maintenance",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6c111f1d6659",
+          "slug": "asdis-harsnyrtimeistari-akranesi",
+          "url_slug": "asdis-harsnyrtimeistari-akranesi",
+          "name": "Ásdís Hársnyrtimeistari Akranesi",
+          "display_name": "Ásdís Hársnyrtimeistari Akranesi",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.32607,
+          "lon": -22.05725,
+          "overture_id": "71b2df3f-8f9e-43cf-b181-66bffa6c48c1",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-40667dd1a7db",
+          "slug": "asdis-harsnyrtimeistari-akranesi-2",
+          "url_slug": "asdis-harsnyrtimeistari-akranesi-2",
+          "name": "Ásdís Hársnyrtimeistari Akranesi",
+          "display_name": "Ásdís Hársnyrtimeistari Akranesi",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.320564,
+          "lon": -22.076046,
+          "overture_id": "aa02e531-a145-4e54-9253-a39afffba718",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1a18ff4db077",
+          "slug": "bifreidastod-ththth",
+          "url_slug": "bifreidastod-ththth",
+          "name": "Bifreiðastöð ÞÞÞ",
+          "display_name": "Bifreiðastöð ÞÞÞ",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.326716,
+          "lon": -22.060572,
+          "official_website": "http://www.bifreidastod.is/",
+          "website_domain": "bifreidastod.is",
+          "overture_id": "4d1c67c5-a71f-45ec-bf8f-4e9b1bde97d1",
+          "overture_category": "shipping_center",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b3c75e2cc242",
+          "slug": "birtu-labrador",
+          "url_slug": "birtu-labrador",
+          "name": "Birtu Labrador",
+          "display_name": "Birtu Labrador",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.31599,
+          "lon": -22.04727,
+          "overture_id": "e0f5d3aa-253c-4aa0-9021-eeb69304bd0a",
+          "overture_category": "animal_or_pet_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-11d38c77d264",
+          "slug": "bilar-og-dekk-ehf",
+          "url_slug": "bilar-og-dekk-ehf",
+          "name": "Bílar og dekk ehf",
+          "display_name": "Bílar og dekk ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.314919,
+          "lon": -22.086359,
+          "overture_id": "5b415bcc-4ee6-4227-b239-7e133db02f1b",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a35d23f4f57e",
+          "slug": "bilaverkstaedi-hjalta-ehf",
+          "url_slug": "bilaverkstaedi-hjalta-ehf",
+          "name": "Bílaverkstæði Hjalta ehf",
+          "display_name": "Bílaverkstæði Hjalta ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.32694,
+          "lon": -22.06003,
+          "official_website": "https://www.bvhjalta.is/",
+          "website_domain": "bvhjalta.is",
+          "overture_id": "c980bfea-c206-4883-ab84-e288161f04c7",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "AllThePlaces",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CC0-1.0",
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1ed185e8a6c3",
+          "slug": "bilathvottur-sylviu",
+          "url_slug": "bilathvottur-sylviu",
+          "name": "Bílaþvottur Sylvíu",
+          "display_name": "Bílaþvottur Sylvíu",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.31574,
+          "lon": -22.08547,
+          "overture_id": "f0edc2f1-3117-4a55-bebb-3a19333e8e47",
+          "overture_category": "car_wash",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-49ec393565d2",
+          "slug": "bilas",
+          "url_slug": "bilas",
+          "name": "Bílás",
+          "display_name": "Bílás",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.322431,
+          "lon": -22.06439,
+          "official_website": "http://www.bilas.is/",
+          "website_domain": "bilas.is",
+          "overture_id": "b30c1680-e221-4796-a236-cfdc0ece9e2d",
+          "overture_category": "auto_dealer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-27c18d31a3dd",
+          "slug": "bilas-2",
+          "url_slug": "bilas-2",
+          "name": "Bílás",
+          "display_name": "Bílás",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.321628,
+          "lon": -22.072114,
+          "official_website": "http://www.bilas.is/",
+          "website_domain": "bilas.is",
+          "overture_id": "37f09584-a63f-4153-bf94-02048da0d29e",
+          "overture_category": "auto_dealer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-cee3c8d6ab90",
+          "slug": "blik-studio",
+          "url_slug": "blik-studio",
+          "name": "Blik Studio",
+          "display_name": "Blik Studio",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.319342,
+          "lon": -22.071934,
+          "official_website": "http://blikstudio.is/",
+          "website_domain": "blikstudio.is",
+          "overture_id": "2216a368-0134-45a5-bba2-8032a6bec038",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-5f4ff0888066",
+          "slug": "blikksmidja-gudmundar",
+          "url_slug": "blikksmidja-gudmundar",
+          "name": "Blikksmiðja Guðmundar",
+          "display_name": "Blikksmiðja Guðmundar",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.315281,
+          "lon": -22.085938,
+          "official_website": "http://www.blikkgh.is/",
+          "website_domain": "blikkgh.is",
+          "overture_id": "dd49b5d9-ae50-4b9f-9b07-a2cafa167912",
+          "overture_category": "contractor",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-844a55d7037d",
+          "slug": "classic-harstofa",
+          "url_slug": "classic-harstofa",
+          "name": "Classic Hárstofa",
+          "display_name": "Classic Hárstofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.327124,
+          "lon": -22.054849,
+          "overture_id": "5fec4442-4ab1-400b-bd2b-71fbe15dff0d",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-cbc4946fb926",
+          "slug": "dd-studio",
+          "url_slug": "dd-studio",
+          "name": "DD stúdíó",
+          "display_name": "DD stúdíó",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.3271,
+          "lon": -22.05731,
+          "overture_id": "cbd4ff3d-38ab-4e22-8adb-a5294ba64c43",
+          "overture_category": "dance_studio",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-5ef7fa9d4c47",
+          "slug": "face-snyrti-og-fotaadgerdastofa",
+          "url_slug": "face-snyrti-og-fotaadgerdastofa",
+          "name": "Face snyrti og fótaaðgerðastofa",
+          "display_name": "Face snyrti og fótaaðgerðastofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.326027,
+          "lon": -22.057,
+          "overture_id": "e32cd9b6-8ddf-4f07-920d-298a089a8de9",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0bcfeeb3a016",
+          "slug": "fasteignasalan-hakot",
+          "url_slug": "fasteignasalan-hakot",
+          "name": "Fasteignasalan HÁKOT",
+          "display_name": "Fasteignasalan HÁKOT",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.318205,
+          "lon": -22.081511,
+          "official_website": "http://www.hakot.is/",
+          "website_domain": "hakot.is",
+          "overture_id": "97c52ffc-038f-46eb-b661-964f89a53930",
+          "overture_category": "real_estate_agent",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4ead5f5b7456",
+          "slug": "folium-fasteignafelag",
+          "url_slug": "folium-fasteignafelag",
+          "name": "Folium fasteignafélag",
+          "display_name": "Folium fasteignafélag",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.3197,
+          "lon": -22.07811,
+          "official_website": "http://www.floi.is/",
+          "website_domain": "floi.is",
+          "overture_id": "963bd659-e0e6-42e0-920f-2ac159a41c2f",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2ffdb133d82b",
+          "slug": "gudmundur-olafs-loggiltur-fasteignasali",
+          "url_slug": "gudmundur-olafs-loggiltur-fasteignasali",
+          "name": "Guðmundur Ólafs - Löggiltur fasteignasali",
+          "display_name": "Guðmundur Ólafs Löggiltur fasteignasali",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.31692,
+          "lon": -22.08529,
+          "official_website": "http://www.fastvest.is/",
+          "website_domain": "fastvest.is",
+          "overture_id": "f2aa93f8-850b-43fc-b8ff-0eae9207b874",
+          "overture_category": "real_estate_agent",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-c461b10f0557",
+          "slug": "ha-bilar",
+          "url_slug": "ha-bilar",
+          "name": "HÁ Bílar",
+          "display_name": "HÁ Bílar",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.322836,
+          "lon": -22.064688,
+          "overture_id": "d5b4b98e-8696-4f3d-8253-8878a8fcb962",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-90b0d2689a47",
+          "slug": "harhus-kotlu-ehf",
+          "url_slug": "harhus-kotlu-ehf",
+          "name": "Hárhús Kötlu ehf.",
+          "display_name": "Hárhús Kötlu ehf.",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.321282,
+          "lon": -22.073833,
+          "overture_id": "e55b56c0-cff9-4524-b8fc-472b8ec020e2",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2c1a53bef20a",
+          "slug": "ithrottahusid-vid-vesturgotu",
+          "url_slug": "ithrottahusid-vid-vesturgotu",
+          "name": "Íþróttahúsið við Vesturgötu",
+          "display_name": "Íþróttahúsið við Vesturgötu",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.321602,
+          "lon": -22.08169,
+          "official_website": "https://www.akranes.is/",
+          "website_domain": "akranes.is",
+          "overture_id": "cdefaf3a-99d8-44e5-9c34-66113728bb13",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-60676b25d89c",
+          "slug": "krosk-by-kristin-osk",
+          "url_slug": "krosk-by-kristin-osk",
+          "name": "KrÓsk by Kristín Ósk",
+          "display_name": "KrÓsk by Kristín Ósk",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.32064,
+          "lon": -22.07633,
+          "official_website": "http://krosk.is/",
+          "website_domain": "krosk.is",
+          "overture_id": "81aaacbb-552c-4376-8286-ac833ef38198",
+          "overture_category": "auto_dealer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a3003461e671",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.320532,
+          "lon": -22.068619,
+          "official_website": "http://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "0f7693d5-bca7-41a6-9722-45ba8629a45a",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f2ac9cce538e",
+          "slug": "malningarvinna-carls",
+          "url_slug": "malningarvinna-carls",
+          "name": "Málningarvinna Carls",
+          "display_name": "Málningarvinna Carls",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.323051,
+          "lon": -22.08289,
+          "official_website": "https://www.mvc.is/",
+          "website_domain": "mvc.is",
+          "overture_id": "53dd4db0-4b9d-42a1-b78f-4c3d696d9dc2",
+          "overture_category": "painting",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-846f1c9f2d0d",
+          "slug": "mozart-harsnyrtistofa",
+          "url_slug": "mozart-harsnyrtistofa",
+          "name": "Mozart Hársnyrtistofa",
+          "display_name": "Mozart Hársnyrtistofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.319746,
+          "lon": -22.072142,
+          "overture_id": "64d55cda-a943-43df-ae3a-3a0d2ab065be",
+          "overture_category": "hair_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-66a99c8dfcde",
+          "slug": "nordanfiskur",
+          "url_slug": "nordanfiskur",
+          "name": "Norðanfiskur",
+          "display_name": "Norðanfiskur",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.31337,
+          "lon": -22.09413,
+          "official_website": "http://nordanfiskur.is/",
+          "website_domain": "nordanfiskur.is",
+          "overture_id": "24333e5c-8125-40e1-aa85-af8bb00096b9",
+          "overture_category": "restaurant_wholesale",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-5ec29f00f2c7",
+          "slug": "nordanfiskur-2",
+          "url_slug": "nordanfiskur-2",
+          "name": "Norðanfiskur",
+          "display_name": "Norðanfiskur",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.311837,
+          "lon": -22.089758,
+          "official_website": "http://nordanfiskur.is/",
+          "website_domain": "nordanfiskur.is",
+          "overture_id": "fd6593a9-5eb0-4a67-8943-73945939d99e",
+          "overture_category": "restaurant_wholesale",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2d7aee20d0bf",
+          "slug": "omnis-verslun",
+          "url_slug": "omnis-verslun",
+          "name": "Omnis Verslun",
+          "display_name": "Omnis Verslun",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.321488,
+          "lon": -22.069988,
+          "overture_id": "2b1d3445-cef7-4114-afe7-51891823de6a",
+          "overture_category": "manufacturer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ef9a602d01bd",
+          "slug": "pollur-bilathvottur",
+          "url_slug": "pollur-bilathvottur",
+          "name": "Pollur Bílaþvottur.",
+          "display_name": "Pollur Bílaþvottur.",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.327067,
+          "lon": -22.057444,
+          "overture_id": "ae082d16-ea0a-4047-9eda-d8ebe84d9c52",
+          "overture_category": "car_wash",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-998bea61427f",
+          "slug": "raggarun-domusnova-is",
+          "url_slug": "raggarun-domusnova-is",
+          "name": "RaggaRún domusnova.is",
+          "display_name": "RaggaRún domusnova.is",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.3197,
+          "lon": -22.07811,
+          "official_website": "http://domusnova.is/",
+          "website_domain": "domusnova.is",
+          "overture_id": "c2eced95-9fd6-459c-9e8f-7c00b6265db0",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-99cae234c91b",
+          "slug": "rakarastofa-gisla",
+          "url_slug": "rakarastofa-gisla",
+          "name": "Rakarastofa Gísla",
+          "display_name": "Rakarastofa Gísla",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.321277,
+          "lon": -22.076416,
+          "overture_id": "14036a65-d54c-4b13-891d-9416261ba392",
+          "overture_category": "hair_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2b1d6413c7a8",
+          "slug": "rakarastofa-halla-hinna",
+          "url_slug": "rakarastofa-halla-hinna",
+          "name": "Rakarastofa Halla Hinna",
+          "display_name": "Rakarastofa Halla Hinna",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.316892,
+          "lon": -22.089032,
+          "overture_id": "794c6157-a78b-4e61-976c-512874e73853",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-c09a55b7617d",
+          "slug": "securstore",
+          "url_slug": "securstore",
+          "name": "SecurStore",
+          "display_name": "SecurStore",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.323194,
+          "lon": -22.064046,
+          "official_website": "https://www.securstore.com/",
+          "website_domain": "securstore.com",
+          "overture_id": "b5015a0d-e57a-4c07-9928-7ff8f3101fb3",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-08b6c6ee04e1",
+          "slug": "sjukrathjalfun-akraness",
+          "url_slug": "sjukrathjalfun-akraness",
+          "name": "Sjúkraþjálfun Akraness",
+          "display_name": "Sjúkraþjálfun Akraness",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.3193,
+          "lon": -22.07436,
+          "official_website": "http://www.sjak.is/",
+          "website_domain": "sjak.is",
+          "overture_id": "3f5a998e-902b-4fe3-9730-6d7ca3c55245",
+          "overture_category": "physical_therapy",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-5cfc528e8c47",
+          "slug": "sjukrathjalfun-vesturlands",
+          "url_slug": "sjukrathjalfun-vesturlands",
+          "name": "Sjúkraþjálfun Vesturlands",
+          "display_name": "Sjúkraþjálfun Vesturlands",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.319651,
+          "lon": -22.06729,
+          "official_website": "http://sjukravest.is/",
+          "website_domain": "sjukravest.is",
+          "overture_id": "4ffc4b63-efaf-4fd4-ae1d-e1316508ae6e",
+          "overture_category": "physical_therapy",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-bf92be3f7a6c",
+          "slug": "skagabon",
+          "url_slug": "skagabon",
+          "name": "Skagabón",
+          "display_name": "Skagabón",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.315641,
+          "lon": -22.084361,
+          "overture_id": "2b415321-497c-47e6-bb39-10defa2764c0",
+          "overture_category": "auto_detailing",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ea0b0ba36725",
+          "slug": "skagabros",
+          "url_slug": "skagabros",
+          "name": "Skagabros",
+          "display_name": "Skagabros",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.318867,
+          "lon": -22.080116,
+          "overture_id": "246fd587-c752-4c48-b819-622ef180fc08",
+          "overture_category": "dental_clinic",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8b82f2d32584",
+          "slug": "skaginn-3x",
+          "url_slug": "skaginn-3x",
+          "name": "Skaginn 3X",
+          "display_name": "Skaginn 3X",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.3166,
+          "lon": -22.094892,
+          "official_website": "https://skaginn3x.com/",
+          "website_domain": "skaginn3x.com",
+          "overture_id": "7f3b0e66-dfe6-48d1-8efc-374db3983899",
+          "overture_category": "industrial_equipment_manufacturer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0ac705262d6a",
+          "slug": "smarettingar-ehf",
+          "url_slug": "smarettingar-ehf",
+          "name": "Smáréttingar ehf",
+          "display_name": "Smáréttingar ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.315097,
+          "lon": -22.08665,
+          "official_website": "http://www.smarettingar.is/",
+          "website_domain": "smarettingar.is",
+          "overture_id": "7349b879-57e9-4431-b547-f8c024d96b94",
+          "overture_category": "automotive_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b32c153b74f4",
+          "slug": "smidjuloftid",
+          "url_slug": "smidjuloftid",
+          "name": "Smidjuloftid",
+          "display_name": "Smidjuloftid",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.327072,
+          "lon": -22.05732,
+          "overture_id": "ee44b028-82b2-44e2-93e5-57d82b40b73e",
+          "overture_category": "sport_or_fitness_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "ferdamalastofa_id": "2020-028",
+          "sources": [
+            "overture_maps_places",
+            "ferdamalastofa_licence_register"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0",
+            "Ferðamálastofa public register (credit: Byggt á gögnum frá Ferðamálastofu)"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST",
+            "2026-12-10 22:33 MST"
+          ],
+          "status": "seeded",
+          "licence_line": "Licensed by Ferðamálastofa"
+        },
+        {
+          "id": "i365-b7e6dc28261f",
+          "slug": "solbadsstofan-mariko",
+          "url_slug": "solbadsstofan-mariko",
+          "name": "Sólbaðsstofan Maríkó",
+          "display_name": "Sólbaðsstofan Maríkó",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.327416,
+          "lon": -22.055256,
+          "overture_id": "4c6b12e8-c897-4bb0-a355-7d3545bb3949",
+          "overture_category": "tanning_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-73518271b1d5",
+          "slug": "stjornusteinsraektun-labrador-retriever",
+          "url_slug": "stjornusteinsraektun-labrador-retriever",
+          "name": "Stjörnusteinsræktun Labrador Retriever",
+          "display_name": "Stjörnusteinsræktun Labrador Retriever",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.319969,
+          "lon": -22.076477,
+          "overture_id": "a8f1cf8a-dfdc-44a0-8703-3f37f97cf4aa",
+          "overture_category": "animal_or_pet_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-57f512758402",
+          "slug": "topwaves",
+          "url_slug": "topwaves",
+          "name": "Topwaves",
+          "display_name": "Topwaves",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.32155,
+          "lon": -22.05865,
+          "official_website": "http://topwaves.is/",
+          "website_domain": "topwaves.is",
+          "overture_id": "ee152bf1-9ca4-421d-b905-780bf82867a0",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-52a5a59e2ea0",
+          "slug": "torgid-harstofa",
+          "url_slug": "torgid-harstofa",
+          "name": "Torgið hárstofa",
+          "display_name": "Torgið hárstofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.316784,
+          "lon": -22.083465,
+          "overture_id": "afbdfb0e-d6c8-453b-8aff-2946dc74e8b3",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-092aac6e0aed",
+          "slug": "torgid-harstofa-2",
+          "url_slug": "torgid-harstofa-2",
+          "name": "Torgið hárstofa",
+          "display_name": "Torgið hárstofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.314159,
+          "lon": -22.047708,
+          "overture_id": "900a9309-9903-46fb-b3a9-31ab09f7eae1",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b97c07e7682c",
+          "slug": "tolvuthjonustan-ehf",
+          "url_slug": "tolvuthjonustan-ehf",
+          "name": "Tölvuþjónustan ehf",
+          "display_name": "Tölvuþjónustan ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.323483,
+          "lon": -22.064243,
+          "official_website": "http://tolva.is/",
+          "website_domain": "tolva.is",
+          "overture_id": "79d0c1fc-f5eb-43a4-9733-d08dffb90287",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-04052b351b39",
+          "slug": "utsaumur-og-annad-handverk",
+          "url_slug": "utsaumur-og-annad-handverk",
+          "name": "Útsaumur og annað handverk",
+          "display_name": "Útsaumur og annað handverk",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.31903,
+          "lon": -22.06773,
+          "overture_id": "59110241-d76a-445c-a4ff-ebbf9fcb3d24",
+          "overture_category": "sewing_and_alterations",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-628b13262972",
+          "slug": "utsaumur-og-annad-handverk-2",
+          "url_slug": "utsaumur-og-annad-handverk-2",
+          "name": "Útsaumur og annað handverk",
+          "display_name": "Útsaumur og annað handverk",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.322686,
+          "lon": -22.065372,
+          "overture_id": "9217d5f9-cc7c-481b-9da2-c569d5ff1229",
+          "overture_category": "sewing_and_alterations",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7483f109f537",
+          "slug": "valfell",
+          "url_slug": "valfell",
+          "name": "Valfell",
+          "display_name": "Valfell",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.317347,
+          "lon": -22.083013,
+          "official_website": "http://www.valfell.is/",
+          "website_domain": "valfell.is",
+          "overture_id": "7670d07f-22f5-4adb-9767-8d6268761480",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-aedc2627298a",
+          "slug": "velsmidja-olafs-r-gudjonssonar",
+          "url_slug": "velsmidja-olafs-r-gudjonssonar",
+          "name": "Vélsmiðja Ólafs R. Guðjónssonar",
+          "display_name": "Vélsmiðja Ólafs R. Guðjónssonar",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.32376,
+          "lon": -22.06132,
+          "overture_id": "77643c6a-8660-4d10-977d-cffb2b10b694",
+          "overture_category": "metal_fabricator",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-371db0d8d46f",
+          "slug": "vogir-ehf",
+          "url_slug": "vogir-ehf",
+          "name": "Vogir ehf",
+          "display_name": "Vogir ehf",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.3271,
+          "lon": -22.05731,
+          "official_website": "http://vogir.is/",
+          "website_domain": "vogir.is",
+          "overture_id": "a3c13b1e-dbae-48bf-8b5c-5d8264f6a97c",
+          "overture_category": "industrial_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a9a546424be9",
+          "slug": "thorpid-fristundamidstod",
+          "url_slug": "thorpid-fristundamidstod",
+          "name": "Þorpið - Frístundamiðstöð",
+          "display_name": "Þorpið Frístundamiðstöð",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.322519,
+          "lon": -22.063517,
+          "official_website": "https://www.torpid.is/",
+          "website_domain": "torpid.is",
+          "overture_id": "fb1d9c2c-4a48-45e0-b44d-f5feac0bb2c2",
+          "overture_category": "sport_or_fitness_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-48702f25f024",
+          "slug": "aegir-gym",
+          "url_slug": "aegir-gym",
+          "name": "Ægir Gym",
+          "display_name": "Ægir Gym",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Akranes",
+          "town_slug": "akranes",
+          "settlement_relation": "in",
+          "lat": 64.313358,
+          "lon": -22.092665,
+          "overture_id": "e7a58f27-70f1-4145-a687-e7d6e7adc144",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "arnarstapi",
+      "city_town_village": "Arnarstapi",
+      "listings": [
+        {
+          "id": "i365-2879a9501f9a",
+          "slug": "grof",
+          "url_slug": "grof",
+          "name": "Gröf",
+          "display_name": "Gröf",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Arnarstapi",
+          "town_slug": "arnarstapi",
+          "settlement_relation": "near",
+          "lat": 64.816217,
+          "lon": -23.577565,
+          "overture_id": "2b0374f2-4277-472d-9e7f-1d2fbc61ffa1",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4ca9e65abef2",
+          "slug": "snaefellsnes-peninsula-iceland",
+          "url_slug": "snaefellsnes-peninsula-iceland",
+          "name": "Snaefellsnes Peninsula, Iceland",
+          "display_name": "Snaefellsnes Peninsula, Iceland",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Arnarstapi",
+          "town_slug": "arnarstapi",
+          "settlement_relation": "in",
+          "lat": 64.766401,
+          "lon": -23.630848,
+          "overture_id": "9393a718-ec1b-440c-9a35-63d5bb6f1fed",
+          "overture_category": "sport_or_fitness_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-cee30ae12c97",
+          "slug": "stori-kambur",
+          "url_slug": "stori-kambur",
+          "name": "Stóri Kambur",
+          "display_name": "Stóri Kambur",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Arnarstapi",
+          "town_slug": "arnarstapi",
+          "settlement_relation": "near",
+          "lat": 64.820949,
+          "lon": -23.556076,
+          "official_website": "http://www.storikambur.is/",
+          "website_domain": "storikambur.is",
+          "overture_id": "7251047c-dbee-4ca5-8ad5-f0f93a805c05",
+          "overture_category": "horseback_riding_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "ferdamalastofa_id": "2019-311",
+          "sources": [
+            "overture_maps_places",
+            "ferdamalastofa_licence_register",
+            "firecrawl_official_website_check"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0",
+            "Ferðamálastofa public register (credit: Byggt á gögnum frá Ferðamálastofu)"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST",
+            "2026-12-10 22:33 MST",
+            "2026-12-10 22:34 MST"
+          ],
+          "status": "seeded",
+          "licence_line": "Licensed by Ferðamálastofa"
+        }
+      ]
+    },
+    {
+      "town_slug": "bifrost",
+      "city_town_village": "Bifröst",
+      "listings": [
+        {
+          "id": "i365-ef9a6e97feaa",
+          "slug": "arnbjargarlaekur",
+          "url_slug": "arnbjargarlaekur",
+          "name": "Arnbjargarlækur",
+          "display_name": "Arnbjargarlækur",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Bifröst",
+          "town_slug": "bifrost",
+          "settlement_relation": "near",
+          "lat": 64.730063,
+          "lon": -21.492403,
+          "official_website": "http://www.yr.no/place/Iceland/Vesturland/Arnbjargarl%C3%A6kur/",
+          "website_domain": "yr.no",
+          "overture_id": "9223c678-6bfa-46b0-b655-8ce85540b1a4",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-3b19becf141d",
+          "slug": "svartagil",
+          "url_slug": "svartagil",
+          "name": "Svartagil",
+          "display_name": "Svartagil",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Bifröst",
+          "town_slug": "bifrost",
+          "settlement_relation": "in",
+          "lat": 64.756277,
+          "lon": -21.527176,
+          "overture_id": "666368bb-3e58-42b7-864e-ec06af14d00b",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-bbf95e4732cb",
+          "slug": "valaskjalf",
+          "url_slug": "valaskjalf",
+          "name": "Valaskjálf",
+          "display_name": "Valaskjálf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Bifröst",
+          "town_slug": "bifrost",
+          "settlement_relation": "in",
+          "lat": 64.771066,
+          "lon": -21.559482,
+          "overture_id": "97b4849c-bb36-4ba1-8107-1d928532113d",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "borgarbyggd-rural",
+      "city_town_village": "Borgarbyggð (rural)",
+      "listings": [
+        {
+          "id": "i365-a7a4fe99ac10",
+          "slug": "hallkelsstadahlid",
+          "url_slug": "hallkelsstadahlid",
+          "name": "Hallkelsstaðahlíð",
+          "display_name": "Hallkelsstaðahlíð",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarbyggð (rural)",
+          "town_slug": "borgarbyggd-rural",
+          "settlement_relation": "rural_municipality",
+          "lat": 64.905942,
+          "lon": -22.145595,
+          "official_website": "http://www.hallkelsstadahlid.is/",
+          "website_domain": "hallkelsstadahlid.is",
+          "overture_id": "b7dce2a6-dce2-4a1b-b54e-0951d55a155b",
+          "overture_category": "horseback_riding_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4def096849e7",
+          "slug": "saudastapi-servalid-lambakjot",
+          "url_slug": "saudastapi-servalid-lambakjot",
+          "name": "Sauðastapi - sérvalið lambakjöt",
+          "display_name": "Sauðastapi sérvalið lambakjöt",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarbyggð (rural)",
+          "town_slug": "borgarbyggd-rural",
+          "settlement_relation": "rural_municipality",
+          "lat": 64.815713,
+          "lon": -22.259379,
+          "overture_id": "461e5784-a3f1-467e-a088-223a92683bdb",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-12c281824352",
+          "slug": "saudastapi-servalid-lambakjot-2",
+          "url_slug": "saudastapi-servalid-lambakjot-2",
+          "name": "Sauðastapi - sérvalið lambakjöt",
+          "display_name": "Sauðastapi sérvalið lambakjöt",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarbyggð (rural)",
+          "town_slug": "borgarbyggd-rural",
+          "settlement_relation": "rural_municipality",
+          "lat": 64.81827,
+          "lon": -22.25844,
+          "overture_id": "d12e5732-abea-44c0-a11c-535ecdd4586b",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "borgarnes",
+      "city_town_village": "Borgarnes",
+      "listings": [
+        {
+          "id": "i365-087617cdc90c",
+          "slug": "arnbjorg-hrossaraekt-og-tamningar-horse-breeding-and-trainin",
+          "url_slug": "arnbjorg-hrossaraekt-og-tamningar-horse-breeding-and-trainin",
+          "name": "Arnbjörg hrossarækt og tamningar / Horse Breeding and training",
+          "display_name": "Arnbjörg hrossarækt og tamningar / Horse Breeding and training",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "near",
+          "lat": 64.59253,
+          "lon": -22.15908,
+          "overture_id": "182ecc53-68c1-488d-bdf1-b72df9133502",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-40938d5ab8e7",
+          "slug": "bilabaer",
+          "url_slug": "bilabaer",
+          "name": "Bílabær",
+          "display_name": "Bílabær",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.536718,
+          "lon": -21.92203,
+          "official_website": "http://www.bilabaer.is/",
+          "website_domain": "bilabaer.is",
+          "overture_id": "f2a8d70b-97a7-4535-89d6-6fed04fc95cc",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-01f95f2d1b09",
+          "slug": "borgarnesbaer",
+          "url_slug": "borgarnesbaer",
+          "name": "Borgarnesbaer",
+          "display_name": "Borgarnesbaer",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.53819,
+          "lon": -21.92113,
+          "overture_id": "b6ac0fcc-da36-40f7-8ed2-7d1830068a7e",
+          "overture_category": "sport_or_fitness_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-436fffb5650d",
+          "slug": "egils-guesthouse",
+          "url_slug": "egils-guesthouse",
+          "name": "Egils Guesthouse",
+          "display_name": "Egils Guesthouse",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.537156,
+          "lon": -21.922053,
+          "overture_id": "d305127d-ad8c-4fe6-a7eb-bf996f727cdd",
+          "overture_category": "home_developer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ebfe1dbc01c7",
+          "slug": "erfdalindasetur-landbunadarhaskola-islands",
+          "url_slug": "erfdalindasetur-landbunadarhaskola-islands",
+          "name": "Erfðalindasetur Landbúnaðarháskóla Íslands",
+          "display_name": "Erfðalindasetur Landbúnaðarháskóla Íslands",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.537939,
+          "lon": -21.921088,
+          "official_website": "http://www.agrogen.is/",
+          "website_domain": "agrogen.is",
+          "overture_id": "d4788207-b97f-4023-93d9-d6d7b4e427f1",
+          "overture_category": "agricultural_cooperative",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-51c10eaa2fea",
+          "slug": "gluggahollin",
+          "url_slug": "gluggahollin",
+          "name": "Gluggahöllin",
+          "display_name": "Gluggahöllin",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.562047,
+          "lon": -21.899852,
+          "official_website": "https://www.gluggahollin.is/hafa-samband",
+          "website_domain": "gluggahollin.is",
+          "overture_id": "42b478b8-91ac-427b-b4b7-7744fba092b2",
+          "overture_category": "industrial_equipment_manufacturer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1eb1ebbc74d9",
+          "slug": "gundi-bilathjonusta",
+          "url_slug": "gundi-bilathjonusta",
+          "name": "Gúndi bílaþjónusta",
+          "display_name": "Gúndi bílaþjónusta",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.566072,
+          "lon": -21.896705,
+          "overture_id": "7a4a267f-3788-4993-a81e-776f546451a2",
+          "overture_category": "tire_dealer_and_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-5b27e0d7f89d",
+          "slug": "harcenter",
+          "url_slug": "harcenter",
+          "name": "Harcenter",
+          "display_name": "Harcenter",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.54375,
+          "lon": -21.91236,
+          "overture_id": "a211c03e-a188-4da1-9a0c-f028cbe00ead",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ee7a1febbd21",
+          "slug": "kaupfelag-borgfirdinga",
+          "url_slug": "kaupfelag-borgfirdinga",
+          "name": "Kaupfélag Borgfirðinga",
+          "display_name": "Kaupfélag Borgfirðinga",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.55856,
+          "lon": -21.896227,
+          "official_website": "http://www.kb.is/",
+          "website_domain": "kb.is",
+          "overture_id": "dd7fe668-143b-4a6e-b344-544ecded54b5",
+          "overture_category": "agricultural_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-16ca1f326368",
+          "slug": "markadsstofa-vesturlands-afangastadastofa",
+          "url_slug": "markadsstofa-vesturlands-afangastadastofa",
+          "name": "Markaðsstofa Vesturlands - Áfangastaðastofa",
+          "display_name": "Markaðsstofa Vesturlands Áfangastaðastofa",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.53624,
+          "lon": -21.92123,
+          "official_website": "http://www.west.is/",
+          "website_domain": "west.is",
+          "overture_id": "04d179da-8a8c-4719-8598-fc234d382b74",
+          "overture_category": "travel_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8d69f1ed52d1",
+          "slug": "metabolic-borgarnesi",
+          "url_slug": "metabolic-borgarnesi",
+          "name": "Metabolic Borgarnesi",
+          "display_name": "Metabolic Borgarnesi",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.561721,
+          "lon": -21.899656,
+          "overture_id": "a87b14cf-1a7b-4631-8a27-a841225b4f4e",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-5ec2ad19f79f",
+          "slug": "nes-fasteignasala-ehf",
+          "url_slug": "nes-fasteignasala-ehf",
+          "name": "Nes fasteignasala ehf",
+          "display_name": "Nes fasteignasala ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.54296,
+          "lon": -21.91384,
+          "overture_id": "b014bd50-5040-4cd7-841f-f111a19abacc",
+          "overture_category": "real_estate_agent",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-93e880fb88bf",
+          "slug": "olafia",
+          "url_slug": "olafia",
+          "name": "Ólafía",
+          "display_name": "Ólafía",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.54806,
+          "lon": -21.90683,
+          "overture_id": "e8b40557-da7a-41e1-95c0-2da5e87ae1dd",
+          "overture_category": "tattoo_and_piercing",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-27b2e7984504",
+          "slug": "regus",
+          "url_slug": "regus",
+          "name": "Regus",
+          "display_name": "Regus",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.54338,
+          "lon": -21.913026,
+          "official_website": "https://www.regus.com/is-is/iceland/borgarnes/borgarbraut-59-5920",
+          "website_domain": "regus.com",
+          "overture_id": "be8d3259-ea92-486f-ae93-847e39f846a7",
+          "overture_category": "rental_service",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0f7aaf1f56e2",
+          "slug": "siggath",
+          "url_slug": "siggath",
+          "name": "SiggaTh.",
+          "display_name": "SiggaTh.",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.55666,
+          "lon": -21.89815,
+          "overture_id": "b64753cc-31e6-4139-9185-6c5281f6320d",
+          "overture_category": "clothing_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d0a58ac8ee9c",
+          "slug": "steypustodin",
+          "url_slug": "steypustodin",
+          "name": "Steypustöðin",
+          "display_name": "Steypustöðin",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.560977,
+          "lon": -21.90391,
+          "overture_id": "ce5c6825-6507-419e-b6f0-c42f9239bac5",
+          "overture_category": "building_or_construction_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-11601f917b19",
+          "slug": "velsmidja-ba-ehf",
+          "url_slug": "velsmidja-ba-ehf",
+          "name": "Vélsmiðja BA ehf.",
+          "display_name": "Vélsmiðja BA ehf.",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.563362,
+          "lon": -21.898554,
+          "overture_id": "70751b6f-63a7-4792-9726-fa71983d7a15",
+          "overture_category": "industrial_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b4b30ddc7b9a",
+          "slug": "thvottahus-vesturlands",
+          "url_slug": "thvottahus-vesturlands",
+          "name": "Þvottahús Vesturlands",
+          "display_name": "Þvottahús Vesturlands",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Borgarnes",
+          "town_slug": "borgarnes",
+          "settlement_relation": "in",
+          "lat": 64.5375,
+          "lon": -21.92062,
+          "official_website": "http://thvo.is/",
+          "website_domain": "thvo.is",
+          "overture_id": "ea4188ae-d405-4181-a6af-6aa98979a300",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "budardalur",
+      "city_town_village": "Búðardalur",
+      "listings": [
+        {
+          "id": "i365-d2e7a8cdb349",
+          "slug": "lyngbrekka-nautakjot",
+          "url_slug": "lyngbrekka-nautakjot",
+          "name": "Lyngbrekka, nautakjöt",
+          "display_name": "Lyngbrekka, nautakjöt",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Búðardalur",
+          "town_slug": "budardalur",
+          "settlement_relation": "near",
+          "lat": 65.152043,
+          "lon": -22.234608,
+          "overture_id": "09aa3c84-d308-4f51-a20e-1745788b7fd5",
+          "overture_category": "meat_wholesaler",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "dalabyggd-rural",
+      "city_town_village": "Dalabyggð (rural)",
+      "listings": [
+        {
+          "id": "i365-210076e0dacf",
+          "slug": "ytri-fagridalur",
+          "url_slug": "ytri-fagridalur",
+          "name": "Ytri-Fagridalur",
+          "display_name": "Ytri Fagridalur",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Dalabyggð (rural)",
+          "town_slug": "dalabyggd-rural",
+          "settlement_relation": "rural_municipality",
+          "lat": 65.341791,
+          "lon": -22.086921,
+          "overture_id": "b0383a12-b88a-4142-98ed-c1ef53806d81",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "eyja-og-miklaholtshreppur-rural",
+      "city_town_village": "Eyja- og Miklaholtshreppur (rural)",
+      "listings": [
+        {
+          "id": "i365-898ae11df99f",
+          "slug": "felagsbuid-midhraun",
+          "url_slug": "felagsbuid-midhraun",
+          "name": "Félagsbúið Miðhraun",
+          "display_name": "Félagsbúið Miðhraun",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Eyja- og Miklaholtshreppur (rural)",
+          "town_slug": "eyja-og-miklaholtshreppur-rural",
+          "settlement_relation": "rural_municipality",
+          "lat": 64.859944,
+          "lon": -22.660551,
+          "overture_id": "c54bf8f3-25ae-48fc-9b74-db0cbd174fc3",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b603ece4c248",
+          "slug": "haffjardara",
+          "url_slug": "haffjardara",
+          "name": "Haffjarðará",
+          "display_name": "Haffjarðará",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Eyja- og Miklaholtshreppur (rural)",
+          "town_slug": "eyja-og-miklaholtshreppur-rural",
+          "settlement_relation": "rural_municipality",
+          "lat": 64.842452,
+          "lon": -22.314579,
+          "overture_id": "1fd08064-752f-459b-ba52-de8c5246a46a",
+          "overture_category": "fishing_charter",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b46ac9f903a9",
+          "slug": "hestamidstodin-sodulsholt",
+          "url_slug": "hestamidstodin-sodulsholt",
+          "name": "Hestamiðstöðin Söðulsholt",
+          "display_name": "Hestamiðstöðin Söðulsholt",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Eyja- og Miklaholtshreppur (rural)",
+          "town_slug": "eyja-og-miklaholtshreppur-rural",
+          "settlement_relation": "rural_municipality",
+          "lat": 64.835218,
+          "lon": -22.428589,
+          "official_website": "http://www.sodulsholt.is/",
+          "website_domain": "sodulsholt.is",
+          "overture_id": "80839ee7-85fc-4d7d-9bc6-055d3a3a2935",
+          "overture_category": "equestrian_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "ferdamalastofa_id": "2019-334",
+          "sources": [
+            "overture_maps_places",
+            "ferdamalastofa_licence_register"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0",
+            "Ferðamálastofa public register (credit: Byggt á gögnum frá Ferðamálastofu)"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST",
+            "2026-12-10 22:33 MST"
+          ],
+          "status": "seeded",
+          "licence_line": "Licensed by Ferðamálastofa"
+        }
+      ]
+    },
+    {
+      "town_slug": "grundarfjordur",
+      "city_town_village": "Grundarfjörður",
+      "listings": [
+        {
+          "id": "i365-2365cc561a24",
+          "slug": "berg-horse-farm",
+          "url_slug": "berg-horse-farm",
+          "name": "Berg Horse Farm",
+          "display_name": "Berg Horse Farm",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Grundarfjörður",
+          "town_slug": "grundarfjordur",
+          "settlement_relation": "near",
+          "lat": 64.958288,
+          "lon": -23.335964,
+          "overture_id": "083e004e-f5ed-4c51-98ef-49203501b798",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d17e510a3418",
+          "slug": "gyda-snyrtir-i-grundo",
+          "url_slug": "gyda-snyrtir-i-grundo",
+          "name": "Gyða snyrtir í Grundó",
+          "display_name": "Gyða snyrtir í Grundó",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Grundarfjörður",
+          "town_slug": "grundarfjordur",
+          "settlement_relation": "in",
+          "lat": 64.9211,
+          "lon": -23.24986,
+          "overture_id": "b8b80bb8-4c96-4e91-93dd-4b937b0f43c7",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6cab3e36b53d",
+          "slug": "helgrindur",
+          "url_slug": "helgrindur",
+          "name": "Helgrindur",
+          "display_name": "Helgrindur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Grundarfjörður",
+          "town_slug": "grundarfjordur",
+          "settlement_relation": "in",
+          "lat": 64.924961,
+          "lon": -23.257921,
+          "overture_id": "38e79908-f406-473a-8542-8792917bd9fc",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-81f8b9b6e577",
+          "slug": "prjonad-a-plani",
+          "url_slug": "prjonad-a-plani",
+          "name": "Prjónað á Plani",
+          "display_name": "Prjónað á Plani",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Grundarfjörður",
+          "town_slug": "grundarfjordur",
+          "settlement_relation": "in",
+          "lat": 64.924298,
+          "lon": -23.259096,
+          "overture_id": "ecbe22ce-1243-4826-aee9-09b8753c6170",
+          "overture_category": "manufacturer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f81e1e0b080e",
+          "slug": "velsmidja-grundarfjardar",
+          "url_slug": "velsmidja-grundarfjardar",
+          "name": "Velsmiðja Grundarfjarðar",
+          "display_name": "Velsmiðja Grundarfjarðar",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Grundarfjörður",
+          "town_slug": "grundarfjordur",
+          "settlement_relation": "in",
+          "lat": 64.921077,
+          "lon": -23.242736,
+          "overture_id": "d021aa0b-ca52-4f87-956d-eb645876ad19",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "hellissandur",
+      "city_town_village": "Hellissandur",
+      "listings": [
+        {
+          "id": "i365-ee2910a02363",
+          "slug": "hellisbraut",
+          "url_slug": "hellisbraut",
+          "name": "Hellisbraut",
+          "display_name": "Hellisbraut",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hellissandur",
+          "town_slug": "hellissandur",
+          "settlement_relation": "in",
+          "lat": 64.918755,
+          "lon": -23.884886,
+          "overture_id": "59a1e66e-3e98-420c-a109-cc5a02cccd94",
+          "overture_category": "jewelry_and_watches_manufacturer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ef195bf797dd",
+          "slug": "svortuloft-studioibudir",
+          "url_slug": "svortuloft-studioibudir",
+          "name": "Svörtuloft stúdíóíbúðir",
+          "display_name": "Svörtuloft stúdíóíbúðir",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hellissandur",
+          "town_slug": "hellissandur",
+          "settlement_relation": "in",
+          "lat": 64.916866,
+          "lon": -23.888562,
+          "official_website": "http://www.thefreezerhostel.com/",
+          "website_domain": "thefreezerhostel.com",
+          "overture_id": "c718fc91-dbea-4abf-993c-49b53c44c726",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "hellnar",
+      "city_town_village": "Hellnar",
+      "listings": [
+        {
+          "id": "i365-77ce8544c953",
+          "slug": "gestastofa-thjodgards-snaefellsjokuls",
+          "url_slug": "gestastofa-thjodgards-snaefellsjokuls",
+          "name": "Gestastofa Þjóðgarðs Snæfellsjökuls",
+          "display_name": "Gestastofa Þjóðgarðs Snæfellsjökuls",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hellnar",
+          "town_slug": "hellnar",
+          "settlement_relation": "near",
+          "lat": 64.730455,
+          "lon": -23.802722,
+          "overture_id": "16412056-9de3-44cc-b335-18b49e06981e",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-45ec7609f345",
+          "slug": "snaefellsnes-peninsula-iceland",
+          "url_slug": "snaefellsnes-peninsula-iceland",
+          "name": "Snaefellsnes Peninsula, Iceland",
+          "display_name": "Snaefellsnes Peninsula, Iceland",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hellnar",
+          "town_slug": "hellnar",
+          "settlement_relation": "in",
+          "lat": 64.751832,
+          "lon": -23.648409,
+          "overture_id": "1fe4da00-6402-4af7-ac0b-a6af5a5a251d",
+          "overture_category": "sport_or_fitness_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "hlidarbaer",
+      "city_town_village": "Hlíðarbær",
+      "listings": [
+        {
+          "id": "i365-9fb058682cb4",
+          "slug": "bjarteyjarsandur",
+          "url_slug": "bjarteyjarsandur",
+          "name": "Bjarteyjarsandur",
+          "display_name": "Bjarteyjarsandur",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hlíðarbær",
+          "town_slug": "hlidarbaer",
+          "settlement_relation": "near",
+          "lat": 64.39884,
+          "lon": -21.509201,
+          "official_website": "https://www.bjarteyjarsandur.is/",
+          "website_domain": "bjarteyjarsandur.is",
+          "overture_id": "ea11314c-ce48-4c1d-9756-17f8254fa256",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "ferdamalastofa_id": "2019-452",
+          "sources": [
+            "overture_maps_places",
+            "ferdamalastofa_licence_register"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0",
+            "Ferðamálastofa public register (credit: Byggt á gögnum frá Ferðamálastofu)"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST",
+            "2026-12-10 22:33 MST"
+          ],
+          "status": "seeded",
+          "licence_line": "Licensed by Ferðamálastofa"
+        }
+      ]
+    },
+    {
+      "town_slug": "hvanneyri",
+      "city_town_village": "Hvanneyri",
+      "listings": [
+        {
+          "id": "i365-748f064ad7d9",
+          "slug": "bowentaeknir-hvanneyri-kristbjorg-thorey",
+          "url_slug": "bowentaeknir-hvanneyri-kristbjorg-thorey",
+          "name": "Bowentæknir Hvanneyri - Kristbjörg Þórey",
+          "display_name": "Bowentæknir Hvanneyri Kristbjörg Þórey",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "in",
+          "lat": 64.564522,
+          "lon": -21.76228,
+          "overture_id": "9e3b242b-3c46-4d92-8a22-807ae4a9e061",
+          "overture_category": "health_care",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-147098d216c8",
+          "slug": "bunadarsamtok-vesturlands",
+          "url_slug": "bunadarsamtok-vesturlands",
+          "name": "Búnaðarsamtök Vesturlands",
+          "display_name": "Búnaðarsamtök Vesturlands",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "in",
+          "lat": 64.561234,
+          "lon": -21.764099,
+          "official_website": "http://www.buvest.is/",
+          "website_domain": "buvest.is",
+          "overture_id": "4d1642b1-8b76-45c9-95ed-472da2ab9144",
+          "overture_category": "agricultural_cooperative",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a0d3a8e85bad",
+          "slug": "galtarholt-nedra",
+          "url_slug": "galtarholt-nedra",
+          "name": "Galtarholt neðra",
+          "display_name": "Galtarholt neðra",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "near",
+          "lat": 64.62983,
+          "lon": -21.758907,
+          "overture_id": "424899b4-079f-41e4-a129-bd57976d8163",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-30afd3144596",
+          "slug": "galtarholt-nedra-2",
+          "url_slug": "galtarholt-nedra-2",
+          "name": "Galtarholt neðra",
+          "display_name": "Galtarholt neðra",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "near",
+          "lat": 64.64194,
+          "lon": -21.75137,
+          "overture_id": "5022ed1f-f687-4a68-a1d5-c4a02acc865c",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-9a568d85992e",
+          "slug": "grimarsstadir",
+          "url_slug": "grimarsstadir",
+          "name": "Grímarsstaðir",
+          "display_name": "Grímarsstaðir",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "near",
+          "lat": 64.58891,
+          "lon": -21.711902,
+          "overture_id": "e4edd3e4-5a06-404c-96e6-27b5f8de950b",
+          "overture_category": "horseback_riding_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d87b29d2f81c",
+          "slug": "grimarsstadir-2",
+          "url_slug": "grimarsstadir-2",
+          "name": "Grímarsstaðir",
+          "display_name": "Grímarsstaðir",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "near",
+          "lat": 64.586793,
+          "lon": -21.712804,
+          "overture_id": "cb865968-6cb2-4b8b-b81b-5701b112075c",
+          "overture_category": "horseback_riding_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-c144299499fb",
+          "slug": "harmony",
+          "url_slug": "harmony",
+          "name": "Harmony",
+          "display_name": "Harmony",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "near",
+          "lat": 64.615931,
+          "lon": -21.794128,
+          "official_website": "http://inharmony.is/",
+          "website_domain": "inharmony.is",
+          "overture_id": "2506ff46-e9ff-4bd4-9ffe-1e88c6eb2e8a",
+          "overture_category": "agricultural_cooperative",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d78c9fc1776b",
+          "slug": "hvitarvellir",
+          "url_slug": "hvitarvellir",
+          "name": "Hvítárvellir",
+          "display_name": "Hvítárvellir",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "near",
+          "lat": 64.601836,
+          "lon": -21.701579,
+          "overture_id": "e176f0f0-819d-4224-b469-23fffdc1b65f",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-bdae58760193",
+          "slug": "mid-fossar",
+          "url_slug": "mid-fossar",
+          "name": "Mið-Fossar",
+          "display_name": "Mið Fossar",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "near",
+          "lat": 64.546262,
+          "lon": -21.696876,
+          "official_website": "https://www.midfossar.is/",
+          "website_domain": "midfossar.is",
+          "overture_id": "b9226266-b39e-4eb9-9da4-551aaef08e59",
+          "overture_category": "horseback_riding_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8f0c01a9c60b",
+          "slug": "nautastodin-hesti",
+          "url_slug": "nautastodin-hesti",
+          "name": "Nautastöðin Hesti",
+          "display_name": "Nautastöðin Hesti",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "near",
+          "lat": 64.57638,
+          "lon": -21.621,
+          "official_website": "http://www.bondi.is/pages/375",
+          "website_domain": "bondi.is",
+          "overture_id": "4f2e8fe0-14a0-4ae5-826b-18d653b13bda",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-18df1b0c8524",
+          "slug": "stangarholt",
+          "url_slug": "stangarholt",
+          "name": "Stangarholt",
+          "display_name": "Stangarholt",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "near",
+          "lat": 64.652834,
+          "lon": -21.879167,
+          "official_website": "http://www.hestasyn.is/",
+          "website_domain": "hestasyn.is",
+          "overture_id": "ef46bf21-2961-4578-847e-03f9774b5cd8",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7311e94a9cb6",
+          "slug": "tolvuvidgerdir-andresar-andres-computer-repair",
+          "url_slug": "tolvuvidgerdir-andresar-andres-computer-repair",
+          "name": "Tölvuviðgerðir Andrésar (Andrés Computer repair)",
+          "display_name": "Tölvuviðgerðir Andrésar (Andrés Computer repair)",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Hvanneyri",
+          "town_slug": "hvanneyri",
+          "settlement_relation": "in",
+          "lat": 64.561356,
+          "lon": -21.759792,
+          "overture_id": "177d4c45-f1df-469c-bee2-964bad323e83",
+          "overture_category": "it_service_and_computer_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "kleppjarnsreykir",
+      "city_town_village": "Kleppjárnsreykir",
+      "listings": [
+        {
+          "id": "i365-958404ae932c",
+          "slug": "hamrar",
+          "url_slug": "hamrar",
+          "name": "Hamrar",
+          "display_name": "Hamrar",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Kleppjárnsreykir",
+          "town_slug": "kleppjarnsreykir",
+          "settlement_relation": "in",
+          "lat": 64.649755,
+          "lon": -21.425963,
+          "overture_id": "f0c94b27-41c8-499c-88ea-22e85bb45f4f",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-655836b9cf5b",
+          "slug": "oddsstadir",
+          "url_slug": "oddsstadir",
+          "name": "Oddsstaðir",
+          "display_name": "Oddsstaðir",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Kleppjárnsreykir",
+          "town_slug": "kleppjarnsreykir",
+          "settlement_relation": "near",
+          "lat": 64.542591,
+          "lon": -21.325151,
+          "overture_id": "877055e1-8b28-463d-947b-d3999cd9f3ec",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "ferdamalastofa_id": "2021-029",
+          "sources": [
+            "overture_maps_places",
+            "ferdamalastofa_licence_register"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0",
+            "Ferðamálastofa public register (credit: Byggt á gögnum frá Ferðamálastofu)"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST",
+            "2026-12-10 22:33 MST"
+          ],
+          "status": "seeded",
+          "licence_line": "Licensed by Ferðamálastofa"
+        },
+        {
+          "id": "i365-9e782721e713",
+          "slug": "solbyrgi-grodrarstod",
+          "url_slug": "solbyrgi-grodrarstod",
+          "name": "Sólbyrgi - Gróðrarstöð",
+          "display_name": "Sólbyrgi Gróðrarstöð",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Kleppjárnsreykir",
+          "town_slug": "kleppjarnsreykir",
+          "settlement_relation": "in",
+          "lat": 64.656917,
+          "lon": -21.402126,
+          "overture_id": "3cd69ab8-0bb3-4996-bcb5-71cd2a43a2ce",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-fa0b821c88aa",
+          "slug": "sturlureykir-visiting-horse-farm",
+          "url_slug": "sturlureykir-visiting-horse-farm",
+          "name": "Sturlureykir Visiting Horse Farm",
+          "display_name": "Sturlureykir Visiting Horse Farm",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Kleppjárnsreykir",
+          "town_slug": "kleppjarnsreykir",
+          "settlement_relation": "in",
+          "lat": 64.665536,
+          "lon": -21.372998,
+          "official_website": "http://sturlureykirhorses.is/",
+          "website_domain": "sturlureykirhorses.is",
+          "overture_id": "38bd9e7d-723b-4ea0-a674-f2429c6f9e3b",
+          "overture_category": "horse_boarding",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "ferdamalastofa_id": "2019-211",
+          "sources": [
+            "overture_maps_places",
+            "ferdamalastofa_licence_register"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0",
+            "Ferðamálastofa public register (credit: Byggt á gögnum frá Ferðamálastofu)"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST",
+            "2026-12-10 22:33 MST"
+          ],
+          "status": "seeded",
+          "licence_line": "Licensed by Ferðamálastofa"
+        }
+      ]
+    },
+    {
+      "town_slug": "melahverfi",
+      "city_town_village": "Melahverfi",
+      "listings": [
+        {
+          "id": "i365-fb0d82297ff3",
+          "slug": "alverid-grundartanga",
+          "url_slug": "alverid-grundartanga",
+          "name": "Álverið Grundartanga",
+          "display_name": "Álverið Grundartanga",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Melahverfi",
+          "town_slug": "melahverfi",
+          "settlement_relation": "near",
+          "lat": 64.360562,
+          "lon": -21.80883,
+          "overture_id": "c9044d83-cd77-4f73-84a1-7be65dde7650",
+          "overture_category": "corporate_or_business_office",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8aea7e47cedd",
+          "slug": "bilaverkstaedi-badda",
+          "url_slug": "bilaverkstaedi-badda",
+          "name": "Bílaverkstæði Badda",
+          "display_name": "Bílaverkstæði Badda",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Melahverfi",
+          "town_slug": "melahverfi",
+          "settlement_relation": "near",
+          "lat": 64.30913,
+          "lon": -22.032769,
+          "overture_id": "937fd342-a590-4c05-90ec-c6f2ea01fe36",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-c44639822e72",
+          "slug": "buvelaverkstaedid-skipanesi",
+          "url_slug": "buvelaverkstaedid-skipanesi",
+          "name": "Búvélaverkstæðið Skipanesi",
+          "display_name": "Búvélaverkstæðið Skipanesi",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Melahverfi",
+          "town_slug": "melahverfi",
+          "settlement_relation": "near",
+          "lat": 64.396177,
+          "lon": -21.905622,
+          "overture_id": "aaf4784b-752b-4703-81bb-c1cadd43b8f3",
+          "overture_category": "industrial_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2480d3427891",
+          "slug": "veidistadurinn-vid-seleyri",
+          "url_slug": "veidistadurinn-vid-seleyri",
+          "name": "Veiðistaðurinn við Seleyri",
+          "display_name": "Veiðistaðurinn við Seleyri",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Melahverfi",
+          "town_slug": "melahverfi",
+          "settlement_relation": "near",
+          "lat": 64.513645,
+          "lon": -21.895308,
+          "overture_id": "5df3db7d-a443-40a6-8ed3-f12ceb99257a",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "olafsvik",
+      "city_town_village": "Ólafsvík",
+      "listings": [
+        {
+          "id": "i365-c0aa1991dad5",
+          "slug": "heilsugaeslustodin-olafsvik",
+          "url_slug": "heilsugaeslustodin-olafsvik",
+          "name": "Heilsugæslustöðin Ólafsvík",
+          "display_name": "Heilsugæslustöðin Ólafsvík",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Ólafsvík",
+          "town_slug": "olafsvik",
+          "settlement_relation": "in",
+          "lat": 64.893183,
+          "lon": -23.715135,
+          "official_website": "http://www.hve.is/",
+          "website_domain": "hve.is",
+          "overture_id": "9f621535-7538-4a58-a6cc-b88d235e5609",
+          "overture_category": "doctors_office",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-31a908942de5",
+          "slug": "laki-tours",
+          "url_slug": "laki-tours",
+          "name": "Laki Tours",
+          "display_name": "Laki Tours",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Ólafsvík",
+          "town_slug": "olafsvik",
+          "settlement_relation": "in",
+          "lat": 64.896539,
+          "lon": -23.705146,
+          "overture_id": "82d9cc60-ebc2-415c-94d7-1e2283cab7d5",
+          "overture_category": "ferry_boat_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d9e5713a3739",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Ólafsvík",
+          "town_slug": "olafsvik",
+          "settlement_relation": "in",
+          "lat": 64.895106,
+          "lon": -23.707155,
+          "official_website": "https://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "e8f867a3-30aa-4a81-a457-c17f9b1fd464",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7b64771d899f",
+          "slug": "snyrtistofan-gloey",
+          "url_slug": "snyrtistofan-gloey",
+          "name": "Snyrtistofan Glóey",
+          "display_name": "Snyrtistofan Glóey",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Ólafsvík",
+          "town_slug": "olafsvik",
+          "settlement_relation": "in",
+          "lat": 64.89154,
+          "lon": -23.69926,
+          "overture_id": "be5caf5a-ca60-46c0-962b-da28ffecd964",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2067d308bbfc",
+          "slug": "snaefellsbaer",
+          "url_slug": "snaefellsbaer",
+          "name": "Snæfellsbær",
+          "display_name": "Snæfellsbær",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Ólafsvík",
+          "town_slug": "olafsvik",
+          "settlement_relation": "in",
+          "lat": 64.891953,
+          "lon": -23.696239,
+          "official_website": "https://www.deloitte.com/is/is/offices/island-offices/snaefellsbaer.html",
+          "website_domain": "deloitte.com",
+          "overture_id": "8f5f0738-b135-45a6-b3d4-2e67affdcae5",
+          "overture_category": "business_consulting",
+          "overture_datasets": [
+            "AllThePlaces",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CC0-1.0",
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2baafa9a4482",
+          "slug": "solarsport-likamsraekt",
+          "url_slug": "solarsport-likamsraekt",
+          "name": "Solarsport Líkamsrækt",
+          "display_name": "Solarsport Líkamsrækt",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Ólafsvík",
+          "town_slug": "olafsvik",
+          "settlement_relation": "in",
+          "lat": 64.896928,
+          "lon": -23.712384,
+          "overture_id": "3fd873f5-760d-4d9b-836c-a81a24162348",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "reykholt-borgarbyggd",
+      "city_town_village": "Reykholt (Borgarbyggð)",
+      "listings": [
+        {
+          "id": "i365-0a5eb6aeeeac",
+          "slug": "breidabolastadur",
+          "url_slug": "breidabolastadur",
+          "name": "Breiðabólastaður",
+          "display_name": "Breiðabólastaður",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Reykholt (Borgarbyggð)",
+          "town_slug": "reykholt-borgarbyggd",
+          "settlement_relation": "in",
+          "lat": 64.670284,
+          "lon": -21.282366,
+          "overture_id": "e66b3326-391a-4c47-aadc-c44adabbd190",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-5b1e12013afd",
+          "slug": "hamrar",
+          "url_slug": "hamrar",
+          "name": "Hamrar",
+          "display_name": "Hamrar",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Reykholt (Borgarbyggð)",
+          "town_slug": "reykholt-borgarbyggd",
+          "settlement_relation": "in",
+          "lat": 64.666667,
+          "lon": -21.3,
+          "overture_id": "beb4f1c0-01bf-40bd-9fc8-2b5df15692fc",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ba28ae3db13b",
+          "slug": "haafell-geitfjarsetur-goatfarm",
+          "url_slug": "haafell-geitfjarsetur-goatfarm",
+          "name": "Háafell - Geitfjársetur / Goatfarm",
+          "display_name": "Háafell Geitfjársetur / Goatfarm",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Reykholt (Borgarbyggð)",
+          "town_slug": "reykholt-borgarbyggd",
+          "settlement_relation": "near",
+          "lat": 64.709512,
+          "lon": -21.251678,
+          "official_website": "http://geitur.is/",
+          "website_domain": "geitur.is",
+          "overture_id": "2b7a948f-0f30-47ac-acd2-30b71735c924",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "rif",
+      "city_town_village": "Rif",
+      "listings": [
+        {
+          "id": "i365-898b4abd60c0",
+          "slug": "cf-snb",
+          "url_slug": "cf-snb",
+          "name": "CF SNB",
+          "display_name": "CF SNB",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Rif",
+          "town_slug": "rif",
+          "settlement_relation": "in",
+          "lat": 64.921504,
+          "lon": -23.811664,
+          "official_website": "http://cf-snb.com/",
+          "website_domain": "cf-snb.com",
+          "overture_id": "be01b06f-244c-4528-82d7-062dd305a5ab",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a47ba6be3b32",
+          "slug": "smidjan-fonix-ehf",
+          "url_slug": "smidjan-fonix-ehf",
+          "name": "Smiðjan Fönix ehf.",
+          "display_name": "Smiðjan Fönix ehf.",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Rif",
+          "town_slug": "rif",
+          "settlement_relation": "in",
+          "lat": 64.921515,
+          "lon": -23.814717,
+          "overture_id": "39b0854f-5305-4ced-bb76-c790e97a01b8",
+          "overture_category": "machine_shop",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "stykkisholmur",
+      "city_town_village": "Stykkishólmur",
+      "listings": [
+        {
+          "id": "i365-e9887bcd5d01",
+          "slug": "anok-margmidlun-ehf",
+          "url_slug": "anok-margmidlun-ehf",
+          "name": "Anok margmiðlun ehf",
+          "display_name": "Anok margmiðlun ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.072085,
+          "lon": -22.737712,
+          "official_website": "http://www.anok.is/",
+          "website_domain": "anok.is",
+          "overture_id": "7822d0ec-8a39-4994-921f-096b054c1752",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "ferdamalastofa_id": "2021-050",
+          "sources": [
+            "overture_maps_places",
+            "ferdamalastofa_licence_register"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0",
+            "Ferðamálastofa public register (credit: Byggt á gögnum frá Ferðamálastofu)"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST",
+            "2026-12-10 22:33 MST"
+          ],
+          "status": "seeded",
+          "licence_line": "Licensed by Ferðamálastofa"
+        },
+        {
+          "id": "i365-086018eb7bc7",
+          "slug": "atak-stykkisholmur",
+          "url_slug": "atak-stykkisholmur",
+          "name": "Átak Stykkishólmur",
+          "display_name": "Átak Stykkishólmur",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.073,
+          "lon": -22.728848,
+          "overture_id": "6b57b22a-83f9-488b-a521-bd483c6da211",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ae8f6c2664c3",
+          "slug": "dekk-og-smur",
+          "url_slug": "dekk-og-smur",
+          "name": "Dekk og Smur",
+          "display_name": "Dekk og Smur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.072334,
+          "lon": -22.735921,
+          "overture_id": "c55a2883-1050-4570-9814-9b31e40bec7d",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0819a6ad6cf1",
+          "slug": "dyralaeknirinn-i-stykkisholmi",
+          "url_slug": "dyralaeknirinn-i-stykkisholmi",
+          "name": "Dýralæknirinn í Stykkishólmi",
+          "display_name": "Dýralæknirinn í Stykkishólmi",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.07463,
+          "lon": -22.7307,
+          "overture_id": "4158db12-ff5b-4f9a-b2a2-6316df42ccda",
+          "overture_category": "veterinarian",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-45efd533ffcc",
+          "slug": "harstofan-stykkisholmi",
+          "url_slug": "harstofan-stykkisholmi",
+          "name": "Hárstofan Stykkishólmi",
+          "display_name": "Hárstofan Stykkishólmi",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.073882,
+          "lon": -22.729241,
+          "overture_id": "5980e113-1209-4f82-b1d0-3b6730687382",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-962e1ebdea29",
+          "slug": "regus",
+          "url_slug": "regus",
+          "name": "Regus",
+          "display_name": "Regus",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.075889,
+          "lon": -22.725995,
+          "official_website": "https://www.regus.com/is-IS/iceland/stykkisholmur/aalgata-6646",
+          "website_domain": "regus.com",
+          "overture_id": "aa6545f1-e6d7-4db3-ad34-b264c8da8084",
+          "overture_category": "rental_service",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4ee73b19ae9a",
+          "slug": "skipavik",
+          "url_slug": "skipavik",
+          "name": "Skipavík",
+          "display_name": "Skipavík",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.070944,
+          "lon": -22.743738,
+          "official_website": "http://skipavik.is/",
+          "website_domain": "skipavik.is",
+          "overture_id": "31ecb61c-596d-4a3d-9e36-7bf2d2115281",
+          "overture_category": "boat_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0d757f7f495f",
+          "slug": "snyrtihofid",
+          "url_slug": "snyrtihofid",
+          "name": "Snyrtihofið",
+          "display_name": "Snyrtihofið",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.072399,
+          "lon": -22.736561,
+          "official_website": "http://www.snyrtihofid.is/",
+          "website_domain": "snyrtihofid.is",
+          "overture_id": "cb937495-bc0a-4717-a64b-32112c14d3c4",
+          "overture_category": "skin_care_and_makeup",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2fa241a9c48c",
+          "slug": "tannlaeknastofan-stykkisholmi",
+          "url_slug": "tannlaeknastofan-stykkisholmi",
+          "name": "Tannlæknastofan Stykkishólmi",
+          "display_name": "Tannlæknastofan Stykkishólmi",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.073131,
+          "lon": -22.72933,
+          "overture_id": "b84041e6-f7f7-42f9-acb1-75eb1963f119",
+          "overture_category": "dental_clinic",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-37b76d929886",
+          "slug": "tonlistarskoli-stykkisholms",
+          "url_slug": "tonlistarskoli-stykkisholms",
+          "name": "Tónlistarskóli Stykkishólms",
+          "display_name": "Tónlistarskóli Stykkishólms",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.075484,
+          "lon": -22.729928,
+          "official_website": "http://tonlistarskolinn.stykkisholmur.is/",
+          "website_domain": "tonlistarskolinn.stykkisholmur.is",
+          "overture_id": "18a51005-22b9-4467-9e6c-33e377a91b1e",
+          "overture_category": "music_school",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6aad76dc87f1",
+          "slug": "visit-stykkisholmur",
+          "url_slug": "visit-stykkisholmur",
+          "name": "Visit Stykkishólmur",
+          "display_name": "Visit Stykkishólmur",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Stykkishólmur",
+          "town_slug": "stykkisholmur",
+          "settlement_relation": "in",
+          "lat": 65.072108,
+          "lon": -22.725997,
+          "official_website": "http://visitstykkisholmur.is/",
+          "website_domain": "visitstykkisholmur.is",
+          "overture_id": "155c05d9-d77a-4cfe-8cb4-cc16edf418b9",
+          "overture_category": "travel_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "varmaland",
+      "city_town_village": "Varmaland",
+      "listings": [
+        {
+          "id": "i365-df16dc6f52d7",
+          "slug": "efranes-farm",
+          "url_slug": "efranes-farm",
+          "name": "EfraNes Farm",
+          "display_name": "EfraNes Farm",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Varmaland",
+          "town_slug": "varmaland",
+          "settlement_relation": "near",
+          "lat": 64.669018,
+          "lon": -21.541248,
+          "official_website": "http://www.efranes.is/",
+          "website_domain": "efranes.is",
+          "overture_id": "579e5a77-39ce-4078-b4cd-c3ecf25df37c",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-3bbf0f02e834",
+          "slug": "hjolbardaverkstaedid-i-nyja-bae-baejarsveit",
+          "url_slug": "hjolbardaverkstaedid-i-nyja-bae-baejarsveit",
+          "name": "Hjólbarðaverkstæðið í Nýja-Bæ Bæjarsveit.",
+          "display_name": "Hjólbarðaverkstæðið í Nýja Bæ Bæjarsveit.",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Varmaland",
+          "town_slug": "varmaland",
+          "settlement_relation": "near",
+          "lat": 64.62295,
+          "lon": -21.55101,
+          "overture_id": "82176e69-73b0-49d6-bac6-a9d2d9f7d13a",
+          "overture_category": "tire_dealer_and_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-da9834dd47b8",
+          "slug": "hrossaraekt-ollu-i-nyja-bae",
+          "url_slug": "hrossaraekt-ollu-i-nyja-bae",
+          "name": "Hrossarækt Ollu í Nýja-Bæ",
+          "display_name": "Hrossarækt Ollu í Nýja Bæ",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Varmaland",
+          "town_slug": "varmaland",
+          "settlement_relation": "near",
+          "lat": 64.62279,
+          "lon": -21.55091,
+          "overture_id": "759af0aa-4c12-4bd1-a709-32fa51e5e729",
+          "overture_category": "agricultural_cooperative",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-9694b3803827",
+          "slug": "lundar-horse-breeding",
+          "url_slug": "lundar-horse-breeding",
+          "name": "Lundar Horse Breeding",
+          "display_name": "Lundar Horse Breeding",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "west-iceland",
+          "region_name": "West Iceland",
+          "region_name_is": "Vesturland",
+          "city_town_village": "Varmaland",
+          "town_slug": "varmaland",
+          "settlement_relation": "near",
+          "lat": 64.684715,
+          "lon": -21.496412,
+          "official_website": "http://www.lundar.is/",
+          "website_domain": "lundar.is",
+          "overture_id": "4eec83f5-53b6-49c8-9933-dbc0608fac79",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    }
+  ]
+}

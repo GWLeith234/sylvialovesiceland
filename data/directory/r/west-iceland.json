@@ -1,0 +1,4916 @@
+{
+  "region_slug": "west-iceland",
+  "region_name": "West Iceland",
+  "listings": [
+    {
+      "s": "akranes-camping",
+      "n": "Akranes Camping",
+      "c": "accommodation",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "akranes-folk-museum",
+      "n": "Akranes Folk Museum",
+      "c": "museums-attractions",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "akraneshofn",
+      "n": "Akraneshöfn",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "akraneshofn-2",
+      "n": "Akraneshöfn",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "akratorg",
+      "n": "Akratorg",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "antik-og-gamlir-munir-retro-design",
+      "n": "Antik og gamlir munir, retro, design",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "apotek-vesturlands",
+      "n": "Apótek Vesturlands",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "arnardalur-felagsmidstod",
+      "n": "Arnardalur Félagsmiðstöð",
+      "c": "museums-attractions",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "baran-brugghus",
+      "n": "Báran Brugghús",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bas-33-fatabasar-akranesi",
+      "n": "bás 33 Fatabásar Akranesi",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "biohollin",
+      "n": "Bíóhöllin",
+      "c": "museums-attractions",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bjarg",
+      "n": "Bjarg",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bjarnalaug",
+      "n": "Bjarnalaug",
+      "c": "wellness-pools",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blue-water-kayaks",
+      "n": "Blue Water Kayaks",
+      "c": "activities",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bonus",
+      "n": "Bónus",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "brauda-og-kokugerdin",
+      "n": "Brauða og Kökugerðin",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "breidin",
+      "n": "Breiðin",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bresabud",
+      "n": "Bresabúð",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "byggdasafnid-i-gordum-akranesi-akranes-folk-museum",
+      "n": "Byggðasafnið í Görðum Akranesi Akranes Folk Museum",
+      "c": "museums-attractions",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "domino-s-pizza",
+      "n": "Domino's Pizza",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dotari",
+      "n": "Dótarí",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dyragardurinn",
+      "n": "Dýragarðurinn",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "evtaxi-evtransfer",
+      "n": "EvTaxi / EvTransfer",
+      "c": "tours",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "flamingo-kebab",
+      "n": "Flamingo Kebab",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "floridaskaginn",
+      "n": "Flórídaskaginn",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fresh-market",
+      "n": "FRESH Market",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "frystihusid",
+      "n": "Frystihúsið",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "galito",
+      "n": "Galito",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gallery-guesthouse",
+      "n": "Gallery Guesthouse",
+      "c": "accommodation",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gallery-snotra",
+      "n": "Gallerý Snotra",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gjafavoruverslunin-at-home",
+      "n": "Gjafavoruverslunin at home",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "golfheimur",
+      "n": "Golfheimur",
+      "c": "activities",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grjotid-bistro-bar",
+      "n": "Grjótið Bistro Bar",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "groska-gardvoruverslun",
+      "n": "Gróska garðvöruverslun",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gudlaug",
+      "n": "Guðlaug",
+      "c": "wellness-pools",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gudmundur-b-hannah-ursmidur",
+      "n": "Guðmundur B Hannah úrsmiður",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hans-og-greta",
+      "n": "Hans og Gréta",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "heima-skagi",
+      "n": "Heima Skagi",
+      "c": "museums-attractions",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hestamidstodin-borgartun",
+      "n": "Hestamiðstöðin Borgartún",
+      "c": "tours",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "hi-iceland-akranes-hostel",
+      "n": "HI Iceland Akranes Hostel",
+      "c": "accommodation",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hopferdabilar-reynis-johannssonar",
+      "n": "Hópferðabílar Reynis Jóhannssonar",
+      "c": "transport",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hofdagrund-2",
+      "n": "Höfðagrund 2",
+      "c": "accommodation",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "jadarsbakkalaug",
+      "n": "Jaðarsbakkalaug",
+      "c": "wellness-pools",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kaja-organic",
+      "n": "Kaja Organic",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kallabakari",
+      "n": "Kallabakarí",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kronan",
+      "n": "Krónan",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "leirbakariid",
+      "n": "Leirbakaríið",
+      "c": "museums-attractions",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "leynir-golf-club",
+      "n": "Leynir Golf Club",
+      "c": "activities",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ljosmyndasafn-akraness",
+      "n": "Ljósmyndasafn Akraness",
+      "c": "museums-attractions",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lykkjan",
+      "n": "Lykkjan",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "melur-guesthouse",
+      "n": "Melur Guesthouse",
+      "c": "accommodation",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "menopause-morph-pearls-of-pauline",
+      "n": "Menopause Morph / Pearls of Pauline",
+      "c": "tours",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "model-gjafahus-akranesi",
+      "n": "Model Gjafahús Akranesi",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "monsvagninn-munch-wagon",
+      "n": "Mönsvagninn Munch Wagon",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-akranesi",
+      "n": "N1 Akranesi",
+      "c": "transport",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "netgolfvorur",
+      "n": "Netgolfvörur",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "olis-akranesi",
+      "n": "Olís Akranesi",
+      "c": "transport",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "olis-akranesi-sudurgata",
+      "n": "Olís Akranesi Suðurgata",
+      "c": "transport",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan-2",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ob",
+      "n": "ÓB",
+      "c": "transport",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "penninn-eymundsson-akranesi",
+      "n": "Penninn Eymundsson Akranesi",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "polo-vape-shop",
+      "n": "Polo Vape Shop",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "raudikrossin-akranesi",
+      "n": "Raudikrossin Akranesi",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sbarro",
+      "n": "Sbarro",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sif-travel",
+      "n": "Sif Travel",
+      "c": "tours",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "skagafiskur",
+      "n": "Skagafiskur",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skagaverk-ehf",
+      "n": "Skagaverk Ehf",
+      "c": "transport",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skutan",
+      "n": "Skútan",
+      "c": "transport",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "smaprent",
+      "n": "Smáprent",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "smidjutorg",
+      "n": "Smiðjutorg",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "snyrtistofan-mey",
+      "n": "Snyrtistofan Mey",
+      "c": "wellness-pools",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "staywest-accommodation-in-west-iceland",
+      "n": "StayWest Accommodation in West Iceland",
+      "c": "accommodation",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "subway",
+      "n": "Subway",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "subway-akranes",
+      "n": "Subway Akranes",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "thor-photography",
+      "n": "Thor Photography",
+      "c": "tours",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "tonlistarskolinn-a-akranesi",
+      "n": "Tónlistarskólinn á Akranesi",
+      "c": "museums-attractions",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "utgerdin-bar",
+      "n": "Útgerðin Bar",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "utiverur",
+      "n": "Útiverur",
+      "c": "tours",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "vitakaffi",
+      "n": "Vitakaffi",
+      "c": "restaurants-cafes",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vinbudin",
+      "n": "Vínbúðin",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vinbudin-2",
+      "n": "Vínbúðin",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "thokan-vape-shop",
+      "n": "Þokan Vape Shop",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "thristurinn-akranes",
+      "n": "Þristurinn Akranes",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "thristurinn-vape-shop",
+      "n": "Þristurinn Vape shop",
+      "c": "shops",
+      "t": "akranes",
+      "tn": "Akranes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "arnarbaer",
+      "n": "Arnarbær",
+      "c": "restaurants-cafes",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "arnarstapi-camping",
+      "n": "Arnarstapi Camping",
+      "c": "accommodation",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "arnarstapi-hotel",
+      "n": "Arnarstapi Hotel",
+      "c": "accommodation",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fridur-og-ro-slf-healing-moon",
+      "n": "Friður og ró slf. / Healing Moon",
+      "c": "tours",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "glacier-paradise",
+      "n": "Glacier Paradise",
+      "c": "tours",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "gone-exploring",
+      "n": "GONE Exploring",
+      "c": "travel-agencies",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-hof",
+      "n": "Guesthouse Hof",
+      "c": "accommodation",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-budir-snafellesnes-peninsula-iceland",
+      "n": "Hotel Budir, Snafellesnes Peninsula, Iceland",
+      "c": "accommodation",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kambur-hestar",
+      "n": "Kambur Hestar",
+      "c": "tours",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "kast-guesthouse",
+      "n": "Kast Guesthouse",
+      "c": "accommodation",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "langaholt",
+      "n": "Langaholt",
+      "c": "accommodation",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lysudalur-snaefellsnes",
+      "n": "Lýsudalur Snæfellsnes",
+      "c": "tours",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lysuholl",
+      "n": "Lýsuhóll",
+      "c": "travel-agencies",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "lysulaugar",
+      "n": "Lýsulaugar",
+      "c": "wellness-pools",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ob",
+      "n": "ÓB",
+      "c": "transport",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "samkomuhusid-arnarstapa",
+      "n": "Samkomuhúsið Arnarstapa",
+      "c": "restaurants-cafes",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sea-anging-stapi",
+      "n": "Sea Anging Stapi",
+      "c": "tours",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "stapinn",
+      "n": "Stapinn",
+      "c": "restaurants-cafes",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sundlaugin-lysuholi",
+      "n": "Sundlaugin Lýsuhóli",
+      "c": "wellness-pools",
+      "t": "arnarstapi",
+      "tn": "Arnarstapi",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bertha-kvaran-art",
+      "n": "Bertha Kvaran ART",
+      "c": "museums-attractions",
+      "t": "bifrost",
+      "tn": "Bifröst",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "crater-guesthouse",
+      "n": "Crater Guesthouse",
+      "c": "accommodation",
+      "t": "bifrost",
+      "tn": "Bifröst",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "golfklubburinn-glanni",
+      "n": "Golfklúbburinn Glanni",
+      "c": "activities",
+      "t": "bifrost",
+      "tn": "Bifröst",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grabrok-hredavatnsskali",
+      "n": "GrÁBrÓK HreÐAvatnsskÁLi",
+      "c": "accommodation",
+      "t": "bifrost",
+      "tn": "Bifröst",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "house-in-lava",
+      "n": "House in Lava",
+      "c": "accommodation",
+      "t": "bifrost",
+      "tn": "Bifröst",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-bifrost",
+      "n": "Hótel Bifröst",
+      "c": "accommodation",
+      "t": "bifrost",
+      "tn": "Bifröst",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hraunsnef-sveitahotel",
+      "n": "Hraunsnef Sveitahótel",
+      "c": "accommodation",
+      "t": "bifrost",
+      "tn": "Bifröst",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hraunsnef-sveitahotel-2",
+      "n": "hraunsnef_sveitahotel",
+      "c": "restaurants-cafes",
+      "t": "bifrost",
+      "tn": "Bifröst",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "bifrost",
+      "tn": "Bifröst",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sjonarholl-bifrost-midgardur",
+      "n": "Sjónarhóll Bifröst Miðgarður",
+      "c": "accommodation",
+      "t": "bifrost",
+      "tn": "Bifröst",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hitara",
+      "n": "Hítará",
+      "c": "museums-attractions",
+      "t": "borgarbyggd-rural",
+      "tn": "Borgarbyggð (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hitarnesfjorur-holiday-home",
+      "n": "Hítarnesfjörur Holiday Home",
+      "c": "accommodation",
+      "t": "borgarbyggd-rural",
+      "tn": "Borgarbyggð (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "landbrotalaug",
+      "n": "Landbrotalaug",
+      "c": "wellness-pools",
+      "t": "borgarbyggd-rural",
+      "tn": "Borgarbyggð (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "langjokull",
+      "n": "Langjökull",
+      "c": "museums-attractions",
+      "t": "borgarbyggd-rural",
+      "tn": "Borgarbyggð (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "leostadir",
+      "n": "Leóstaðir",
+      "c": "accommodation",
+      "t": "borgarbyggd-rural",
+      "tn": "Borgarbyggð (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "snorrastadir",
+      "n": "Snorrastaðir",
+      "c": "tours",
+      "t": "borgarbyggd-rural",
+      "tn": "Borgarbyggð (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "atlantsolia",
+      "n": "Atlantsolía",
+      "c": "transport",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "alftartunga",
+      "n": "Álftártunga",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bara-olstofa-lydveldisins",
+      "n": "BARA Ölstofa Lýðveldisins",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ben-og-felagar",
+      "n": "Ben og félagar",
+      "c": "tours",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "bjarg-borgarnes",
+      "n": "Bjarg Borgarnes",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bjossarolo",
+      "n": "Bjössaróló",
+      "c": "museums-attractions",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blomasetrid-homestay",
+      "n": "Blómasetrið Homestay",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "borganes-iceland",
+      "n": "Borganes, Iceland",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "borganes-iceland-2",
+      "n": "Borganes, Iceland",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "borgarnes-transportation-museum",
+      "n": "Borgarnes Transportation museum",
+      "c": "museums-attractions",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "borgarnes-youth-hostel",
+      "n": "Borgarnes Youth Hostel",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bonus",
+      "n": "Bónus",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bruartorg",
+      "n": "Brúartorg",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dussabar",
+      "n": "Dússabar",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "englendingavik",
+      "n": "Englendingavík",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "felagsbaer",
+      "n": "Félagsbær",
+      "c": "museums-attractions",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "felagsheimilid-lyngbrekka",
+      "n": "Félagsheimilið Lyngbrekka",
+      "c": "museums-attractions",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fok",
+      "n": "FOK",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "geirabakari-borgarnesi",
+      "n": "Geirabakarí Borgarnesi",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gleym-mer-ei",
+      "n": "Gleym mér ei",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grill-66",
+      "n": "Grill 66",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grillhusid-borgarnesi",
+      "n": "Grillhúsið Borgarnesi",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hagkaup",
+      "n": "Hagkaup",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "heilabrot-a-hamri",
+      "n": "Heilabrot á Hamri",
+      "c": "museums-attractions",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "heimaskinn",
+      "n": "Heimaskinn",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "helluskogur",
+      "n": "Helluskógur",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hitara",
+      "n": "Hítará",
+      "c": "museums-attractions",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-hamar",
+      "n": "Hotel Hamar",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-stafholt",
+      "n": "Hotel Stafholt",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-borgarnes",
+      "n": "Hótel Borgarnes",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-borgarnes-2",
+      "n": "Hótel Borgarnes",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-vesturland",
+      "n": "Hótel Vesturland",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "husafell",
+      "n": "Húsafell",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "husasmidjan",
+      "n": "Húsasmiðjan",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hyrnutorg",
+      "n": "Hyrnutorg",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "icelands-little-secrets",
+      "n": "Icelands little secrets",
+      "c": "tours",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "ing-travel",
+      "n": "Ing Travel",
+      "c": "travel-agencies",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "kria-guesthouse",
+      "n": "Kria Guesthouse",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "la-colina-pizzeria",
+      "n": "La Colina Pizzeria",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lambalaekur-guesthouse",
+      "n": "Lambalækur Guesthouse",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ljomalind-local-market",
+      "n": "Ljomalind Local Market",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lyfja-borgarnesi",
+      "n": "Lyfja Borgarnesi",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-borgarnes",
+      "n": "N1 Borgarnes",
+      "c": "transport",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-heitt-og-grillad",
+      "n": "N1 Heitt og grillað",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "nes-brasserie",
+      "n": "Nes brasserie",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "netto",
+      "n": "Nettó",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "nordura-river-and-lodge",
+      "n": "Nordura River and Lodge",
+      "c": "activities",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "olis-borgarnesi",
+      "n": "Olís Borgarnesi",
+      "c": "transport",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "raudakrossbudin-borgarnesi",
+      "n": "Rauðakrossbúðin Borgarnesi",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "raufarnes-guesthouse",
+      "n": "Raufarnes guesthouse",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "reyka-vodka-distillery",
+      "n": "Reyka Vodka Distillery",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "safnahus-borgarfjardar",
+      "n": "Safnahús Borgarfjarðar",
+      "c": "museums-attractions",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "settlement-centre-restaurant",
+      "n": "Settlement Centre Restaurant",
+      "c": "museums-attractions",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "simply-the-west",
+      "n": "Simply the West",
+      "c": "tours",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "skallagrimsgardur",
+      "n": "skallagrímsgarður",
+      "c": "museums-attractions",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skataskalinn-fluga",
+      "n": "Skátaskálinn Fluga",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stori-kalfalaekur",
+      "n": "Stóri Kálfalækur",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "subway",
+      "n": "Subway",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sundlaugin-i-borgarnesi",
+      "n": "Sundlaugin í Borgarnesi",
+      "c": "wellness-pools",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tourist-information-center-borgarbyggd-west-iceland",
+      "n": "Tourist information center Borgarbyggð West Iceland",
+      "c": "tours",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "turkish-kebab",
+      "n": "Turkish kebab",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "taekniborg-ehf",
+      "n": "Tækniborg ehf",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vinbudin",
+      "n": "Vínbúðin",
+      "c": "shops",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "th2",
+      "n": "Þ2",
+      "c": "accommodation",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "thufan-pizzeria-espresso-bar",
+      "n": "Þúfan pizzeria & espresso bar",
+      "c": "restaurants-cafes",
+      "t": "borgarnes",
+      "tn": "Borgarnes",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "asubud-apartments",
+      "n": "Asubud Apartments",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "arbaer",
+      "n": "Árbær",
+      "c": "museums-attractions",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "blomalindin",
+      "n": "Blómalindin.",
+      "c": "shops",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dalahestar",
+      "n": "Dalahestar",
+      "c": "tours",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "dalahyttur-lodge",
+      "n": "Dalahyttur Lodge",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dalakot-restaurant",
+      "n": "Dalakot restaurant",
+      "c": "restaurants-cafes",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "eiriksstadir",
+      "n": "Eiríksstaðir",
+      "c": "museums-attractions",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "erpsstadir-creamery",
+      "n": "Erpsstaðir Creamery",
+      "c": "shops",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "giljaland",
+      "n": "Giljaland",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gistiheimilid-kastalinn-the-castle",
+      "n": "Gistiheimilið Kastalinn The Castle",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grafarlaug",
+      "n": "Grafarlaug",
+      "c": "wellness-pools",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gudrunarlaug",
+      "n": "Guðrúnarlaug",
+      "c": "wellness-pools",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "handverkshopurinn-bolli",
+      "n": "Handverkshópurinn Bolli",
+      "c": "shops",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-edda-laugum-snaelingsdal",
+      "n": "Hotel Edda Laugum Snælingsdal",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "holar-farm-minizoo-in-iceland",
+      "n": "Hólar farm minizoo in Iceland",
+      "c": "activities",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "isbudin-budardal",
+      "n": "Ísbúðin Búðardal",
+      "c": "restaurants-cafes",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kjorbudin",
+      "n": "Kjörbúðin",
+      "c": "shops",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "km-thjonustan-ehf",
+      "n": "KM þjónustan ehf.",
+      "c": "shops",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kolsstadir",
+      "n": "Kolsstaðir",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "laugar-campsite",
+      "n": "Laugar Campsite",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lyfja-budardal",
+      "n": "Lyfja Búðardal",
+      "c": "shops",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ravencliff-lodge",
+      "n": "Ravencliff Lodge",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "saudafell-guesthouse",
+      "n": "Sauðafell Guesthouse",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stora-vatnshorn",
+      "n": "Stora Vatnshorn",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sundlaugin-laugum",
+      "n": "Sundlaugin Laugum",
+      "c": "wellness-pools",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "svarfholl-accommodation",
+      "n": "Svarfholl Accommodation",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "the-mirror-suite",
+      "n": "The Mirror Suite",
+      "c": "accommodation",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vinlandssetur",
+      "n": "Vinlandssetur",
+      "c": "restaurants-cafes",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vinbudin",
+      "n": "Vínbúðin",
+      "c": "shops",
+      "t": "budardalur",
+      "tn": "Búðardalur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "drangar",
+      "n": "Drangar",
+      "c": "accommodation",
+      "t": "dalabyggd-rural",
+      "tn": "Dalabyggð (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gil-guesthouse",
+      "n": "Gil Guesthouse",
+      "c": "accommodation",
+      "t": "dalabyggd-rural",
+      "tn": "Dalabyggð (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-ljosaland",
+      "n": "Hótel Ljósaland",
+      "c": "accommodation",
+      "t": "dalabyggd-rural",
+      "tn": "Dalabyggð (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "olafsdalur",
+      "n": "Ólafsdalur",
+      "c": "museums-attractions",
+      "t": "dalabyggd-rural",
+      "tn": "Dalabyggð (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vogur-country-lodge",
+      "n": "Vogur Country Lodge",
+      "c": "accommodation",
+      "t": "dalabyggd-rural",
+      "tn": "Dalabyggð (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "thurranes",
+      "n": "Þurranes",
+      "c": "accommodation",
+      "t": "dalabyggd-rural",
+      "tn": "Dalabyggð (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "agnid-streetfood",
+      "n": "Agnið streetfood",
+      "c": "restaurants-cafes",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "busaeld-breidabliki",
+      "n": "Búsæld Breiðabliki",
+      "c": "shops",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "busaeld-breidabliki-2",
+      "n": "Búsæld Breiðabliki",
+      "c": "shops",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gerduberg-cliffs",
+      "n": "Gerðuberg Cliffs",
+      "c": "museums-attractions",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gestastofa-snaefellsness-snaefellsnes-visitor-center",
+      "n": "Gestastofa Snæfellsness/ Snæfellsnes Visitor Center",
+      "c": "tours",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gestastofa-snaefellsness-snaefellsnes-visitor-center-2",
+      "n": "Gestastofa Snæfellsness/ Snæfellsnes Visitor Center",
+      "c": "tours",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hja-godu-folki",
+      "n": "Hjá Góðu Fólki",
+      "c": "restaurants-cafes",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-snaefellsnes",
+      "n": "Hótel Snæfellsnes",
+      "c": "accommodation",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "homluholt-holiday-homes",
+      "n": "Hömluholt Holiday Homes",
+      "c": "accommodation",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "langafjaran-cottages",
+      "n": "Langafjaran Cottages",
+      "c": "accommodation",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "midhraun-hladan-restaurant",
+      "n": "Miðhraun & Hlaðan Restaurant",
+      "c": "accommodation",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1",
+      "n": "N1",
+      "c": "transport",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "raektunarstodin-lagafelli",
+      "n": "Raektunarstodin Lagafelli",
+      "c": "shops",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "rjukandi",
+      "n": "Rjúkandi",
+      "c": "restaurants-cafes",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "saga-cabins-snaefellsnes",
+      "n": "Saga Cabins Snæfellsnes",
+      "c": "accommodation",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sodulsholt-cottages",
+      "n": "Söðulsholt Cottages",
+      "c": "accommodation",
+      "t": "eyja-og-miklaholtshreppur-rural",
+      "tn": "Eyja- og Miklaholtshreppur (rural)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "59-bistro-bar",
+      "n": "59 Bistro Bar",
+      "c": "restaurants-cafes",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "artak350-residency",
+      "n": "Artak350 Residency",
+      "c": "museums-attractions",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bararvollur",
+      "n": "Bárarvöllur",
+      "c": "activities",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "berg-cottages-guesthouse",
+      "n": "Berg Cottages & Guesthouse",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "berg-hrossaraekt",
+      "n": "Berg Hrossarækt",
+      "c": "activities",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bjarg-apartments-ehf",
+      "n": "Bjarg Apartments Ehf.",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bokamarkadurinn-a-snaefellsnesi",
+      "n": "Bókamarkaðurinn á Snæfellsnesi",
+      "c": "shops",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dis-cottages",
+      "n": "Dis Cottages",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "dis-cottages-2",
+      "n": "Dís Cottages",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "flaedisker",
+      "n": "Flæðisker",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "flaedisker-2",
+      "n": "Flæðisker",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grasteinn",
+      "n": "Grásteinn",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grund-guesthouse",
+      "n": "Grund guesthouse",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grund-i-grundarfirdi",
+      "n": "Grund í Grundarfirdi",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grundarfjordur-camping-ground",
+      "n": "Grundarfjordur Camping Ground",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grundarfjordur-bed-and-breakfast",
+      "n": "Grundarfjörður Bed and Breakfast",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grundarfjordur-gamla-posthusid-gisting-the-old-post-office-g",
+      "n": "Grundarfjörður Gamla pósthúsið gisting The Old Post Office Guesthouse",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grundargata-88",
+      "n": "Grundargata 88",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "graena-kompaniid",
+      "n": "Græna kompaníið",
+      "c": "restaurants-cafes",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-43",
+      "n": "Guesthouse 43",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-kirkjufell",
+      "n": "Guesthouse Kirkjufell",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-kirkjufell-2",
+      "n": "Guesthouse Kirkjufell",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "h5-apartments",
+      "n": "H5 Apartments",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "halsabol-sumarhus",
+      "n": "Hálsaból Sumarhús",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hellnafell",
+      "n": "Hellnafell",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hi-iceland-grundarfjordur-hostel",
+      "n": "HI Iceland Grundarfjörður Hostel",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "isafjordur",
+      "n": "Ísafjörður",
+      "c": "museums-attractions",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kaffi-59",
+      "n": "Kaffi 59",
+      "c": "restaurants-cafes",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kaffibrennslan-valeria",
+      "n": "Kaffibrennslan Valería",
+      "c": "restaurants-cafes",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kirkjufell-horse-center",
+      "n": "Kirkjufell Horse Center",
+      "c": "tours",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "kjobudin",
+      "n": "Kjöbùdin",
+      "c": "shops",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "klifurfell-grundarfirdi",
+      "n": "Klifurfell Grundarfirði",
+      "c": "shops",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "laki-hafnarkaffi",
+      "n": "Laki Hafnarkaffi",
+      "c": "restaurants-cafes",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "larperla",
+      "n": "Lárperla",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lyfja-grundarfirdi",
+      "n": "Lyfja Grundarfirði",
+      "c": "shops",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "lyfja-grundarfirdi-2",
+      "n": "Lyfja Grundarfirði",
+      "c": "shops",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "maria-apartment-lux-apartment-mountain-view-apartment",
+      "n": "María Apartment Lux Apartment Mountain View Apartment",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan-2",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan-3",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "samkaup-urval",
+      "n": "Samkaup Úrval",
+      "c": "shops",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "samkomuhusid",
+      "n": "Samkomuhúsið",
+      "c": "museums-attractions",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skidasvaedi-snaefellsnes",
+      "n": "Skíðasvæði snæfellsnes",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skjolsteinar",
+      "n": "Skjólsteinar",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "snaefellsnes-adventure",
+      "n": "Snæfellsnes Adventure",
+      "c": "tours",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "snaefellsnes-excursions",
+      "n": "Snæfellsnes Excursions",
+      "c": "tours",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "sudur-bar-guesthouse",
+      "n": "Sudur Bar Guesthouse",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sundlaug-grundarfjardar",
+      "n": "Sundlaug Grundarfjardar",
+      "c": "wellness-pools",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sogumidstodin-grundarfirdi-grundarfjordur-heritage-centre",
+      "n": "Sögumiðstöðin Grundarfirði / Grundarfjörður Heritage Centre",
+      "c": "museums-attractions",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tjaldstaedi-grundarfjordur",
+      "n": "Tjaldstæði Grundarfjörður",
+      "c": "accommodation",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vatnabudir-eyrarsveit",
+      "n": "Vatnabúðir, Eyrarsveit",
+      "c": "museums-attractions",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vatnabudir-eyrarsveit-2",
+      "n": "Vatnabúðir, Eyrarsveit",
+      "c": "museums-attractions",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vestur-adventures",
+      "n": "Vestur Adventures",
+      "c": "tours",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "vinbudin",
+      "n": "Vínbúðin",
+      "c": "shops",
+      "t": "grundarfjordur",
+      "tn": "Grundarfjörður",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skalasnagi-lighthouse",
+      "n": "Skalasnagi Lighthouse",
+      "c": "museums-attractions",
+      "t": "gufuskalar",
+      "tn": "Gufuskálar",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "3-veggir-3-walls",
+      "n": "3 Veggir 3 Walls",
+      "c": "museums-attractions",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "elja-kaffihus",
+      "n": "Elja Kaffihús",
+      "c": "restaurants-cafes",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gilbakki",
+      "n": "Gilbakki",
+      "c": "restaurants-cafes",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hellissandur-camping",
+      "n": "Hellissandur Camping",
+      "c": "accommodation",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-hellissandur",
+      "n": "Hotel Hellissandur",
+      "c": "accommodation",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hopferdabilar-svans-kristofers",
+      "n": "Hópferðabílar Svans Kristófers",
+      "c": "tours",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "hradbudin-hellissandi-v-utnesveg-360-hellissandi",
+      "n": "Hraðbúðin Hellissandi V Útnesveg 360 Hellissandi",
+      "c": "shops",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hvitahus",
+      "n": "Hvítahús",
+      "c": "museums-attractions",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1",
+      "n": "N1",
+      "c": "transport",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "saltport",
+      "n": "Saltport",
+      "c": "museums-attractions",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sjomannagardur",
+      "n": "Sjomannagardur",
+      "c": "museums-attractions",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sjominjasafnid-a-hellissandi",
+      "n": "Sjóminjasafnið á Hellissandi",
+      "c": "museums-attractions",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "summit-adventure-guides",
+      "n": "Summit Adventure Guides",
+      "c": "travel-agencies",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "the-maritime-museum-in-the-fishermans-garden",
+      "n": "The Maritime Museum in the Fishermans Garden",
+      "c": "museums-attractions",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "utgerdin-concept-store-wine-room",
+      "n": "Útgerðin Concept Store & Wine Room",
+      "c": "shops",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vidvik-restaurant",
+      "n": "Viðvík Restaurant",
+      "c": "restaurants-cafes",
+      "t": "hellissandur",
+      "tn": "Hellissandur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "cooking-in-snaefellsbaer",
+      "n": "Cooking in Snæfellsbær",
+      "c": "restaurants-cafes",
+      "t": "hellnar",
+      "tn": "Hellnar",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fjoruhusid-cafe",
+      "n": "Fjöruhúsið Café",
+      "c": "restaurants-cafes",
+      "t": "hellnar",
+      "tn": "Hellnar",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fosshotel-hellnar",
+      "n": "Fosshotel Hellnar",
+      "c": "accommodation",
+      "t": "hellnar",
+      "tn": "Hellnar",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "brekka-lodge",
+      "n": "Brekka Lodge",
+      "c": "accommodation",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ferstikla",
+      "n": "Ferstikla",
+      "c": "restaurants-cafes",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "glymur",
+      "n": "Glymur",
+      "c": "accommodation",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hladir-hvalfjardarstrond",
+      "n": "Hlaðir, Hvalfjarðarströnd",
+      "c": "museums-attractions",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hvalfjordur",
+      "n": "Hvalfjörður",
+      "c": "tours",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kalastadir",
+      "n": "Kalastaðir",
+      "c": "accommodation",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ob",
+      "n": "ÓB",
+      "c": "transport",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tungubasl-aevintyraferdir",
+      "n": "Tungubasl Ævintýraferðir",
+      "c": "tours",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "veislusalurinn-kalastadakot",
+      "n": "Veislusalurinn Kalastaðakot",
+      "c": "museums-attractions",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "war-and-peace-museum",
+      "n": "War and Peace Museum",
+      "c": "museums-attractions",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "thorisstadir-saela-i-sveit",
+      "n": "Þórisstaðir sæla í sveit!",
+      "c": "accommodation",
+      "t": "hlidarbaer",
+      "tn": "Hlíðarbær",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "cocina-rodriguez",
+      "n": "Cocina Rodríguez",
+      "c": "restaurants-cafes",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fossatun-camping-pods",
+      "n": "Fossatun Camping Pods",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fossatun-country-hotel",
+      "n": "Fossatún Country Hotel",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "grund-skorradal",
+      "n": "Grund Skorradal",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "halsaskogur",
+      "n": "Hálsaskógur",
+      "c": "museums-attractions",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hestaland",
+      "n": "Hestaland",
+      "c": "tours",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "hreppslaug",
+      "n": "Hreppslaug",
+      "c": "wellness-pools",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hreppslaug-2",
+      "n": "Hreppslaug",
+      "c": "wellness-pools",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hvanneyri-pub",
+      "n": "Hvanneyri Pub",
+      "c": "restaurants-cafes",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kria-cottages",
+      "n": "Kría Cottages",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "krumsholar",
+      "n": "Krumshólar",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "laekjarkot",
+      "n": "Laekjarkot",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "landbunadarsafn-islands",
+      "n": "Landbúnaðarsafn Íslands",
+      "c": "museums-attractions",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "langa-lodge",
+      "n": "Langá Lodge",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "mirror-house-iceland",
+      "n": "Mirror House Iceland",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ramsar-andakill",
+      "n": "Ramsar Andakíll",
+      "c": "activities",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "rock-n-troll",
+      "n": "Rock 'n' Troll",
+      "c": "restaurants-cafes",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stadarhus",
+      "n": "Staðarhús",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "storaborg",
+      "n": "Stóraborg",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tjaldsvaedi-selskogur-skorradal",
+      "n": "Tjaldsvæði Selskógur Skorradal",
+      "c": "accommodation",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "veidihusid-grimsa",
+      "n": "Veiðihúsið Grímsá",
+      "c": "activities",
+      "t": "hvanneyri",
+      "tn": "Hvanneyri",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "brugghus-stedja",
+      "n": "Brugghús Steðja",
+      "c": "restaurants-cafes",
+      "t": "kleppjarnsreykir",
+      "tn": "Kleppjárnsreykir",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "deildartunguhver",
+      "n": "Deildartunguhver",
+      "c": "wellness-pools",
+      "t": "kleppjarnsreykir",
+      "tn": "Kleppjárnsreykir",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "geirshlid-guesthouse",
+      "n": "Geirshlid Guesthouse",
+      "c": "accommodation",
+      "t": "kleppjarnsreykir",
+      "tn": "Kleppjárnsreykir",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hverinn",
+      "n": "Hverinn",
+      "c": "restaurants-cafes",
+      "t": "kleppjarnsreykir",
+      "tn": "Kleppjárnsreykir",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kleppjarnsreykir",
+      "n": "Kleppjárnsreykir",
+      "c": "accommodation",
+      "t": "kleppjarnsreykir",
+      "tn": "Kleppjárnsreykir",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "krauma",
+      "n": "Krauma",
+      "c": "wellness-pools",
+      "t": "kleppjarnsreykir",
+      "tn": "Kleppjárnsreykir",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "laugavellir",
+      "n": "Laugavellir",
+      "c": "tours",
+      "t": "kleppjarnsreykir",
+      "tn": "Kleppjárnsreykir",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "logaland",
+      "n": "Logaland",
+      "c": "museums-attractions",
+      "t": "kleppjarnsreykir",
+      "tn": "Kleppjárnsreykir",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "staldri",
+      "n": "Staldriđ",
+      "c": "restaurants-cafes",
+      "t": "kleppjarnsreykir",
+      "tn": "Kleppjárnsreykir",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sundlaugin-kleppjarnsreykjum",
+      "n": "Sundlaugin Kleppjárnsreykjum",
+      "c": "wellness-pools",
+      "t": "kleppjarnsreykir",
+      "tn": "Kleppjárnsreykir",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "black-timber-house-vacation-home",
+      "n": "Black timber house Vacation Home",
+      "c": "accommodation",
+      "t": "melahverfi",
+      "tn": "Melahverfi",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-hafnarfjall",
+      "n": "Hotel Hafnarfjall",
+      "c": "accommodation",
+      "t": "melahverfi",
+      "tn": "Melahverfi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-laxarbakki",
+      "n": "Hotel Laxarbakki",
+      "c": "accommodation",
+      "t": "melahverfi",
+      "tn": "Melahverfi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "husasmidjan",
+      "n": "Húsasmiðjan",
+      "c": "shops",
+      "t": "melahverfi",
+      "tn": "Melahverfi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hvalfjardarsveit-cottage",
+      "n": "Hvalfjarðarsveit Cottage",
+      "c": "accommodation",
+      "t": "melahverfi",
+      "tn": "Melahverfi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "moar-cottage",
+      "n": "Moar Cottage",
+      "c": "accommodation",
+      "t": "melahverfi",
+      "tn": "Melahverfi",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "moar-cottages",
+      "n": "Móar Cottages",
+      "c": "accommodation",
+      "t": "melahverfi",
+      "tn": "Melahverfi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ob",
+      "n": "ÓB",
+      "c": "transport",
+      "t": "melahverfi",
+      "tn": "Melahverfi",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "campsite-olafsvik",
+      "n": "Campsite Ólafsvík",
+      "c": "accommodation",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "galleri-jokull",
+      "n": "Gallerí Jökull",
+      "c": "shops",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-hof",
+      "n": "Guesthouse Hof",
+      "c": "accommodation",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-olafsvik",
+      "n": "Hotel Olafsvik",
+      "c": "accommodation",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-vest-mar",
+      "n": "Hotel Vest Mar",
+      "c": "accommodation",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kaldilaekur",
+      "n": "Kaldilækur",
+      "c": "restaurants-cafes",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kassinn",
+      "n": "Kassinn",
+      "c": "shops",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "laki-tours-whale-tour",
+      "n": "Láki Tours (Whale Tour)",
+      "c": "tours",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "matarlist",
+      "n": "Matarlist",
+      "c": "restaurants-cafes",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-olafsvik",
+      "n": "N1 Ólafsvík",
+      "c": "transport",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "olafsvik-apartments",
+      "n": "Olafsvik Apartments",
+      "c": "accommodation",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "olis-snaefellsbae",
+      "n": "Olís Snæfellsbæ",
+      "c": "shops",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "restaurant-olavsvik",
+      "n": "restaurant Olavsvik",
+      "c": "restaurants-cafes",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sker-restaurant",
+      "n": "Sker Restaurant",
+      "c": "restaurants-cafes",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "soluskali-o-k",
+      "n": "Söluskáli Ó.K.",
+      "c": "restaurants-cafes",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tjaldsvaedi",
+      "n": "Tjaldsvæði",
+      "c": "accommodation",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "verslunin-hrund",
+      "n": "Verslunin Hrund",
+      "c": "shops",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vinbudin",
+      "n": "Vínbúðin",
+      "c": "shops",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "welcome-apartments",
+      "n": "Welcome Apartments",
+      "c": "accommodation",
+      "t": "olafsvik",
+      "tn": "Ólafsvík",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "basalt-hotel",
+      "n": "Basalt hótel",
+      "c": "accommodation",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bruaras-geo-center",
+      "n": "Brúarás Geo Center",
+      "c": "restaurants-cafes",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fosshotel-reykholt",
+      "n": "Fosshotel Reykholt",
+      "c": "accommodation",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-gamli-baer",
+      "n": "Guesthouse Gamli Bær",
+      "c": "accommodation",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-steindorsstadir",
+      "n": "Guesthouse Steindórsstadir",
+      "c": "accommodation",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "heimskringlan",
+      "n": "Heimskringlan",
+      "c": "restaurants-cafes",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-a-2",
+      "n": "Hotel A",
+      "c": "accommodation",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-husafell",
+      "n": "Hotel Husafell",
+      "c": "accommodation",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "hotel-a",
+      "n": "Hótel Á",
+      "c": "accommodation",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hraunfossar-restaurant",
+      "n": "Hraunfossar Restaurant",
+      "c": "restaurants-cafes",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "husafell-bistro",
+      "n": "Húsafell Bistró",
+      "c": "restaurants-cafes",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "husafell-camping",
+      "n": "Húsafell Camping",
+      "c": "accommodation",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "husafell-sundlaug",
+      "n": "Húsafell Sundlaug",
+      "c": "wellness-pools",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "into-the-glacier",
+      "n": "Into the Glacier",
+      "c": "tours",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "jordin-a-breida",
+      "n": "Jörðin á Breiða",
+      "c": "tours",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "krauma-geothermal-baths",
+      "n": "Krauma Geothermal baths",
+      "c": "wellness-pools",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "krosslaug",
+      "n": "Krosslaug",
+      "c": "wellness-pools",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "meldun-skograekt",
+      "n": "Meldún skógrækt",
+      "c": "shops",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "n1-self-service",
+      "n": "N1 Self service",
+      "c": "transport",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "night-day-lodge-glass-roof-with-hot-tub",
+      "n": "Night & Day lodge glass roof with hot tub",
+      "c": "accommodation",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "reykjadalsa",
+      "n": "Reykjadalsá",
+      "c": "shops",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sheep-horsefarm-kopareykir",
+      "n": "Sheep & Horsefarm Kópareykir",
+      "c": "accommodation",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skjalfti",
+      "n": "Skjálfti",
+      "c": "transport",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "snorralaug",
+      "n": "Snorralaug",
+      "c": "wellness-pools",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "snorrastofa-museum",
+      "n": "Snorrastofa museum",
+      "c": "museums-attractions",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "the-cave",
+      "n": "The Cave",
+      "c": "tours",
+      "t": "reykholt-borgarbyggd",
+      "tn": "Reykholt (Borgarbyggð)",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "north-star-apartments-rif",
+      "n": "North Star Apartments Rif",
+      "c": "accommodation",
+      "t": "rif",
+      "tn": "Rif",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "svodufoss",
+      "n": "Svöðufoss",
+      "c": "activities",
+      "t": "rif",
+      "tn": "Rif",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "the-freezer-hostel",
+      "n": "The Freezer Hostel",
+      "c": "accommodation",
+      "t": "rif",
+      "tn": "Rif",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "natthagi",
+      "n": "Nátthagi",
+      "c": "accommodation",
+      "t": "snaefellsbaer-rural",
+      "tn": "Snæfellsbær (rural)",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tradir",
+      "n": "Tradir",
+      "c": "accommodation",
+      "t": "snaefellsbaer-rural",
+      "tn": "Snæfellsbær (rural)",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "atlantsolia",
+      "n": "Atlantsolía",
+      "c": "transport",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "berserkir-og-valkyrjur",
+      "n": "Berserkir og Valkyrjur",
+      "c": "tours",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bjarnarhofn-shark-museum",
+      "n": "Bjarnarhofn Shark Museum",
+      "c": "museums-attractions",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bjarnarhofn-shark-museum-2",
+      "n": "Bjarnarhöfn shark museum",
+      "c": "museums-attractions",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "bonus",
+      "n": "Bónus",
+      "c": "shops",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "breidafjardarferjan-baldur",
+      "n": "Breiðafjarðarferjan Baldur",
+      "c": "tours",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "baenir-og-braud",
+      "n": "Bænir og Brauð",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "comfort-guest-house",
+      "n": "Comfort Guest House",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "farfuglaheimili",
+      "n": "Farfuglaheimili",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "fosshotel-stykkisholmur",
+      "n": "Fosshótel Stykkishólmur",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "galleri-braggi",
+      "n": "Gallerí Braggi",
+      "c": "shops",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "gardur-restored-house-four-bedroom-house",
+      "n": "Garður restored house Four Bedroom House",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "golfklubburinn-mostri",
+      "n": "Golfklúbburinn Mostri",
+      "c": "activities",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "guesthouse-olmu",
+      "n": "Guesthouse Ölmu",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hafnarvagninn-fish-and-chips",
+      "n": "Hafnarvagninn Fish and Chips",
+      "c": "restaurants-cafes",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "harbour-hostel",
+      "n": "Harbour Hostel",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-breidafjordur",
+      "n": "Hotel Breidafjordur",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-karolina",
+      "n": "Hotel Karólína",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hotel-egilsen",
+      "n": "Hótel Egilsen",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hraunhals",
+      "n": "Hraunháls",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "hofdagata-gisting",
+      "n": "Höfðagata gisting",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ilmkjarnavorur-ilmkjarnaoliur",
+      "n": "Ilmkjarnavörur ilmkjarnaolíur",
+      "c": "shops",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ithrottamidstodin",
+      "n": "Íþróttamiðstöðin",
+      "c": "wellness-pools",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "kontiki-kayak-tours",
+      "n": "Kontiki Kayak Tours",
+      "c": "tours",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "kram-is-stykkisholmi",
+      "n": "Kram.is Stykkishólmi",
+      "c": "shops",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "langey-homestay-in-stykkisholmur-iceland",
+      "n": "Langey, homestay, in Stykkishólmur, Iceland",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "loa-tours",
+      "n": "Loa Tours",
+      "c": "tours",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "lyfja-stykkisholmi",
+      "n": "Lyfja Stykkishólmi",
+      "c": "shops",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "narfeyrarstofa",
+      "n": "Narfeyrarstofa",
+      "c": "restaurants-cafes",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "nesbraud-ehf",
+      "n": "Nesbrauð ehf",
+      "c": "restaurants-cafes",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "norska-husid-byggdasafn-snaefellinga-og-hnappdaela",
+      "n": "Norska húsið Byggðasafn Snæfellinga og Hnappdæla",
+      "c": "museums-attractions",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ocean-adventure-tours",
+      "n": "Ocean Adventure Tours",
+      "c": "tours",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "olis",
+      "n": "Olís",
+      "c": "transport",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "oskastundir",
+      "n": "Óskastundir",
+      "c": "tours",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "reiturinn-stykkisholmi",
+      "n": "Reiturinn Stykkishólmi",
+      "c": "activities",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "seatours",
+      "n": "Seatours",
+      "c": "tours",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "sjavarborg-cafe-guesthouse",
+      "n": "Sjávarborg café & guesthouse",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sjavarpakkhusid",
+      "n": "Sjávarpakkhúsið",
+      "c": "restaurants-cafes",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skipavik-verslun",
+      "n": "Skipavík verslun",
+      "c": "shops",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skipper-restaurant",
+      "n": "Skipper Restaurant",
+      "c": "restaurants-cafes",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "skurinn",
+      "n": "Skurinn",
+      "c": "restaurants-cafes",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stundarfridur",
+      "n": "Stundarfriður",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "stykkisholmur-camping-ground",
+      "n": "Stykkisholmur Camping Ground",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "sundabakki-heimagisting-accommodation",
+      "n": "Sundabakki Heimagisting Accommodation",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "tjaldsvaedi-stykkisholms",
+      "n": "Tjaldsvæði Stykkishólms",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vatnasafn",
+      "n": "Vatnasafn",
+      "c": "museums-attractions",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vatnsas-10-guest-house",
+      "n": "Vatnsás 10 GUEST HOUSE",
+      "c": "accommodation",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vikurvollur",
+      "n": "Víkurvöllur",
+      "c": "activities",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "vinbudin",
+      "n": "Vínbúðin",
+      "c": "shops",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "aedarsetur-islands",
+      "n": "Æðarsetur Íslands",
+      "c": "museums-attractions",
+      "t": "stykkisholmur",
+      "tn": "Stykkishólmur",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "a-journey-back-home",
+      "n": "A journey back home",
+      "c": "travel-agencies",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "baulan",
+      "n": "Baulan",
+      "c": "shops",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "brennan",
+      "n": "Brennan",
+      "c": "museums-attractions",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ferdathjonustan-homluholti",
+      "n": "Ferðaþjónustan Hömluholti",
+      "c": "tours",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "ferdathjonustan-snorrastodum",
+      "n": "Ferðaþjónustan Snorrastöðum",
+      "c": "tours",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "hawk-the-beard-tours",
+      "n": "Hawk The Beard Tours",
+      "c": "tours",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "hestaland",
+      "n": "Hestaland",
+      "c": "tours",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "hotel-varmaland",
+      "n": "Hotel Varmaland",
+      "c": "accommodation",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "iceland-by-horse",
+      "n": "Iceland By Horse",
+      "c": "tours",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 0,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "iceland-guesthouse-hvita",
+      "n": "Iceland Guesthouse Hvítá",
+      "c": "accommodation",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "icelandic-explorer-media",
+      "n": "Icelandic Explorer Media",
+      "c": "travel-agencies",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "kimpfler",
+      "n": "Kimpfler",
+      "c": "travel-agencies",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "lyngholt-munadarnesi",
+      "n": "Lyngholt Munaðarnesi",
+      "c": "accommodation",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "milli-vina-guesthouse",
+      "n": "Milli Vina Guesthouse",
+      "c": "accommodation",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "munadarnes",
+      "n": "Munaðarnes",
+      "c": "tours",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "mulakot-cozy-cabins",
+      "n": "Múlakot Cozy Cabins",
+      "c": "accommodation",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "orkan",
+      "n": "Orkan",
+      "c": "transport",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "ob",
+      "n": "ÓB",
+      "c": "transport",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "rest-in-the-west-immerse-iceland",
+      "n": "Rest in the West, Immerse Iceland",
+      "c": "travel-agencies",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 1,
+      "f": 0
+    },
+    {
+      "s": "sveppasmidja",
+      "n": "Sveppasmiðja",
+      "c": "shops",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 1,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "svignaskard-orlofshus",
+      "n": "Svignaskarð. Orlofshús",
+      "c": "accommodation",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    },
+    {
+      "s": "varmaland-villa",
+      "n": "Varmaland Villa",
+      "c": "accommodation",
+      "t": "varmaland",
+      "tn": "Varmaland",
+      "w": 0,
+      "l": 0,
+      "f": 0
+    }
+  ]
+}

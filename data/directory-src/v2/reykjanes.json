@@ -1,0 +1,5264 @@
+{
+  "region_slug": "reykjanes",
+  "region_name": "Reykjanes",
+  "region_name_is": "Suðurnes",
+  "scope": "v2",
+  "towns": [
+    {
+      "town_slug": "brunnastadahverfi",
+      "city_town_village": "Brunnastaðahverfi",
+      "listings": [
+        {
+          "id": "i365-eddeb57721ab",
+          "slug": "geymsluhusnaedi-audnum-2",
+          "url_slug": "geymsluhusnaedi-audnum-2",
+          "name": "Geymsluhúsnæði Auðnum 2",
+          "display_name": "Geymsluhúsnæði Auðnum 2",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Brunnastaðahverfi",
+          "town_slug": "brunnastadahverfi",
+          "settlement_relation": "near",
+          "lat": 64.011657,
+          "lon": -22.316408,
+          "overture_id": "914cb4e9-b229-4afa-9c54-43db6cf3317c",
+          "overture_category": "storage_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "gardur",
+      "city_town_village": "Garður",
+      "listings": [
+        {
+          "id": "i365-d23fc5f61f2a",
+          "slug": "ithrottamidstodin-gardi",
+          "url_slug": "ithrottamidstodin-gardi",
+          "name": "Íþróttamiðstöðin Garði",
+          "display_name": "Íþróttamiðstöðin Garði",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Garður",
+          "town_slug": "gardur",
+          "settlement_relation": "in",
+          "lat": 64.07283,
+          "lon": -22.655437,
+          "official_website": "http://ig.is/",
+          "website_domain": "ig.is",
+          "overture_id": "d1836de6-5cc0-4efc-acf6-0d04ab7d3097",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-98c528c6ff11",
+          "slug": "tonlistarskoliinn-i-gardi",
+          "url_slug": "tonlistarskoliinn-i-gardi",
+          "name": "Tonlistarskoliinn i Gardi",
+          "display_name": "Tonlistarskoliinn i Gardi",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Garður",
+          "town_slug": "gardur",
+          "settlement_relation": "in",
+          "lat": 64.069758,
+          "lon": -22.651692,
+          "official_website": "https://tonogard.sudurnesjabaer.is/",
+          "website_domain": "tonogard.sudurnesjabaer.is",
+          "overture_id": "56355990-9f15-46e0-9dba-897666d5a33f",
+          "overture_category": "music_school",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "grindavik",
+      "city_town_village": "Grindavík",
+      "listings": [
+        {
+          "id": "i365-aa79a8fed49d",
+          "slug": "betra-har",
+          "url_slug": "betra-har",
+          "name": "Betra Hár",
+          "display_name": "Betra Hár",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.844882,
+          "lon": -22.434731,
+          "overture_id": "6e5c9442-4bf1-489a-833e-695ff9d2e586",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1cb9fc776655",
+          "slug": "einar-s-gym",
+          "url_slug": "einar-s-gym",
+          "name": "Einar's Gym",
+          "display_name": "Einar's Gym",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.840082,
+          "lon": -22.409354,
+          "overture_id": "9f1ec93f-faee-4e8c-b061-eb134bd503be",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a606a9adcdcd",
+          "slug": "elliheimilid-vidihlid",
+          "url_slug": "elliheimilid-vidihlid",
+          "name": "Elliheimilið Víðihlíð",
+          "display_name": "Elliheimilið Víðihlíð",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.843564,
+          "lon": -22.420138,
+          "overture_id": "adddb080-b11b-4e74-ae1f-af16e8c7d0c7",
+          "overture_category": "home_developer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-71b41d03986d",
+          "slug": "fasteignasala-reykjaness-ehf",
+          "url_slug": "fasteignasala-reykjaness-ehf",
+          "name": "Fasteignasala Reykjaness ehf",
+          "display_name": "Fasteignasala Reykjaness ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.841084,
+          "lon": -22.437317,
+          "official_website": "http://www.netver.is/",
+          "website_domain": "netver.is",
+          "overture_id": "e645f787-1f8d-42e7-a8c8-e30e2c805eb6",
+          "overture_category": "real_estate_agent",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-cad5d0b88314",
+          "slug": "fjoltak",
+          "url_slug": "fjoltak",
+          "name": "Fjöltak",
+          "display_name": "Fjöltak",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.835476,
+          "lon": -22.436786,
+          "official_website": "http://www.fjoltak.is/",
+          "website_domain": "fjoltak.is",
+          "overture_id": "c6fc5e5b-544a-451e-a888-44c2061ae15c",
+          "overture_category": "automation_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0e36a63eea4e",
+          "slug": "fms-grindavik",
+          "url_slug": "fms-grindavik",
+          "name": "FMS Grindavík",
+          "display_name": "FMS Grindavík",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.84012,
+          "lon": -22.42771,
+          "official_website": "http://fms.is/",
+          "website_domain": "fms.is",
+          "overture_id": "85a9ae57-6aca-4ed9-bfe6-fc8917f1e8bd",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0af88527c646",
+          "slug": "grindavikurhofn",
+          "url_slug": "grindavikurhofn",
+          "name": "Grindavikurhofn",
+          "display_name": "Grindavikurhofn",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.839624,
+          "lon": -22.42981,
+          "overture_id": "826bc305-5b38-44eb-b0f7-cef49b8c67ac",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ba93ee506f33",
+          "slug": "harstofan",
+          "url_slug": "harstofan",
+          "name": "Hárstofan",
+          "display_name": "Hárstofan",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.84492,
+          "lon": -22.43437,
+          "overture_id": "aa0c8193-55f6-4c8f-9c55-63295b0729b4",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8952b24406fd",
+          "slug": "hs-orka",
+          "url_slug": "hs-orka",
+          "name": "HS Orka",
+          "display_name": "HS Orka",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.87871,
+          "lon": -22.43112,
+          "overture_id": "82f4ca62-1a2e-4acd-921a-209aeb13fc59",
+          "overture_category": "energy_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-10a8c2c9fe9a",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.84268,
+          "lon": -22.43534,
+          "official_website": "http://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "ccb079ec-979e-4732-8542-890600757915",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f0dc7baac545",
+          "slug": "portid-grindavik",
+          "url_slug": "portid-grindavik",
+          "name": "Portið Grindavík",
+          "display_name": "Portið Grindavík",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.837655,
+          "lon": -22.431959,
+          "overture_id": "c7740f81-5096-4c19-8780-77d650b2c9ef",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8aa025cf8bef",
+          "slug": "susanna-s-nails",
+          "url_slug": "susanna-s-nails",
+          "name": "Susanna's nails",
+          "display_name": "Susanna's nails",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík",
+          "town_slug": "grindavik",
+          "settlement_relation": "in",
+          "lat": 63.8462,
+          "lon": -22.43998,
+          "overture_id": "a13f4ef9-bf59-4c8a-9460-1ac0dd290c76",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "grindavik-rural",
+      "city_town_village": "Grindavík (rural)",
+      "listings": [
+        {
+          "id": "i365-198b363aafc7",
+          "slug": "lara-moar",
+          "url_slug": "lara-moar",
+          "name": "Lára ∞ Móar",
+          "display_name": "Lára ∞ Móar",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Grindavík (rural)",
+          "town_slug": "grindavik-rural",
+          "settlement_relation": "rural_municipality",
+          "lat": 63.969533,
+          "lon": -21.899416,
+          "official_website": "http://www.moarstudio.is/",
+          "website_domain": "moarstudio.is",
+          "overture_id": "8b08d8e9-09ec-4596-9ffa-2f77c406c5ca",
+          "overture_category": "naturopathic_medicine",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "hafnir",
+      "city_town_village": "Hafnir",
+      "listings": [
+        {
+          "id": "i365-1e2973c88a34",
+          "slug": "amj-bifhjolaverkstaedi",
+          "url_slug": "amj-bifhjolaverkstaedi",
+          "name": "AMJ Bifhjólaverkstæði",
+          "display_name": "AMJ Bifhjólaverkstæði",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Hafnir",
+          "town_slug": "hafnir",
+          "settlement_relation": "in",
+          "lat": 63.93502,
+          "lon": -22.68698,
+          "official_website": "http://amj.is/",
+          "website_domain": "amj.is",
+          "overture_id": "a8cb4aac-d8e1-4d7b-a37e-3d075126f96c",
+          "overture_category": "motorcycle_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8b4d559aca5e",
+          "slug": "reykjanes-power-station",
+          "url_slug": "reykjanes-power-station",
+          "name": "Reykjanes Power Station",
+          "display_name": "Reykjanes Power Station",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Hafnir",
+          "town_slug": "hafnir",
+          "settlement_relation": "near",
+          "lat": 63.826389,
+          "lon": -22.681944,
+          "overture_id": "2a71eff5-ac17-4ed8-91a2-f78f79dae2e4",
+          "overture_category": "energy_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "keflavik",
+      "city_town_village": "Keflavík",
+      "listings": [
+        {
+          "id": "i365-547258cb8669",
+          "slug": "alasund-shipbrokers",
+          "url_slug": "alasund-shipbrokers",
+          "name": "Alasund Shipbrokers",
+          "display_name": "Alasund Shipbrokers",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.996126,
+          "lon": -22.548086,
+          "official_website": "http://www.alasund.is/",
+          "website_domain": "alasund.is",
+          "overture_id": "b5be3b0c-1df3-4c6a-b715-74f129a5f0f5",
+          "overture_category": "boat_dealer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7dd80b9953c3",
+          "slug": "alpha-gym",
+          "url_slug": "alpha-gym",
+          "name": "Alpha Gym",
+          "display_name": "Alpha Gym",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.995712,
+          "lon": -22.549834,
+          "official_website": "http://www.alphagym.is/",
+          "website_domain": "alphagym.is",
+          "overture_id": "b9961a4c-726b-4d35-a44d-6e4f161e77fb",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6b605a62b0a3",
+          "slug": "alrun-snyrtistofa",
+          "url_slug": "alrun-snyrtistofa",
+          "name": "Alrún Snyrtistofa",
+          "display_name": "Alrún Snyrtistofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.999741,
+          "lon": -22.557875,
+          "official_website": "https://www.fresha.com/a/nenita-har-og-dekur-keflavik-hringbraut-99-eeqhhwyf/booking?modal=employee-profile&employeeId=2706412&back=%2Fa%2Fnenita-har-og-dekur-keflavik-hringbraut-99-eeqhhwyf&cartId=b5777fc1-4101-4070-9f12-d68de815064b",
+          "website_domain": "fresha.com",
+          "overture_id": "66bc0ae2-b698-443b-9887-9e40a7bad053",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1c7e9ea56aa9",
+          "slug": "barber-shop-spa",
+          "url_slug": "barber-shop-spa",
+          "name": "Barber SHOP & SPA",
+          "display_name": "Barber SHOP & SPA",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.002166,
+          "lon": -22.561775,
+          "overture_id": "ffdab6c9-f498-4273-85c4-efbf5f81a568",
+          "overture_category": "barber",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6790e196bcfb",
+          "slug": "beauty-m-iceland-nail-salon",
+          "url_slug": "beauty-m-iceland-nail-salon",
+          "name": "Beauty M Iceland Nail salon",
+          "display_name": "Beauty M Iceland Nail salon",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.004875,
+          "lon": -22.5741,
+          "overture_id": "08cc348b-674b-4a58-ac29-c5a718a222e5",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8b3d779b451d",
+          "slug": "bella-snyrtistofa",
+          "url_slug": "bella-snyrtistofa",
+          "name": "Bella Snyrtistofa",
+          "display_name": "Bella Snyrtistofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.003356,
+          "lon": -22.555392,
+          "overture_id": "0e40efae-3921-4bb7-83ce-61bdeb3c0886",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7b98c07f6025",
+          "slug": "bilageirinn-ehf",
+          "url_slug": "bilageirinn-ehf",
+          "name": "Bílageirinn ehf",
+          "display_name": "Bílageirinn ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.009688,
+          "lon": -22.565352,
+          "official_website": "http://www.bilageirinn.is/",
+          "website_domain": "bilageirinn.is",
+          "overture_id": "d1baba2f-e47d-4ca8-aadc-ec39d6eacc6c",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-841efef9f41c",
+          "slug": "bilapunkturinn",
+          "url_slug": "bilapunkturinn",
+          "name": "Bílapunkturinn",
+          "display_name": "Bílapunkturinn",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.00883,
+          "lon": -22.562319,
+          "official_website": "http://www.bilapunkturinn.is/",
+          "website_domain": "bilapunkturinn.is",
+          "overture_id": "6f08ac02-79f1-4f5f-aefc-ef3d3bbbb168",
+          "overture_category": "auto_body_shop",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1882a68f6f0d",
+          "slug": "bilaver-ak-ehf",
+          "url_slug": "bilaver-ak-ehf",
+          "name": "Bílaver ÁK ehf.",
+          "display_name": "Bílaver ÁK ehf.",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.998206,
+          "lon": -22.577823,
+          "official_website": "http://bilaver.is/",
+          "website_domain": "bilaver.is",
+          "overture_id": "263489b1-0d0b-4c6f-a767-61635ff3d8a8",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-3e65771c1456",
+          "slug": "bilaverkstaedi-thoris",
+          "url_slug": "bilaverkstaedi-thoris",
+          "name": "Bílaverkstæði Þóris",
+          "display_name": "Bílaverkstæði Þóris",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.989185,
+          "lon": -22.5436,
+          "overture_id": "e2f35baa-c5eb-47c8-8716-a6eeff12fd31",
+          "overture_category": "auto_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-3908e6289713",
+          "slug": "bilruduthjonustan-ehf",
+          "url_slug": "bilruduthjonustan-ehf",
+          "name": "Bílrúðuþjónustan ehf",
+          "display_name": "Bílrúðuþjónustan ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.009327,
+          "lon": -22.566119,
+          "official_website": "http://bilruduthjonustan.is/",
+          "website_domain": "bilruduthjonustan.is",
+          "overture_id": "44fd5fd7-d9ce-4b1f-a551-aad0264e5adc",
+          "overture_category": "auto_glass_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-65afaf3e46b5",
+          "slug": "blue-hollin",
+          "url_slug": "blue-hollin",
+          "name": "Blue Höllin",
+          "display_name": "Blue Höllin",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.997475,
+          "lon": -22.560675,
+          "overture_id": "5da1fda1-77d9-410b-bc03-51901e26dc05",
+          "overture_category": "sport_or_fitness_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4370a94161be",
+          "slug": "bokhald-hja-kotu",
+          "url_slug": "bokhald-hja-kotu",
+          "name": "Bókhald hjá Kötu",
+          "display_name": "Bókhald hjá Kötu",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.002902,
+          "lon": -22.554308,
+          "official_website": "http://www.bhk.is/",
+          "website_domain": "bhk.is",
+          "overture_id": "0cf43baf-d3ad-4b5d-b078-95d91f88761f",
+          "overture_category": "accountant",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2ae0ea13573c",
+          "slug": "bonstodin-aba",
+          "url_slug": "bonstodin-aba",
+          "name": "Bónstöðin ABÁ",
+          "display_name": "Bónstöðin ABÁ",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.00244,
+          "lon": -22.54998,
+          "overture_id": "9737c655-ab28-4d5a-86cd-8cbf3e4c9f90",
+          "overture_category": "auto_detailing",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6ccededa0f5b",
+          "slug": "carisma-snyrtistofa",
+          "url_slug": "carisma-snyrtistofa",
+          "name": "Carisma snyrtistofa",
+          "display_name": "Carisma snyrtistofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.001669,
+          "lon": -22.551859,
+          "official_website": "http://carisma.is/",
+          "website_domain": "carisma.is",
+          "overture_id": "0a928f1c-5f58-4175-a338-a4ca5cba06bc",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2c412475e81a",
+          "slug": "diy-skurinn-self-sevice-garage",
+          "url_slug": "diy-skurinn-self-sevice-garage",
+          "name": "Diy Skúrinn / Self sevice garage",
+          "display_name": "Diy Skúrinn / Self sevice garage",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.00991,
+          "lon": -22.56814,
+          "overture_id": "bf752f89-505b-49c7-9eed-25858f576b0f",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-be6d1bce3685",
+          "slug": "dosasel",
+          "url_slug": "dosasel",
+          "name": "Dósasel",
+          "display_name": "Dósasel",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.003526,
+          "lon": -22.552332,
+          "overture_id": "a354e654-9894-4a5b-98d0-03b10396e10f",
+          "overture_category": "industrial_equipment_manufacturer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b3f96f8d4c3e",
+          "slug": "efnalaugin-vik-ehf",
+          "url_slug": "efnalaugin-vik-ehf",
+          "name": "Efnalaugin Vík ehf",
+          "display_name": "Efnalaugin Vík ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.998899,
+          "lon": -22.578226,
+          "overture_id": "29579e61-2589-4440-ab6c-cf3f54be6ec8",
+          "overture_category": "laundromat",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-fe700c5d608b",
+          "slug": "eignamidlun-sudurnesja",
+          "url_slug": "eignamidlun-sudurnesja",
+          "name": "Eignamidlun Sudurnesja",
+          "display_name": "Eignamidlun Sudurnesja",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.001068,
+          "lon": -22.551418,
+          "official_website": "http://www.es.is/",
+          "website_domain": "es.is",
+          "overture_id": "34e5b81d-43e8-4e87-9b1a-eb02c161aff1",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ccd9a3f23fa7",
+          "slug": "eignasala",
+          "url_slug": "eignasala",
+          "name": "Eignasala",
+          "display_name": "Eignasala",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.995628,
+          "lon": -22.549189,
+          "official_website": "http://eignasala.is/",
+          "website_domain": "eignasala.is",
+          "overture_id": "8b16b881-ba4a-4b95-8229-754e8410527d",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-3f14c1324107",
+          "slug": "eldvarnir",
+          "url_slug": "eldvarnir",
+          "name": "Eldvarnir",
+          "display_name": "Eldvarnir",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.99657,
+          "lon": -22.576558,
+          "official_website": "http://www.eldvarnir.is/",
+          "website_domain": "eldvarnir.is",
+          "overture_id": "226e7bcf-1053-491f-81d2-10f57df05dab",
+          "overture_category": "fire_protection_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a76bee2decde",
+          "slug": "epoxy-golf",
+          "url_slug": "epoxy-golf",
+          "name": "Epoxy Gólf",
+          "display_name": "Epoxy Gólf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.991081,
+          "lon": -22.545343,
+          "official_website": "http://www.epoxygolf.is/",
+          "website_domain": "epoxygolf.is",
+          "overture_id": "7cc7614c-70ff-4e7a-8113-b714aba6a6ae",
+          "overture_category": "contractor",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-933537d5fb4f",
+          "slug": "glam",
+          "url_slug": "glam",
+          "name": "GLAM",
+          "display_name": "GLAM",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.001952,
+          "lon": -22.552121,
+          "overture_id": "6094b036-d8f0-453d-870c-5fce6d280df0",
+          "overture_category": "hair_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6e111559b1b2",
+          "slug": "glersalan",
+          "url_slug": "glersalan",
+          "name": "Glersalan",
+          "display_name": "Glersalan",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.99793,
+          "lon": -22.576711,
+          "official_website": "http://www.glersalan.is/",
+          "website_domain": "glersalan.is",
+          "overture_id": "3880da14-1b7f-4232-abba-c2499c886582",
+          "overture_category": "glass_and_mirror_sales_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-da0fcc8f1332",
+          "slug": "go-campers-iceland",
+          "url_slug": "go-campers-iceland",
+          "name": "Go Campers Iceland",
+          "display_name": "Go Campers Iceland",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.015524,
+          "lon": -22.576189,
+          "official_website": "https://www.gocampers.is/",
+          "website_domain": "gocampers.is",
+          "overture_id": "ec8721a2-f018-4991-a6a8-7e94dfb11cef",
+          "overture_category": "bus_rental",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-582bb6998eeb",
+          "slug": "harsnyrtistofan-carino",
+          "url_slug": "harsnyrtistofan-carino",
+          "name": "Harsnyrtistofan Carino",
+          "display_name": "Harsnyrtistofan Carino",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.993662,
+          "lon": -22.549926,
+          "overture_id": "fb5ce558-89c0-4b29-b1c8-e95f56198e79",
+          "overture_category": "hair_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-81e42706e032",
+          "slug": "har-og-snyrtistofan-ziva",
+          "url_slug": "har-og-snyrtistofan-ziva",
+          "name": "Hár-og snyrtistofan Ziva",
+          "display_name": "Hár og snyrtistofan Ziva",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.000717,
+          "lon": -22.550951,
+          "official_website": "http://www.ziva.is/",
+          "website_domain": "ziva.is",
+          "overture_id": "445375ee-604d-4cb8-a6e4-efa233bd4c3e",
+          "overture_category": "hair_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a258267cf567",
+          "slug": "heidarbol",
+          "url_slug": "heidarbol",
+          "name": "Heiðarból",
+          "display_name": "Heiðarból",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.005996,
+          "lon": -22.575788,
+          "overture_id": "cb41f931-f51e-419b-a9d1-01839fb7129a",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-574469b36f97",
+          "slug": "hnefaleikafelag-reykjaness",
+          "url_slug": "hnefaleikafelag-reykjaness",
+          "name": "Hnefaleikafélag Reykjaness",
+          "display_name": "Hnefaleikafélag Reykjaness",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.995546,
+          "lon": -22.576594,
+          "overture_id": "ddac4781-7930-42ea-890a-7e2509584d6b",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8744ffa9949a",
+          "slug": "haefo-smidja",
+          "url_slug": "haefo-smidja",
+          "name": "Hæfó Smiðja",
+          "display_name": "Hæfó Smiðja",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.0167,
+          "lon": -22.5667,
+          "overture_id": "16607897-d3d0-4e37-9a5f-df36833f6db4",
+          "overture_category": "health_care",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-06c382dba578",
+          "slug": "jaccar-creative",
+          "url_slug": "jaccar-creative",
+          "name": "Jaccar Creative",
+          "display_name": "Jaccar Creative",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.00298,
+          "lon": -22.56536,
+          "overture_id": "1403ddff-22cb-41e8-ac81-75c69192e6b2",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a0bb02b659c3",
+          "slug": "kg-tjonavidgerdir",
+          "url_slug": "kg-tjonavidgerdir",
+          "name": "KG Tjónaviðgerðir",
+          "display_name": "KG Tjónaviðgerðir",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.00148,
+          "lon": -22.54745,
+          "official_website": "http://kgtjon.is/",
+          "website_domain": "kgtjon.is",
+          "overture_id": "3c6cbc24-43d2-4240-9b66-4cd7806a9450",
+          "overture_category": "tire_dealer_and_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4df025df7716",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.994623,
+          "lon": -22.551032,
+          "official_website": "http://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "32a3aa4b-e704-4d9b-ae2a-d8cf87e520cb",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-abe0876b2350",
+          "slug": "logmannsstofa-reykjanes",
+          "url_slug": "logmannsstofa-reykjanes",
+          "name": "Logmannsstofa Reykjanes",
+          "display_name": "Logmannsstofa Reykjanes",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.002615,
+          "lon": -22.553515,
+          "official_website": "http://www.lmsr.is/",
+          "website_domain": "lmsr.is",
+          "overture_id": "330d3630-f1b0-4269-a10b-d6f7ff0fe42f",
+          "overture_category": "legal_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-267a2294ef86",
+          "slug": "lorenanails",
+          "url_slug": "lorenanails",
+          "name": "LorenaNails",
+          "display_name": "LorenaNails",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.003381,
+          "lon": -22.555411,
+          "overture_id": "618f3d8c-2913-4731-9d1d-deb76e694534",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-593a259114f8",
+          "slug": "m2-fasteignasala",
+          "url_slug": "m2-fasteignasala",
+          "name": "M² Fasteignasala",
+          "display_name": "M² Fasteignasala",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.004639,
+          "lon": -22.573207,
+          "official_website": "http://www.fermetri.is/",
+          "website_domain": "fermetri.is",
+          "overture_id": "20272038-d4f9-4f0d-b458-42abda6568db",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b6c654d3e191",
+          "slug": "men-s-c-ve-barbershop",
+          "url_slug": "men-s-c-ve-barbershop",
+          "name": "MEN'S cʌve Barbershop",
+          "display_name": "MEN'S cʌve Barbershop",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.99988,
+          "lon": -22.5496,
+          "overture_id": "17565a8e-adac-45bf-9a8b-5682b8c3c4a4",
+          "overture_category": "barber",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7619183c19a0",
+          "slug": "metabolic-reykjanesbae",
+          "url_slug": "metabolic-reykjanesbae",
+          "name": "Metabolic Reykjanesbæ",
+          "display_name": "Metabolic Reykjanesbæ",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.999506,
+          "lon": -22.577677,
+          "official_website": "http://metabolicreykjanesbae.is/",
+          "website_domain": "metabolicreykjanesbae.is",
+          "overture_id": "0e6ce900-2983-434d-b1fd-69934271fd03",
+          "overture_category": "fitness_trainer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-9e8b97717432",
+          "slug": "modins-hargreidslustofa",
+          "url_slug": "modins-hargreidslustofa",
+          "name": "Móðins Hárgreiðslustofa",
+          "display_name": "Móðins Hárgreiðslustofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.004576,
+          "lon": -22.573592,
+          "overture_id": "7dafb633-b87f-4e18-ab25-248c16324298",
+          "overture_category": "hair_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-cb950d0eb0d9",
+          "slug": "n1-bilathjonusta",
+          "url_slug": "n1-bilathjonusta",
+          "name": "N1 Bílaþjónusta",
+          "display_name": "N1 Bílaþjónusta",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.997594,
+          "lon": -22.583493,
+          "official_website": "https://www.n1.is/stodvar/bilathjonustan-flugvellir-27/",
+          "website_domain": "n1.is",
+          "overture_id": "284cd59a-1af7-4526-a6cb-e9a7e0b5ea26",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "PinMeTo"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-9182e8173f47",
+          "slug": "niceland-productions",
+          "url_slug": "niceland-productions",
+          "name": "Niceland Productions",
+          "display_name": "Niceland Productions",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.009457,
+          "lon": -22.566638,
+          "overture_id": "06ebb34c-5d94-4c28-9155-0dce3972d08b",
+          "overture_category": "music_production",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b6d7c4dbbc88",
+          "slug": "oddfellow",
+          "url_slug": "oddfellow",
+          "name": "Oddfellow",
+          "display_name": "Oddfellow",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.008888,
+          "lon": -22.561123,
+          "overture_id": "bf382a44-863e-4688-9ef7-473666301f21",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7e665a9996f1",
+          "slug": "om-setrid",
+          "url_slug": "om-setrid",
+          "name": "om setrið",
+          "display_name": "om setrið",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.987746,
+          "lon": -22.5391,
+          "official_website": "http://omsetrid.is/",
+          "website_domain": "omsetrid.is",
+          "overture_id": "0198db25-69b7-41fb-b391-8897d98e9028",
+          "overture_category": "health_care",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a14545a48b10",
+          "slug": "orkustodin-ocean-view-gym",
+          "url_slug": "orkustodin-ocean-view-gym",
+          "name": "Orkustöðin ocean view gym",
+          "display_name": "Orkustöðin ocean view gym",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.992479,
+          "lon": -22.545463,
+          "official_website": "https://www.orkustod.is/taekjasalur",
+          "website_domain": "orkustod.is",
+          "overture_id": "c41e5e97-99a5-4ae4-96fc-e66ee7190dd2",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8bcedcabefe9",
+          "slug": "pacta-logmenn-sudurnes",
+          "url_slug": "pacta-logmenn-sudurnes",
+          "name": "PACTA Lögmenn - Suðurnes",
+          "display_name": "PACTA Lögmenn Suðurnes",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.994839,
+          "lon": -22.550918,
+          "official_website": "http://www.pacta.is/starfsstodvar/reykjanes/",
+          "website_domain": "pacta.is",
+          "overture_id": "a9e237e0-48b2-4556-9021-f52401a52906",
+          "overture_category": "attorney_or_law_firm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1242d4979243",
+          "slug": "plus-ehf",
+          "url_slug": "plus-ehf",
+          "name": "Plús ehf.",
+          "display_name": "Plús ehf.",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.002818,
+          "lon": -22.554572,
+          "official_website": "http://plusbokhald.is/",
+          "website_domain": "plusbokhald.is",
+          "overture_id": "3f85b012-e059-43e5-8444-36dd206f7660",
+          "overture_category": "financial_advising",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1d0a18b766f9",
+          "slug": "posthusid-keflavik",
+          "url_slug": "posthusid-keflavik",
+          "name": "Pósthúsið - Keflavík",
+          "display_name": "Pósthúsið Keflavík",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.996015,
+          "lon": -22.548398,
+          "official_website": "https://islandspostur.is/",
+          "website_domain": "islandspostur.is",
+          "overture_id": "7af2bebd-f8eb-4729-b6a9-c2d06fb711af",
+          "overture_category": "post_office",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6797ec0dfde0",
+          "slug": "primos-har-og-dekur",
+          "url_slug": "primos-har-og-dekur",
+          "name": "Primos hár og dekur",
+          "display_name": "Primos hár og dekur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.993698,
+          "lon": -22.547812,
+          "official_website": "https://www.fresha.com/providers/har-og-snyrtistofa-jrwcfq8l?pId=385546",
+          "website_domain": "fresha.com",
+          "overture_id": "6d94c8d8-9312-4acb-bef7-789f2790f4f1",
+          "overture_category": "barber",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-3cc382fba2b8",
+          "slug": "prodomo-fasteignasala",
+          "url_slug": "prodomo-fasteignasala",
+          "name": "PRODOMO Fasteignasala",
+          "display_name": "PRODOMO Fasteignasala",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.00471,
+          "lon": -22.555976,
+          "official_website": "http://www.prodomo.is/",
+          "website_domain": "prodomo.is",
+          "overture_id": "02955d90-f29d-4ddc-8f88-43b16e2284a9",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f3760af564ee",
+          "slug": "pustthjonusta-bjarkars",
+          "url_slug": "pustthjonusta-bjarkars",
+          "name": "Pústþjónusta Bjarkars",
+          "display_name": "Pústþjónusta Bjarkars",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.001226,
+          "lon": -22.544661,
+          "overture_id": "48f306e9-18cd-4533-bcc6-f27fbd5a6260",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-87bba4790e6a",
+          "slug": "radmennt",
+          "url_slug": "radmennt",
+          "name": "Ráðmennt",
+          "display_name": "Ráðmennt",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.003458,
+          "lon": -22.554485,
+          "official_website": "https://radmennt.is/",
+          "website_domain": "radmennt.is",
+          "overture_id": "896c8390-af66-4bb6-b4ea-4fa300e1dd1f",
+          "overture_category": "accountant",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-39d716687049",
+          "slug": "regus-courtyard-by-marriot",
+          "url_slug": "regus-courtyard-by-marriot",
+          "name": "Regus - Courtyard by Marriot",
+          "display_name": "Regus Courtyard by Marriot",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.999094,
+          "lon": -22.585555,
+          "official_website": "https://www.regus.com/is/is/5930",
+          "website_domain": "regus.com",
+          "overture_id": "4028f26e-f160-428c-b2f4-c7acff841ccb",
+          "overture_category": "rental_service",
+          "overture_datasets": [
+            "Overture",
+            "Uberall"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-dd55199e7d67",
+          "slug": "reidskoli-mana-2026",
+          "url_slug": "reidskoli-mana-2026",
+          "name": "Reiðskóli Mána 2026",
+          "display_name": "Reiðskóli Mána 2026",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.01881,
+          "lon": -22.59008,
+          "overture_id": "521c13f4-40bc-42a9-a95e-fb9441feabf6",
+          "overture_category": "horseback_riding_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ac3ecd8eb6ff",
+          "slug": "rental-car-in-iceland",
+          "url_slug": "rental-car-in-iceland",
+          "name": "Rental Car in Iceland",
+          "display_name": "Rental Car in Iceland",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.997098,
+          "lon": -22.579116,
+          "official_website": "https://rentalcariniceland.is/",
+          "website_domain": "rentalcariniceland.is",
+          "overture_id": "db2ae3c9-95dd-4da5-8bb4-a7c8bb6f6119",
+          "overture_category": "bus_rental",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-9b4a4b476f23",
+          "slug": "reykjanesapotek",
+          "url_slug": "reykjanesapotek",
+          "name": "Reykjanesapótek",
+          "display_name": "Reykjanesapótek",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.987891,
+          "lon": -22.549671,
+          "official_website": "http://www.reykjanesapotek.is/",
+          "website_domain": "reykjanesapotek.is",
+          "overture_id": "81ec9b98-535e-4f1e-a3a7-4878fe3d9f2b",
+          "overture_category": "pharmaceutical_products_wholesaler",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7aae7c502ed6",
+          "slug": "reykjanesbaer-car-wash",
+          "url_slug": "reykjanesbaer-car-wash",
+          "name": "Reykjanesbaer Car Wash",
+          "display_name": "Reykjanesbaer Car Wash",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.01489,
+          "lon": -22.57311,
+          "overture_id": "02588ef8-73f0-4982-b057-e88bf8b633e3",
+          "overture_category": "car_wash",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-80e835a3d7d6",
+          "slug": "reykjanesbaer",
+          "url_slug": "reykjanesbaer",
+          "name": "Reykjanesbær",
+          "display_name": "Reykjanesbær",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.994969,
+          "lon": -22.547599,
+          "official_website": "https://www.deloitte.com/is/is/offices/island-offices/reykjanesbaer.html",
+          "website_domain": "deloitte.com",
+          "overture_id": "49eed6df-42fc-44ed-9239-c688ae622a8a",
+          "overture_category": "business_consulting",
+          "overture_datasets": [
+            "AllThePlaces",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CC0-1.0",
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2a3a03a8de7c",
+          "slug": "reykjavik-cars-car-rental-iceland",
+          "url_slug": "reykjavik-cars-car-rental-iceland",
+          "name": "Reykjavík Cars - Car Rental Iceland",
+          "display_name": "Reykjavík Cars Car Rental Iceland",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.996989,
+          "lon": -22.579343,
+          "official_website": "https://www.reykjavikcars.com/",
+          "website_domain": "reykjavikcars.com",
+          "overture_id": "70711620-1d0a-4582-b00b-c117b7537787",
+          "overture_category": "automotive_service",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-73e94e29a2ce",
+          "slug": "robur-hundafodur",
+          "url_slug": "robur-hundafodur",
+          "name": "Robur Hundafóður",
+          "display_name": "Robur Hundafóður",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.016264,
+          "lon": -22.568707,
+          "official_website": "http://www.robur.is/",
+          "website_domain": "robur.is",
+          "overture_id": "40a116ee-ed9a-4e7d-95d8-e0d0cd891950",
+          "overture_category": "animal_or_pet_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0142b3eca337",
+          "slug": "rudan",
+          "url_slug": "rudan",
+          "name": "Rúðan",
+          "display_name": "Rúðan",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.995773,
+          "lon": -22.574703,
+          "overture_id": "3ec28149-daea-4564-8d09-9485008d8802",
+          "overture_category": "auto_glass_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-db7c4ec67396",
+          "slug": "salarrannsoknarfelag-sudurnesja",
+          "url_slug": "salarrannsoknarfelag-sudurnesja",
+          "name": "Sálarrannsóknarfélag Suðurnesja",
+          "display_name": "Sálarrannsóknarfélag Suðurnesja",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.998924,
+          "lon": -22.546961,
+          "official_website": "https://www.srfsn.is/",
+          "website_domain": "srfsn.is",
+          "overture_id": "c91d06f0-9546-4dcc-b608-4d01f5d0aa71",
+          "overture_category": "media_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-dbf372aff748",
+          "slug": "salfraedistofa-sudurnesja",
+          "url_slug": "salfraedistofa-sudurnesja",
+          "name": "Sálfræðistofa Suðurnesja",
+          "display_name": "Sálfræðistofa Suðurnesja",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.001617,
+          "lon": -22.55179,
+          "official_website": "http://www.salsud.is/",
+          "website_domain": "salsud.is",
+          "overture_id": "3019096f-5b22-4287-b186-00e917bc4ebe",
+          "overture_category": "psychology",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f64e91752032",
+          "slug": "sjukrathjalfun-sudurnesja",
+          "url_slug": "sjukrathjalfun-sudurnesja",
+          "name": "Sjúkraþjálfun Suðurnesja",
+          "display_name": "Sjúkraþjálfun Suðurnesja",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.00475,
+          "lon": -22.556264,
+          "overture_id": "e78b8e76-41dc-4622-9f05-241ec30aec23",
+          "overture_category": "outpatient_care_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-70846571f37e",
+          "slug": "skatafelagid-heidabuar",
+          "url_slug": "skatafelagid-heidabuar",
+          "name": "Skátafélagið Heiðabúar",
+          "display_name": "Skátafélagið Heiðabúar",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.999531,
+          "lon": -22.557715,
+          "overture_id": "8c804a39-d10b-429a-8213-e54aa019e174",
+          "overture_category": "carpenter",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-47d676a1a58a",
+          "slug": "smurstodin-kef",
+          "url_slug": "smurstodin-kef",
+          "name": "Smurstöðin Kef",
+          "display_name": "Smurstöðin Kef",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.000326,
+          "lon": -22.548674,
+          "overture_id": "8f67d298-229e-44b9-8992-169980120f42",
+          "overture_category": "oil_change_station",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-fe8df838fc18",
+          "slug": "snyrtistofa-rognu",
+          "url_slug": "snyrtistofa-rognu",
+          "name": "Snyrtistofa Rögnu",
+          "display_name": "Snyrtistofa Rögnu",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.98784,
+          "lon": -22.53908,
+          "overture_id": "daa5996c-2327-4d1a-a38a-82c2d6517fce",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-bd93383538b6",
+          "slug": "snyrtistofan-loppa",
+          "url_slug": "snyrtistofan-loppa",
+          "name": "Snyrtistofan Loppa",
+          "display_name": "Snyrtistofan Loppa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.994621,
+          "lon": -22.57696,
+          "overture_id": "814102ef-f9c4-40be-8aff-6088d0a4b5c7",
+          "overture_category": "pet_groomer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-3199f6913cf3",
+          "slug": "soho-catering",
+          "url_slug": "soho-catering",
+          "name": "Soho Catering",
+          "display_name": "Soho Catering",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.00206,
+          "lon": -22.545009,
+          "official_website": "http://www.soho.is/",
+          "website_domain": "soho.is",
+          "overture_id": "cbb31177-4d4a-4829-89a1-884eb7c7cc2b",
+          "overture_category": "caterer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4e0d989ec717",
+          "slug": "sossa-malverk",
+          "url_slug": "sossa-malverk",
+          "name": "sossa málverk",
+          "display_name": "sossa málverk",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.00081,
+          "lon": -22.55389,
+          "official_website": "http://www.sossa.is/",
+          "website_domain": "sossa.is",
+          "overture_id": "162a2184-104f-4fff-9153-adb138d6aa17",
+          "overture_category": "art_school",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-35a799598c47",
+          "slug": "stapaprent",
+          "url_slug": "stapaprent",
+          "name": "StapaPrent",
+          "display_name": "StapaPrent",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.007644,
+          "lon": -22.560132,
+          "official_website": "https://www.stapaprent.is/",
+          "website_domain": "stapaprent.is",
+          "overture_id": "6317b6e5-a297-4184-9bb4-813b07b52d7a",
+          "overture_category": "printing_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-5fa1b26b2bb1",
+          "slug": "steinabon",
+          "url_slug": "steinabon",
+          "name": "Steinabón",
+          "display_name": "Steinabón",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.99889,
+          "lon": -22.578052,
+          "official_website": "http://www.steinabon.is/",
+          "website_domain": "steinabon.is",
+          "overture_id": "68f17fe1-03a7-4cc5-9008-57b255541774",
+          "overture_category": "car_wash",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ffca13a33504",
+          "slug": "studlaberg-fasteignasala",
+          "url_slug": "studlaberg-fasteignasala",
+          "name": "Stuðlaberg Fasteignasala",
+          "display_name": "Stuðlaberg Fasteignasala",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.004081,
+          "lon": -22.555781,
+          "official_website": "http://www.studlaberg.is/",
+          "website_domain": "studlaberg.is",
+          "overture_id": "52d9d474-975d-4090-a85c-93a71fd41350",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ab748484315b",
+          "slug": "sudurbon-bonstod",
+          "url_slug": "sudurbon-bonstod",
+          "name": "Sudurbon Bónstöð",
+          "display_name": "Sudurbon Bónstöð",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.007844,
+          "lon": -22.56088,
+          "official_website": "http://www.sudurbon.is/",
+          "website_domain": "sudurbon.is",
+          "overture_id": "590589ef-06b8-4a64-99bb-5ecee1a5028a",
+          "overture_category": "auto_detailing",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a2e874159326",
+          "slug": "sunny-kef-solbadsstofan",
+          "url_slug": "sunny-kef-solbadsstofan",
+          "name": "Sunny Kef Sólbaðsstofan",
+          "display_name": "Sunny Kef Sólbaðsstofan",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.002711,
+          "lon": -22.553451,
+          "overture_id": "40a3d818-7ceb-44e7-afb1-24f670b3afaf",
+          "overture_category": "tanning_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-541ebe1494b2",
+          "slug": "tannhvittun-med-laser",
+          "url_slug": "tannhvittun-med-laser",
+          "name": "Tannhvíttun með laser",
+          "display_name": "Tannhvíttun með laser",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.00391,
+          "lon": -22.55509,
+          "official_website": "http://tannhvittun.is/",
+          "website_domain": "tannhvittun.is",
+          "overture_id": "6784b60e-3b43-4b8d-b04b-b6b7b64fbc3a",
+          "overture_category": "tanning_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-112ad7bb6ce5",
+          "slug": "tannlaeknastofa-benedikts",
+          "url_slug": "tannlaeknastofa-benedikts",
+          "name": "Tannlæknastofa Benedikts",
+          "display_name": "Tannlæknastofa Benedikts",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.003277,
+          "lon": -22.555364,
+          "official_website": "http://www.kjaftstopp.is/",
+          "website_domain": "kjaftstopp.is",
+          "overture_id": "8f7b3f56-28df-4e09-b4af-8b9320c8ba1f",
+          "overture_category": "dental_clinic",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-329a1a6f9e5e",
+          "slug": "tengdu-kapalvaeding",
+          "url_slug": "tengdu-kapalvaeding",
+          "name": "Tengdu (Kapalvæðing)",
+          "display_name": "Tengdu (Kapalvæðing)",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 64.002164,
+          "lon": -22.553499,
+          "official_website": "http://www.tengdu.is/",
+          "website_domain": "tengdu.is",
+          "overture_id": "cc5fc047-a133-4a68-a810-61ac4a321552",
+          "overture_category": "internet_service_provider",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-82d10210b916",
+          "slug": "tonlistarskoli-reykjanesbaejar",
+          "url_slug": "tonlistarskoli-reykjanesbaejar",
+          "name": "Tonlistarskoli Reykjanesbaejar",
+          "display_name": "Tonlistarskoli Reykjanesbaejar",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.989613,
+          "lon": -22.549765,
+          "official_website": "http://tonrnb.is/",
+          "website_domain": "tonrnb.is",
+          "overture_id": "88dc37fd-621b-4b21-880d-65ec0b765920",
+          "overture_category": "music_school",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4695873dd9e1",
+          "slug": "valny-fasteignasala",
+          "url_slug": "valny-fasteignasala",
+          "name": "Valný fasteignasala",
+          "display_name": "Valný fasteignasala",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.987177,
+          "lon": -22.548117,
+          "official_website": "http://www.valny.is/",
+          "website_domain": "valny.is",
+          "overture_id": "7c7882a6-9896-4699-b1af-263945b0c175",
+          "overture_category": "real_estate_agent",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2295b04cc33b",
+          "slug": "okukennsla-roberts",
+          "url_slug": "okukennsla-roberts",
+          "name": "Ökukennsla Róberts",
+          "display_name": "Ökukennsla Róberts",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Keflavík",
+          "town_slug": "keflavik",
+          "settlement_relation": "in",
+          "lat": 63.99515,
+          "lon": -22.5606,
+          "official_website": "http://www.okukennari.net/",
+          "website_domain": "okukennari.net",
+          "overture_id": "364a8c41-c68c-4828-8444-3e1513f8e2fa",
+          "overture_category": "driving_school",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "njardvik",
+      "city_town_village": "Njarðvík",
+      "listings": [
+        {
+          "id": "i365-2f695ea8665a",
+          "slug": "adalskodun",
+          "url_slug": "adalskodun",
+          "name": "Aðalskoðun",
+          "display_name": "Aðalskoðun",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.972383,
+          "lon": -22.534622,
+          "official_website": "http://www.adalskodun.is/",
+          "website_domain": "adalskodun.is",
+          "overture_id": "825c47d4-a511-44f1-a442-f4573c5c46b1",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a33d00663ba4",
+          "slug": "ahl-fiskur",
+          "url_slug": "ahl-fiskur",
+          "name": "AHL Fiskur",
+          "display_name": "AHL Fiskur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.96983,
+          "lon": -22.49869,
+          "overture_id": "75602822-1eef-4bad-9add-e819e2770424",
+          "overture_category": "caterer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-26ecda575bee",
+          "slug": "algalif",
+          "url_slug": "algalif",
+          "name": "Algalif",
+          "display_name": "Algalif",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.96448,
+          "lon": -22.581657,
+          "official_website": "http://www.algalif.com/",
+          "website_domain": "algalif.com",
+          "overture_id": "f0be1b3b-f50e-45e6-b914-f3115ff0f434",
+          "overture_category": "manufacturer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0f402ad8bfe8",
+          "slug": "be-bilabon",
+          "url_slug": "be-bilabon",
+          "name": "BE Bílabón",
+          "display_name": "BE Bílabón",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.982213,
+          "lon": -22.558752,
+          "official_website": "http://bebilabon.is/",
+          "website_domain": "bebilabon.is",
+          "overture_id": "ee0d3380-9ba3-40f2-9f57-894a69b28039",
+          "overture_category": "auto_detailing",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-27428d62820e",
+          "slug": "bila-kongurinn-ehf",
+          "url_slug": "bila-kongurinn-ehf",
+          "name": "Bíla-Kóngurinn ehf",
+          "display_name": "Bíla Kóngurinn ehf",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.9667,
+          "lon": -22.5167,
+          "overture_id": "eb0e4e10-1325-4ded-974d-2272b7b53e8c",
+          "overture_category": "auto_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-e5bac443d5e4",
+          "slug": "bilakjarninn",
+          "url_slug": "bilakjarninn",
+          "name": "Bílakjarninn",
+          "display_name": "Bílakjarninn",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.972087,
+          "lon": -22.535714,
+          "official_website": "http://bilakjarninn.is/",
+          "website_domain": "bilakjarninn.is",
+          "overture_id": "0cd08d0a-1e9a-423a-9b45-f4d589e57dcc",
+          "overture_category": "auto_dealer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d75dd4fb3e92",
+          "slug": "bilar-og-hjol",
+          "url_slug": "bilar-og-hjol",
+          "name": "Bílar og hjól",
+          "display_name": "Bílar og hjól",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.972269,
+          "lon": -22.534673,
+          "official_website": "http://www.bilaroghjol.is/",
+          "website_domain": "bilaroghjol.is",
+          "overture_id": "78fca26c-ff7a-4d09-9e64-0f8c191a56cd",
+          "overture_category": "auto_body_shop",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-11beebbbc743",
+          "slug": "bilasala-reykjaness",
+          "url_slug": "bilasala-reykjaness",
+          "name": "Bílasala Reykjaness",
+          "display_name": "Bílasala Reykjaness",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.984315,
+          "lon": -22.550222,
+          "overture_id": "331f866b-5ea9-496d-9f52-59884401456c",
+          "overture_category": "auto_dealer",
+          "overture_datasets": [
+            "AllThePlaces",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CC0-1.0",
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-add4b62f8105",
+          "slug": "bilautsalan",
+          "url_slug": "bilautsalan",
+          "name": "Bílaútsalan",
+          "display_name": "Bílaútsalan",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.983999,
+          "lon": -22.550228,
+          "official_website": "http://bilautsalan.is/",
+          "website_domain": "bilautsalan.is",
+          "overture_id": "b8d3a72c-e58b-472c-aaa0-fb375058a602",
+          "overture_category": "auto_dealer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-fd6d15f875ef",
+          "slug": "bilaverkstaedi-thoris",
+          "url_slug": "bilaverkstaedi-thoris",
+          "name": "Bílaverkstæði Þóris",
+          "display_name": "Bílaverkstæði Þóris",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.983999,
+          "lon": -22.550228,
+          "overture_id": "d3290a7b-15dc-4cce-8086-399e5976aad3",
+          "overture_category": "auto_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b17eaec32afd",
+          "slug": "bilathjonusta-fitjavikur",
+          "url_slug": "bilathjonusta-fitjavikur",
+          "name": "Bílaþjónusta Fitjavíkur",
+          "display_name": "Bílaþjónusta Fitjavíkur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.971583,
+          "lon": -22.527835,
+          "overture_id": "f2fcba4c-c0f3-4f9a-8404-194a34bd4b0a",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-34f54b4425be",
+          "slug": "bilnet-ehf",
+          "url_slug": "bilnet-ehf",
+          "name": "Bílnet ehf.",
+          "display_name": "Bílnet ehf.",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.981231,
+          "lon": -22.545591,
+          "overture_id": "91d7726e-9164-40d7-946f-84c5b1b2789a",
+          "overture_category": "auto_detailing",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ce3c2299dcce",
+          "slug": "bosal-innflutningur",
+          "url_slug": "bosal-innflutningur",
+          "name": "Bósal innflutningur",
+          "display_name": "Bósal innflutningur",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.97095,
+          "lon": -22.58166,
+          "official_website": "http://bosal.is/",
+          "website_domain": "bosal.is",
+          "overture_id": "da86d7b7-199e-46ea-9425-120aa486e8b1",
+          "overture_category": "auto_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-fca67e2e2a53",
+          "slug": "bubbles-bon-og-thvottur",
+          "url_slug": "bubbles-bon-og-thvottur",
+          "name": "Bubbles - Bón og þvottur",
+          "display_name": "Bubbles Bón og þvottur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.97125,
+          "lon": -22.52696,
+          "overture_id": "6acb9eb5-5815-42d0-b73e-05afe0f3eed3",
+          "overture_category": "auto_detailing",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ab74de6720a1",
+          "slug": "crossfit-sudurnes",
+          "url_slug": "crossfit-sudurnes",
+          "name": "CrossFit Suðurnes",
+          "display_name": "CrossFit Suðurnes",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.969519,
+          "lon": -22.572547,
+          "overture_id": "5b08b8ea-d71c-43bf-a5fa-f615b01a438d",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-481ca1e8be20",
+          "slug": "draumahar",
+          "url_slug": "draumahar",
+          "name": "Draumahár",
+          "display_name": "Draumahár",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.971905,
+          "lon": -22.575697,
+          "overture_id": "f14cbd48-2d41-4b8e-9398-6005adbfb2ba",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-86cd27ca456a",
+          "slug": "dyralaekningastofa-sudurnesja",
+          "url_slug": "dyralaekningastofa-sudurnesja",
+          "name": "Dýralækningastofa Suðurnesja",
+          "display_name": "Dýralækningastofa Suðurnesja",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.980555,
+          "lon": -22.547357,
+          "official_website": "http://www.dskef.is/",
+          "website_domain": "dskef.is",
+          "overture_id": "15f5c15b-24af-4e63-b560-8906fac958a2",
+          "overture_category": "veterinarian",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-62c60e488045",
+          "slug": "faircar-keflavik-office",
+          "url_slug": "faircar-keflavik-office",
+          "name": "FairCar Keflavik Office",
+          "display_name": "FairCar Keflavik Office",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.965077,
+          "lon": -22.574161,
+          "official_website": "http://www.faircar.is/",
+          "website_domain": "faircar.is",
+          "overture_id": "4d45ca24-7202-45f2-9309-330b14d5de73",
+          "overture_category": "auto_leasing",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-862bdb0cd552",
+          "slug": "geimur-geymslur",
+          "url_slug": "geimur-geymslur",
+          "name": "Geimur Geymslur",
+          "display_name": "Geimur Geymslur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.9811,
+          "lon": -22.51668,
+          "overture_id": "12a39cd7-1108-4770-8d91-e4ff8f12b569",
+          "overture_category": "storage_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7e7fe966de7c",
+          "slug": "glans-harstofa",
+          "url_slug": "glans-harstofa",
+          "name": "Glans Hárstofa",
+          "display_name": "Glans Hárstofa",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.974645,
+          "lon": -22.507566,
+          "overture_id": "f9aeeaa0-168f-41fd-be78-22aa5a62408c",
+          "overture_category": "hair_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8ac1aad63e7b",
+          "slug": "heilsutaekni",
+          "url_slug": "heilsutaekni",
+          "name": "Heilsutækni",
+          "display_name": "Heilsutækni",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.9667,
+          "lon": -22.5167,
+          "official_website": "https://www.heilsutaekni.is/",
+          "website_domain": "heilsutaekni.is",
+          "overture_id": "5828d54e-1ff4-45c9-990a-56e6c0a2e62f",
+          "overture_category": "naturopathic_medicine",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d0326872d5d5",
+          "slug": "hekla-reykjanesbae",
+          "url_slug": "hekla-reykjanesbae",
+          "name": "Hekla Reykjanesbæ",
+          "display_name": "Hekla Reykjanesbæ",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.972133,
+          "lon": -22.53588,
+          "overture_id": "e10ba292-168d-443e-ba31-602e5679ff5d",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-e33433a20118",
+          "slug": "hjolhysageymsla-sudurnesja",
+          "url_slug": "hjolhysageymsla-sudurnesja",
+          "name": "Hjólhýsageymsla Suðurnesja",
+          "display_name": "Hjólhýsageymsla Suðurnesja",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.9711,
+          "lon": -22.52467,
+          "official_website": "http://hjolhysageymsla.is/",
+          "website_domain": "hjolhysageymsla.is",
+          "overture_id": "0416e98d-1627-42ff-b38b-5cd48f404fd8",
+          "overture_category": "self_storage_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-5c035a7b3fd8",
+          "slug": "innhus-ehf",
+          "url_slug": "innhus-ehf",
+          "name": "Innhús ehf",
+          "display_name": "Innhús ehf",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.97389,
+          "lon": -22.501781,
+          "overture_id": "20a5ad46-0dab-4c6b-9ff6-fd6dcb261edc",
+          "overture_category": "industrial_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8d9b2c692bd3",
+          "slug": "jolalukka-leikskolans-holts",
+          "url_slug": "jolalukka-leikskolans-holts",
+          "name": "Jólalukka leikskólans Holts",
+          "display_name": "Jólalukka leikskólans Holts",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.976804,
+          "lon": -22.510643,
+          "official_website": "https://leikskolinnholt.is/",
+          "website_domain": "leikskolinnholt.is",
+          "overture_id": "e5265601-7cda-44ad-aa90-f212df258c14",
+          "overture_category": "sport_or_fitness_facility",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-c76e7d658479",
+          "slug": "lodur",
+          "url_slug": "lodur",
+          "name": "Löður",
+          "display_name": "Löður",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.972533,
+          "lon": -22.543388,
+          "official_website": "https://www.lodur.is/",
+          "website_domain": "lodur.is",
+          "overture_id": "fd1dca6f-c6e1-4997-8d2b-9218ab4bcdd8",
+          "overture_category": "car_wash",
+          "overture_datasets": [
+            "Overture",
+            "PinMeTo"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f8381376f21e",
+          "slug": "namaste-yoga-maria-olsen",
+          "url_slug": "namaste-yoga-maria-olsen",
+          "name": "Namaste Yoga - María Olsen",
+          "display_name": "Namaste Yoga María Olsen",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.983999,
+          "lon": -22.550228,
+          "official_website": "http://namasteyoga.is/",
+          "website_domain": "namasteyoga.is",
+          "overture_id": "a072a607-029e-4cfe-93c1-63c61fe16f85",
+          "overture_category": "yoga_studio",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-1024faf2a76b",
+          "slug": "nesdekk-njardarbraut-9",
+          "url_slug": "nesdekk-njardarbraut-9",
+          "name": "Nesdekk Njardarbraut 9",
+          "display_name": "Nesdekk Njardarbraut 9",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.972033,
+          "lon": -22.531968,
+          "overture_id": "d764768b-c351-45d0-971e-c19ead2dc571",
+          "overture_category": "tire_dealer_and_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-374da2705e5d",
+          "slug": "nordic-training",
+          "url_slug": "nordic-training",
+          "name": "Nordic Training",
+          "display_name": "Nordic Training",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.983552,
+          "lon": -22.550852,
+          "official_website": "https://www.nordictraining.is/",
+          "website_domain": "nordictraining.is",
+          "overture_id": "981d2d96-5314-45c8-8fc4-9e70057a238e",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0c4907916d23",
+          "slug": "northbound-rental-cars-in-iceland",
+          "url_slug": "northbound-rental-cars-in-iceland",
+          "name": "Northbound - Rental Cars in Iceland",
+          "display_name": "Northbound Rental Cars in Iceland",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.968455,
+          "lon": -22.557386,
+          "official_website": "https://www.northbound.is/",
+          "website_domain": "northbound.is",
+          "overture_id": "0021804f-5831-4bb6-bb30-5eb390b1b8b8",
+          "overture_category": "b2b_business_management_service",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0a663208d9a4",
+          "slug": "nysprautun",
+          "url_slug": "nysprautun",
+          "name": "Nýsprautun",
+          "display_name": "Nýsprautun",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.972089,
+          "lon": -22.535712,
+          "official_website": "http://www.nysprautun.is/",
+          "website_domain": "nysprautun.is",
+          "overture_id": "8e13762a-d13e-4df7-89b0-b2dc5ee824d3",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f02321523e80",
+          "slug": "skinabon-car-wash",
+          "url_slug": "skinabon-car-wash",
+          "name": "Skínabón Car Wash",
+          "display_name": "Skínabón Car Wash",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.983566,
+          "lon": -22.551505,
+          "official_website": "http://skinabon.is/",
+          "website_domain": "skinabon.is",
+          "overture_id": "c0dbac95-261e-4b6b-bdfb-490f5465418d",
+          "overture_category": "auto_detailing",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d60a615a91b3",
+          "slug": "sporthusid",
+          "url_slug": "sporthusid",
+          "name": "Sporthúsið",
+          "display_name": "Sporthúsið",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.96927,
+          "lon": -22.572953,
+          "official_website": "http://www.sporthusid.is/",
+          "website_domain": "sporthusid.is",
+          "overture_id": "5cbdf094-328e-42ad-a2e7-013290bd3511",
+          "overture_category": "gymnastics_center",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d7aa18ed9d6a",
+          "slug": "stongull",
+          "url_slug": "stongull",
+          "name": "Stöngull",
+          "display_name": "Stöngull",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.969229,
+          "lon": -22.482598,
+          "official_website": "http://www.serbyli.is/",
+          "website_domain": "serbyli.is",
+          "overture_id": "476c5d88-08ca-4d81-aabd-c0a439f77d61",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0c8f6969cb70",
+          "slug": "sunny-bee-center",
+          "url_slug": "sunny-bee-center",
+          "name": "Sunny Bee Center",
+          "display_name": "Sunny Bee Center",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.97354,
+          "lon": -22.56707,
+          "overture_id": "9997df8c-5e1e-488a-978d-7152731da587",
+          "overture_category": "home_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-c5155ecad763",
+          "slug": "toyota-reykjanesbae",
+          "url_slug": "toyota-reykjanesbae",
+          "name": "Toyota Reykjanesbæ",
+          "display_name": "Toyota Reykjanesbæ",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.972335,
+          "lon": -22.53936,
+          "official_website": "https://www.toyota.is/retailers/reykjanesbae",
+          "website_domain": "toyota.is",
+          "overture_id": "267b15a8-1d3b-411e-91dc-f05003f9f9f9",
+          "overture_category": "auto_dealer",
+          "overture_datasets": [
+            "AllThePlaces",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CC0-1.0",
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d08cc0e81ffb",
+          "slug": "vididalur",
+          "url_slug": "vididalur",
+          "name": "Víðidalur",
+          "display_name": "Víðidalur",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.973658,
+          "lon": -22.484196,
+          "overture_id": "1ef7034d-e615-4593-a442-f4935dadc34c",
+          "overture_category": "corporate_or_business_office",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-660684fbf932",
+          "slug": "vokvatengi-ehf",
+          "url_slug": "vokvatengi-ehf",
+          "name": "Vökvatengi ehf",
+          "display_name": "Vökvatengi ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.983306,
+          "lon": -22.546346,
+          "official_website": "http://vfs.is/",
+          "website_domain": "vfs.is",
+          "overture_id": "8128b25e-f2ae-4c60-877f-066ccad3018c",
+          "overture_category": "truck_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8ce9aa759e05",
+          "slug": "x-fit",
+          "url_slug": "x-fit",
+          "name": "X-fit",
+          "display_name": "X fit",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Njarðvík",
+          "town_slug": "njardvik",
+          "settlement_relation": "in",
+          "lat": 63.961622,
+          "lon": -22.575398,
+          "overture_id": "d5f81c26-bce3-4ca7-b6c5-b6f10b48b363",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "sandgerdi",
+      "city_town_village": "Sandgerði",
+      "listings": [
+        {
+          "id": "i365-2f39ca7e8e3f",
+          "slug": "bilahotel",
+          "url_slug": "bilahotel",
+          "name": "Bílahótel",
+          "display_name": "Bílahótel",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "near",
+          "lat": 63.997628,
+          "lon": -22.633393,
+          "official_website": "https://www.bilahotel.is/",
+          "website_domain": "bilahotel.is",
+          "overture_id": "2e7a479d-681d-4500-b689-e5ba50631076",
+          "overture_category": "car_wash",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-b3bb4fa4fd54",
+          "slug": "change-group",
+          "url_slug": "change-group",
+          "name": "Change Group",
+          "display_name": "Change Group",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "near",
+          "lat": 63.9963,
+          "lon": -22.62403,
+          "overture_id": "425aaa2a-e30e-413a-8630-cdbad547d618",
+          "overture_category": "currency_exchange",
+          "overture_datasets": [
+            "AllThePlaces",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CC0-1.0",
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f1930f6821d5",
+          "slug": "currency-exchange-prosegur-change",
+          "url_slug": "currency-exchange-prosegur-change",
+          "name": "Currency Exchange | Prosegur Change",
+          "display_name": "Currency Exchange | Prosegur Change",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "near",
+          "lat": 63.996626,
+          "lon": -22.623453,
+          "official_website": "https://is.prosegurchange.com/",
+          "website_domain": "is.prosegurchange.com",
+          "overture_id": "ba67a988-6ff3-4433-8953-5541b9ace413",
+          "overture_category": "currency_exchange",
+          "overture_datasets": [
+            "Overture",
+            "Uberall"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6e3ab2791446",
+          "slug": "fi617-reykjavik-new-york",
+          "url_slug": "fi617-reykjavik-new-york",
+          "name": "FI617 Reykjavik - New York",
+          "display_name": "FI617 Reykjavik New York",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "near",
+          "lat": 63.994868,
+          "lon": -22.62376,
+          "overture_id": "e0c30314-5190-498d-8053-1cf5a41a6bc8",
+          "overture_category": "automotive_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7ca00c364f8e",
+          "slug": "flankastadir",
+          "url_slug": "flankastadir",
+          "name": "Flankastadir",
+          "display_name": "Flankastadir",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "in",
+          "lat": 64.047202,
+          "lon": -22.709763,
+          "official_website": "http://flankastadir.is/",
+          "website_domain": "flankastadir.is",
+          "overture_id": "de5aa05b-b647-4ad8-a6b0-1c9262b66153",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-41104bbc4ef7",
+          "slug": "grodrarstodin-glitbra",
+          "url_slug": "grodrarstodin-glitbra",
+          "name": "Gróðrarstöðin Glitbrá",
+          "display_name": "Gróðrarstöðin Glitbrá",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "in",
+          "lat": 64.030283,
+          "lon": -22.701817,
+          "overture_id": "a75e1a39-c542-4c08-88af-66965da4f105",
+          "overture_category": "agriculture",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-9c0f2a719f7f",
+          "slug": "ithrottamidstodin-i-sandgerdi",
+          "url_slug": "ithrottamidstodin-i-sandgerdi",
+          "name": "Íþróttamiðstöðin í Sandgerði",
+          "display_name": "Íþróttamiðstöðin í Sandgerði",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "in",
+          "lat": 64.033582,
+          "lon": -22.69966,
+          "official_website": "http://ig.is/",
+          "website_domain": "ig.is",
+          "overture_id": "7639e15f-e5e2-4e48-81a0-7229950bfe72",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6319fff31a1a",
+          "slug": "melaberg",
+          "url_slug": "melaberg",
+          "name": "Melaberg",
+          "display_name": "Melaberg",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "in",
+          "lat": 64.05,
+          "lon": -22.7,
+          "overture_id": "f21ddcb7-02ed-484f-aa57-86c1b15300cc",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-71450023f2a7",
+          "slug": "project-car-rental-self-service",
+          "url_slug": "project-car-rental-self-service",
+          "name": "Project Car Rental self service",
+          "display_name": "Project Car Rental self service",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "near",
+          "lat": 63.997725,
+          "lon": -22.628087,
+          "official_website": "https://projectcarrental.is/",
+          "website_domain": "projectcarrental.is",
+          "overture_id": "6cabf8bb-7c45-4f0a-b82a-b37f3339b484",
+          "overture_category": "rental_service",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-e270392c5315",
+          "slug": "studio-paradis",
+          "url_slug": "studio-paradis",
+          "name": "Stúdíó Paradis",
+          "display_name": "Stúdíó Paradis",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "in",
+          "lat": 64.025171,
+          "lon": -22.704125,
+          "official_website": "http://studioparadis.is/",
+          "website_domain": "studioparadis.is",
+          "overture_id": "9515224d-4cb9-4f74-9da9-e36aa60db3ce",
+          "overture_category": "music_production",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d95a8fb14cdc",
+          "slug": "tonlistarskoli-sandgerdis",
+          "url_slug": "tonlistarskoli-sandgerdis",
+          "name": "Tónlistarskóli Sandgerðis",
+          "display_name": "Tónlistarskóli Sandgerðis",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Sandgerði",
+          "town_slug": "sandgerdi",
+          "settlement_relation": "in",
+          "lat": 64.03421,
+          "lon": -22.699926,
+          "official_website": "http://www.tonosand.is/",
+          "website_domain": "tonosand.is",
+          "overture_id": "18584b7c-99a3-40f9-88f3-a499f6026fc0",
+          "overture_category": "music_school",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "vogar",
+      "city_town_village": "Vogar",
+      "listings": [
+        {
+          "id": "i365-0729d95187a1",
+          "slug": "beitir-ehf",
+          "url_slug": "beitir-ehf",
+          "name": "Beitir ehf",
+          "display_name": "Beitir ehf",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Vogar",
+          "town_slug": "vogar",
+          "settlement_relation": "in",
+          "lat": 63.983282,
+          "lon": -22.394823,
+          "official_website": "http://beitir.is/",
+          "website_domain": "beitir.is",
+          "overture_id": "a38927f3-f669-4cdc-91d8-c83a36a81d1a",
+          "overture_category": "metal_fabricator",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-3f087f915592",
+          "slug": "ithrottamidstodin-vogum",
+          "url_slug": "ithrottamidstodin-vogum",
+          "name": "Ithrottamidstodin Vogum",
+          "display_name": "Ithrottamidstodin Vogum",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Vogar",
+          "town_slug": "vogar",
+          "settlement_relation": "in",
+          "lat": 63.984896,
+          "lon": -22.382134,
+          "official_website": "https://www.vogar.is/is/thjonusta/irottir-og-tomstundir/ithrottamidstod-og-sundlaug",
+          "website_domain": "vogar.is",
+          "overture_id": "29ac4915-fc0b-4360-8aba-a03e1e5f491d",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-afeee149efd5",
+          "slug": "rock-n-roll",
+          "url_slug": "rock-n-roll",
+          "name": "Rock N' Roll",
+          "display_name": "Rock N' Roll",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Vogar",
+          "town_slug": "vogar",
+          "settlement_relation": "in",
+          "lat": 63.985391,
+          "lon": -22.384836,
+          "official_website": "http://rocknrollstudios.com/",
+          "website_domain": "rocknrollstudios.com",
+          "overture_id": "d6a671c9-2022-4d0b-87a1-48e41e59607f",
+          "overture_category": "music_production",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-fe16fabf9937",
+          "slug": "vp-velaverkstaedi-ehf",
+          "url_slug": "vp-velaverkstaedi-ehf",
+          "name": "VP Vélaverkstæði ehf",
+          "display_name": "VP Vélaverkstæði ehf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "reykjanes",
+          "region_name": "Reykjanes",
+          "region_name_is": "Suðurnes",
+          "city_town_village": "Vogar",
+          "town_slug": "vogar",
+          "settlement_relation": "in",
+          "lat": 63.980872,
+          "lon": -22.377989,
+          "official_website": "http://vp.is/",
+          "website_domain": "vp.is",
+          "overture_id": "bf93dfb8-b639-48ab-ba24-52ed8b21cc47",
+          "overture_category": "automotive_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    }
+  ]
+}

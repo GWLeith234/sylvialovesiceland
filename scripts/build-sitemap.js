@@ -19,15 +19,46 @@ var ROOT = path.join(__dirname, "..");
 var ORIGIN = "https://iceland365.is/";
 var CHECK = process.argv.indexOf("--check") !== -1;
 
+function gitDates() {
+  var r = spawnSync("git", ["log", "--format=%cs", "--name-only"], {
+    cwd: ROOT,
+    encoding: "utf8",
+    maxBuffer: 64 * 1024 * 1024
+  });
+  var map = {};
+  var date = "";
+  String(r.stdout || "").split("\n").forEach(function (line) {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(line)) date = line;
+    else if (line && date && !map[line]) map[line] = date;
+  });
+  return map;
+}
+
+var DATES = null;
 function lastmod(file) {
-  var r = spawnSync("git", ["log", "-1", "--format=%cs", "--", file], { cwd: ROOT, encoding: "utf8" });
-  var day = (r.stdout || "").trim();
-  if (/^\d{4}-\d{2}-\d{2}$/.test(day)) return day;
+  if (!DATES) DATES = gitDates();
+  if (DATES[file]) return DATES[file];
   return new Date().toISOString().slice(0, 10);
 }
 
+function htmlFiles(dir, prefix, out) {
+  fs.readdirSync(dir, { withFileTypes: true }).forEach(function (ent) {
+    var rel = prefix ? prefix + "/" + ent.name : ent.name;
+    var abs = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      if (ent.name === "node_modules" || ent.name === ".git" || ent.name === "img" || ent.name === "css" || ent.name === "js" || ent.name === "fonts" || ent.name === "data" || ent.name === "scripts") return;
+      htmlFiles(abs, rel, out);
+      return;
+    }
+    if (!ent.name.endsWith(".html")) return;
+    var html = fs.readFileSync(abs, "utf8");
+    if (/name="robots" content="noindex"/.test(html)) return;
+    out.push(rel);
+  });
+}
+
 function pages() {
-  return fs.readdirSync(ROOT).filter(function (f) {
+  var root = fs.readdirSync(ROOT).filter(function (f) {
     if (!f.endsWith(".html")) return false;
     var html = fs.readFileSync(path.join(ROOT, f), "utf8");
     if (/name="robots" content="noindex"/.test(html)) return false;
@@ -37,6 +68,10 @@ function pages() {
     if (b === "index.html") return 1;
     return a < b ? -1 : a > b ? 1 : 0;
   });
+  var nested = [];
+  if (fs.existsSync(path.join(ROOT, "directory"))) htmlFiles(path.join(ROOT, "directory"), "directory", nested);
+  nested.sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
+  return root.concat(nested);
 }
 
 function build() {
@@ -46,7 +81,10 @@ function build() {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
   ];
   files.forEach(function (file) {
-    var loc = file === "index.html" ? ORIGIN : ORIGIN + file;
+    var loc;
+    if (file === "index.html") loc = ORIGIN;
+    else if (/\/index\.html$/.test(file)) loc = ORIGIN + file.replace(/index\.html$/, "");
+    else loc = ORIGIN + file;
     lines.push("  <url><loc>" + loc + "</loc><lastmod>" + lastmod(file) + "</lastmod></url>");
   });
   lines.push("</urlset>");
