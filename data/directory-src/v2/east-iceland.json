@@ -1,0 +1,2546 @@
+{
+  "region_slug": "east-iceland",
+  "region_name": "East Iceland",
+  "region_name_is": "Austurland",
+  "scope": "v2",
+  "towns": [
+    {
+      "town_slug": "bakkagerdi",
+      "city_town_village": "Bakkagerði",
+      "listings": [
+        {
+          "id": "i365-0f05d1dedb22",
+          "slug": "borgarfjordur-eystri",
+          "url_slug": "borgarfjordur-eystri",
+          "name": "Borgarfjörður eystri",
+          "display_name": "Borgarfjörður eystri",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Bakkagerði",
+          "town_slug": "bakkagerdi",
+          "settlement_relation": "in",
+          "lat": 65.525609,
+          "lon": -13.805564,
+          "overture_id": "ce51524a-d17d-4ed7-b49e-3d051fd89d55",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-63f43f57fb2b",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Bakkagerði",
+          "town_slug": "bakkagerdi",
+          "settlement_relation": "in",
+          "lat": 65.52772,
+          "lon": -13.817666,
+          "official_website": "http://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "d6a24d47-832a-4d33-a69a-b80ccfae775e",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "breiddalsvik",
+      "city_town_village": "Breiðdalsvík",
+      "listings": [
+        {
+          "id": "i365-86e956a6decd",
+          "slug": "bifreidaverkstaedi-sigursteins",
+          "url_slug": "bifreidaverkstaedi-sigursteins",
+          "name": "Bifreidaverkstaedi Sigursteins",
+          "display_name": "Bifreidaverkstaedi Sigursteins",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Breiðdalsvík",
+          "town_slug": "breiddalsvik",
+          "settlement_relation": "in",
+          "lat": 64.790361,
+          "lon": -14.003436,
+          "overture_id": "6e629201-70f2-4e1f-99b9-a951f1062dca",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4bd0d9f11a0f",
+          "slug": "fell-horse-rental",
+          "url_slug": "fell-horse-rental",
+          "name": "Fell Horse rental",
+          "display_name": "Fell Horse rental",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Breiðdalsvík",
+          "town_slug": "breiddalsvik",
+          "settlement_relation": "near",
+          "lat": 64.810274,
+          "lon": -14.089813,
+          "official_website": "https://www.fellhorserental.com/",
+          "website_domain": "fellhorserental.com",
+          "overture_id": "5a89b333-4528-4f19-a1d3-e8b7559f3858",
+          "overture_category": "horseback_riding_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "brekka",
+      "city_town_village": "Brekka",
+      "listings": [
+        {
+          "id": "i365-f48054ec11a7",
+          "slug": "solbrekka-i-mjoafirdi",
+          "url_slug": "solbrekka-i-mjoafirdi",
+          "name": "Sólbrekka í Mjóafirdi",
+          "display_name": "Sólbrekka í Mjóafirdi",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Brekka",
+          "town_slug": "brekka",
+          "settlement_relation": "in",
+          "lat": 65.202888,
+          "lon": -13.794046,
+          "overture_id": "8b464585-85a0-48c5-9f0a-88dad5dd88a0",
+          "overture_category": "urban_farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "djupivogur",
+      "city_town_village": "Djúpivogur",
+      "listings": [
+        {
+          "id": "i365-95d745fa3bbc",
+          "slug": "berufjordur",
+          "url_slug": "berufjordur",
+          "name": "Berufjörður",
+          "display_name": "Berufjörður",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Djúpivogur",
+          "town_slug": "djupivogur",
+          "settlement_relation": "near",
+          "lat": 64.647848,
+          "lon": -14.347415,
+          "overture_id": "3c25932c-ea55-4c89-aa18-38d3a7b9efba",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-15e8b226de33",
+          "slug": "bilver-sf",
+          "url_slug": "bilver-sf",
+          "name": "Bílver sf",
+          "display_name": "Bílver sf",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Djúpivogur",
+          "town_slug": "djupivogur",
+          "settlement_relation": "in",
+          "lat": 64.65839,
+          "lon": -14.28437,
+          "official_website": "http://www.bilversf.is/",
+          "website_domain": "bilversf.is",
+          "overture_id": "c0d58d34-7c96-4ffc-b51c-03b9651233c9",
+          "overture_category": "tire_dealer_and_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8b1e6714d3c7",
+          "slug": "djupskel-umbudir-djupavogi",
+          "url_slug": "djupskel-umbudir-djupavogi",
+          "name": "Djúpskel Umbúðir Djúpavogi",
+          "display_name": "Djúpskel Umbúðir Djúpavogi",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Djúpivogur",
+          "town_slug": "djupivogur",
+          "settlement_relation": "in",
+          "lat": 64.660602,
+          "lon": -14.289955,
+          "overture_id": "0d49bb54-1e40-42e7-9ed7-74835abaf473",
+          "overture_category": "plastic_manufacturer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-342406a8c464",
+          "slug": "ithrottamidstodin-djupavogi",
+          "url_slug": "ithrottamidstodin-djupavogi",
+          "name": "Íþróttamiðstöðin Djúpavogi",
+          "display_name": "Íþróttamiðstöðin Djúpavogi",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Djúpivogur",
+          "town_slug": "djupivogur",
+          "settlement_relation": "in",
+          "lat": 64.654759,
+          "lon": -14.279159,
+          "official_website": "http://www.mulathing.is/",
+          "website_domain": "mulathing.is",
+          "overture_id": "46cd065a-ec67-4f0d-9bc5-2514dae18a6d",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "egilsstadir",
+      "city_town_village": "Egilsstaðir",
+      "listings": [
+        {
+          "id": "i365-6f14943c5c27",
+          "slug": "arion-banki-atm",
+          "url_slug": "arion-banki-atm",
+          "name": "Arion banki ATM",
+          "display_name": "Arion banki ATM",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.261671,
+          "lon": -14.404887,
+          "overture_id": "e9c21324-435b-4c36-9d0a-4423cf0396ed",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d8fff65b0086",
+          "slug": "austur-likamsraekt",
+          "url_slug": "austur-likamsraekt",
+          "name": "Austur líkamsrækt",
+          "display_name": "Austur líkamsrækt",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.258681,
+          "lon": -14.397131,
+          "official_website": "http://austur.net/",
+          "website_domain": "austur.net",
+          "overture_id": "bedb6034-1c18-495a-80ac-752f40c19bc2",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-692012bb63fb",
+          "slug": "bilaverkstaedi-austurlands",
+          "url_slug": "bilaverkstaedi-austurlands",
+          "name": "Bílaverkstæði Austurlands",
+          "display_name": "Bílaverkstæði Austurlands",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.257784,
+          "lon": -14.397876,
+          "official_website": "https://bva.is/",
+          "website_domain": "bva.is",
+          "overture_id": "5e8ccea8-d4ca-430b-8bac-5a4fe96d5878",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "AllThePlaces",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CC0-1.0",
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-94b59f08f6a1",
+          "slug": "centrale-hydroelectrique-de-karahnjukar",
+          "url_slug": "centrale-hydroelectrique-de-karahnjukar",
+          "name": "Centrale hydroélectrique de Kárahnjúkar",
+          "display_name": "Centrale hydroélectrique de Kárahnjúkar",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.2619,
+          "lon": -14.405742,
+          "overture_id": "562acfbf-136d-4186-879f-93ab901ae2f1",
+          "overture_category": "energy_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a5c9b1233481",
+          "slug": "dekkjahollin",
+          "url_slug": "dekkjahollin",
+          "name": "Dekkjahöllin",
+          "display_name": "Dekkjahöllin",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.259964,
+          "lon": -14.395491,
+          "official_website": "http://www.dekkjahollin.is/",
+          "website_domain": "dekkjahollin.is",
+          "overture_id": "b52fb97c-e92f-4f73-be9f-a7d502920c16",
+          "overture_category": "tire_dealer_and_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-527b8faaf4ef",
+          "slug": "domus-aves-fasteignasala",
+          "url_slug": "domus-aves-fasteignasala",
+          "name": "Domus Aves - Fasteignasala",
+          "display_name": "Domus Aves Fasteignasala",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.26133,
+          "lon": -14.40487,
+          "official_website": "http://www.aves.is/",
+          "website_domain": "aves.is",
+          "overture_id": "8e78402b-cafd-467f-a152-9a4050b38424",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7f00c34aa77c",
+          "slug": "guinot",
+          "url_slug": "guinot",
+          "name": "Guinot",
+          "display_name": "Guinot",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.26133,
+          "lon": -14.40487,
+          "overture_id": "174753c6-4259-48b8-878b-0a8152e8340f",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-73d3b4fc2587",
+          "slug": "heradsprent",
+          "url_slug": "heradsprent",
+          "name": "Héraðsprent",
+          "display_name": "Héraðsprent",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.261451,
+          "lon": -14.405967,
+          "official_website": "http://www.heradsprent.is/",
+          "website_domain": "heradsprent.is",
+          "overture_id": "fd6af511-71af-4f09-b295-ac22a88ca5b6",
+          "overture_category": "printing_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6f7d2be2a5a6",
+          "slug": "inni-fasteignasala",
+          "url_slug": "inni-fasteignasala",
+          "name": "INNI fasteignasala",
+          "display_name": "INNI fasteignasala",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.26172,
+          "lon": -14.399761,
+          "official_website": "http://www.inni.is/",
+          "website_domain": "inni.is",
+          "overture_id": "ce12e9f7-e37d-47e1-a9b2-4fcf71b2a3d5",
+          "overture_category": "real_estate_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7c63ef0d9dab",
+          "slug": "ithrottamidstod-egilsstda",
+          "url_slug": "ithrottamidstod-egilsstda",
+          "name": "Íþróttamiðstöð Egilsstða",
+          "display_name": "Íþróttamiðstöð Egilsstða",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.267028,
+          "lon": -14.395397,
+          "official_website": "http://egilsstadir.is/",
+          "website_domain": "egilsstadir.is",
+          "overture_id": "58f68f7f-e17c-4006-91a5-d86a06b05068",
+          "overture_category": "gym",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-e2bb30128a26",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.260298,
+          "lon": -14.405393,
+          "official_website": "http://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "02bdba6e-ea3b-492c-b05c-6158f493e495",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8328b907406d",
+          "slug": "landstolpi-ab-varahlutir-egilsstodum",
+          "url_slug": "landstolpi-ab-varahlutir-egilsstodum",
+          "name": "Landstólpi / AB varahlutir Egilsstöðum",
+          "display_name": "Landstólpi / AB varahlutir Egilsstöðum",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.259592,
+          "lon": -14.397943,
+          "official_website": "http://www.landstolpi.is/",
+          "website_domain": "landstolpi.is",
+          "overture_id": "7079c99b-552f-420f-ab8a-a64be5d49ab2",
+          "overture_category": "agricultural_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-197bb34bef5f",
+          "slug": "neskaupstadur",
+          "url_slug": "neskaupstadur",
+          "name": "Neskaupstaður",
+          "display_name": "Neskaupstaður",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.258179,
+          "lon": -14.409471,
+          "official_website": "https://www.deloitte.com/is/is/offices/island-offices/neskaupstadur.html",
+          "website_domain": "deloitte.com",
+          "overture_id": "396af3a9-b6be-4edc-b4b2-03b9b83f0260",
+          "overture_category": "business_consulting",
+          "overture_datasets": [
+            "AllThePlaces",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CC0-1.0",
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-09f78d201d5d",
+          "slug": "regus-lake-hotel",
+          "url_slug": "regus-lake-hotel",
+          "name": "Regus - Lake Hotel",
+          "display_name": "Regus Lake Hotel",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.26208,
+          "lon": -14.414926,
+          "official_website": "https://www.regus.com/is/is/5922",
+          "website_domain": "regus.com",
+          "overture_id": "d8647ace-3f18-437b-89d9-4b18733df28e",
+          "overture_category": "rental_service",
+          "overture_datasets": [
+            "Overture",
+            "Uberall"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-9115ccfc2ce9",
+          "slug": "saumastofa-laru",
+          "url_slug": "saumastofa-laru",
+          "name": "Saumastofa Láru",
+          "display_name": "Saumastofa Láru",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.263604,
+          "lon": -14.387774,
+          "overture_id": "95ec6048-3588-47e9-b298-3a19fc4454d5",
+          "overture_category": "sewing_and_alterations",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d8f36591e18f",
+          "slug": "sokn-logmannsstofa",
+          "url_slug": "sokn-logmannsstofa",
+          "name": "Sókn lögmannsstofa",
+          "display_name": "Sókn lögmannsstofa",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Egilsstaðir",
+          "town_slug": "egilsstadir",
+          "settlement_relation": "in",
+          "lat": 65.260886,
+          "lon": -14.406341,
+          "official_website": "http://www.sokn.is/",
+          "website_domain": "sokn.is",
+          "overture_id": "952f42c1-0760-4e07-8466-1b14752263d6",
+          "overture_category": "attorney_or_law_firm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "eidar",
+      "city_town_village": "Eiðar",
+      "listings": [
+        {
+          "id": "i365-3f4d69e27502",
+          "slug": "nalatofrar-i-gilsarteigi",
+          "url_slug": "nalatofrar-i-gilsarteigi",
+          "name": "Nálatöfrar í Gilsárteigi",
+          "display_name": "Nálatöfrar í Gilsárteigi",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eiðar",
+          "town_slug": "eidar",
+          "settlement_relation": "in",
+          "lat": 65.37525,
+          "lon": -14.311372,
+          "overture_id": "848cb470-7a47-4aeb-be0c-383985f6915f",
+          "overture_category": "acupuncture",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0d1028238b37",
+          "slug": "riding-tours-stori-bakki-egilsstadir",
+          "url_slug": "riding-tours-stori-bakki-egilsstadir",
+          "name": "Riding tours Stóri-Bakki, Egilsstaðir",
+          "display_name": "Riding tours Stóri Bakki, Egilsstaðir",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eiðar",
+          "town_slug": "eidar",
+          "settlement_relation": "near",
+          "lat": 65.476893,
+          "lon": -14.547551,
+          "official_website": "http://www.stori-bakki.com/riding-tours/",
+          "website_domain": "stori-bakki.com",
+          "overture_id": "924a2394-12fa-43c0-b9f6-f2efe050666f",
+          "overture_category": "horseback_riding_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-d32615e717a3",
+          "slug": "stori-bakki",
+          "url_slug": "stori-bakki",
+          "name": "Stori-Bakki",
+          "display_name": "Stori Bakki",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eiðar",
+          "town_slug": "eidar",
+          "settlement_relation": "near",
+          "lat": 65.477215,
+          "lon": -14.548672,
+          "overture_id": "7422487e-f257-4037-a43a-f0901f4bdb60",
+          "overture_category": "farm",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "eskifjordur",
+      "city_town_village": "Eskifjörður",
+      "listings": [
+        {
+          "id": "i365-b5376847cd91",
+          "slug": "adalsteinn-jonsson-su11",
+          "url_slug": "adalsteinn-jonsson-su11",
+          "name": "Aðalsteinn Jónsson SU11",
+          "display_name": "Aðalsteinn Jónsson SU11",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eskifjörður",
+          "town_slug": "eskifjordur",
+          "settlement_relation": "in",
+          "lat": 65.072418,
+          "lon": -14.016307,
+          "official_website": "http://adalsteinnjonsson.blog.is/",
+          "website_domain": "adalsteinnjonsson.blog.is",
+          "overture_id": "fc964519-28dc-49f7-af2b-a6ee6fdef899",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f051f69d5e1b",
+          "slug": "bugpin-tattoo-shop",
+          "url_slug": "bugpin-tattoo-shop",
+          "name": "BugPin Tattoo Shop",
+          "display_name": "BugPin Tattoo Shop",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eskifjörður",
+          "town_slug": "eskifjordur",
+          "settlement_relation": "in",
+          "lat": 65.070928,
+          "lon": -14.01338,
+          "overture_id": "49dbf5fc-49cf-4148-91e0-08c0603efb43",
+          "overture_category": "tattoo_and_piercing",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-e94f526cd1bf",
+          "slug": "dekkjaverkstaedi-eskifjardar",
+          "url_slug": "dekkjaverkstaedi-eskifjardar",
+          "name": "Dekkjaverkstæði Eskifjarðar",
+          "display_name": "Dekkjaverkstæði Eskifjarðar",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eskifjörður",
+          "town_slug": "eskifjordur",
+          "settlement_relation": "in",
+          "lat": 65.072418,
+          "lon": -14.016307,
+          "overture_id": "82e1583e-b08c-414e-9499-e46bf613504b",
+          "overture_category": "automotive_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-45800d7a7fdd",
+          "slug": "egersund-island",
+          "url_slug": "egersund-island",
+          "name": "Egersund Island",
+          "display_name": "Egersund Island",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eskifjörður",
+          "town_slug": "eskifjordur",
+          "settlement_relation": "in",
+          "lat": 65.076349,
+          "lon": -14.028367,
+          "official_website": "http://egersund.is/",
+          "website_domain": "egersund.is",
+          "overture_id": "105ac7b9-8a0a-4b95-9a88-0ce9d1506acd",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-7f528ae99984",
+          "slug": "fjardathvottur",
+          "url_slug": "fjardathvottur",
+          "name": "Fjarðaþvottur",
+          "display_name": "Fjarðaþvottur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eskifjörður",
+          "town_slug": "eskifjordur",
+          "settlement_relation": "in",
+          "lat": 65.071237,
+          "lon": -14.015571,
+          "overture_id": "6cebdef6-99ff-4e68-8c01-853b6f36e478",
+          "overture_category": "dry_cleaning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-ca302a7547c8",
+          "slug": "snyrtistofa-ingunnar",
+          "url_slug": "snyrtistofa-ingunnar",
+          "name": "Snyrtistofa Ingunnar",
+          "display_name": "Snyrtistofa Ingunnar",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eskifjörður",
+          "town_slug": "eskifjordur",
+          "settlement_relation": "in",
+          "lat": 65.074452,
+          "lon": -14.018508,
+          "official_website": "http://www.konur.net/",
+          "website_domain": "konur.net",
+          "overture_id": "98ac2e91-ba09-4633-80a3-91b3bc748eea",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4597eb772396",
+          "slug": "tandraberg-ehf",
+          "url_slug": "tandraberg-ehf",
+          "name": "Tandraberg ehf",
+          "display_name": "Tandraberg ehf",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eskifjörður",
+          "town_slug": "eskifjordur",
+          "settlement_relation": "in",
+          "lat": 65.077332,
+          "lon": -14.029006,
+          "official_website": "http://www.tandraberg.is/",
+          "website_domain": "tandraberg.is",
+          "overture_id": "5950e023-be2e-42ae-bccb-b156a0a86cb1",
+          "overture_category": "manufacturer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a04f453ebd2a",
+          "slug": "veturhus",
+          "url_slug": "veturhus",
+          "name": "Veturhús",
+          "display_name": "Veturhús",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Eskifjörður",
+          "town_slug": "eskifjordur",
+          "settlement_relation": "in",
+          "lat": 65.07209,
+          "lon": -14.01509,
+          "overture_id": "b85705f8-a4a8-4670-8937-0884da34c504",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "faskrudsfjordur",
+      "city_town_village": "Fáskrúðsfjörður",
+      "listings": [
+        {
+          "id": "i365-22bc6058204f",
+          "slug": "fotaadgerdarstofan-haell-og-ta",
+          "url_slug": "fotaadgerdarstofan-haell-og-ta",
+          "name": "Fótaaðgerðarstofan Hæll og Tá",
+          "display_name": "Fótaaðgerðarstofan Hæll og Tá",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Fáskrúðsfjörður",
+          "town_slug": "faskrudsfjordur",
+          "settlement_relation": "in",
+          "lat": 64.931584,
+          "lon": -14.014833,
+          "overture_id": "a60d4592-4559-4c20-b17e-576dd0e5b7fb",
+          "overture_category": "podiatry",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-2cbe5ec5e477",
+          "slug": "har-kjallarinn",
+          "url_slug": "har-kjallarinn",
+          "name": "Hár-Kjallarinn",
+          "display_name": "Hár Kjallarinn",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Fáskrúðsfjörður",
+          "town_slug": "faskrudsfjordur",
+          "settlement_relation": "in",
+          "lat": 64.930354,
+          "lon": -14.01035,
+          "overture_id": "f73b6ee4-b3fb-49e7-b3ec-8db7e4dcc3b7",
+          "overture_category": "hair_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-30fde77b93db",
+          "slug": "lodnuvinnslan",
+          "url_slug": "lodnuvinnslan",
+          "name": "Lodnuvinnslan",
+          "display_name": "Lodnuvinnslan",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Fáskrúðsfjörður",
+          "town_slug": "faskrudsfjordur",
+          "settlement_relation": "in",
+          "lat": 64.930002,
+          "lon": -14.011375,
+          "official_website": "http://www.lvf.is/",
+          "website_domain": "lvf.is",
+          "overture_id": "939cd42e-8e9a-4fd4-bbfd-470541d2c59f",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "fellabaer",
+      "city_town_village": "Fellabær",
+      "listings": [
+        {
+          "id": "i365-ed6ce7d7f252",
+          "slug": "finnsstadir-horse-ranch",
+          "url_slug": "finnsstadir-horse-ranch",
+          "name": "Finnsstadir Horse Ranch",
+          "display_name": "Finnsstadir Horse Ranch",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Fellabær",
+          "town_slug": "fellabaer",
+          "settlement_relation": "in",
+          "lat": 65.288375,
+          "lon": -14.379063,
+          "official_website": "http://finnsstadir.is/",
+          "website_domain": "finnsstadir.is",
+          "overture_id": "cb46bfc2-3f45-43c0-8d4a-7befd08e9c6e",
+          "overture_category": "horseback_riding_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6937692a8939",
+          "slug": "verkstaedi-svans",
+          "url_slug": "verkstaedi-svans",
+          "name": "Verkstæði Svans",
+          "display_name": "Verkstæði Svans",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Fellabær",
+          "town_slug": "fellabaer",
+          "settlement_relation": "in",
+          "lat": 65.291437,
+          "lon": -14.37953,
+          "overture_id": "56c1fbc1-69e6-45b0-90a6-aa318001899b",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "neskaupstadur",
+      "city_town_village": "Neskaupstaður",
+      "listings": [
+        {
+          "id": "i365-bb216d64826a",
+          "slug": "bleksmidjan-a-neskaupstad",
+          "url_slug": "bleksmidjan-a-neskaupstad",
+          "name": "Bleksmiðjan á Neskaupstað",
+          "display_name": "Bleksmiðjan á Neskaupstað",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Neskaupstaður",
+          "town_slug": "neskaupstadur",
+          "settlement_relation": "in",
+          "lat": 65.14743,
+          "lon": -13.68652,
+          "overture_id": "3f984cc1-6977-4f5c-85a2-60c6cc658825",
+          "overture_category": "tattoo_and_piercing",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a01d0b4ac480",
+          "slug": "dosamottaka-bjorgunarsveitarinnar-gerpis-neskaupstad",
+          "url_slug": "dosamottaka-bjorgunarsveitarinnar-gerpis-neskaupstad",
+          "name": "Dósamóttaka Björgunarsveitarinnar Gerpis, Neskaupstað",
+          "display_name": "Dósamóttaka Björgunarsveitarinnar Gerpis, Neskaupstað",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Neskaupstaður",
+          "town_slug": "neskaupstadur",
+          "settlement_relation": "in",
+          "lat": 65.14704,
+          "lon": -13.6808,
+          "overture_id": "225fb6dd-5dd6-452d-93e8-824e893dfb29",
+          "overture_category": "recycling_center",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-04fd927410f6",
+          "slug": "fjordungssjukrahus-neskaupstad",
+          "url_slug": "fjordungssjukrahus-neskaupstad",
+          "name": "Fjórðungssjúkrahús Neskaupstað",
+          "display_name": "Fjórðungssjúkrahús Neskaupstað",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Neskaupstaður",
+          "town_slug": "neskaupstadur",
+          "settlement_relation": "in",
+          "lat": 65.148561,
+          "lon": -13.675753,
+          "overture_id": "aa8ef332-0c8b-4d67-8ef0-ab5785862190",
+          "overture_category": "health_care",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-4996bb8f025d",
+          "slug": "galleri-har",
+          "url_slug": "galleri-har",
+          "name": "Gallerí Hár",
+          "display_name": "Gallerí Hár",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Neskaupstaður",
+          "town_slug": "neskaupstadur",
+          "settlement_relation": "in",
+          "lat": 65.147285,
+          "lon": -13.68755,
+          "overture_id": "585e6846-e090-4a22-9e7e-09c8c9a380cb",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-82a9a870b05a",
+          "slug": "hampidjan-neskaupstad",
+          "url_slug": "hampidjan-neskaupstad",
+          "name": "Hampiðjan Neskaupstað",
+          "display_name": "Hampiðjan Neskaupstað",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Neskaupstaður",
+          "town_slug": "neskaupstadur",
+          "settlement_relation": "in",
+          "lat": 65.141603,
+          "lon": -13.734462,
+          "official_website": "http://www.hampidjan.is/",
+          "website_domain": "hampidjan.is",
+          "overture_id": "8a12c0f4-59d0-45be-b187-a7bdfe08864c",
+          "overture_category": "industrial_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-587161d4385f",
+          "slug": "hendur-i-hari",
+          "url_slug": "hendur-i-hari",
+          "name": "Hendur í Hári",
+          "display_name": "Hendur í Hári",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Neskaupstaður",
+          "town_slug": "neskaupstadur",
+          "settlement_relation": "in",
+          "lat": 65.147285,
+          "lon": -13.69016,
+          "overture_id": "75f0c7a5-8236-480e-b1f5-b6dd02d52a87",
+          "overture_category": "hair_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-000abb90587a",
+          "slug": "hljodkerfaleiga-austurlands",
+          "url_slug": "hljodkerfaleiga-austurlands",
+          "name": "Hljóðkerfaleiga Austurlands",
+          "display_name": "Hljóðkerfaleiga Austurlands",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Neskaupstaður",
+          "town_slug": "neskaupstadur",
+          "settlement_relation": "in",
+          "lat": 65.14711,
+          "lon": -13.71494,
+          "official_website": "http://hopp.is/",
+          "website_domain": "hopp.is",
+          "overture_id": "d60061fa-bf8a-4a3a-8f44-dbc0ae96d236",
+          "overture_category": "rental_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-0f2cabebc010",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Neskaupstaður",
+          "town_slug": "neskaupstadur",
+          "settlement_relation": "in",
+          "lat": 65.148434,
+          "lon": -13.691858,
+          "official_website": "http://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "4feb8dbe-0086-4d7d-80a8-427e21f10359",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-42b12bf5377b",
+          "slug": "rettingaverkstaedi-sveins",
+          "url_slug": "rettingaverkstaedi-sveins",
+          "name": "Réttingaverkstæði Sveins",
+          "display_name": "Réttingaverkstæði Sveins",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Neskaupstaður",
+          "town_slug": "neskaupstadur",
+          "settlement_relation": "in",
+          "lat": 65.14633,
+          "lon": -13.678549,
+          "overture_id": "2014ed72-b3bf-4cb2-854f-f23864264bea",
+          "overture_category": "auto_body_shop",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "reydarfjordur",
+      "city_town_village": "Reyðarfjörður",
+      "listings": [
+        {
+          "id": "i365-da7a21e481a8",
+          "slug": "alcoa-fjardaal",
+          "url_slug": "alcoa-fjardaal",
+          "name": "Alcoa Fjarðaál",
+          "display_name": "Alcoa Fjarðaál",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "near",
+          "lat": 65.032643,
+          "lon": -14.097508,
+          "official_website": "http://www.alcoa.is/",
+          "website_domain": "alcoa.is",
+          "overture_id": "e49540d0-3f2e-4ed4-8879-9c7fa0d8d272",
+          "overture_category": "commercial_industrial",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-6849238812e5",
+          "slug": "austurbru",
+          "url_slug": "austurbru",
+          "name": "Austurbrú",
+          "display_name": "Austurbrú",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.033943,
+          "lon": -14.21889,
+          "overture_id": "89f80e4f-d0ff-49dc-a386-88b9c569fabe",
+          "overture_category": "party_and_event_planning",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-353f7bf8620a",
+          "slug": "asgeirsstadir-holiday-homes",
+          "url_slug": "asgeirsstadir-holiday-homes",
+          "name": "Ásgeirsstaðir - Holiday Homes",
+          "display_name": "Ásgeirsstaðir Holiday Homes",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "near",
+          "lat": 65.034634,
+          "lon": -14.422971,
+          "overture_id": "fd0ad159-6b13-4d56-9b5f-66df9c43b9aa",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-fb79aed9dca1",
+          "slug": "bilaverkstaedi-launafls",
+          "url_slug": "bilaverkstaedi-launafls",
+          "name": "Bílaverkstæði Launafls",
+          "display_name": "Bílaverkstæði Launafls",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.03185,
+          "lon": -14.20726,
+          "official_website": "http://launafl.is/",
+          "website_domain": "launafl.is",
+          "overture_id": "f24b04a5-2d42-4f5e-a574-67c16f99cc35",
+          "overture_category": "automotive_repair",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-17b023812ecc",
+          "slug": "ds-bilasala",
+          "url_slug": "ds-bilasala",
+          "name": "DS Bílasala",
+          "display_name": "DS Bílasala",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.033966,
+          "lon": -14.228724,
+          "overture_id": "a546496d-7ad0-4618-be0f-510ecabc155b",
+          "overture_category": "auto_dealer",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-714e39c534e9",
+          "slug": "exito-har",
+          "url_slug": "exito-har",
+          "name": "Exito hár",
+          "display_name": "Exito hár",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.032288,
+          "lon": -14.218982,
+          "overture_id": "532a6dc8-bba5-4f89-850d-9561d6c15f10",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-554510679151",
+          "slug": "gjallarhorn",
+          "url_slug": "gjallarhorn",
+          "name": "Gjallarhorn",
+          "display_name": "Gjallarhorn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.033316,
+          "lon": -14.21653,
+          "official_website": "http://gjallarhorn.is/",
+          "website_domain": "gjallarhorn.is",
+          "overture_id": "61a7a2b4-1cf3-437f-ab70-0767a42a0ac6",
+          "overture_category": "advertising_agency",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-60df87e64cc6",
+          "slug": "harbankinn",
+          "url_slug": "harbankinn",
+          "name": "Hárbankinn",
+          "display_name": "Hárbankinn",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.032736,
+          "lon": -14.219857,
+          "overture_id": "f33a2f07-0c06-43ba-a3f0-b28c00a76506",
+          "overture_category": "hair_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-de3907d516ab",
+          "slug": "hartiskuhusid-centrum",
+          "url_slug": "hartiskuhusid-centrum",
+          "name": "Hártískuhúsið Centrum",
+          "display_name": "Hártískuhúsið Centrum",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.03345,
+          "lon": -14.22456,
+          "overture_id": "31bbbbd3-60f1-4103-be2d-5ac4a4927277",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8e5f09bb48f4",
+          "slug": "heilsuhreysti-sjukrathjalfun",
+          "url_slug": "heilsuhreysti-sjukrathjalfun",
+          "name": "Heilsuhreysti - Sjúkraþjálfun",
+          "display_name": "Heilsuhreysti Sjúkraþjálfun",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.031728,
+          "lon": -14.207015,
+          "official_website": "http://heilsuhreysti.is/",
+          "website_domain": "heilsuhreysti.is",
+          "overture_id": "774ad489-8980-4cb8-9488-c3a77b38107c",
+          "overture_category": "physical_therapy",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-8c4b63974bd4",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.032238,
+          "lon": -14.219561,
+          "official_website": "https://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "c105e10a-98d4-4976-822a-d2a72b245dc9",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-998883333521",
+          "slug": "mjoeyrarhofn",
+          "url_slug": "mjoeyrarhofn",
+          "name": "Mjóeyrarhöfn",
+          "display_name": "Mjóeyrarhöfn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "near",
+          "lat": 65.031737,
+          "lon": -14.10458,
+          "overture_id": "79a79a64-0930-4d57-9035-65bd1368eeec",
+          "overture_category": "freight_and_cargo_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-bd0d4be47fb8",
+          "slug": "reydarfjordur",
+          "url_slug": "reydarfjordur",
+          "name": "Reyðarfjörður",
+          "display_name": "Reyðarfjörður",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.031389,
+          "lon": -14.219513,
+          "official_website": "https://en.visitfjardabyggd.is/fjardabyggd/reydarfjordur/",
+          "website_domain": "en.visitfjardabyggd.is",
+          "overture_id": "cf76b9ab-24b3-48c4-87f7-38761b25f94e",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-efd1abb22ed4",
+          "slug": "saesa-markadur",
+          "url_slug": "saesa-markadur",
+          "name": "Sæsa markaður",
+          "display_name": "Sæsa markaður",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.032165,
+          "lon": -14.215383,
+          "overture_id": "60e3ef13-9acc-4f8b-ae41-519bc57d8fd1",
+          "overture_category": "telecommunications_company",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-c9ab6c5fbce1",
+          "slug": "trevangur",
+          "url_slug": "trevangur",
+          "name": "Trévangur",
+          "display_name": "Trévangur",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Reyðarfjörður",
+          "town_slug": "reydarfjordur",
+          "settlement_relation": "in",
+          "lat": 65.033379,
+          "lon": -14.22445,
+          "overture_id": "178a8d3e-a7e7-43d6-b4f7-5b514905d8c5",
+          "overture_category": "carpenter",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "seydisfjordur",
+      "city_town_village": "Seyðisfjörður",
+      "listings": [
+        {
+          "id": "i365-3eb5da377818",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Seyðisfjörður",
+          "town_slug": "seydisfjordur",
+          "settlement_relation": "in",
+          "lat": 65.261687,
+          "lon": -14.008898,
+          "official_website": "http://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "f9f9a006-81e1-49fc-9943-1924a0ddef69",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-18fff5fb114e",
+          "slug": "lunga-school",
+          "url_slug": "lunga-school",
+          "name": "LungA School",
+          "display_name": "LungA School",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Seyðisfjörður",
+          "town_slug": "seydisfjordur",
+          "settlement_relation": "in",
+          "lat": 65.260026,
+          "lon": -14.006265,
+          "official_website": "http://www.lungaschool.is/",
+          "website_domain": "lungaschool.is",
+          "overture_id": "b1124351-9413-478f-9e9f-57c934a6fa8d",
+          "overture_category": "art_school",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-a124025b3db8",
+          "slug": "oldugata-frumkvodlasetur",
+          "url_slug": "oldugata-frumkvodlasetur",
+          "name": "Öldugata frumkvöðlasetur",
+          "display_name": "Öldugata frumkvöðlasetur",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Seyðisfjörður",
+          "town_slug": "seydisfjordur",
+          "settlement_relation": "in",
+          "lat": 65.262526,
+          "lon": -14.008191,
+          "official_website": "https://oldugata.wordpress.com/",
+          "website_domain": "oldugata.wordpress.com",
+          "overture_id": "53db6a8a-0bdb-4082-acaa-4afdeb317508",
+          "overture_category": "professional_service",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "stodvarfjordur",
+      "city_town_village": "Stöðvarfjörður",
+      "listings": [
+        {
+          "id": "i365-5b0a5b736483",
+          "slug": "studio-silo",
+          "url_slug": "studio-silo",
+          "name": "Studio Silo",
+          "display_name": "Studio Silo",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Stöðvarfjörður",
+          "town_slug": "stodvarfjordur",
+          "settlement_relation": "in",
+          "lat": 64.832261,
+          "lon": -13.874624,
+          "official_website": "http://www.inhere.is/",
+          "website_domain": "inhere.is",
+          "overture_id": "85b06585-ac6b-48b3-aa23-c7dd99603514",
+          "overture_category": "music_production",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    },
+    {
+      "town_slug": "vopnafjordur",
+      "city_town_village": "Vopnafjörður",
+      "listings": [
+        {
+          "id": "i365-69aaf0779496",
+          "slug": "harsnyrtistofan-solo",
+          "url_slug": "harsnyrtistofan-solo",
+          "name": "Hársnyrtistofan solo",
+          "display_name": "Hársnyrtistofan solo",
+          "category_slug": "local-services",
+          "category_name": "Local services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Vopnafjörður",
+          "town_slug": "vopnafjordur",
+          "settlement_relation": "in",
+          "lat": 65.752991,
+          "lon": -14.829968,
+          "overture_id": "67e0d423-d557-4652-898e-a7073ad188cb",
+          "overture_category": "beauty_salon",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f13bac4aecb0",
+          "slug": "landsbankinn",
+          "url_slug": "landsbankinn",
+          "name": "Landsbankinn",
+          "display_name": "Landsbankinn",
+          "category_slug": "professional-b2b",
+          "category_name": "Professional and business services (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Vopnafjörður",
+          "town_slug": "vopnafjordur",
+          "settlement_relation": "in",
+          "lat": 65.752783,
+          "lon": -14.830399,
+          "official_website": "http://www.landsbankinn.is/",
+          "website_domain": "landsbankinn.is",
+          "overture_id": "81e6371f-9d00-4289-a954-3865b815eab7",
+          "overture_category": "bank_or_credit_union",
+          "overture_datasets": [
+            "Microsoft",
+            "Overture"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        },
+        {
+          "id": "i365-f51acbc2b200",
+          "slug": "valkyrja-danslistarskoli",
+          "url_slug": "valkyrja-danslistarskoli",
+          "name": "Valkyrja Danslistarskóli",
+          "display_name": "Valkyrja Danslistarskóli",
+          "category_slug": "health-fitness",
+          "category_name": "Health and fitness (v2)",
+          "region_slug": "east-iceland",
+          "region_name": "East Iceland",
+          "region_name_is": "Austurland",
+          "city_town_village": "Vopnafjörður",
+          "town_slug": "vopnafjordur",
+          "settlement_relation": "in",
+          "lat": 65.755023,
+          "lon": -14.826833,
+          "official_website": "http://valkyrjadans.is/",
+          "website_domain": "valkyrjadans.is",
+          "overture_id": "57dd6d16-b486-4f3e-b57c-07290a560321",
+          "overture_category": "dance_studio",
+          "overture_datasets": [
+            "Overture",
+            "meta"
+          ],
+          "sources": [
+            "overture_maps_places"
+          ],
+          "licenses": [
+            "CDLA-Permissive-2.0"
+          ],
+          "fetched_at": [
+            "2026-12-10 22:29 MST"
+          ],
+          "status": "seeded"
+        }
+      ]
+    }
+  ]
+}
