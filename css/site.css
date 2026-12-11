@@ -633,19 +633,24 @@ h3 { font-size: 16.4px; line-height: 1.25; }
   cursor: pointer;
   transition: filter .15s;
 }
-.iceland-map .z-westfjords { --rf: #b7d3c4; }
+/* Fills: all seven distinct; South #b3d1bf is 1.51:1 on the #eef8f4 sea and the #4f7d68 coastline (filter #coast) is 4.34:1. */
+.iceland-map .z-westfjords { --rf: #b4cfe0; }
 .iceland-map .z-west { --rf: #f5d27f; }
 .iceland-map .z-north { --rf: #7fb59c; }
 .iceland-map .z-east { --rf: #f3b88a; }
-.iceland-map .z-south { --rf: #d6e8dd; }
+.iceland-map .z-south { --rf: #b3d1bf; }
 .iceland-map .z-reykjavik { --rf: #1f4d3a; }
 .iceland-map .z-reykjanes { --rf: #e39a5b; }
 .iceland-map .z:hover path:first-child,
 .iceland-map .z:focus path:first-child { filter: brightness(.88); stroke: var(--forest-ink); stroke-width: 1.6; }
 .iceland-map .z:focus { outline: none; }
-.iceland-map .z:focus-visible path:first-child { stroke: #F28C28; stroke-width: 3; }
+/* Focus ring: #163528 is 5.7:1 or more on every light fill and 12.3:1 on the sea; Reykjavík (dark fill) gets white, 9.6:1. */
+.iceland-map .z:focus-visible path:first-child { filter: none; stroke: #163528; stroke-width: 3.5; }
+.iceland-map .z-reykjavik:focus-visible path:first-child { stroke: #ffffff; }
+.iceland-map .z-reykjavik:hover path:first-child,
+.iceland-map .z-reykjavik:focus path:first-child { stroke: #ffffff; }
 .iceland-map .hit { fill: transparent; }
-.iceland-map .lead { fill: none; stroke: var(--forest-ink); stroke-width: 1; }
+.iceland-map .lead { fill: none; stroke: var(--forest-ink); stroke-width: 1; pointer-events: none; }
 .iceland-map .lbl {
   fill: var(--forest-ink);
   font: 700 15px var(--sans);
@@ -654,21 +659,22 @@ h3 { font-size: 16.4px; line-height: 1.25; }
   stroke: rgba(255,255,255,.75);
   stroke-width: 3px;
 }
-.iceland-map .z .lbl { pointer-events: auto; }
 .iceland-map .pin {
   fill: #a30b37;
   stroke: #fff;
   stroke-width: 1.5;
 }
+.iceland-map .pin-lead { stroke: #a30b37; }
 .iceland-map .pin-label {
   fill: #a30b37;
-  font: 700 12px var(--sans);
+  font: 700 13px var(--sans);
+  pointer-events: none;
   paint-order: stroke;
   stroke: #fff;
   stroke-width: 3px;
 }
 .map-credit { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
-.map-credit a { color: var(--muted); }
+.map-credit a { color: var(--muted); text-decoration: underline; }
 .map-tip {
   min-height: 2.6em;
   margin: 8px 0 0;

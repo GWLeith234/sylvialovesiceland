@@ -1,11 +1,11 @@
 """Build the Iceland365 Regions map SVG from the OSM admin snapshot (ODbL).
-Input: design/map-mock-2026-12-09/data/regions.pkl (OSM base 2026-12-09T05:02:50Z, relations in geom.py).
+Input: regions.pkl next to this script (or path as argv[3]), pickled shapely regions from the Overpass snapshot (OSM base 2026-12-09T05:02:50Z).
 Output: regions-map.svg (inline-ready <svg>) plus stats."""
-import pickle, math, sys, json
+import pickle, math, sys, json, os
 import shapely
 from shapely.geometry import MultiPolygon, Polygon, Point
 from shapely import affinity
-SRC='/workspace/iceland365/design/map-mock-2026-12-09/data/regions.pkl'
+SRC=sys.argv[3] if len(sys.argv)>3 else os.path.join(os.path.dirname(os.path.abspath(__file__)),'regions.pkl')
 d=pickle.load(open(SRC,'rb'))
 ORDER=['westfjords','west','north','east','south','reykjavik','reykjanes']
 NAMES={'reykjavik':'Reykjavík','reykjanes':'Reykjanes','south':'South','west':'West','westfjords':'Westfjords','north':'North','east':'East'}
@@ -41,5 +41,5 @@ for k,g in zip(keys,simp):
     big=max((g.geoms if hasattr(g,'geoms') else [g]),key=lambda p:p.area)
     pt=shapely.get_point(shapely.maximum_inscribed_circle(big),0) if hasattr(shapely,'maximum_inscribed_circle') else big.representative_point()
     LBL[k]=(round(pt.x),round(pt.y))
-json.dump({'H':H,'paths':out,'labels':LBL,'stats':stats,'proj':[LON0,LON1,LAT0,LAT1,K,sx]},open('/workspace/iceland365/design/map-fix-2026-12-10/geom.json','w'),ensure_ascii=False)
+json.dump({'H':H,'paths':out,'labels':LBL,'stats':stats,'proj':[LON0,LON1,LAT0,LAT1,K,sx]},open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'geom.json'),'w'),ensure_ascii=False)
 print(H,stats,LBL,sum(len(v) for v in out.values()))
