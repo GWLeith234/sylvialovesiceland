@@ -494,8 +494,9 @@ function page(rel, opts) {
     '<meta property="og:title" content="' + esc(opts.title) + '">\n' +
     '<meta property="og:description" content="' + esc(opts.description) + '">\n' +
     '<meta property="og:type" content="website">\n<meta property="og:url" content="' + esc(canon) + '">\n' +
-    '<meta property="og:image" content="' + esc(opts.image || (ORIGIN + "img/directory/tile-tours.jpg")) + '">\n' +
+    '<meta property="og:image" content="' + ORIGIN + 'img/banner-east.jpg">\n' +
     '<meta name="twitter:card" content="summary_large_image">\n' +
+    '<meta name="twitter:image" content="' + ORIGIN + 'img/banner-east.jpg">\n' +
     '<link rel="icon" href="' + root + 'favicon.svg" type="image/svg+xml">\n' +
     '<link rel="stylesheet" href="' + root + 'css/directory.css">\n' +
     '<script>(function(){var K="iceland365_dir_theme",p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem(K);}catch(e){}var t=(p==="dark"||p==="light")?p:(s==="dark"?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>\n' +
