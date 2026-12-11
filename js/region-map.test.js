@@ -1,0 +1,21 @@
+"use strict";
+var fs = require("fs"), path = require("path"), assert = require("assert");
+var html = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
+var css = fs.readFileSync(path.join(__dirname, "..", "css", "site.css"), "utf8");
+var m = /<div class="iceland-map">([\s\S]*?)<\/svg>/.exec(html); assert(m, "regions map svg present");
+var svg = m[1];
+var regions = ["westfjords", "west", "north", "east", "south", "reykjavik", "reykjanes"];
+var fills = {};
+regions.forEach(function (r) {
+  var re = new RegExp('<a class="z z-' + r + '" href="region-' + r + '\\.html" aria-label="[^"]+ region"><path d="([^"]+)"');
+  var a = re.exec(svg); assert(a, r + " region link");
+  var verts = (a[1].match(/[ML]?-?\d/g) || []).length;
+  assert(a[1].split(" ").length / 2 > 30, r + " has real coastline detail");
+  assert(fs.existsSync(path.join(__dirname, "..", "region-" + r + ".html")), "region-" + r + ".html exists");
+  var f = new RegExp("\\.iceland-map \\.z-" + r + " \\{ --rf: (#[0-9a-f]{6}); \\}").exec(css); assert(f, r + " fill");
+  fills[f[1]] = true;
+});
+assert.strictEqual(Object.keys(fills).length, 7, "seven distinct fills");
+assert(!/you are here/i.test(svg), "no fake you-are-here pin");
+assert(/openstreetmap\.org\/copyright/.test(html), "OSM credit");
+console.log("region-map: ok");
