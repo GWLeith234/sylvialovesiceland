@@ -13,6 +13,7 @@
 
 var fs = require("fs");
 var path = require("path");
+var apollo = require("./apollo-tracker");
 
 var ROOT = path.join(__dirname, "..");
 var ORIGIN = "https://gwleith234.github.io/sylvialovesiceland/";
@@ -492,6 +493,7 @@ function page(rel, opts) {
   if (opts.extraLd) ld.push(opts.extraLd);
   var html = "<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n" +
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+    apollo.SNIPPET + "\n" +
     "<title>" + esc(opts.title) + "</title>\n" +
     '<meta name="description" content="' + esc(opts.description) + '">\n' +
     '<link rel="canonical" href="' + esc(canon) + '">\n' +
