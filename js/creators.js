@@ -387,16 +387,33 @@
     return qsa('input[name="' + name + '"]:checked', form).map(function (el) { return el.value; });
   }
 
+  function scriptOrigin(origin) {
+    return origin === "https://script.google.com" || /^https:\/\/([a-z0-9-]+\.)*googleusercontent\.com$/.test(origin);
+  }
+
+  function wireSent() {
+    var closed = qs("#apply-closed");
+    var success = qs("#apply-success");
+    if (!success) return;
+    if (liveEndpoint()) {
+      if (closed) closed.hidden = true;
+      success.hidden = false;
+    }
+  }
+
   function wireApply() {
     var form = qs("#apply-form");
     if (!form) return;
     var opened = Date.now();
     var note = qs("#apply-closed");
+    var send = qs("#apply-send", form);
+    if (send) send.disabled = false;
     var url = liveEndpoint();
     if (url && note) note.hidden = true;
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
+      if (form.getAttribute("data-sending") === "1") return;
       clearErrors(form);
       var errors = [];
       function need(id) {
@@ -494,17 +511,42 @@
       };
       var button = qs("button[type=submit]", form);
       if (button) button.disabled = true;
-      fetch(url, {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      }).then(function () {
-        location.href = form.getAttribute("data-sent") || "sent/";
-      }).catch(function () {
+      var nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      var nonceInput = qs("#apply-nonce", form);
+      var appInput = qs("#application", form);
+      if (nonceInput) nonceInput.value = nonce;
+      payload.nonce = nonce;
+      if (appInput) appInput.value = JSON.stringify(payload);
+      var done = false;
+      function finish(ok) {
+        if (done) return;
+        done = true;
+        window.removeEventListener("message", onMsg);
+        form.action = "#";
+        form.removeAttribute("target");
+        form.removeAttribute("data-sending");
+        if (ok) {
+          location.href = form.getAttribute("data-sent") || "sent/";
+          return;
+        }
         if (button) button.disabled = false;
         fieldError(button, "Something went wrong and your application was not sent. Please try again.");
-      });
+      }
+      function onMsg(event) {
+        if (!scriptOrigin(event.origin)) return;
+        var data = event.data;
+        if (typeof data === "string") {
+          try { data = JSON.parse(data); } catch (err) { return; }
+        }
+        if (!data || data.nonce !== nonce || typeof data.ok !== "boolean") return;
+        finish(data.ok === true);
+      }
+      window.addEventListener("message", onMsg);
+      setTimeout(function () { finish(false); }, 20000);
+      form.setAttribute("data-sending", "1");
+      form.action = url;
+      form.target = "apply-frame";
+      form.submit();
     });
   }
 
@@ -512,6 +554,7 @@
     wireTheme();
     wireFiltersToggle();
     wireDirectory();
+    wireSent();
     wireApply();
   });
 })();

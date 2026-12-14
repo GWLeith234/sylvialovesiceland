@@ -2,7 +2,7 @@
 
 The apply form on `/creators/apply/` posts to a Google Apps Script web app. The script appends one row to a private Google Sheet in the Iceland365 Google account. Nothing is sent until the endpoint URL is pasted into `js/creators-config.js`.
 
-Until that placeholder is replaced, the form shows "Applications are not open yet" and does not submit.
+Until that placeholder is replaced, the form shows "Applications are not open yet" and does not submit. The received page shows the same line, and it is left out of the sitemap.
 
 ## Deploy
 
@@ -18,9 +18,13 @@ A new deployment is required after each script change. Update the URL if Google 
 
 ## What the browser does
 
-The page posts JSON as `text/plain` so the request is a simple POST. Apps Script web apps do not answer a CORS preflight, so the browser uses `no-cors` and cannot read the script's reply. If the network request completes, the page opens `/creators/apply/sent/`. If the request fails, the form shows: "Something went wrong and your application was not sent. Please try again."
+The submit button stays disabled until the page script runs. The form is `method="post"` and `action="#"`, so a submit without that script does not put the name or email in the address bar.
 
-The script drops a submission when the hidden company field is filled. It also refuses a row when the two required consent flags are missing.
+When the endpoint is set, the script posts the form into a hidden frame. `Code.gs` writes the row only when the required fields and both consent flags are present, then returns a page that `postMessage`s `{ok, nonce}` to the parent. The directory page redirects to `/creators/apply/sent/` only after it reads `ok: true` for the nonce it just sent. A missing or failed reply stays on the form and shows: "Something went wrong and your application was not sent. Please try again."
+
+Apps Script `ContentService` cannot add CORS headers, so a `fetch` from this site cannot read a JSON body. The frame reply is the readable result.
+
+The script writes nothing when the hidden company field is filled.
 
 ## Sheet columns
 

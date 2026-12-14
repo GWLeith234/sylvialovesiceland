@@ -256,8 +256,7 @@ function header(root, subOn) {
 function footer(root) {
   return '<footer class="ft"><div class="wrap"><div class="ft-in">' +
     '<a class="wordmark" href="' + root + 'index.html">Iceland365</a>' +
-    "<p>Influencer Directory. A listing appears only after the Iceland365 team reviews the application and checks the follower counts.</p>" +
-    "<p>Avatars are initials.</p>" +
+    "<p>Influencer Directory. A listing appears only after the Iceland365 team reviews the application.</p>" +
     '<nav aria-label="Footer">' +
     '<a href="' + root + 'creators/">Creators</a>' +
     '<a href="' + root + 'creators/work-with-creators/">Work with creators</a>' +
@@ -278,6 +277,7 @@ function page(rel, opts) {
     apollo.SNIPPET + "\n" +
     "<title>" + esc(opts.title) + "</title>\n" +
     '<meta name="description" content="' + esc(opts.description) + '">\n' +
+    (opts.noindex ? '<meta name="robots" content="noindex">\n' : "") +
     '<link rel="canonical" href="' + esc(canon) + '">\n' +
     '<meta name="theme-color" content="#1F4D3A">\n' +
     '<meta property="og:title" content="' + esc(opts.title) + '">\n' +
@@ -328,12 +328,20 @@ function cardArticle(item, href) {
     '<p class="blurb">' + esc(item.bio) + "</p>" +
     '<div class="stats"><dl>' + stats + "</dl></div></article>";
 }
+function launchHome() {
+  return '<section class="hero wrap"><div class="empty-results launch-lead" id="launch">' +
+    '<p class="kicker">Creators wanted</p>' +
+    "<h1>Apply to be listed</h1>" +
+    '<p class="dek">A directory of the people behind the photos, videos and travel tips from around Iceland.</p>' +
+    "<p>We review every application before it is listed.</p>" +
+    '<a class="btn btn-primary" href="apply/">Apply to be listed</a>' +
+    '<a class="btn btn-ghost" href="work-with-creators/">Work with creators</a>' +
+    "</div></section>";
+}
 function homeBody(list) {
+  if (!list.length) return launchHome();
   var n = list.length;
   var cards = list.map(function (item) { return cardArticle(item, item.slug + "/"); }).join("");
-  var launch = n === 0
-    ? '<div class="empty-results" id="launch"><p class="kicker">Creators wanted</p><p class="sub">Apply to be listed</p><p>Every listing is reviewed by the Iceland365 team before it appears.</p><a class="btn btn-primary" href="apply/">Apply to be listed</a></div>'
-    : "";
   return '<section class="hero wrap"><div class="hero-grid"><div>' +
     '<p class="kicker">Iceland365 Influencer Directory</p>' +
     "<h1>Meet the creators <em>who show Iceland</em></h1>" +
@@ -344,7 +352,7 @@ function homeBody(list) {
     '<aside class="panel" aria-labelledby="creators-h"><p class="kicker">For creators</p><h2 id="creators-h">Apply to be listed</h2>' +
     "<p>Tell us about your work and where you create. The Iceland365 team reviews every application before a listing goes live.</p><ul>" +
     "<li>" + icon('<path d="m5 12.5 4.5 4.5L19 7.5"/>') + "Reviewed by the Iceland365 team</li>" +
-    "<li>" + icon('<path d="m5 12.5 4.5 4.5L19 7.5"/>') + "Follower counts checked before listing</li>" +
+    "<li>" + icon('<path d="m5 12.5 4.5 4.5L19 7.5"/>') + "We review every application before it is listed.</li>" +
     "<li>" + icon('<path d="m5 12.5 4.5 4.5L19 7.5"/>') + "Enquiries come through Iceland365</li>" +
     '</ul><div class="actions"><a class="btn btn-orange" href="apply/">Apply to be listed</a><a class="btn btn-ghost-inv" href="work-with-creators/">Work with creators</a></div></aside></div>' +
     '<a class="panel-strip" href="apply/"><span><b>Are you a creator?</b><span>Apply to be listed in the directory</span></span>' +
@@ -364,7 +372,7 @@ function homeBody(list) {
     '<div class="fgroup"><fieldset><legend>Region</legend>' + checks("f-region", REGIONS, "checkbox") + "</fieldset></div>" +
     '<div class="fgroup"><fieldset><legend>Topic</legend>' + checks("f-niche", TOPICS, "checkbox") + "</fieldset></div>" +
     '<div class="fgroup"><fieldset><legend>Platform</legend>' + checks("f-plat", PLATFORMS, "checkbox") + "</fieldset></div>" +
-    '<div class="fgroup"><fieldset><legend>Audience size</legend><span class="hint">Based on the creator\'s largest platform, as checked by the Iceland365 team.</span>' + checks("f-aud", AUDIENCE, "radio") + "</fieldset></div>" +
+    '<div class="fgroup"><fieldset><legend>Audience size</legend><span class="hint">Based on the creator\'s largest platform.</span>' + checks("f-aud", AUDIENCE, "radio") + "</fieldset></div>" +
     '<div class="fgroup"><fieldset><legend>Content language</legend><label class="chk-row"><input class="chk" type="checkbox" name="f-lang" value="any"><span>Any language</span></label>' + checks("f-lang", LANGUAGES, "checkbox") + "</fieldset></div>" +
     '<div class="factions"><button class="btn btn-primary" id="apply-filters" type="button">Apply filters</button><button class="btn btn-ghost" type="button" data-clear-all>Clear all</button></div>' +
     "</div></details>" +
@@ -372,7 +380,6 @@ function homeBody(list) {
     '<div class="sort"><label for="sort">Sort by</label><select class="input" id="sort"><option value="recommended">Recommended</option><option value="az">A to Z</option><option value="audience">Largest audience</option><option value="new">Recently added</option></select></div></div>' +
     '<div class="active-chips" id="active-chips" hidden></div>' +
     '<div class="cards" id="cards">' + cards + "</div>" +
-    launch +
     '<div class="empty-results" id="no-match" hidden><p>No creators match those filters yet. Try removing one filter to see more.</p><button class="btn btn-ghost" type="button" data-clear-all>Clear all</button></div>' +
     "<noscript><p class=\"hero-note\">Search and filters run in the browser.</p></noscript>" +
     "</section></div>";
@@ -388,10 +395,12 @@ function applyBody() {
   }).join("");
   return '<div class="wrap"><section class="page-hd"><p class="kicker">For creators</p>' +
     "<h1>Apply to be listed in the Iceland365 Influencer&nbsp;Directory</h1>" +
-    '<p class="dek">Tell us about your work and where you create. The Iceland365 team reviews every application before a listing goes live, and follower counts are verified.</p></section>' +
-    '<div class="form-layout solo"><form class="formcard" id="apply-form" novalidate data-sent="sent/">' +
+    '<p class="dek">Tell us about your work and where you create. We review every application before it is listed.</p></section>' +
+    '<div class="form-layout solo"><form class="formcard" id="apply-form" method="post" action="#" novalidate data-sent="sent/">' +
     '<p class="closed-note" id="apply-closed" role="status" tabindex="-1">Applications are not open yet.</p>' +
     '<div class="hp" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" type="text" tabindex="-1" autocomplete="off"></div>' +
+    '<input type="hidden" name="application" id="application" value="">' +
+    '<input type="hidden" name="nonce" id="apply-nonce" value="">' +
     '<div class="fset"><h2>About you</h2><div class="two">' +
     '<div class="field"><label for="full">Full name <span class="req">(required)</span></label><input class="input" id="full" name="full" type="text" autocomplete="name" required aria-describedby="full-h"><span class="hint" id="full-h">The name you want shown on your profile.</span></div>' +
     '<div class="field"><label for="display">Display name or creator name <span class="hint">(optional)</span></label><input class="input" id="display" name="display" type="text" autocomplete="nickname" aria-describedby="display-h"><span class="hint" id="display-h">If you post under a different name.</span></div>' +
@@ -404,7 +413,7 @@ function applyBody() {
     box("a-region", REGIONS, 2, "Region", "Where do you create most? Choose one or more.", true) +
     box("a-topic", TOPICS, 2, "Topics", "Pick the topics that best describe your content. Choose up to three.", true) +
     box("a-plat", PLATFORMS, 3, "Platforms you post on", "Tick all that apply.", true) +
-    '<fieldset class="opts"><legend>Follower count per platform <span class="req">(required)</span></legend><span class="hint">Enter your current numbers. We check these before listing.</span>' +
+    '<fieldset class="opts"><legend>Follower count per platform <span class="req">(required)</span></legend><span class="hint">Enter your current numbers.</span>' +
     '<div class="opts cols-3" style="display:grid;gap:12px;margin-top:6px">' + followers + "</div></fieldset>" +
     box("a-lang", LANGUAGES, 3, "Content languages", "Which languages do you post in?", true) +
     '<div class="field"><label for="bio">Short bio <span class="req">(required)</span></label><textarea class="input" id="bio" name="bio" maxlength="300" required aria-describedby="bio-h"></textarea><span class="hint" id="bio-h">Two or three sentences about what you make. Up to 300 characters.</span></div>' +
@@ -414,18 +423,21 @@ function applyBody() {
     '<div class="seg" role="radiogroup" aria-label="Based in Iceland"><input type="radio" name="based" id="based-y" value="yes"><label class="seg-opt" for="based-y">Yes</label><input type="radio" name="based" id="based-n" value="no"><label class="seg-opt" for="based-n">No</label></div></fieldset>' +
     "</div>" +
     '<div class="fset"><h2>Consent</h2>' +
-    '<label class="consent"><input type="checkbox" name="consent_accuracy" required><span>I confirm that the details above are accurate and that the accounts listed are mine. <span class="req">(required)</span></span></label>' +
-    '<label class="consent"><input type="checkbox" name="consent_listing" required><span>I agree that Iceland365 may show my name, handle, bio, public links and verified follower counts on my listing. <span class="req">(required)</span></span></label>' +
+    '<label class="consent"><input type="checkbox" name="consent_accuracy" value="yes" required><span>I confirm that the details above are accurate and that the accounts listed are mine. <span class="req">(required)</span></span></label>' +
+    '<label class="consent"><input type="checkbox" name="consent_listing" value="yes" required><span>I agree that Iceland365 may show my name, handle, bio, public links and follower counts on my listing. <span class="req">(required)</span></span></label>' +
     '<label class="consent"><input type="checkbox" name="consent_news"><span>I would like to hear about Iceland365 creator news by email. <span class="hint">(optional)</span></span></label>' +
-    '<p class="privacy">We use your details to review your application and manage your listing. See our <span class="nw"><a href="../../privacy.html">privacy policy</a> for more.</span></p>' +
-    '<div><button class="btn btn-orange" type="submit">Send application</button></div></div></form></div></div>';
+    '<p class="privacy">We use your details to review your application and manage your listing. See our <span class="nw"><a href="../../privacy.html#creator-applications">privacy policy</a> for more.</span></p>' +
+    '<div><button class="btn btn-orange" type="submit" id="apply-send" disabled>Send application</button></div></div>' +
+    '<iframe name="apply-frame" id="apply-frame" class="hp" title="Application send" aria-hidden="true" tabindex="-1"></iframe></form></div></div>';
 }
 function sentBody() {
   return '<div class="wrap"><section class="page-hd"><p class="kicker">For creators</p>' +
     "<h1>Apply to be listed in the Iceland365 Influencer&nbsp;Directory</h1>" +
-    '<p class="dek">Tell us about your work and where you create. The Iceland365 team reviews every application before a listing goes live, and follower counts are verified.</p></section>' +
-    '<div class="form-layout solo"><div class="success success-page" role="status"><h2>Thank you, your application has been received</h2>' +
-    "<p>The Iceland365 team will review your details and check your follower counts. We will email you when the review is finished. Listings appear in the directory only after review.</p></div></div></div>";
+    '<p class="dek">Tell us about your work and where you create. We review every application before it is listed.</p></section>' +
+    '<div class="form-layout solo">' +
+    '<p class="closed-note" id="apply-closed" role="status">Applications are not open yet.</p>' +
+    '<div class="success success-page" id="apply-success" hidden role="status"><h2>Thank you, your application has been received</h2>' +
+    "<p>We review every application before it is listed. We will email you when the review is finished. Listings appear in the directory only after review.</p></div></div></div>";
 }
 function workBody() {
   return '<section class="hero wrap"><div class="hero-grid"><div>' +
@@ -433,14 +445,14 @@ function workBody() {
     "<h1>Work with <em>Iceland creators</em></h1>" +
     '<p class="dek">Tour operators can use the directory to find creators who already tell Iceland stories, by region, topic and audience.</p>' +
     '<div class="hero-cta"><a class="btn btn-primary" href="../">Browse creators</a><a class="tlink" href="#how">How it works</a></div></div>' +
-    '<aside class="panel" aria-labelledby="rev-h"><p class="kicker">Iceland365 team</p><h2 id="rev-h">Checked by the Iceland365 team</h2>' +
-    "<p>Every creator in the directory is reviewed by the Iceland365 team, and follower counts are verified before a listing appears.</p>" +
+    '<aside class="panel" aria-labelledby="rev-h"><p class="kicker">Iceland365 team</p><h2 id="rev-h">Reviewed by the Iceland365 team</h2>' +
+    "<p>We review every application before it is listed.</p>" +
     '<div class="actions" style="margin-top:16px"><a class="btn btn-orange" href="../">Browse creators</a></div></aside></div></section>' +
     '<div class="wrap"><section class="sec" aria-labelledby="why-h"><div class="sec-hd"><h2 id="why-h">Why work with creators</h2></div>' +
     '<ol class="why"><li><span>Reach travellers who plan trips through photos and videos they trust.</span></li>' +
     "<li><span>Find creators by region, so a Westfjords tour can be matched with someone who films there.</span></li>" +
     "<li><span>Choose by topic, from Northern Lights and hiking to food, luxury and family trips.</span></li>" +
-    "<li><span>See verified follower counts before you get in touch.</span></li>" +
+    "<li><span>See follower counts before you get in touch.</span></li>" +
     "<li><span>Send enquiries through Iceland365, so contact details stay private.</span></li></ol></section>" +
     '<section class="sec" id="how" aria-labelledby="how-h"><div class="sec-hd"><h2 id="how-h">How it works</h2></div>' +
     '<ol class="steps"><li><p>Browse the directory and filter by region, topic, platform and audience size.</p></li>' +
@@ -451,9 +463,9 @@ function workBody() {
     '<ul class="ideas"><li>A hosted tour, filmed and shared by the creator</li><li>A short video series about one region</li>' +
     "<li>Photos for your own website and brochures</li><li>A giveaway or competition run with the creator</li>" +
     "<li>Content for a seasonal campaign</li></ul></section>" +
-    '<section class="sec" aria-labelledby="price-h"><h2 class="sr" id="price-h">Pricing and review</h2><div class="split">' +
-    '<div class="price"><h2>Pricing</h2><p>Listing is free for creators. Browsing and enquiries are free for tour operators. Collaboration fees are agreed between the tour operator and the creator.</p></div>' +
-    '<div class="trust"><h2>Reviewed listings</h2><p>Every creator in the directory is reviewed by the Iceland365 team, and follower counts are verified before a listing appears.</p></div>' +
+    '<section class="sec" aria-labelledby="price-h"><h2 class="sr" id="price-h">Listing and review</h2><div class="split">' +
+    '<div class="price"><h2>Free to list and browse</h2><p>Listing is free for creators. Browsing and enquiries are free for tour operators.</p></div>' +
+    '<div class="trust"><h2>Reviewed listings</h2><p>We review every application before it is listed.</p></div>' +
     "</div></section>" +
     '<section class="sec" aria-labelledby="faq-h"><div class="sec-hd"><h2 id="faq-h">Common questions</h2></div><div class="faq">' +
     "<details open><summary>Who can send an enquiry?</summary><p>Tour operators, hotels and other travel businesses.</p></details>" +
@@ -479,8 +491,7 @@ function profileBody(item, all, root) {
   var plats = (item.platforms || []).map(function (p) {
     var figure = num(p.followers || 0);
     var kind = p.unit === "monthly readers" ? "Monthly readers" : "Followers";
-    var when = longDate(p.checked);
-    var line = when ? kind + ", checked " + when : kind + ", checked by the Iceland365 team";
+    var line = kind;
     return '<li><span class="pn">' + esc(p.name) + '</span><span class="pv">' + esc(figure) + '</span><span class="pc">' + esc(line) + "</span></li>";
   }).join("");
   var collabs = (item.collabs || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
@@ -509,7 +520,7 @@ function profileBody(item, all, root) {
     '<section class="block" aria-labelledby="reg-h"><h2 id="reg-h">Regions covered</h2><ul class="reglist">' + regs + "</ul></section></div>" +
     "<aside>" +
     '<div class="side-card" aria-labelledby="plat-h"><h2 id="plat-h">Platforms and audience</h2><ul class="plat">' + plats + "</ul>" +
-    '<p class="note-box">Follower counts are checked by the Iceland365 team.</p></div>' +
+    '<p class="note-box">We review every application before it is listed.</p></div>' +
     '<div class="side-card work" id="work" aria-labelledby="work-h"><h2 id="work-h">Work with this creator</h2>' + collabList +
     '<a class="btn btn-orange btn-block" href="' + root + 'creators/work-with-creators/#how">Send an enquiry</a>' +
     '<p class="note-box" style="background:transparent;border-color:var(--panel-sub);color:var(--panel-sub)">Enquiries go through Iceland365. Contact details are not shown publicly.</p></div>' +
@@ -559,6 +570,7 @@ function render(records) {
     title: "Application received | Iceland365",
     description: "The Iceland365 team will review your application.",
     sub: "apply",
+    noindex: true,
     crumbs: baseCrumbs("../../../", { label: "Apply to be listed", href: "../../../creators/apply/", abs: ORIGIN + "creators/apply/" }),
     body: sentBody()
   });
@@ -650,8 +662,31 @@ function selfTest() {
     console.error("Empty data still wrote a profile");
     process.exit(1);
   }
-  if (empty["creators/index.html"].indexOf("Creators wanted") === -1) {
+  var home = empty["creators/index.html"];
+  if (home.indexOf("Creators wanted") === -1) {
     console.error("Empty home is missing the launch state");
+    process.exit(1);
+  }
+  if (home.indexOf("Find Iceland creators") !== -1 || home.indexOf('id="filters"') !== -1 || home.indexOf("Showing 0") !== -1) {
+    console.error("Empty home still shows search, filters or a zero count");
+    process.exit(1);
+  }
+  if (home.indexOf("Avatars are initials") !== -1) {
+    console.error("Footer still says avatars are initials");
+    process.exit(1);
+  }
+  var sent = empty["creators/apply/sent/index.html"];
+  if (sent.indexOf('name="robots" content="noindex"') === -1 || sent.indexOf("Applications are not open yet") === -1) {
+    console.error("Sent page is missing noindex or the closed line");
+    process.exit(1);
+  }
+  var applyHtml = empty["creators/apply/index.html"];
+  if (applyHtml.indexOf('method="post"') === -1 || applyHtml.indexOf('action="#"') === -1 || applyHtml.indexOf("disabled") === -1) {
+    console.error("Apply form is missing post, a non navigating action, or a disabled submit button");
+    process.exit(1);
+  }
+  if (applyHtml.indexOf("privacy.html#creator-applications") === -1) {
+    console.error("Apply form does not link to the creator applications privacy section");
     process.exit(1);
   }
   console.log("Example fixture rejected (" + problems.length + " problems). Clean sample stays in memory.");

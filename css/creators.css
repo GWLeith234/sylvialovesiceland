@@ -474,3 +474,9 @@ select.input{padding-right:42px;background-image:url("data:image/svg+xml,%3Csvg 
 .empty-results .kicker{display:block}
 .empty-results .sub{font:600 28px/1.15 var(--serif);color:var(--text-strong)}
 .empty-results .btn{margin-top:4px}
+.launch-lead{padding:8px 4px 28px}
+.launch-lead h1{font-size:38px;line-height:1.05;margin:8px 0 12px}
+.launch-lead .dek{font:400 17px/1.5 var(--serif);max-width:40em;margin:0 0 12px}
+.launch-lead .btn{margin-top:16px}
+@media (min-width:768px){.launch-lead h1{font-size:54px}}
+@media (max-width:480px){.launch-lead .btn{display:flex;width:100%}}
