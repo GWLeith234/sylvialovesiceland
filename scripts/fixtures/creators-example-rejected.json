@@ -1,0 +1,24 @@
+[
+  {
+    "example": true,
+    "name": "A Person",
+    "handle": "@aperson",
+    "slug": "a-person"
+  },
+  {
+    "fictional": true,
+    "name": "Another Person",
+    "handle": "@another",
+    "slug": "another-person"
+  },
+  {
+    "name": "EXAMPLE PROFILE",
+    "handle": "@listed",
+    "slug": "example-profile"
+  },
+  {
+    "name": "Listed Name",
+    "handle": "@listed.example",
+    "slug": "listed-example"
+  }
+]
