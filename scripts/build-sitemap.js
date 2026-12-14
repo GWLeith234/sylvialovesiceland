@@ -70,6 +70,7 @@ function pages() {
   });
   var nested = [];
   if (fs.existsSync(path.join(ROOT, "directory"))) htmlFiles(path.join(ROOT, "directory"), "directory", nested);
+  if (fs.existsSync(path.join(ROOT, "creators"))) htmlFiles(path.join(ROOT, "creators"), "creators", nested);
   nested.sort(function (a, b) { return a < b ? -1 : a > b ? 1 : 0; });
   return root.concat(nested);
 }
