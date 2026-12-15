@@ -28,3 +28,11 @@
   .newscast-play::after { left: 23px; top: 18px; border-width: 14px 0 14px 23px; }
   .newscast-ph-mark { font-size: 24px; top: 16%; }
 }
+
+/* Right-hand panel: written version of each story highlighted in the episode (filled from data/iceland-today.json). Solid colours only. */
+.newscast-stories { list-style: none; margin: 0 0 12px; padding: 0; }
+.newscast-stories li { border-top: 1px solid var(--line); padding: 7px 0; }
+.newscast-stories li:last-child { border-bottom: 1px solid var(--line); }
+.newscast-stories a { display: block; font-family: var(--serif); font-weight: 600; font-size: 16px; line-height: 1.25; color: var(--ink); text-decoration: none; }
+.newscast-stories a:hover, .newscast-stories a:focus-visible { text-decoration: underline; }
+.newscast-stories a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
