@@ -36,3 +36,27 @@
 .newscast-stories a { display: block; font-family: var(--serif); font-weight: 600; font-size: 16px; line-height: 1.25; color: var(--ink); text-decoration: none; }
 .newscast-stories a:hover, .newscast-stories a:focus-visible { text-decoration: underline; }
 .newscast-stories a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* DRAFT, not applied anywhere. Replacement rules for css/newscast.css, homepage "Watch Iceland Today" player.
+   Pairs with the reworked poster img/iceland-today-poster.jpg (solid night field).
+   Solid palette colours only: no gradient, no shadow, no transparency. */
+
+/* Frame and facade ground: night, matches the poster */
+.newscast-frame { background: #061820; }
+.newscast-frame iframe { background: #061820; }
+.newscast-facade { background: #061820; }
+
+/* CSS placeholder (only used if data-poster is empty): solid night, cream wordmark */
+.newscast-facade.is-placeholder { background: #061820; }
+.newscast-ph-mark { color: #F7F4EA; }
+
+/* Play button: solid gold disc, night triangle, no shadow */
+.newscast-play { background: #EFBC2A; box-shadow: none; }
+.newscast-facade.is-placeholder .newscast-play { border: 0; }
+.newscast-play::after { border-color: transparent transparent transparent #061820; }
+
+/* Hover: cream disc, night triangle */
+.newscast-facade:hover .newscast-play { background: #F7F4EA; }
+
+/* Keyboard focus ring: gold */
+.newscast-facade:focus-visible { outline: 3px solid #EFBC2A; outline-offset: -3px; }
