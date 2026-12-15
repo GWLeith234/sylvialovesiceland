@@ -64,10 +64,11 @@
   function applyEpisode(ep, articles) {
     if (!ep || typeof ep !== 'object') return;
     var id = typeof ep.youtubeId === 'string' ? ep.youtubeId.trim() : '';
-    if (/^[A-Za-z0-9_-]{11}$/.test(id)) {
-      videoId = id;
-      mod.setAttribute('data-youtube-id', id);
-    }
+    // No valid episode id: the player falls back to the playlist, whose newest video may not be this episode.
+    // Keep the original panel copy and make no "in this episode" claim.
+    if (!/^[A-Za-z0-9_-]{11}$/.test(id)) return;
+    videoId = id;
+    mod.setAttribute('data-youtube-id', id);
     if (typeof ep.poster === 'string' && /^img\/[A-Za-z0-9._-]+\.(jpg|png|webp)$/.test(ep.poster)) {
       var p = btn.querySelector('img');
       if (p) p.src = ep.poster;
