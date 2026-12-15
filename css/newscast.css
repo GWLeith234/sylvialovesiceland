@@ -37,8 +37,8 @@
 .newscast-stories a:hover, .newscast-stories a:focus-visible { text-decoration: underline; }
 .newscast-stories a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* DRAFT, not applied anywhere. Replacement rules for css/newscast.css, homepage "Watch Iceland Today" player.
-   Pairs with the reworked poster img/iceland-today-poster.jpg (solid night field).
+/* Homepage "Watch Iceland Today" player: poster and play button.
+   Pairs with the poster img/iceland-today-poster.png (solid night field).
    Solid palette colours only: no gradient, no shadow, no transparency. */
 
 /* Frame and facade ground: night, matches the poster */
