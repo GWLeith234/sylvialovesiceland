@@ -1,11 +1,11 @@
 /* Iceland365 newsroom: typographic cards and source boxes (no photos of real places) */
-.type-card { background: var(--forest); color: #fff; padding: 28px 30px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; margin: 1.1em 0 6px; }
-.type-card .tc-cat { font: 700 12px/1.2 'Open Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #F28C28; margin: 0 0 10px; }
-.type-card .tc-line { font: 700 26px/1.2 'Newsreader', Georgia, serif; margin: 0; color: #fff; }
-.type-card .tc-sub { font: 400 14px/1.4 'Source Sans 3', sans-serif; margin: 10px 0 0; color: #e4eee8; }
+.type-card { background: var(--forest); color: #F7F4EA; padding: 28px 30px; min-height: 220px; display: flex; flex-direction: column; justify-content: flex-end; margin: 1.1em 0 6px; }
+.type-card .tc-cat { font: 700 12px/1.2 'Open Sans', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #EFBC2A; margin: 0 0 10px; }
+.type-card .tc-line { font: 700 26px/1.2 'Newsreader', Georgia, serif; margin: 0; color: #F7F4EA; }
+.type-card .tc-sub { font: 400 14px/1.4 'Open Sans', sans-serif; margin: 10px 0 0; color: #C9DDD5; }
 .article ul.story-list { margin: 0 0 1em 1.2em; padding: 0; }
 .article ul.story-list li { font-size: 16px; line-height: 1.55; margin: 0 0 .4em; }
-.story-note { background: var(--yellow-panel); border-left: 4px solid #F28C28; padding: 10px 14px; font-size: 15px; }
+.story-note { background: var(--yellow-panel); border-left: 4px solid #EFBC2A; padding: 10px 14px; font-size: 15px; }
 .story-sources { border-top: 1px solid var(--line); margin-top: 1.4em; padding-top: 12px; }
 .story-sources h2 { font-size: 15px; margin: 0 0 6px; }
 .story-sources ul { margin: 0 0 0 1.1em; padding: 0; }
@@ -22,8 +22,7 @@
   .story-page .ask { padding: 0; gap: 0; border: 0; background: none; }
   .story-page .ask span { display: none; }
   .story-page .ask img { width: 34px; height: 34px; }
-  .story-page .wordmark { font-size: 24px; min-width: 0; }
-  .story-page .wordmark small { font-size: 8px; letter-spacing: 0.08em; }
+  .story-page .wordmark img { height: 30px; }
 }
 
 /* ===== SooToday baseline layout (Kit KQA-9 r2c, SOOTODAY-BASELINE.md section 5). Story pages only. =====
@@ -49,7 +48,6 @@ body.story-page { --hd-blue: 60px; --hd: 111px; }
   .story-page.nav-open .hd-nav {
     display: block; position: fixed; left: 0; right: 0; top: calc(var(--st-alert-h, 0px) + 60px);
     height: auto; max-height: calc(100vh - 100px); overflow-y: auto; z-index: 41;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, .12);
   }
   .story-page.nav-open .hd-nav .inner { flex-direction: column; align-items: stretch; gap: 0; height: auto; overflow: visible; padding: 4px 0 10px; }
   .story-page.nav-open .hd-nav .inner > a { padding: 10px 4px; border-bottom: 1px solid var(--line-2); }
@@ -60,7 +58,7 @@ body.story-page { --hd-blue: 60px; --hd: 111px; }
 }
 
 /* Alert bar: 28px, one line, fixed top (SooToday NET_Alert). Attribution stays on the line. */
-body.story-page .slot-alert { height: 28px; overflow: hidden; border-bottom: 0; box-shadow: none; }
+body.story-page .slot-alert { height: 28px; overflow: hidden; border-bottom: 0; }
 body.story-page .st-alert-bar { height: 28px; padding: 0; align-items: center; flex-wrap: nowrap; }
 body.story-page .st-alert-mark { margin-top: 0; }
 body.story-page .st-alert-main { overflow: hidden; }
@@ -80,7 +78,7 @@ body.story-page .st-alert-details[hidden] { display: none !important; }
 
 /* Slots */
 .story-page .sx-slot:empty { display: none; }
-.story-page .sx-ad { width: auto; display: block; border: 1px solid #ddd; background: #fff; max-width: 100%; }
+.story-page .sx-ad { width: auto; display: block; border: 1px solid #C9DDD5; background: #F7F4EA; max-width: 100%; }
 .story-page .sx-ad a { display: block; line-height: 0; overflow: hidden; }
 .story-page .sx-ad img { display: block; margin: 0 auto; height: auto; max-width: 100%; object-fit: contain; }
 .story-page .sx-ad[data-size="320x100"] { width: 320px; border-left: 0; border-right: 0; }

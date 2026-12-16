@@ -27,7 +27,7 @@ body[data-ad-plan].takeover-house .takeover-mark { display: none; }
 @media (max-width: 767px) {
   body[data-ad-plan] .ap-t { display: none; }
   body[data-ad-plan] .ap-p { display: block; }
-  body[data-ad-plan] .ad-foot { display: block; position: static; width: 100%; max-width: 322px; box-sizing: border-box; height: auto; margin: 16px auto; padding: 0; background: #fff; border: 1px solid #ddd; overflow: hidden; }
+  body[data-ad-plan] .ad-foot { display: block; position: static; width: 100%; max-width: 322px; box-sizing: border-box; height: auto; margin: 16px auto; padding: 0; background: #F7F4EA; border: 1px solid #C9DDD5; overflow: hidden; }
   body[data-ad-plan] .ad-foot[hidden] { display: none !important; }
 }
 /* header fit, ported from story-card.css (KQA-9) */
@@ -38,28 +38,27 @@ body[data-ad-plan].takeover-house .takeover-mark { display: none; }
   body[data-ad-plan] .ask { padding: 0; gap: 0; border: 0; background: none; }
   body[data-ad-plan] .ask span { display: none; }
   body[data-ad-plan] .ask img { width: 34px; height: 34px; }
-  body[data-ad-plan] .wordmark { font-size: 24px; min-width: 0; }
-  body[data-ad-plan] .wordmark small { font-size: 8px; letter-spacing: 0.08em; }
+  body[data-ad-plan] .wordmark { min-width: 0; }
 }
 /* zone swap: land below the fixed header after a map click */
 #zone-home { scroll-margin-top: 195px; }
 @media (max-width: 990px) { #zone-home { scroll-margin-top: 213px; } }
 /* v5: Book today cards are sponsored partner placements. Real DOM label (read by screen readers and text checks), same house chrome as the old ::before. */
 body[data-ad-plan] .gold::before { content: none; display: none; }
-body[data-ad-plan] .gold-lbl { display: block; background: #f5f5f5; border-bottom: 1px solid #e5e5e5; color: #555; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; padding: 4px 8px; line-height: 1.2; }
+body[data-ad-plan] .gold-lbl { display: block; background: #F7F4EA; border-bottom: 1px solid #C9DDD5; color: #4A5A5C; font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; padding: 4px 8px; line-height: 1.2; }
 body[data-ad-plan] .gold[hidden], body[data-ad-plan] #book[hidden] { display: none !important; }
 body[data-ad-plan] .gold a.gold-more { display: block; padding: 0 10px 10px; color: var(--aurora); font-weight: 700; font-size: 12px; }
 /* v6: IAB native size. The 1px unit border sat inside the 300px box (border-box), scaling creatives to 298 wide.
    Draw it as an outline outside the box so 300x600 and 300x250 render at native size. */
-body[data-ad-plan] .ap-unit.ad-half, body[data-ad-plan] .ap-unit.ad-box { border: 0; outline: 1px solid #ddd; width: 300px; max-width: 300px; }
+body[data-ad-plan] .ap-unit.ad-half, body[data-ad-plan] .ap-unit.ad-box { border: 0; outline: 1px solid #C9DDD5; width: 300px; max-width: 300px; }
 body[data-ad-plan] .ap-unit.ad-half img, body[data-ad-plan] .ap-unit.ad-box img { width: 300px !important; max-width: none; }
 /* v6: the zone hero keeps its plate layout without JS (zone-swap.js adds .zs-on only when it runs) */
 body[data-ad-plan] #zone-home:not(.zs-on) { margin: 0 0 14px; }
 body[data-ad-plan] #zone-home:not(.zs-on) .home-hero { margin: 0; height: 340px; }
 body[data-ad-plan] #zone-home:not(.zs-on) .home-hero img { height: 100%; }
-body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-copy { padding: 14px 18px 14px 16px; left: 0; right: auto; bottom: 30px; max-width: calc(100% - 14px); background: rgba(22, 53, 40, .84); border-left: 7px solid #F28C28; }
+body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-copy { padding: 14px 18px 14px 16px; left: 0; right: auto; bottom: 30px; max-width: calc(100% - 14px); background: #0A3D38; border-left: 7px solid #EFBC2A; }
 body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-title { font-size: 34px; margin: 0 0 8px; }
-body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-copy .kicker { color: #E4EEE8; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
+body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-copy .kicker { color: #C9DDD5; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
 @media (max-width: 990px) {
   body[data-ad-plan] #zone-home:not(.zs-on) .home-hero { height: 270px; }
   body[data-ad-plan] #zone-home:not(.zs-on) .home-hero-title { font-size: 28px; }

@@ -4,15 +4,15 @@
 :root {
   --sy-h: 56px;
   --sy-safe: env(safe-area-inset-bottom, 0px);
-  --sy-bg: #1F4D3A;          /* forest, guide line 40 */
-  --sy-bg-active: #163828;   /* forest hover, guide line 42 */
-  --sy-fg: #FFFFFF;          /* guide line 46 */
-  --sy-fg-sub: #E4EEE8;      /* mint 2, guide line 45 */
-  --sy-pill-bg: #FFFFFF;
-  --sy-pill-fg: #163528;     /* forest ink, guide line 41 */
-  --sy-pill-active: #EEF4F0; /* mint, guide line 44 */
-  --sy-ring: #EEF4F0;
-  --sy-focus: #F28C28;       /* orange, guide line 43 */
+  --sy-bg: #0A3D38;          /* polar teal */
+  --sy-bg-active: #061820;   /* night */
+  --sy-fg: #F7F4EA;          /* cream */
+  --sy-fg-sub: #C9DDD5;      /* mist */
+  --sy-pill-bg: #F7F4EA;
+  --sy-pill-fg: #0A3D38;     /* polar teal */
+  --sy-pill-active: #F7F4EA; /* cream */
+  --sy-ring: #F7F4EA;
+  --sy-focus: #EFBC2A;       /* gold, solid ring */
   --sy-z: 2147482000;        /* under #sli-consent 2147483000 */
   --sy-sans: "Open Sans", Arial, Helvetica, sans-serif;
 }
@@ -20,7 +20,6 @@
 html.sy-on .sy-bar {
   display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--sy-z);
   background: var(--sy-bg); padding-bottom: var(--sy-safe);
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, .18);
 }
 .sy-btn {
   display: flex; align-items: center; gap: 10px; width: 100%; height: var(--sy-h);
@@ -42,12 +41,15 @@ html.sy-on .sy-bar {
 }
 html.sy-on .sy-bar.sy-open { visibility: hidden; pointer-events: none; }
 .sy-bar.sy-nudge .sy-go { animation: sy-nudge .8s ease-in-out 3; }
-@keyframes sy-nudge { 50% { box-shadow: 0 0 0 3px var(--sy-focus); } }
+@keyframes sy-nudge { 50% { outline: 3px solid var(--sy-focus); outline-offset: 2px; } }
 @media (prefers-reduced-motion: reduce) {
-  .sy-bar.sy-nudge .sy-go { animation: none; box-shadow: 0 0 0 3px var(--sy-focus); }
+  .sy-bar.sy-nudge .sy-go { animation: none; }
   .sy-bar, .sy-bar * { transition: none !important; }
 }
 html.sy-on body { padding-bottom: calc(var(--sy-h) + var(--sy-safe)) !important; }
+/* Pages with the night footer: the bar's spacer sits inside the footer, so the band under it is night, not cream (Kit R1 item 3) */
+html.sy-on body:has(.ft) { padding-bottom: 0 !important; }
+html.sy-on .ft { padding-bottom: calc(var(--sy-h) + var(--sy-safe)); }
 @media (max-width: 359px) { .sy-where { display: none; } }
 @media (max-width: 767px) { html.sy-on #sli-consent { bottom: calc(var(--sy-h) + var(--sy-safe) + 8px) !important; } }
 
@@ -62,7 +64,7 @@ iframe.sy-hide-launcher { visibility: hidden !important; pointer-events: none !i
 @media (min-width: 768px) {
   html.sy-on .sy-bar {
     left: auto; right: 20px; bottom: 20px; width: max-content; max-width: calc(100vw - 40px);
-    border-radius: 30px; padding-bottom: 0; box-shadow: 0 4px 12px rgba(0,0,0,.16);
+    border-radius: 30px; padding-bottom: 0;
   }
   .sy-btn { padding: 0 8px 0 6px; border-radius: 30px; width: auto; gap: 8px; }
   .sy-ttl { display: none; }
@@ -72,8 +74,8 @@ iframe.sy-hide-launcher { visibility: hidden !important; pointer-events: none !i
   .sy-bar.sy-hint .sy-sub { display: block; max-width: 260px; }
   .sy-go { min-width: 0; height: 36px; padding: 0 14px; }
   html.sy-on body { padding-bottom: 0 !important; }
-  html.sy-on .site-ft { padding-bottom: 84px; }
-  html.sy-on body:not(:has(.site-ft)) { padding-bottom: 84px !important; }
+  html.sy-on .ft { padding-bottom: 84px; }
+  html.sy-on body:not(:has(.ft)) { padding-bottom: 84px !important; }
 }
 @media (min-width: 991px) and (max-width: 1270px) {
   html.sy-on .sy-bar { display: none !important; }

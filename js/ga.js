@@ -129,16 +129,16 @@
     var st = document.createElement("style");
     st.textContent =
       "#sli-consent{position:fixed;left:12px;right:12px;bottom:12px;z-index:2147483000;max-width:560px;margin:0 auto;" +
-      "background:#fff;color:#243028;border:1px solid #dce6e0;border-top:4px solid #1F4D3A;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,.18);" +
+      "background:#F7F4EA;color:#122126;border:1px solid #C9DDD5;border-top:4px solid #0A3D38;border-radius:8px;" +
       "padding:14px 16px;font:14px/1.45 \"Open Sans\",system-ui,sans-serif}" +
       "#sli-consent p{margin:0 0 10px}#sli-consent .row{display:flex;gap:8px}" +
-      "#sli-consent button{flex:1;min-height:44px;padding:8px 12px;border:2px solid #1F4D3A;border-radius:6px;" +
-      "background:#fff;color:#163528;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer}" +
-      "#sli-consent button:hover{background:#eef4f0}" +
-      "#sli-consent button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
+      "#sli-consent button{flex:1;min-height:44px;padding:8px 12px;border:2px solid #0A3D38;border-radius:6px;" +
+      "background:#F7F4EA;color:#0A3D38;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer}" +
+      "#sli-consent button:hover{background:#C9DDD5}" +
+      "#sli-consent button:focus-visible{outline:3px solid #0A3D38;outline-offset:2px}" +
       "@media (max-width:767px){#sli-consent{bottom:calc(var(--sy-h,56px) + 8px + env(safe-area-inset-bottom,0px))}}" +
       "@media (min-width:768px){#sli-consent{bottom:92px}}" +
-      "#sli-consent a{color:#163528;text-decoration:underline}";
+      "#sli-consent a{color:#122126;text-decoration:underline}";
     document.head.appendChild(st);
     var d = document.createElement("div");
     d.id = "sli-consent";
@@ -164,6 +164,15 @@
   }
 
   function footerLink() {
+    /* New footer (SooToday structure): the "Analytics choices" button is already in the markup, so wire it and stop. */
+    var btn = document.querySelector(".ft [data-sli-consent-link]");
+    if (btn) {
+      if (!btn.getAttribute("data-sli-wired")) {
+        btn.setAttribute("data-sli-wired", "1");
+        btn.addEventListener("click", function (e) { e.preventDefault(); banner(); });
+      }
+      return;
+    }
     var host = document.querySelector(".site-ft .ft-info") || document.querySelector(".site-ft .inner");
     if (!host || host.querySelector("[data-sli-consent-link]")) return;
     var b = document.createElement("a");
