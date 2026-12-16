@@ -497,7 +497,7 @@ function page(rel, opts) {
     "<title>" + esc(opts.title) + "</title>\n" +
     '<meta name="description" content="' + esc(opts.description) + '">\n' +
     '<link rel="canonical" href="' + esc(canon) + '">\n' +
-    '<meta name="theme-color" content="#1F4D3A">\n' +
+    '<meta name="theme-color" content="#061820">\n' +
     '<meta property="og:title" content="' + esc(opts.title) + '">\n' +
     '<meta property="og:description" content="' + esc(opts.description) + '">\n' +
     '<meta property="og:type" content="website">\n<meta property="og:url" content="' + esc(canon) + '">\n' +

@@ -15,7 +15,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"NewsArticle","headline":"Yule Lads touch down at Keflavík, with JólAir on the arrivals board","description":"Yule Lads at Keflavík Airport: JólAir arrivals on the boards from 12 December, Stekkjarstaur first, Kertasníkir on Christmas Eve. A festive feature only.","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"en","author":{"@type":"Person","name":"Elín Hrímvik"},"publisher":{"@type":"Organization","name":"Iceland365","url":"https://gwleith234.github.io/sylvialovesiceland/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://gwleith234.github.io/sylvialovesiceland/article-2026-12-12-yule-lads-land-at-keflavik.html"},"image":"https://gwleith234.github.io/sylvialovesiceland/img/banner-east.jpg","articleSection":"Culture and events"}</script>
   <!-- PWA (preview/iceland365-pwa): manifest, theme, iOS home-screen tags, installer + service worker registration -->
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#1F4D3A">
+  <meta name="theme-color" content="#061820">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Iceland365">
@@ -49,7 +49,8 @@
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
-        <a class="wordmark" href="index.html">Iceland365<small>The Definitive Guide to the Best of Iceland</small></a>
+        <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><picture><source media="(max-width: 767px)" srcset="img/brand/iceland365-A-lockup-light-no-subline.svg"><img src="img/brand/iceland365-A-lockup-light.svg" width="502" height="115" alt="Iceland365. News and travel conditions for Iceland"></picture></a>
+        <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><picture><source media="(max-width: 1199px)" srcset="img/brand/iceland-today-C-lockup-light-no-subline.svg"><img src="img/brand/iceland-today-C-lockup-light.svg" width="622" height="130" alt="Iceland Today"></picture></a>
         <div class="hd-right">
           <a class="hd-acct" href="#">Sign in</a>
           <a class="ask" href="#" data-open-chat aria-label="Ask Sylvia, your AI travel expert">
@@ -63,6 +64,7 @@
       <div class="inner">
         <a href="index.html">Home</a>
         <a href="index.html" class="on">News</a>
+        <a class="nav-it" href="index.html#iceland-today">Iceland Today</a>
         <a href="events.html">Events</a>
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
@@ -128,23 +130,137 @@
     </div>
   </div>
   <div class="sx-foot" data-sx="foot"></div>
-  <footer class="site-ft">
-    <div class="inner">
-      <div>
-        <strong><a href="https://www.evolvex360.com/">EvolveX360</a> Iceland</strong>
-        <p>Iceland365 · Sylvia, your AI travel expert</p>
-        <p class="ft-info"><a href="practical.html">Practical information</a> · <a href="https://www.visiticeland.com/article/practical-information1" target="_blank" rel="noopener">Visit Iceland</a></p>
+  <footer class="ft" aria-label="Site footer">
+    <!-- 1. social strip -->
+    <div class="ft-social">
+      <div class="wrap">
+        <a class="soc" href="https://www.youtube.com/@Iceland365" target="_blank" rel="noopener" aria-label="Iceland365 on YouTube, @Iceland365">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/></svg>
+          <span class="lbl">@Iceland365</span>
+        </a>
+        <a class="soc" href="https://x.com/iceland365is" target="_blank" rel="noopener" aria-label="Iceland365 on X, @iceland365is">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 10.3 22.4 2h-1.8l-6.7 7.2L8.2 2H2l8.1 11.1L2 22h1.8l7.1-7.6L15.8 22H22l-7.3-11.7zm-2.5 2.7-.8-1.1L4.5 3.3h2.8l5.3 7.1.8 1.1 6.9 9.2h-2.8l-5.3-7.7z"/></svg>
+          <span class="lbl">@iceland365is</span>
+        </a>
       </div>
+    </div>
+  
+    <!-- 2. link map -->
+    <div class="wrap ft-map">
+      <div class="ft-links a">
+        <nav class="grp" aria-labelledby="g-news">
+          <h2 id="g-news"><a href="news.html"><span>News</span></a></h2>
+          <ul>
+            <li><a href="news.html"><span>All news</span></a></li>
+            <li><a href="events.html"><span>Events</span></a></li>
+          </ul>
+        </nav>
+        <nav class="grp" aria-labelledby="g-regions">
+          <h2 id="g-regions">News by region</h2>
+          <ul>
+            <li><a href="region-reykjavik.html"><span>Reykjavík</span></a></li>
+            <li><a href="region-reykjanes.html"><span>Reykjanes</span></a></li>
+            <li><a href="region-south.html"><span>South</span></a></li>
+            <li><a href="region-west.html"><span>West</span></a></li>
+            <li><a href="region-westfjords.html"><span>Westfjords</span></a></li>
+            <li><a href="region-north.html"><span>North</span></a></li>
+            <li><a href="region-east.html"><span>East</span></a></li>
+          </ul>
+        </nav>
+      </div>
+  
+      <div class="ft-links b">
+        <nav class="grp" aria-labelledby="g-cond">
+          <h2 id="g-cond">Travel conditions</h2>
+          <ul>
+            <li><a href="roads.html"><span>Roads</span></a></li>
+            <li><a href="https://en.vedur.is/" target="_blank" rel="noopener"><span>Weather from the Met Office</span></a></li>
+            <li><a href="practical.html"><span>Practical information</span></a></li>
+            <li><a href="practical.html#112-backup"><span>Safety and 112</span></a></li>
+          </ul>
+        </nav>
+        <nav class="grp" aria-labelledby="g-dir">
+          <h2 id="g-dir"><a href="directory/"><span>Directory</span></a></h2>
+          <ul>
+            <li><a href="directory/"><span>Business directory</span></a></li>
+            <li><a href="directory/category/tours/"><span>Tours</span></a></li>
+            <li><a href="directory/category/accommodation/"><span>Accommodation</span></a></li>
+            <li><a href="directory/category/restaurants-cafes/"><span>Restaurants and cafes</span></a></li>
+            <li><a href="directory/claim/"><span>Claim or add a free listing</span></a></li>
+            <li><a href="creators/"><span>Creators</span></a></li>
+          </ul>
+        </nav>
+      </div>
+  
+      <div class="ft-links c">
+        <nav class="grp" aria-labelledby="g-watch">
+          <h2 id="g-watch">Watch Iceland Today</h2>
+          <ul>
+            <li><a href="index.html#iceland-today"><span>Latest episode</span></a></li>
+            <li><a href="https://www.youtube.com/playlist?list=PLUtXnXEuUuSQ" target="_blank" rel="noopener"><span>All episodes on YouTube</span></a></li>
+            <li><a href="https://www.youtube.com/@Iceland365" target="_blank" rel="noopener"><span>Iceland365 on YouTube</span></a></li>
+            <li><a href="https://x.com/iceland365is" target="_blank" rel="noopener"><span>Iceland365 on X</span></a></li>
+          </ul>
+        </nav>
+        <nav class="grp" aria-labelledby="g-plan">
+          <h2 id="g-plan">Plan your trip</h2>
+          <ul>
+            <li><a href="index.html#book"><span>Book a tour</span></a></li>
+            <li><a href="201.html"><span>201 Hotel</span></a></li>
+          </ul>
+        </nav>
+      </div>
+  
+      <div class="ft-brand">
+        <a class="brand-lock" href="index.html" aria-label="Iceland365 home">
+          <img src="img/brand/iceland365-A-lockup-dark.svg" width="260" height="55" alt="Iceland365, News and travel conditions for Iceland">
+        </a>
+        <p class="brand-line">Iceland365 and Sylvia, your AI travel expert.</p>
+        <a class="ft-ask" href="#" data-open-chat>
+          <span class="av" aria-hidden="true">S</span>
+          <span class="t"><b>Ask Sylvia</b><small>Your AI travel expert</small></span>
+          <span class="pill">Chat</span>
+        </a>
+        <nav class="grp" aria-labelledby="g-about" style="margin-top:22px">
+          <h2 id="g-about">About</h2>
+          <ul>
+            <li><a href="about.html"><span>About Iceland365</span></a></li>
+            <li><a href="about.html"><span>Contact</span></a></li>
+            <li><a href="creators/work-with-creators/"><span>Work with creators</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  
+    <!-- 3. legal row -->
+    <div class="wrap ft-legal">
+      <p>Weather from the Icelandic Met Office. Road conditions from umferdin.is.</p>
+      <ul>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="directory/sources/">Sources and credits</a></li>
+        <li><button type="button" data-sli-consent-link="1">Analytics choices</button></li>
+      </ul>
+      <p class="credit">Iceland Today. AI-generated presenters. Executive Producer: Gilsi Sigvaldason.</p>
+      <p>© 2026 Iceland365</p>
       <div class="pay">
         <span>Checkout on TourDesk</span>
         <img src="img/tourdesk-cards.png" width="428" height="32" alt="Visa, Mastercard, American Express, Diners Club, Discover, JCB, UnionPay">
       </div>
-      <div class="preview">
-        Preview: <a href="index.html?src=organic" data-preview="organic">online visitor</a>
-        &nbsp;|&nbsp;
-        <a href="201.html?src=201&src_name=201-hotel-flora&closer=sylvia" data-preview="201">201 QR</a>
-        &nbsp;·&nbsp;
-        <a href="demo.html">poster</a>
+    </div>
+  
+    <!-- 4. brand band -->
+    <div class="ft-band">
+      <div class="wrap">
+        <a class="band-logo" href="index.html#iceland-today" aria-label="Iceland Today">
+          <img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="230" height="48" alt="Iceland Today">
+        </a>
+        <div class="band-note">
+          <b>Iceland Today</b>
+          News for visitors to Iceland, with AI-generated presenters.
+          <ul class="band-links">
+            <li><a href="index.html#iceland-today">Watch the latest episode</a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </footer>

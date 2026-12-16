@@ -33,7 +33,7 @@ assert.ok(src.indexOf("eyja") === -1 && src.indexOf("scooter") === -1, "no Eyja 
 has(css, 'url("../img/hotel201-ad-hero.jpg")');
 has(css, 'url("../img/heli-ad-hero.jpg")');
 has(css, ".ad-baked .ad-copy");
-has(css, "background: #f5f5f5");
+has(css, "background: #F7F4EA");
 has(css, 'content: "Advertisement"');
 has(css, 'content: "Sponsored"');
 has(css, 'content: "Ask Sylvia"');
