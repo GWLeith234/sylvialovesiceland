@@ -99,13 +99,31 @@ button { font: inherit; cursor: pointer; }
 }
 .wordmark {
   display: inline-flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 6px;
   flex: 0 0 auto;
   min-width: 0;
   color: var(--ink);
   text-decoration: none;
 }
-.wordmark img { display: block; height: calc(var(--hd-blue) - 18px); width: auto; max-width: 100%; }
+/* Logo A without the drawn sub line; the tagline is live text at 12 px (Kit R1 item 1) */
+.wordmark img { display: block; height: 46px; width: auto; max-width: 100%; }
+.wordmark small {
+  display: block;
+  font: 600 12px/1.2 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+body.story-page .wordmark img { height: 36px; }
+body.story-page .wordmark small { display: none; }
+@media (max-width: 767px) {
+  .wordmark img { height: 34px; }
+  .wordmark small { display: none; }
+}
 /* Iceland Today entry (logo C) beside the Iceland365 wordmark, from 1000px up; below that it is a nav link */
 .hd-it {
   display: none;
@@ -116,7 +134,7 @@ button { font: inherit; cursor: pointer; }
   border-left: 1px solid var(--line);
   color: var(--ink);
 }
-.hd-it img { display: block; height: min(44px, calc(var(--hd-blue) - 26px)); width: auto; }
+.hd-it img { display: block; height: min(40px, calc(var(--hd-blue) - 26px)); width: auto; }
 @media (min-width: 1000px) { .hd-it { display: inline-flex; } }
 .hd-right {
   margin-left: auto;

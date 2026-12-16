@@ -47,6 +47,9 @@ html.sy-on .sy-bar.sy-open { visibility: hidden; pointer-events: none; }
   .sy-bar, .sy-bar * { transition: none !important; }
 }
 html.sy-on body { padding-bottom: calc(var(--sy-h) + var(--sy-safe)) !important; }
+/* Pages with the night footer: the bar's spacer sits inside the footer, so the band under it is night, not cream (Kit R1 item 3) */
+html.sy-on body:has(.ft) { padding-bottom: 0 !important; }
+html.sy-on .ft { padding-bottom: calc(var(--sy-h) + var(--sy-safe)); }
 @media (max-width: 359px) { .sy-where { display: none; } }
 @media (max-width: 767px) { html.sy-on #sli-consent { bottom: calc(var(--sy-h) + var(--sy-safe) + 8px) !important; } }
 

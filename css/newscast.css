@@ -3,8 +3,8 @@
 .newscast-mod[hidden] { display: none !important; }
 .newscast-mod { width: 960px; max-width: 100%; margin: 18px auto 22px; }
 .newscast-body { display: grid; grid-template-columns: 630px 1fr; gap: 30px; align-items: start; }
-.newscast-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #0d1a14; overflow: hidden; }
-.newscast-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #0d1a14; }
+.newscast-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #061820; overflow: hidden; }
+.newscast-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; background: #061820; }
 .newscast-copy h3 { font-family: var(--serif); font-weight: 600; font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
 .newscast-copy p:not(.kicker):not(.newscast-ai):not(.newscast-cta) { font-size: 14px; color: var(--muted); margin: 0 0 10px; }
 .newscast-ai { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--forest-ink); background: var(--mint); border: 1px solid var(--line); padding: 3px 8px; margin: 0 0 10px; }
@@ -12,15 +12,15 @@
 .newscast-cta { font-weight: 800; font-size: 14px; color: var(--forest-ink); margin: 0; }
 
 /* Facade: poster (data-poster) or CSS placeholder, plus play button */
-.newscast-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; margin: 0; background: #0d1a14; cursor: pointer; display: block; }
+.newscast-facade { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; border: 0; margin: 0; background: #061820; cursor: pointer; display: block; }
 .newscast-facade img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.newscast-facade.is-placeholder { background: radial-gradient(120% 90% at 50% 40%, #1f4d3a 0%, #0d1a14 70%); }
-.newscast-ph-mark { position: absolute; left: 0; right: 0; top: 18%; text-align: center; color: #fff; font-family: var(--serif); font-weight: 600; font-size: 34px; letter-spacing: .01em; }
-.newscast-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: rgba(31,77,58,.92); box-shadow: 0 2px 12px rgba(0,0,0,.35); }
-.newscast-facade.is-placeholder .newscast-play { top: 60%; border: 2px solid rgba(255,255,255,.85); }
-.newscast-play::after { content: ""; position: absolute; left: 33px; top: 24px; border-style: solid; border-width: 18px 0 18px 30px; border-color: transparent transparent transparent #fff; }
-.newscast-facade:hover .newscast-play { background: var(--forest-hover); }
-.newscast-facade:focus-visible { outline: 3px solid var(--yellow); outline-offset: -3px; }
+.newscast-facade.is-placeholder { background: #061820; }
+.newscast-ph-mark { position: absolute; left: 0; right: 0; top: 18%; text-align: center; color: #F7F4EA; font-family: var(--serif); font-weight: 600; font-size: 34px; letter-spacing: .01em; }
+.newscast-play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: #EFBC2A; }
+.newscast-facade.is-placeholder .newscast-play { top: 60%; border: 0; }
+.newscast-play::after { content: ""; position: absolute; left: 33px; top: 24px; border-style: solid; border-width: 18px 0 18px 30px; border-color: transparent transparent transparent #061820; }
+.newscast-facade:hover .newscast-play { background: #F7F4EA; }
+.newscast-facade:focus-visible { outline: 3px solid #EFBC2A; outline-offset: -3px; }
 
 @media (max-width: 1000px) { .newscast-body { grid-template-columns: 1fr; gap: 12px; } }
 @media (max-width: 500px) {
@@ -37,26 +37,6 @@
 .newscast-stories a:hover, .newscast-stories a:focus-visible { text-decoration: underline; }
 .newscast-stories a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 
-/* Homepage "Watch Iceland Today" player: poster and play button.
-   Pairs with the poster img/iceland-today-poster.png (solid night field).
-   Solid palette colours only: no gradient, no shadow, no transparency. */
-
-/* Frame and facade ground: night, matches the poster */
-.newscast-frame { background: #061820; }
-.newscast-frame iframe { background: #061820; }
-.newscast-facade { background: #061820; }
-
-/* CSS placeholder (only used if data-poster is empty): solid night, cream wordmark */
-.newscast-facade.is-placeholder { background: #061820; }
-.newscast-ph-mark { color: #F7F4EA; }
-
-/* Play button: solid gold disc, night triangle, no shadow */
-.newscast-play { background: #EFBC2A; box-shadow: none; }
-.newscast-facade.is-placeholder .newscast-play { border: 0; }
-.newscast-play::after { border-color: transparent transparent transparent #061820; }
-
-/* Hover: cream disc, night triangle */
-.newscast-facade:hover .newscast-play { background: #F7F4EA; }
-
-/* Keyboard focus ring: gold */
-.newscast-facade:focus-visible { outline: 3px solid #EFBC2A; outline-offset: -3px; }
+/* Homepage "Watch Iceland Today" player (PR #67): poster img/iceland-today-poster.png on a solid night field,
+   solid gold play disc with a night triangle, cream on hover, gold focus ring. Those values are folded into the
+   rules above (header rollout palette pass), so there is no override block. No gradient, shadow or transparency. */
