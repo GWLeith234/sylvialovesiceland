@@ -66,3 +66,4 @@ Credit and caption are shown under each image on its story page, as given in the
 - 03-heidmork-ellidavatnsbaer-lead-16x9.jpg: "Elliðavatnsbær (92893875).jpeg", Gretar Skulason, Wikimedia Commons, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/), cropped. https://commons.wikimedia.org/wiki/File:Elli%C3%B0avatnsb%C3%A6r_(92893875).jpeg
 - 04-what-were-hearing-type-card-16x9.jpg: Iceland365 own work, type card. Credit: "Type card: Iceland365, 15 December 2026".
 - 05-husavik-airport-terminal-lead-16x9.jpg: "2014-05-02 10-45-56 Iceland, Húsavík Norðurþing.jpg", Hansueli Krapf, Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), cropped. https://commons.wikimedia.org/wiki/File:2014-05-02_10-45-56_Iceland_-_H%C3%BAsav%C3%ADk_Nor%C3%B0ur%C3%BEing.jpg
+- 07-nature-fee-type-card-16x9.jpg: Iceland365 own work, type card. Credit: "Type card: Iceland365, 15 December 2026". Also the story's link-preview (og:image) image.
