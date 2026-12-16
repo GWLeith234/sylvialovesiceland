@@ -20,6 +20,14 @@ var ORIGIN = "https://gwleith234.github.io/sylvialovesiceland/";
 /* The only allowed share image. Seyðisfjörður, Mustang Joe, CC0. */
 var DEFAULT_PATH = "img/banner-east.jpg";
 var DEFAULT_IMAGE = ORIGIN + DEFAULT_PATH;
+/* Per-story share image: one named exception to the rule above. George approved the
+ * type card for this story's link preview on 15 Dec 2026 (CC BY-SA photos stay out of og:image). */
+var SHARE_OVERRIDE = {
+  "article-2026-12-15-olfusa-bridge-tower-rises.html": "img/news/2026-12-15/08-olfusa-og-type-card-16x9.jpg"
+};
+function shareImageFor(file) {
+  return ORIGIN + (SHARE_OVERRIDE[file] || DEFAULT_PATH);
+}
 var AI_LINE = "Stories are AI-drafted from cited sources. Persona bylines are AI.";
 var OLD_AI_LINE = "Stories are AI-drafted from cited official sources. Bylines are AI personas.";
 var GILSI_LINE = "Sponsored profile, drafted with AI assistance.";
@@ -122,15 +130,16 @@ function applyWestCredit(file, html) {
   return next;
 }
 
-function forceShareImages(html) {
-  var next = html.replace(/(<meta property="og:image" content=")[^"]*(")/g, "$1" + DEFAULT_IMAGE + "$2");
-  next = next.replace(/(<meta name="twitter:image" content=")[^"]*(")/g, "$1" + DEFAULT_IMAGE + "$2");
+function forceShareImages(html, file) {
+  var image = shareImageFor(file);
+  var next = html.replace(/(<meta property="og:image" content=")[^"]*(")/g, "$1" + image + "$2");
+  next = next.replace(/(<meta name="twitter:image" content=")[^"]*(")/g, "$1" + image + "$2");
   if (/property="og:image"/.test(next)) {
     if (!/name="twitter:card"/.test(next)) {
       next = insertAfter(next, /(<meta property="og:image" content="[^"]*">)/, '  <meta name="twitter:card" content="summary_large_image">');
     }
     if (!/name="twitter:image"/.test(next)) {
-      next = insertAfter(next, /(<meta name="twitter:card" content="[^"]*">)/, '  <meta name="twitter:image" content="' + DEFAULT_IMAGE + '">');
+      next = insertAfter(next, /(<meta name="twitter:card" content="[^"]*">)/, '  <meta name="twitter:image" content="' + image + '">');
     }
   }
   return next;
@@ -157,12 +166,12 @@ function ensureHeads(file, html) {
       throw new Error(file + " has no title to attach a canonical link to.");
     }
   }
-  next = forceShareImages(next);
+  next = forceShareImages(next, file);
   if (isArticle) {
     var desc = (next.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
     if (!/property="og:image"/.test(next)) {
       next = insertAfter(next, /(<link rel="canonical" href="[^"]*">)/, '  <meta property="og:image" content="' + shareFor().abs + '">');
-      next = forceShareImages(next);
+      next = forceShareImages(next, file);
     }
     if (desc) {
       var ogDesc = upsertMeta(next, "property", "og:description", desc);
@@ -317,7 +326,9 @@ function assertSitePolicy() {
     var tags = text.match(/<meta\b[^>]*(?:og:image|twitter:image)[^>]*>/g) || [];
     tags.forEach(function (tag) {
       if (tag.indexOf("banner-west.jpg") !== -1) problems.push(rel + " uses banner-west.jpg as a share image");
-      else if (tag.indexOf("banner-east.jpg") === -1) problems.push(rel + " share image must be img/banner-east.jpg");
+      else if (SHARE_OVERRIDE[rel]) {
+        if (tag.indexOf(SHARE_OVERRIDE[rel]) === -1) problems.push(rel + " share image must be " + SHARE_OVERRIDE[rel]);
+      } else if (tag.indexOf("banner-east.jpg") === -1) problems.push(rel + " share image must be img/banner-east.jpg");
     });
   });
   if (problems.length) {
