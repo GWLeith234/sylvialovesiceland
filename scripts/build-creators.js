@@ -222,14 +222,7 @@ function header(root, subOn) {
     ["events.html", "Events"],
     ["practical.html", "Info"],
     ["roads.html", "Roads"],
-    ["directory/", "Directory"],
-    ["region-reykjavik.html", "Reykjavík"],
-    ["region-south.html", "South"],
-    ["region-westfjords.html", "Westfjords"],
-    ["region-east.html", "East"],
-    ["region-north.html", "North"],
-    ["region-west.html", "West"],
-    ["region-reykjanes.html", "Reykjanes"]
+    ["directory/", "Directory"]
   ];
   var nav = links.map(function (l) {
     var on = l[0] === "directory/" ? ' class="on"' : "";
