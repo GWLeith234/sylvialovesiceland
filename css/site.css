@@ -1752,3 +1752,54 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
 
 /* Roads page: space the outside map link from the map and the next heading (Kit, PART E). */
 .roads-gmap + p { margin: 8px 0 24px; font-size: 13px; }
+/* Secondary region bar on inner pages (matches index.html .zs-chips; style guide 61f9b3ee3053) */
+.region-bar {
+  background: #0A3D38;
+  position: relative;
+  z-index: 3;
+}
+.region-bar .inner {
+  width: var(--hd-inner);
+  max-width: calc(100% - 24px);
+  margin: 0 auto;
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.region-bar .inner::-webkit-scrollbar { display: none; }
+.region-bar a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: transparent;
+  color: #F7F4EA;
+  font: 700 13px/1 var(--sans, "Open Sans", Arial, sans-serif);
+  padding: 12px 14px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.region-bar a:first-child {
+  color: #C9DDD5;
+  font-weight: 600;
+  border-right: 1px solid #F7F4EA;
+}
+.region-bar a:hover {
+  background: #061820;
+  color: #F7F4EA;
+}
+.region-bar a.on,
+.region-bar a[aria-current="page"] {
+  background: #061820;
+  border-bottom-color: #EFBC2A;
+  color: #F7F4EA;
+}
+.region-bar a:focus-visible {
+  outline: 3px solid #EFBC2A;
+  outline-offset: -3px;
+}
+@media (max-width: 600px) {
+  .region-bar .inner { max-width: 100%; }
+}
