@@ -237,6 +237,19 @@ function header(root, subOn) {
     var on = s[2] === subOn ? ' class="on" aria-current="page"' : "";
     return '<a href="' + root + s[0] + '"' + on + ">" + s[1] + "</a>";
   }).join("");
+  var regLinks = [
+    [root + "index.html", "All Iceland"],
+    [root + "region-reykjavik.html", "Reykjavík"],
+    [root + "region-south.html", "South"],
+    [root + "region-westfjords.html", "Westfjords"],
+    [root + "region-east.html", "East"],
+    [root + "region-north.html", "North"],
+    [root + "region-west.html", "West"],
+    [root + "region-reykjanes.html", "Reykjanes"]
+  ];
+  var regNav = regLinks.map(function (r) {
+    return '<a href="' + r[0] + '">' + r[1] + "</a>";
+  }).join("");
   return '<a class="skip-link" href="#main">Skip to main content</a>' +
     '<header class="hd"><div class="hd-bar"><div class="wrap">' +
     '<a class="wordmark" href="' + root + 'index.html">Iceland365<small>News and travel conditions for Iceland</small></a>' +
@@ -244,6 +257,7 @@ function header(root, subOn) {
     '<button class="theme-btn" type="button" aria-pressed="false">' + icon('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>') + "<span>Dark mode</span></button>" +
     "</div></div></div>" +
     '<nav class="hd-nav" aria-label="Main"><div class="wrap">' + nav + "</div></nav>" +
+    '<nav class="region-bar" aria-label="Regions"><div class="wrap">' + regNav + "</div></nav>" +
     '<nav class="subnav" aria-label="Influencer Directory"><div class="wrap"><span class="lbl">Influencer Directory</span>' + sub + "</div></nav></header>";
 }
 function footer(root) {
