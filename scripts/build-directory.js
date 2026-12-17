@@ -450,14 +450,7 @@ function header(root) {
     [root + "events.html", "Events", false],
     [root + "practical.html", "Info", false],
     [root + "roads.html", "Roads", false],
-    [root + "directory/", "Directory", true],
-    [root + "region-reykjavik.html", "Reykjavík", false],
-    [root + "region-south.html", "South", false],
-    [root + "region-westfjords.html", "Westfjords", false],
-    [root + "region-east.html", "East", false],
-    [root + "region-north.html", "North", false],
-    [root + "region-west.html", "West", false],
-    [root + "region-reykjanes.html", "Reykjanes", false]
+    [root + "directory/", "Directory", true]
   ];
   var nav = links.map(function (l) {
     return '<a href="' + l[0] + '"' + (l[2] ? ' class="on" aria-current="page"' : "") + ">" + l[1] + "</a>";
