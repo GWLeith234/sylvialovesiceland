@@ -29,7 +29,7 @@
     takeover: "img/evx-ad-hero.jpg",
     wide: "img/evx-ad-wide.jpg",
     half: "img/evx-ad-logo-half.jpg?v=workforce",
-    box: "img/evx-ad-logo.jpg?v=workforce",
+    box: "img/evx-ad-box.jpg",
     logo: "img/evx-logo.png"
   };
 
