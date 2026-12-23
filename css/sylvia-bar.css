@@ -1,6 +1,4 @@
-/* Ask Sylvia dock. Phone rules are the Iceland365 Design Director's spec, /workspace/iceland365/design/sylvia-dock-spec.md section 7
-   (dock-work/dock.css, Kit-passed 8:32 PM CST), pasted as is. Static CSS, no requests. Phones: full-width 56 px bar plus the safe-area inset
-   (needs viewport-fit=cover, set on all pages). The 768 and wider corner pill and the widget-launcher rule at the end are this branch's. */
+/* Ask Sylvia dock. Static CSS, no requests. Phones: full-width 56 px bar plus safe-area inset (requires viewport-fit=cover). 768px+: corner pill. */
 :root {
   --sy-h: 56px;
   --sy-safe: env(safe-area-inset-bottom, 0px);
