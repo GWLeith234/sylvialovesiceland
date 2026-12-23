@@ -16,7 +16,7 @@ var path = require("path");
 var apollo = require("./apollo-tracker");
 
 var ROOT = path.join(__dirname, "..");
-var ORIGIN = "https://gwleith234.github.io/sylvialovesiceland/";
+var ORIGIN = "https://iceland365.is/";
 /* The only allowed share image. Seyðisfjörður, Mustang Joe, CC0. */
 var DEFAULT_PATH = "img/banner-east.jpg";
 var DEFAULT_IMAGE = ORIGIN + DEFAULT_PATH;
