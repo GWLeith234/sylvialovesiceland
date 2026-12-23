@@ -50,7 +50,16 @@ var REGION_BY_FILE = {
   "article-south.html": "South",
   "article-west.html": "West",
   "article-westfjords.html": "Westfjords",
-  "article.html": "North"
+  "article.html": "North",
+  "article-2026-12-05-christmas-city-reykjavik-weekend.html": "Reykjavík",
+  "article-2026-12-05-fljotagong-tunnel-siglufjordur.html": "North",
+  "article-2026-12-05-herjolfur-sails-to-thorlakshofn.html": "South",
+  "article-2026-12-06-arbaer-open-air-museum-christmas-programme.html": "Capital",
+  "article-2026-12-06-jokulsarlon-advent-weekends-vatnajokull-np.html": "South",
+  "article-2026-12-06-svinafellsjokull-met-office-advice.html": "South",
+  "article-2026-12-08-bathing-lagoon-vat-24-percent-tax-bill.html": "National",
+  "article-2026-12-08-iceland-itinerary-landing-day-lagoons.html": "Capital, Reykjanes, South, North",
+  "article-2026-12-08-wednesday-bright-cold-northern-lights-forecast.html": "National"
 };
 
 function read(file) {
@@ -111,16 +120,7 @@ function dropNewsroomClaim(html) {
 
 function applyWestCredit(file, html) {
   var next = html;
-  if (file === "article-west.html") {
-    next = next.replace(
-      /<img src="img\/banner-west\.jpg" alt="[^"]*">/,
-      '<img src="img/banner-west.jpg" alt="' + WEST_ALT + '">'
-    );
-    next = next.replace(
-      /<figcaption>[\s\S]*?<\/figcaption>/,
-      "<figcaption>" + WEST_ALT + ". The eclipse traffic rules were 12 August. " + WEST_CREDIT + "</figcaption>"
-    );
-  }
+  /* article-west.html keeps its own story lead (Malarrif, PR #50 photo list). Do not repaint that figure. */
   if (file === "index.html") {
     next = next.replace(
       /<p class="zs-credit">[\s\S]*?<\/p>/,
