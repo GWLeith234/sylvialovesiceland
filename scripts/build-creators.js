@@ -17,7 +17,7 @@ var path = require("path");
 var apollo = require("./apollo-tracker");
 
 var ROOT = path.join(__dirname, "..");
-var ORIGIN = "https://gwleith234.github.io/sylvialovesiceland/";
+var ORIGIN = "https://iceland365.is/";
 var CHECK = process.argv.indexOf("--check") !== -1;
 var DATA = path.join(ROOT, "data/creators/creators.json");
 var FIXTURE = path.join(ROOT, "scripts/fixtures/creators-example-rejected.json");
