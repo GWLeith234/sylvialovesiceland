@@ -160,8 +160,10 @@
       '<p class="sy-drawer-ctx" id="sy-drawer-ctx"></p>' +
       '<div class="sy-drawer-body" id="sy-drawer-body"></div>' +
       '<p class="sy-drawer-status" id="sy-drawer-status"></p>' +
-      '<div class="sy-drawer-follow" id="sy-drawer-follow"></div>';
+      '<div class="sy-drawer-follow" id="sy-drawer-follow"></div>' +
+      '<button type="button" class="sy-drawer-live" id="sy-drawer-live">Open live chat</button>';
     el.querySelector(".sy-drawer-close").addEventListener("click", function () { dismiss(); });
+    el.querySelector("#sy-drawer-live").addEventListener("click", function () { startLive(); });
     document.body.appendChild(el);
     return el;
   }
@@ -220,7 +222,11 @@
       var b = document.createElement("button");
       b.type = "button";
       b.textContent = label;
-      b.addEventListener("click", function () { tap(label); });
+      b.addEventListener("click", function () {
+        pendingPrompt = label;
+        var st = document.getElementById("sy-drawer-status");
+        if (st) st.textContent = "Sylvia will use this prompt: " + label;
+      });
       follow.appendChild(b);
     });
     el.hidden = false;
@@ -293,6 +299,7 @@
     var d = document.getElementById("sy-drawer");
     if (d) d.hidden = true;
     document.body.classList.remove("sy-drawer-open");
+    document.body.classList.remove("sy-live-chat");
     var f = widgetFrame();
     if (f && !wasOpen) f.classList.add("sy-hide-launcher");
     if (btn) btn.focus();
@@ -315,8 +322,14 @@
     if (l) l.click();
   }
 
+  var pendingPrompt = "";
   function tap(prompt) {
-    fillDrawer(prompt || "");
+    if (prompt) pendingPrompt = prompt;
+    fillDrawer(pendingPrompt || "");
+  }
+  function startLive() {
+    var prompt = pendingPrompt || "";
+    document.body.classList.add("sy-live-chat");
     if (state === "loading") { return; }
     if (state === "error") { retry(); return; }
     if (state === "open") {
@@ -472,6 +485,7 @@
     attemptAt = Date.now();
     state = "loading";
     fillDrawer(prompt || "");
+    document.body.classList.add("sy-live-chat");
     var status = document.getElementById("sy-drawer-status");
     if (status) status.textContent = GREET;
     loadSdk("high").then(function () {

@@ -64,9 +64,7 @@
       var r = el.getBoundingClientRect();
       if (r.width === 0 && r.height === 0) return;
       if (r.height < 44) el.style.minHeight = "44px";
-      if (r.width < 44 && (el.tagName === "BUTTON" || el.getAttribute("role") === "button" || el.classList.contains("hd-search"))) {
-        el.style.minWidth = "44px";
-      }
+      if (r.width < 44) el.style.minWidth = "44px";
     });
   }
 
@@ -163,19 +161,40 @@
     }
     if (roads) roads.innerHTML = "Roads<small>Official IRCA maps</small>";
     if (alert) {
-          fetch("data/safetravel-alerts-cache.json", { credentials: "same-origin" })
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
-        .then(function (data) {
-          var items = (data && (data.alerts || data.items || data)) || [];
-          if (Array.isArray(items) && items.length) {
-            var first = items[0];
-            var label = first.title || first.headline || first.name || "Active regional alert";
+      function cacheFresh(data) {
+        if (!data || !data.fetchedAt) return false;
+        var t = Date.parse(data.fetchedAt);
+        return isFinite(t) && (Date.now() - t) <= 7 * 24 * 60 * 60 * 1000;
+      }
+      function paintAlert(items) {
+        if (Array.isArray(items) && items.length) {
+          var first = items[0];
+          var label = first.title || first.headline || first.name || "";
+          if (label) {
             alert.innerHTML = esc(label) + "<small>SafeTravel / official alerts</small>";
-          } else {
-            alert.innerHTML = "Safety<small>112 and SafeTravel</small>";
+            return;
           }
+        }
+        alert.innerHTML = "Safety<small>112 and SafeTravel</small>";
+      }
+      fetch("https://safetravel.is/wp-json/wp/v2/alert", { credentials: "omit" })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (arr) {
+          var items = Array.isArray(arr) ? arr.map(function (a) {
+            var title = (a.title && a.title.rendered) || a.title || "";
+            return { title: String(title).replace(/<[^>]+>/g, "") };
+          }) : [];
+          paintAlert(items);
         })
-        .catch(function () { alert.innerHTML = "Safety<small>112 and SafeTravel</small>"; });
+        .catch(function () {
+          fetch("data/safetravel-alerts-cache.json", { credentials: "same-origin" })
+            .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+            .then(function (data) {
+              if (!cacheFresh(data)) { paintAlert([]); return; }
+              paintAlert(data.alerts || []);
+            })
+            .catch(function () { paintAlert([]); });
+        });
     }
   }
 
@@ -196,8 +215,8 @@
     if (!article) return;
     if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
       var topAd = document.querySelector(".ad-lb-slot, .sx-slot.sx-top, .sx-top");
-      var h1 = article.querySelector("h1");
-      if (topAd && h1 && h1.parentNode) h1.parentNode.insertBefore(topAd, h1.nextSibling);
+      var leadEnd = article.querySelector(".byline") || article.querySelector(".dek") || article.querySelector("h1");
+      if (topAd && leadEnd && leadEnd.parentNode) leadEnd.parentNode.insertBefore(topAd, leadEnd.nextSibling);
     }
 
     if (!$(".read-progress")) {
