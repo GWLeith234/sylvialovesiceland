@@ -43,7 +43,8 @@
   <link rel="stylesheet" href="css/zone-swap.css">
   <link rel="stylesheet" href="css/home-v4.css">
   <link rel="stylesheet" href="css/newscast.css">
-<link rel="stylesheet" href="css/sylvia-bar.css">
+  <link rel="stylesheet" href="css/sylvia-bar.css">
+  <link rel="stylesheet" href="css/dwell.css">
 </head>
 <body class="has-takeover takeover-house" data-ad-plan="v6">
   <!-- Static markup = ad plan 0 (no-JS fallback); js/ad-plan.js rewrites the units per plan. -->
@@ -57,7 +58,7 @@
         <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>
         <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>
         <div class="hd-right">
-          <a class="ask" href="#" data-open-chat>
+          <a class="ask" href="#" data-open-chat aria-label="Ask Sylvia, your AI travel expert">
             <img src="sylvia.jpg" alt="">
             <span>Sylvia<small>Your AI travel expert · Iceland</small></span>
           </a>
@@ -98,20 +99,54 @@
         <button type="button" data-zone="west" aria-pressed="false">West</button>
         <button type="button" data-zone="reykjanes" aria-pressed="false">Reykjanes</button>
       </nav>
-      <div class="zs-stage">
-    <section class="home-hero" aria-label="Iceland365">
-        <img src="img/banner-west.jpg" alt="Búðakirkja, the black church at Búðir on Snæfellsnes">
-        <p class="zs-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg">Daniel Oberhaus</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-        <div class="home-hero-copy">
-          <p class="kicker">Travel · live · explore · all year</p>
-          <p class="home-hero-title">Everywhere worth visiting in Iceland.</p>
-          <p>Thundering waterfalls, black sand beaches, nights when the sky catches fire. Plus the roads, weather and ferries that get you there.</p>
-        </div>
-      </section>
+      <nav class="now-strip" id="now-strip" aria-label="Right Now in Iceland">
+        <span class="now-kicker">Right Now in Iceland</span>
+        <a data-now="wx" href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener">Weather<small>Reykjavík now</small></a>
+        <a data-now="roads" href="roads.html">Roads<small>Official IRCA maps</small></a>
+        <a data-now="alert" href="practical.html">Safety<small>112 and SafeTravel</small></a>
+      </nav>
+      <div class="zs-stage home-atf">
+        <article class="home-lead" id="home-lead">
+          <img class="home-lead-photo" src="img/banner-south.jpg" alt="">
+          <div class="home-lead-copy">
+            <p class="kicker">South · 16 December 2026</p>
+            <p class="home-lead-title">Svínafellsjökull: uncertainty phase declared, stay off the glacier</p>
+            <p class="dek">Civil Protection has declared an uncertainty phase because a slope above the glacier is moving, and asks people to stay off the glacier.</p>
+            <div class="home-lead-actions">
+              <a class="read" href="article-2026-12-16-svinafellsjokull-uncertainty-phase-stay-off-glacier.html">Read full story</a>
+              <a class="dir" href="directory/south-iceland/">Explore South Iceland listings</a>
+            </div>
+          </div>
+        </article>
+        <section class="home-hero home-hero-legacy" aria-label="Iceland365" hidden>
+          <img src="img/banner-west.jpg" alt="Búðakirkja, the black church at Búðir on Snæfellsnes">
+          <p class="zs-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Black_Church_in_Iceland.jpg">Daniel Oberhaus</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+          <div class="home-hero-copy">
+            <p class="kicker">Travel · live · explore · all year</p>
+            <p class="home-hero-title">Everywhere worth visiting in Iceland.</p>
+            <p>Thundering waterfalls, black sand beaches, nights when the sky catches fire. Plus the roads, weather and ferries that get you there.</p>
+          </div>
+        </section>
+        <section class="newscast-mod" id="iceland-today" aria-labelledby="newscast-h" data-youtube-playlist="PLUtXnXEuUuSQ" data-poster="img/iceland-today-poster.png" hidden>
+          <h2 class="sec" id="newscast-h">Watch Iceland Today</h2>
+          <div class="newscast-body">
+            <div class="newscast-media">
+              <div class="newscast-frame"></div>
+            </div>
+            <div class="newscast-copy">
+              <p class="kicker">Iceland Today · Latest episode</p>
+              <h3>News for visitors to Iceland</h3>
+              <p>The latest news for visitors to Iceland, from the Iceland365 newsroom.</p>
+              <p class="newscast-ai">AI-generated presenters</p>
+              <ul class="chapter-jumps" id="chapter-jumps" aria-label="Stories in this episode"></ul>
+            </div>
+          </div>
+        </section>
         <div class="zs-map" hidden><iframe title="Map of Iceland" src="about:blank" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
       </div>
       <p class="zs-status" role="status" aria-live="polite"></p>
     </div>
+    <script>(function(m){if(m&&/^[A-Za-z0-9_-]{10,64}$/.test((m.getAttribute('data-youtube-playlist')||'').trim()))m.hidden=false})(document.getElementById('iceland-today'));</script>
     <nav class="util-strip" aria-label="Travel conditions">
       <a href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener">Weather<small>Reykjavík now</small></a>
       <a href="roads.html">Road conditions<small>Official IRCA maps</small></a>
@@ -119,31 +154,6 @@
       <a href="events.html">Events<small>This week</small></a>
       <a href="#regions">Destinations<small>Explore Iceland</small></a>
     </nav>
-    <!-- Watch Iceland Today: latest episode from the "Iceland Today" YouTube playlist.
-         FILL IN BEFORE GO-LIVE (see STATUS go-live gate):
-           data-youtube-playlist = the playlist id (PL...). Empty = this module stays hidden and makes no requests.
-           data-poster           = path to a clean, timeless intro title frame from George's approved final cut.
-                                   Empty = CSS placeholder (dark 16:9 box, "Iceland Today" wordmark, play button).
-         With a playlist id, the inline script right after </section> unhides the module before the content below is drawn
-         (no layout jump); js/newscast.js then only builds the tap-to-load facade inside the already-sized 16:9 box. Nothing loads from YouTube until a tap, then it swaps in
-         https://www.youtube-nocookie.com/embed/videoseries?list=<PL id>&autoplay=1&rel=0
-         The playlist must be set to add new videos to the top, so the newest episode plays first. -->
-    <section class="newscast-mod" id="iceland-today" aria-labelledby="newscast-h" data-youtube-playlist="PLUtXnXEuUuSQ" data-poster="img/iceland-today-poster.png" hidden>
-      <h2 class="sec" id="newscast-h">Watch Iceland Today</h2>
-      <div class="newscast-body">
-        <div class="newscast-media">
-          <div class="newscast-frame"></div>
-        </div>
-        <div class="newscast-copy">
-          <p class="kicker">Iceland Today · Latest episode</p>
-          <h3>Iceland's news for visitors, in a few minutes</h3>
-          <p>The latest news for visitors to Iceland, from the Iceland365 newsroom.</p>
-          <p class="newscast-ai">AI-generated presenters</p>
-          <p class="newscast-cta" data-subscribe-target="pending">Iceland365. Subscribe today.</p>
-        </div>
-      </div>
-    </section>
-    <script>(function(m){if(m&&/^[A-Za-z0-9_-]{10,64}$/.test((m.getAttribute('data-youtube-playlist')||'').trim()))m.hidden=false})(document.getElementById('iceland-today'));</script>
     <div class="grid-3">
       <div>
         <h2 class="sec">Local News <a href="events.html">More &gt;</a></h2>
@@ -415,5 +425,6 @@
   <script src="js/zone-heroes.js"></script>
   <script src="js/zone-swap.js"></script>
   <script src="js/newscast.js"></script>
+  <script src="js/dwell.js"></script>
 </body>
 </html>

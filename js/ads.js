@@ -1,4 +1,7 @@
 (function () {
+  /* Google AdSense: leave empty so house ads keep rendering. Set to a real ca-pub- ID to activate AdSense.
+     Never invent a publisher ID. House ads remain the fallback if an AdSense unit does not fill. */
+  var ADSENSE_CLIENT_ID = "";
   var TICK_KEY = "sli_ad_tick";
   var FLORA_URL = "https://www.floracollection.is/";
   var FLORA201_URL = "https://201hotel.is/";
@@ -409,7 +412,63 @@
     return !!(document.body && document.body.classList.contains("story-page"));
   }
 
+  function slotSize(el) {
+    if (!el) return "responsive";
+    if (el.classList.contains("ad-half") || (el.closest && el.closest(".ad-half"))) return "300x600";
+    if (el.classList.contains("ad-box") || (el.closest && el.closest(".ad-box"))) return "300x250";
+    if (el.classList.contains("ad-foot") || (el.closest && el.closest(".ad-foot"))) return "320x100";
+    if (el.classList.contains("ad-lb") || (el.closest && el.closest(".ad-lb"))) return "728x90";
+    if (el.classList.contains("takeover-hit")) return "970x250";
+    return "responsive";
+  }
+
+  function wrapSlots() {
+    var nodes = document.querySelectorAll(".ad-unit, .ad-lb-slot, .sx-slot, .takeover-hit");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (!el.getAttribute("data-ad-slot")) el.setAttribute("data-ad-slot", "i365-" + (el.className || "unit").toString().replace(/\s+/g, "-") + "-" + i);
+      if (!el.getAttribute("data-ad-network")) el.setAttribute("data-ad-network", ADSENSE_CLIENT_ID ? "adsense" : "house");
+      var size = slotSize(el);
+      if (!el.getAttribute("data-ad-size")) el.setAttribute("data-ad-size", size);
+      if (size !== "responsive" && size !== "970x250") {
+        var parts = size.split("x");
+        if (parts[1]) el.style.minHeight = parts[1] + "px";
+      }
+    }
+  }
+
+  function adsenseReady() {
+    return /^ca-pub-\d{10,20}$/.test(ADSENSE_CLIENT_ID);
+  }
+
+  function loadAdSense() {
+    if (!adsenseReady()) return;
+    if (document.querySelector("script[data-adsense]")) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=" + encodeURIComponent(ADSENSE_CLIENT_ID);
+    s.crossOrigin = "anonymous";
+    s.setAttribute("data-adsense", "1");
+    document.head.appendChild(s);
+    var units = document.querySelectorAll(".ad-unit[data-ad-slot]");
+    for (var i = 0; i < units.length; i++) {
+      var host = units[i];
+      if (host.querySelector(".adsbygoogle")) continue;
+      var ins = document.createElement("ins");
+      ins.className = "adsbygoogle adsense-slot";
+      ins.style.display = "block";
+      ins.setAttribute("data-ad-client", ADSENSE_CLIENT_ID);
+      ins.setAttribute("data-ad-slot", host.getAttribute("data-ad-slot"));
+      ins.setAttribute("data-ad-format", "auto");
+      ins.setAttribute("data-full-width-responsive", "true");
+      host.appendChild(ins);
+      try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    }
+  }
+
   function run() {
+    wrapSlots();
+    loadAdSense();
     if (document.body && document.body.hasAttribute("data-ad-plan")) return; /* homepage uses js/ad-plan.js */
     var story = isStory();
     if (!story) oneAboveHero();

@@ -447,6 +447,7 @@ function header(root) {
   var links = [
     [root + "index.html", "Home", false],
     [root + "news.html", "News", false],
+    [root + "index.html#iceland-today", "Iceland Today", false],
     [root + "events.html", "Events", false],
     [root + "practical.html", "Info", false],
     [root + "roads.html", "Roads", false],
@@ -472,7 +473,8 @@ function header(root) {
     '<div class="mock" role="note"><div class="wrap"><b>Preview.</b><span>Free listings for visitors. A legal check still has to sign off before this directory is final.</span></div></div>' +
     '<header class="hd"><div class="hd-bar"><div class="wrap">' +
     '<a class="wordmark" href="' + root + 'index.html">Iceland365<small>News and travel conditions for Iceland</small></a>' +
-    '<div class="hd-tools"><a class="hd-ask" href="' + root + 'index.html"><span class="face" aria-hidden="true">S</span><span>Ask Sylvia<small>Your AI travel expert</small></span></a>' +
+    '<a class="hd-it-dir" href="' + root + 'index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="' + root + 'img/brand/iceland-today-C-lockup-light-no-subline.svg" width="180" height="38" alt="Iceland Today"></a>' +
+    '<div class="hd-tools"><a class="hd-ask" href="#" data-open-chat><img class="face-photo" src="' + root + 'sylvia.jpg" alt="" width="36" height="36"><span>Ask Sylvia<small>Your AI travel expert</small></span></a>' +
     '<button class="theme-btn" type="button" aria-pressed="false">' + icon('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>') + "<span>Dark mode</span></button>" +
     "</div></div></div><nav class=\"hd-nav\" aria-label=\"Main\"><div class=\"wrap\">" + nav + "</div></nav><nav class=\"region-bar\" aria-label=\"Regions\"><div class=\"wrap\">" + regNav + "</div></nav></header>";
 }
@@ -512,12 +514,16 @@ function page(rel, opts) {
     '<meta name="twitter:image" content="' + ORIGIN + 'img/banner-east.jpg">\n' +
     '<link rel="icon" href="' + root + 'favicon.svg" type="image/svg+xml">\n' +
     '<link rel="stylesheet" href="' + root + 'css/directory.css">\n' +
+    '<link rel="stylesheet" href="' + root + 'css/sylvia-bar.css">\n' +
+    '<link rel="stylesheet" href="' + root + 'css/dwell.css">\n' +
     '<script>(function(){var K="iceland365_dir_theme",p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem(K);}catch(e){}var t=(p==="dark"||p==="light")?p:(s==="dark"?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>\n' +
     ld.map(jsonScript).join("\n") + "\n</head>\n<body>\n" +
     header(root) + "\n" + crumbsHtml(root, opts.crumbs) + "\n" +
     '<main id="main" tabindex="-1">\n' + opts.body + "\n</main>\n" +
     footer(root, opts.photo) + "\n" +
     '<script src="' + root + 'js/directory.js" defer></script>\n' +
+    '<script src="' + root + 'js/chat.js" defer></script>\n' +
+    '<script src="' + root + 'js/dwell.js" defer></script>\n' +
     '<script src="' + root + 'js/ga.js" defer></script>\n' +
     "</body>\n</html>\n";
   emit(rel, html);
@@ -525,7 +531,7 @@ function page(rel, opts) {
 }
 
 function inlineMap(root, highlight) {
-  var parts = ['<svg class="imap" viewBox="0 0 400 284" role="img" aria-label="Map of Iceland and the seven Visit Iceland regions"><rect class="sea" width="400" height="284"/>'];
+  var parts = ['<svg class="imap" viewBox="0 0 400 284" role="group" aria-label="Map of Iceland and the seven Visit Iceland regions"><rect class="sea" width="400" height="284"/>'];
   MAP.regions.forEach(function (reg) {
     var hi = (highlight ? highlight === reg.slug : reg.slug === "capital-area") ? " hi" : "";
     parts.push('<a href="' + root + "directory/" + reg.slug + '/" aria-label="' + esc(reg.label) + ' region"><path class="land' + hi + '" d="' + reg.d + '"/>');
@@ -664,14 +670,18 @@ function buildHome(model) {
     });
     if (pick) sample.push(pick);
   });
+  var pills = '<div class="dir-cat-pills" aria-label="Categories with listing counts">' +
+    '<a class="chip" href="' + root + 'directory/">All Iceland365 · ' + num(model.listings.length) + "</a>" +
+    CATEGORIES.slice(0, 4).map(function (c) {
+      return '<a class="chip" href="' + root + "directory/category/" + c[0] + '/">' + esc(c[1]) + " · " + num(model.catCount[c[0]] || 0) + "</a>";
+    }).join("") + "</div>";
   var body = '<section class="hero wrap"><div class="hero-grid"><div><p class="kicker">Iceland365 Directory</p><h1>Find Icelandic businesses, <em>region by region</em></h1>' +
     '<p class="dek">Tour operators, places to stay, cafés, pools and car rentals across the seven Visit Iceland regions, town by town. A basic listing is free. This version lists ' + num(model.listings.length) + " businesses in 10 visitor categories.</p></div>" +
-    '<aside class="claim" aria-labelledby="claim-h"><p class="kicker">For Icelandic businesses</p><h2 id="claim-h">Claim or add your free listing</h2>' +
-    "<p>A basic listing is free. Claim yours to add photos, a logo and hours after staff review.</p><ul><li>" + icon(CHECK_I) + "Free basic listing</li><li>" + icon(CHECK_I) + "Licence line when a Ferðamálastofa licence matches</li><li>" + icon(CHECK_I) + "Staff review every photo before it goes up</li></ul>" +
-    '<div class="actions"><a class="btn btn-orange" href="' + root + 'directory/claim/">Claim or add a listing</a></div></aside></div>' +
-    searchForm(root, model) +
+    '<div class="dir-claim-slim"><a href="' + root + 'directory/claim/">Claim Free Listing</a></div></div>' +
+    searchForm(root, model) + pills +
     '<div class="popular" aria-label="Popular cities, towns and villages"><span>Jump to a town:</span>' + quick + "</div>" +
     '<a class="claim-strip" href="' + root + 'directory/claim/"><span><b>Own a business in Iceland?</b> Claim or add your free listing</span>' + icon(ARROW) + "</a></section>" +
+    '<section class="dir-news-strip wrap" aria-labelledby="dir-news-h"><h2 id="dir-news-h">Latest Regional News Before You Go</h2><div class="dir-news-grid"></div></section>' +
     '<section class="sec wrap" aria-labelledby="cat-h"><div class="sec-hd"><h2 id="cat-h">Browse by category</h2><a class="more" href="' + root + 'directory/category/tours/">Browse tours</a></div><div class="tile-grid">' + tiles + "</div>" +
     '<p class="sec-note">Category photos: George Leith, Iceland365 photo library. Each description names the place. These are file photos, not photos of a listed business. <a href="' + root + 'directory/claim/#remove">Report a photo</a>.</p></section>' +
     '<section class="sec wrap" aria-labelledby="feat-h"><div class="sec-hd"><h2 id="feat-h">Featured partners</h2></div>' + featHtml +
@@ -715,7 +725,8 @@ function buildRegions(model) {
         else if (free.length < 8) free.push(item);
       });
     });
-    var body = '<section class="page-hd wrap"><p class="kicker">Visit Iceland region</p><h1>' + esc(reg.region_name) + "</h1>" +
+    var body = '<section class="dir-news-strip wrap" aria-labelledby="dir-news-h"><h2 id="dir-news-h">Latest Regional News Before You Go</h2><div class="dir-news-grid"></div></section>' +
+      '<section class="page-hd wrap"><p class="kicker">Visit Iceland region</p><h1>' + esc(reg.region_name) + "</h1>" +
       '<p class="dek">' + esc(reg.region_name_is) + ". " + num(reg.count) + " visitor listings in " + reg.towns.filter(function (t) { return t.listings.length; }).length + " cities, towns and villages.</p></section>" +
       '<section class="sec wrap"><div class="reg-grid"><div class="mapcard">' + inlineMap(root, reg.region_slug) + '<p class="credit">Map data © OpenStreetMap contributors.</p></div>' +
       '<div><h2>Cities, towns and villages</h2><div class="cat-grid">' + towns + "</div></div></div></section>" +

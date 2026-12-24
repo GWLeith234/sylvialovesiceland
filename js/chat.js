@@ -21,10 +21,21 @@
   var SLOW_WAIT = 45000; /* at least 30s once the script is ready; covers a slow open around half a minute */
   var GREET = "Hi, I'm Sylvia. Opening the chat…";
   var FAIL = "Sylvia could not connect. Try again, or close this.";
+  var PROMPTS = [
+    "What should I know before driving today?",
+    "Plan a South Coast day",
+    "Where can I eat near Vík?"
+  ];
+  function asset(p) {
+    var tag = document.querySelector('script[src*="chat.js"]');
+    var src = tag ? (tag.getAttribute("src") || "") : "";
+    var i = src.indexOf("js/chat.js");
+    return (i > 0 ? src.slice(0, i) : "") + p;
+  }
   var FACE =
     '<picture>' +
-      '<source type="image/webp" srcset="img/sylvia-bar-96.webp 96w, img/sylvia-bar-192.webp 192w" sizes="40px">' +
-      '<img class="sy-face" src="img/sylvia-bar-96.jpg" srcset="img/sylvia-bar-96.jpg 96w, img/sylvia-bar-192.jpg 192w" sizes="40px" alt="" width="40" height="40">' +
+      '<source type="image/webp" srcset="' + asset("img/sylvia-bar-96.webp") + ' 96w, ' + asset("img/sylvia-bar-192.webp") + ' 192w" sizes="40px">' +
+      '<img class="sy-face" src="' + asset("img/sylvia-bar-96.jpg") + '" srcset="' + asset("img/sylvia-bar-96.jpg") + ' 96w, ' + asset("img/sylvia-bar-192.jpg") + ' 192w" sizes="40px" alt="" width="40" height="40">' +
     "</picture>";
 
   window.SLI = window.SLI || {};
@@ -103,13 +114,117 @@
         '<span class="sy-sub">Your AI travel expert<span class="sy-where"> · Iceland</span></span></span>' +
         '<span class="sy-go" aria-hidden="true">Chat</span>' +
       "</button>" +
+      '<div class="sy-chips" role="group" aria-label="Ask Sylvia prompts"></div>' +
       '<span class="sy-live" role="status" aria-live="polite"></span>';
     document.body.appendChild(bar);
     document.documentElement.classList.add("sy-on");
     btn = bar.querySelector(".sy-btn");
     live = bar.querySelector(".sy-live");
+    var chips = bar.querySelector(".sy-chips");
+    PROMPTS.forEach(function (label) {
+      var c = document.createElement("button");
+      c.type = "button";
+      c.textContent = label;
+      c.addEventListener("click", function () { tap(label); });
+      chips.appendChild(c);
+    });
     btn.addEventListener("click", function () { tap(); });
     document.addEventListener("keydown", onKey);
+  }
+
+  function pageContext() {
+    var title = (document.querySelector("h1") || {}).textContent || document.title || "Iceland365";
+    var path = location.pathname;
+    var kind = "this page";
+    if (document.body.classList.contains("story-page")) kind = "this story";
+    else if (path.indexOf("/directory") !== -1) kind = "the directory";
+    else if (/index\.html$/.test(path) || /\/$/.test(path)) kind = "the homepage";
+    return { title: title.replace(/\s+/g, " ").trim(), kind: kind };
+  }
+
+  function drawer() {
+    var el = document.getElementById("sy-drawer");
+    if (el) return el;
+    el = document.createElement("aside");
+    el.id = "sy-drawer";
+    el.className = "sy-drawer";
+    el.hidden = true;
+    el.setAttribute("role", "complementary");
+    el.setAttribute("aria-labelledby", "sy-drawer-title");
+    el.innerHTML =
+      '<div class="sy-drawer-hd">' +
+        '<img src="' + asset("sylvia.jpg") + '" alt="" width="44" height="44">' +
+        '<div><h2 id="sy-drawer-title">Ask Sylvia</h2><p>Your AI travel expert · Iceland</p></div>' +
+        '<button type="button" class="sy-drawer-close" aria-label="Close Ask Sylvia">×</button>' +
+      "</div>" +
+      '<p class="sy-drawer-ctx" id="sy-drawer-ctx"></p>' +
+      '<div class="sy-drawer-body" id="sy-drawer-body"></div>' +
+      '<p class="sy-drawer-status" id="sy-drawer-status"></p>' +
+      '<div class="sy-drawer-follow" id="sy-drawer-follow"></div>';
+    el.querySelector(".sy-drawer-close").addEventListener("click", function () { dismiss(); });
+    document.body.appendChild(el);
+    return el;
+  }
+
+  function basePrefix() {
+    var p = location.pathname;
+    if (p.indexOf("/directory/") === -1) return "";
+    var depth = p.split("/directory/")[1].split("/").filter(Boolean).length;
+    var up = "";
+    for (var i = 0; i < depth + 1; i++) up += "../";
+    return up;
+  }
+
+  var drawerFill = 0;
+  function fillDrawer(prompt) {
+    var el = drawer();
+    var ctx = pageContext();
+    var prefix = basePrefix();
+    var fillId = ++drawerFill;
+    el.querySelector("#sy-drawer-ctx").textContent = "Page context: " + ctx.kind + " · " + ctx.title;
+    el.querySelector("#sy-drawer-status").textContent = prompt
+      ? "Sylvia will use this prompt: " + prompt
+      : "Ask about weather, roads, this story, or a place in the directory.";
+    var body = el.querySelector("#sy-drawer-body");
+    body.innerHTML = "<p>Grounded links from Iceland365:</p>";
+    var story = document.querySelector(".latest a[href*='article-'], .article h1");
+    if (document.body.classList.contains("story-page")) {
+      var a = document.createElement("a");
+      a.className = "sy-cite";
+      a.href = prefix + "news.html";
+      a.innerHTML = "<strong>More Iceland365 news</strong><small>Open the news list</small>";
+      body.appendChild(a);
+    }
+    fetch(prefix + "data/articles.json", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      if (fillId !== drawerFill) return;
+      if (!data || !data.articles) return;
+      var seen = {};
+      data.articles.slice(0, 3).forEach(function (art) {
+        if (!art || !art.href || seen[art.href]) return;
+        seen[art.href] = 1;
+        var link = document.createElement("a");
+        link.className = "sy-cite";
+        link.href = prefix + art.href;
+        link.innerHTML = "<strong>" + String(art.title || "").replace(/</g, "") + "</strong><small>" + String(art.region || "Iceland") + " · news</small>";
+        body.appendChild(link);
+      });
+      var dir = document.createElement("a");
+      dir.className = "sy-cite";
+      dir.href = prefix + "directory/";
+      dir.innerHTML = "<strong>Find Icelandic businesses</strong><small>Directory · 7 regions</small>";
+      body.appendChild(dir);
+    }).catch(function () {});
+    var follow = el.querySelector("#sy-drawer-follow");
+    follow.innerHTML = "";
+    PROMPTS.forEach(function (label) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.addEventListener("click", function () { tap(label); });
+      follow.appendChild(b);
+    });
+    el.hidden = false;
+    document.body.classList.add("sy-drawer-open");
   }
 
   /* sy-connect: opening panel. Styles live in the sy-connect block in css/sylvia-bar.css. */
@@ -125,7 +240,7 @@
     el.setAttribute("aria-labelledby", "sy-connect-line");
     el.innerHTML =
       '<div class="sy-connect-row">' +
-        '<img class="sy-connect-face" src="sylvia.jpg" alt="" width="56" height="56">' +
+        '<img class="sy-connect-face" src="' + asset("sylvia.jpg") + '" alt="" width="56" height="56">' +
         '<div class="sy-connect-copy">' +
           '<p id="sy-connect-line" class="sy-connect-line"></p>' +
           '<p class="sy-connect-dots" aria-hidden="true"><span></span><span></span><span></span></p>' +
@@ -163,8 +278,9 @@
   }
   function onKey(e) {
     if (e.key !== "Escape") return;
+    var d = document.getElementById("sy-drawer");
     var el = document.getElementById("sy-connect");
-    if (!el || el.hidden) return;
+    if ((!d || d.hidden) && (!el || el.hidden)) return;
     e.preventDefault();
     dismiss();
   }
@@ -174,6 +290,9 @@
     if (state !== "open") state = "idle";
     if (openTimer) { clearInterval(openTimer); openTimer = 0; }
     hideConnect();
+    var d = document.getElementById("sy-drawer");
+    if (d) d.hidden = true;
+    document.body.classList.remove("sy-drawer-open");
     var f = widgetFrame();
     if (f && !wasOpen) f.classList.add("sy-hide-launcher");
     if (btn) btn.focus();
@@ -196,23 +315,19 @@
     if (l) l.click();
   }
 
-  function tap() {
-    if (state === "loading") { showConnect(false); return; }
+  function tap(prompt) {
+    fillDrawer(prompt || "");
+    if (state === "loading") { return; }
     if (state === "error") { retry(); return; }
     if (state === "open") {
       var f = widgetFrame();
       if (f) focusPanel(f);
+      if (prompt && window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
+        window.webchatAPI.fillMessage(prompt, WIDGET_ID);
+      }
       return;
     }
-    if (!answered()) {
-      state = "waiting-consent";
-      showBanner();
-      var msg = "Answer the choice above to start chat.";
-      setHint(msg); say(msg);
-      watchConsent();
-      return;
-    }
-    start();
+    start(prompt);
   }
 
   /* ---- widget ---- */
@@ -351,20 +466,26 @@
     return sdkPromise;
   }
 
-  function start() {
+  function start(prompt) {
     dismissed = false;
     asked = true;
     attemptAt = Date.now();
     state = "loading";
-    showConnect(false);
+    fillDrawer(prompt || "");
+    var status = document.getElementById("sy-drawer-status");
+    if (status) status.textContent = GREET;
     loadSdk("high").then(function () {
       if (dismissed) return;
       observe();
       openPanel();
+      if (prompt && window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
+        window.webchatAPI.fillMessage(prompt, WIDGET_ID);
+      }
     }).catch(function () {
       if (dismissed) return;
       state = "error";
-      showConnect(true);
+      var st = document.getElementById("sy-drawer-status");
+      if (st) st.textContent = FAIL;
     });
   }
   function retry() {
