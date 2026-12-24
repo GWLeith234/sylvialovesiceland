@@ -409,8 +409,10 @@ a.hd-roads:hover { color: var(--ink); text-decoration: underline; }
   margin: 0 auto;
 }
 
-/* Section heads — aurora, 16.8/800, uppercase, underline */
-.sec {
+/* Section heads: h2.sec only. Directory and creators use section.sec as a
+   block container, so the flex/uppercase heading rules must not land there. */
+h2.sec,
+p.sec {
   font-family: var(--sans);
   color: var(--aurora);
   font-size: 16.8px;
@@ -424,14 +426,14 @@ a.hd-roads:hover { color: var(--ink); text-decoration: underline; }
   justify-content: space-between;
   align-items: baseline;
 }
-.sec a, .more {
+h2.sec a, p.sec a, .more {
   color: var(--aurora);
   font-size: 12px;
   font-weight: 700;
   text-transform: none;
   letter-spacing: 0;
 }
-.sec a:hover, .more:hover { color: var(--aurora-hover); }
+h2.sec a:hover, p.sec a:hover, .more:hover { color: var(--aurora-hover); }
 
 h1, h2 {
   font-family: var(--serif);
@@ -865,7 +867,7 @@ h3 { font-size: 16.4px; line-height: 1.25; }
 .roads-fallback p { margin: 0 0 12px; color: var(--ink); }
 .roads-fallback .td-link { margin-top: 4px; }
 .cal-month { margin: 0 0 22px; }
-.cal-month .sec { margin-bottom: 8px; }
+.cal-month h2.sec, .cal-month .sec { margin-bottom: 8px; }
 .cal-item {
   padding: 12px 0;
   border-bottom: 1px solid var(--line);
@@ -1423,10 +1425,82 @@ a.tour:not(.muted)::before {
 @media (max-width: 1200px) {
   .takeover-mark { display: none; }
 }
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.hd-search-panel {
+  display: none;
+  position: absolute;
+  left: 0; right: 0;
+  top: 100%;
+  background: var(--brand-bar);
+  border-bottom: 3px solid var(--ink);
+  padding: 10px 12px 12px;
+  z-index: 45;
+}
+.hd-search-panel.is-open { display: block; }
+.hd-search-panel form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  max-width: var(--hd-inner);
+  margin: 0 auto;
+}
+.hd-search-panel input[type="search"] {
+  flex: 1 1 auto;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 2px solid var(--ink);
+  background: #F7F4EA;
+  color: var(--ink);
+  font: 400 16px/1.3 var(--sans);
+}
+.hd-search-panel button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: var(--forest);
+  color: #F7F4EA;
+  font: 700 14px/1 var(--sans);
+}
+.hd-nav { position: relative; }
+
 @media (max-width: 990px) {
   :root { --hd: 143px; }
   body { padding-top: var(--hd); }
   .inner, .sheet { width: 100%; }
+  .hd-nav {
+    display: flex;
+    align-items: stretch;
+  }
+  .hd-nav .inner {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+    gap: 10px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 20px), transparent 100%);
+  }
+  .hd-nav .inner::-webkit-scrollbar { display: none; }
+  .hd-nav .nav-tools {
+    flex: 0 0 auto;
+    margin-left: 0;
+    padding: 0 10px 0 8px;
+    background: var(--brand-bar);
+    border-left: 1px solid var(--line);
+    position: relative;
+    z-index: 3;
+  }
+  .hd-nav .heart { display: none; }
   .grid-3, .article-grid { grid-template-columns: 1fr; width: 100%; }
   .takeover-bg, .takeover-hit, .takeover-mark { display: none; }
   html, body { background: var(--paper-2); }

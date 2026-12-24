@@ -237,7 +237,7 @@ body.dir-page .dir-claim-slim a {
   input, select, .btn, .tlink, .tile, .cat, .rg-a, .claim-strip, a.ask, .sec a {
     min-height: 44px; min-width: 44px;
   }
-  .hd-nav a, .sec a {
+  .hd-nav a, h2.sec a {
     flex-shrink: 0; width: auto;
   }
   a { display: inline-flex; align-items: center; }

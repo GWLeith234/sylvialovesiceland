@@ -36,11 +36,143 @@
       nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - 120);
     }
     applyTheme("light");
+    fillSearchForm();
     wireSearch();
     wireList();
     wireMore();
     wireClaim();
   });
+
+  var CAT_NAME = {
+    tours: "Tours",
+    activities: "Activities",
+    accommodation: "Accommodation",
+    "restaurants-cafes": "Restaurants and cafes",
+    "car-rental": "Car rental",
+    transport: "Transport",
+    shops: "Shops",
+    "museums-attractions": "Museums and attractions",
+    "travel-agencies": "Travel agencies",
+    "wellness-pools": "Wellness and pools"
+  };
+  var ALL_REGIONS = ["capital-area", "reykjanes", "south-iceland", "west-iceland", "westfjords", "north-iceland", "east-iceland"];
+
+  function fillSearchForm() {
+    var params = new URLSearchParams(window.location.search);
+    qsa("form.search").forEach(function (form) {
+      var q = qs("[name=q]", form);
+      var region = qs("[name=region]", form);
+      var town = qs("[name=town]", form);
+      var cat = qs("[name=cat]", form);
+      if (q && params.get("q")) q.value = params.get("q");
+      if (region && params.get("region")) region.value = params.get("region");
+      if (town && params.get("town")) town.value = params.get("town");
+      if (cat && params.get("cat")) cat.value = params.get("cat");
+      var pathCat = categoryFromPath();
+      if (cat && !cat.value && pathCat) cat.value = pathCat;
+    });
+  }
+
+  function categoryFromPath() {
+    var m = /\/directory\/category\/([^/]+)/.exec(location.pathname);
+    return m ? m[1] : "";
+  }
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+
+  function formBase() {
+    var form = qs("form.search");
+    return (form && form.getAttribute("data-base")) || "";
+  }
+
+  function runNameSearch(q, region, cat) {
+    var base = formBase();
+    var shards = region ? [region] : ALL_REGIONS.slice();
+    return Promise.all(shards.map(function (slug) {
+      return fetch(base + "data/directory/r/" + slug + ".json").then(function (res) {
+        if (!res.ok) throw new Error("shard");
+        return res.json();
+      });
+    })).then(function (files) {
+      var hits = [];
+      files.forEach(function (file) {
+        (file.listings || []).forEach(function (item) {
+          if (cat && item.c !== cat) return;
+          var name = String(item.n || "").toLowerCase();
+          if (name.indexOf(q) === -1) return;
+          hits.push({
+            name: item.n || "",
+            cat: item.c || "",
+            catName: CAT_NAME[item.c] || item.c || "",
+            region: file.region_slug,
+            regionName: file.region_name || "",
+            town: item.t || "",
+            townName: item.tn || "",
+            slug: item.s || "",
+            featured: !!item.f
+          });
+        });
+      });
+      hits.sort(function (a, b) {
+        return a.name.localeCompare(b.name, "is");
+      });
+      return hits;
+    });
+  }
+
+  function renderSearchHits(hits, q) {
+    var host = qs("#dir-search-results");
+    if (!host) {
+      host = document.createElement("section");
+      host.id = "dir-search-results";
+      host.className = "sec wrap";
+      host.setAttribute("aria-labelledby", "dir-search-h");
+      var main = qs("#main");
+      var hero = qs(".hero");
+      if (hero && hero.parentNode) hero.parentNode.insertBefore(host, hero.nextSibling);
+      else if (main) main.insertBefore(host, main.firstChild);
+    }
+    var base = formBase();
+    var shown = hits.slice(0, 60);
+    host.innerHTML =
+      '<div class="sec-hd"><h2 id="dir-search-h">Search results</h2></div>' +
+      '<p class="res-count"><b>' + hits.length + " businesses</b> match \"" + esc(q) + "\".</p>" +
+      '<ul class="rows">' + shown.map(function (item) {
+        var href = base + "directory/" + item.region + "/" + item.town + "/" + item.slug + "/";
+        return '<li class="row t" data-name="' + esc(item.name) + '" data-region="' + esc(item.region) + '">' +
+          "<div><p class=\"meta\"><span><b>" + esc(item.catName) + "</b></span><span>" +
+          esc(item.regionName + " · " + item.townName) + "</span></p>" +
+          '<h3><a href="' + href + '">' + esc(item.name) + "</a></h3></div>" +
+          '<div class="links"><a class="tlink" href="' + href + '">View listing</a></div></li>';
+      }).join("") + "</ul>" +
+      (hits.length > shown.length ? '<p class="sec-note">Showing the first ' + shown.length + " matches.</p>" : "");
+    var count = qs(".res-count");
+    if (count && count !== host.querySelector(".res-count")) {
+      count.innerHTML = "<b>" + hits.length + " businesses</b> match \"" + esc(q) + "\".";
+    }
+    qsa(".feat").forEach(function (card) {
+      var title = ((card.querySelector("h3") || {}).textContent || "").toLowerCase();
+      card.hidden = title.indexOf(q) === -1;
+    });
+    var list = qs("[data-list]");
+    if (list) {
+      list.innerHTML = shown.map(function (item) {
+        var href = base + "directory/" + item.region + "/" + item.town + "/" + item.slug + "/";
+        return '<li class="row t" data-name="' + esc(item.name) + '" data-region="' + esc(item.region) + '" data-slug="' +
+          esc(item.region + "/" + item.town + "/" + item.slug) + '">' +
+          "<div><p class=\"meta\"><span><b>" + esc(item.catName) + "</b></span><span>" +
+          esc(item.regionName + " · " + item.townName) + "</span></p>" +
+          '<h3><a href="' + href + '">' + esc(item.name) + "</a></h3></div>" +
+          '<div class="links"><a class="tlink" href="' + href + '">View listing</a></div></li>';
+      }).join("");
+    }
+    var more = qs("[data-more]");
+    if (more) more.hidden = true;
+  }
 
   function wireSearch() {
     qsa("form.search").forEach(function (form) {
@@ -62,6 +194,13 @@
         }
         region.addEventListener("change", narrow);
         narrow();
+      }
+      var catSel = qs("[name=cat]", form);
+      if (catSel) {
+        catSel.addEventListener("change", function () {
+          if (typeof form.requestSubmit === "function") form.requestSubmit();
+          else form.dispatchEvent(new Event("submit", { cancelable: true }));
+        });
       }
       form.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -124,21 +263,28 @@
         if (row.getAttribute("data-region") && row.getAttribute("data-region") !== region) row.hidden = true;
       });
     }
-    var q = (params.get("q") || "").trim().toLowerCase();
+    var qRaw = (params.get("q") || "").trim();
+    var q = qRaw.toLowerCase();
     if (!q) return;
+    var cat = params.get("cat") || categoryFromPath();
     var box = qs(".res-count");
-    var shown = 0;
-    var total = 0;
-    qsa(".row, .az > li").forEach(function (row) {
-      total += 1;
-      var name = (row.getAttribute("data-name") || row.textContent || "").toLowerCase();
-      var ok = name.indexOf(q) !== -1;
-      row.hidden = !ok;
-      if (ok) shown += 1;
+    if (box) box.insertAdjacentHTML("beforeend", " <span>Searching for \"" + esc(qRaw) + "\".</span>");
+    runNameSearch(q, region, cat).then(function (hits) {
+      renderSearchHits(hits, qRaw);
+    }).catch(function () {
+      var shown = 0;
+      var total = 0;
+      qsa(".row, .az > li").forEach(function (row) {
+        total += 1;
+        var name = (row.getAttribute("data-name") || row.textContent || "").toLowerCase();
+        var ok = name.indexOf(q) !== -1;
+        row.hidden = !ok;
+        if (ok) shown += 1;
+      });
+      if (box && total) {
+        box.insertAdjacentHTML("beforeend", " <span>Name filter: " + shown + " of " + total + ".</span>");
+      }
     });
-    if (box && total) {
-      box.insertAdjacentHTML("beforeend", " <span>Name filter: " + shown + " of " + total + ".</span>");
-    }
   }
 
   function wireMore() {
