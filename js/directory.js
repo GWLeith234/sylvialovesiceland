@@ -86,7 +86,17 @@
 
   function formBase() {
     var form = qs("form.search");
-    return (form && form.getAttribute("data-base")) || "";
+    if (form && form.getAttribute("data-base") != null) return form.getAttribute("data-base") || "";
+    var p = location.pathname;
+    var idx = p.indexOf("/directory/");
+    if (idx !== -1) {
+      var depth = p.slice(idx + "/directory/".length).split("/").filter(Boolean).length;
+      var up = "";
+      for (var i = 0; i < depth + 1; i++) up += "../";
+      return up;
+    }
+    if (/\/directory\/?$/.test(p)) return "../";
+    return "";
   }
 
   function runNameSearch(q, region, cat) {

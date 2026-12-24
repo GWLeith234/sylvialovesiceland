@@ -143,6 +143,22 @@
     var nav = document.querySelector(".hd-nav");
     var tools = nav && nav.querySelector(".nav-tools");
     if (nav && tools && tools.parentNode !== nav) nav.appendChild(tools);
+    var inner = nav && nav.querySelector(".inner");
+    var on = inner && inner.querySelector(".on");
+    if (inner && on && inner.scrollWidth > inner.clientWidth) {
+      var left = on.offsetLeft;
+      var right = left + on.offsetWidth;
+      if (left < inner.scrollLeft || right > inner.scrollLeft + inner.clientWidth) {
+        inner.scrollLeft = Math.max(0, left - 12);
+      }
+    }
+    var wx = document.querySelector(".hd-wx");
+    if (wx && window.matchMedia && window.matchMedia("(max-width: 430px)").matches) {
+      if (!wx.getAttribute("data-wx-short")) {
+        wx.setAttribute("data-wx-short", "1");
+        wx.textContent = "Weather";
+      }
+    }
   }
 
   function wireHeaderSearch() {

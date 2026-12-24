@@ -1501,6 +1501,7 @@ a.tour:not(.muted)::before {
     z-index: 3;
   }
   .hd-nav .heart { display: none; }
+  .hd-nav .hd-wx { max-width: 9.5em; }
   .grid-3, .article-grid { grid-template-columns: 1fr; width: 100%; }
   .takeover-bg, .takeover-hit, .takeover-mark { display: none; }
   html, body { background: var(--paper-2); }
@@ -1836,6 +1837,21 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
   .zone-select button { scroll-margin-top: 213px; }
   .zone-credit { font-size: 10px; }
   .home-hero-title { font-size: 30px; }
+}
+@media (max-width: 430px) {
+  .hd-nav .inner { gap: 2px; }
+  .hd-nav a { padding-left: 5px; padding-right: 5px; font-size: 13px; }
+  .hd-nav a.nav-it,
+  .hd-nav a[href="events.html"],
+  .hd-nav a[href$="/events.html"] { display: none; }
+  .hd-wx {
+    font-size: 12px;
+    max-width: none;
+  }
+}
+@media (max-width: 375px) {
+  .hd-nav .inner { gap: 0; }
+  .hd-nav a { padding-left: 4px; padding-right: 4px; }
 }
 @media (max-width: 390px) {
   .hd-bar .inner { gap: 8px; min-width: 0; }
