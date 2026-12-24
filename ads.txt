@@ -1,0 +1,2 @@
+# Iceland365 ads.txt
+google.com, pub-5180253703498756, DIRECT, f08c47fec0942fa0

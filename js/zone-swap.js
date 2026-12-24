@@ -8,10 +8,11 @@
   var kicker = hero.querySelector(".kicker");
   var line = hero.querySelector(".home-hero-copy p:not(.kicker):not(.home-hero-title)");
   var mapWrap = root.querySelector(".zs-map");
-  var frame = mapWrap.querySelector("iframe");
+  var frame = mapWrap ? mapWrap.querySelector("iframe") : null;
   var chips = root.querySelector(".zs-chips");
   var status = root.querySelector(".zs-status");
-  var copy = hero.querySelector(".home-hero-copy");
+  var copy = hero ? hero.querySelector(".home-hero-copy") : null;
+  if (!hero || !chips) return;
 
   var Z = {
     all: { name: "All Iceland", head: "Everywhere worth visiting in Iceland.", sub: "Thundering waterfalls, black sand beaches, nights when the sky catches fire. Plus the roads, weather and ferries that get you there.", kick: kicker.textContent,
@@ -33,13 +34,12 @@
   };
   var cred = hero.querySelector(".zs-credit");
   if (!cred) { cred = document.createElement("p"); cred.className = "zs-credit"; hero.appendChild(cred); }
-  var open = document.createElement("a"); open.className = "zs-open"; open.hidden = true; copy.appendChild(open);
-  /* George 11:28 AM CST Dec 5 card pick: load the map only on tap. Same "Show map" hold as the region pages;
-     no Google request until the reader taps it. After that, chip and map clicks move the live map. */
+  var open = document.createElement("a"); open.className = "zs-open"; open.hidden = true; if (copy) copy.appendChild(open);
+  /* Homepage ATF no longer docks the Google map. Keep chip selection; leave the map hidden. */
   var live = false;
   var hold = document.createElement("div"); hold.className = "gmap-hold";
   hold.innerHTML = '<button type="button" class="gmap-show">Show map</button><p>The map is provided by Google and loads only when you tap.</p>';
-  mapWrap.insertBefore(hold, frame);
+  if (mapWrap && frame) mapWrap.insertBefore(hold, frame);
 
   function mapSrc(m) { return "https://maps.google.com/maps?q=" + m[0] + "," + m[1] + "&z=" + m[2] + "&output=embed"; }
 
@@ -58,17 +58,21 @@
     kicker.textContent = z.kick; title.textContent = z.head; line.textContent = z.sub;
     cred.innerHTML = z.credit; /* trusted constant from this file */ cred.hidden = !z.credit;
     if (z.href) { open.hidden = false; open.href = z.href; open.textContent = "Open " + z.name + " >"; } else { open.hidden = true; }
-    frame.title = "Map of " + (key === "all" ? "Iceland" : z.head) + ". Drag to pan, scroll or use the controls to zoom.";
-    var src = mapSrc(z.map); if (live && frame.getAttribute("src") !== src) frame.src = src;
+    if (frame) {
+      frame.title = "Map of " + (key === "all" ? "Iceland" : z.head) + ". Drag to pan, scroll or use the controls to zoom.";
+      var src = mapSrc(z.map); if (live && frame.getAttribute("src") !== src) frame.src = src;
+    }
     status.textContent = "Showing " + z.name + (z.credit ? ". " + cred.textContent : "");
     if (fromUser) { root.scrollIntoView({ block: "start", behavior: "smooth" }); } /* #zone-home has scroll-margin-top for the fixed header */
   }
 
-  hold.querySelector(".gmap-show").addEventListener("click", function () {
-    live = true; mapWrap.classList.add("is-live");
-    var z = Z[root.getAttribute("data-zone")] || Z.all; frame.src = mapSrc(z.map);
-    mapWrap.setAttribute("tabindex", "-1"); mapWrap.focus(); /* Kit: keep focus on the map after the button hides */
-  });
+  if (hold.querySelector(".gmap-show") && mapWrap && frame) {
+    hold.querySelector(".gmap-show").addEventListener("click", function () {
+      live = true; mapWrap.classList.add("is-live");
+      var z = Z[root.getAttribute("data-zone")] || Z.all; frame.src = mapSrc(z.map);
+      mapWrap.setAttribute("tabindex", "-1"); mapWrap.focus();
+    });
+  }
   chips.addEventListener("click", function (e) {
     var b = e.target.closest("button[data-zone]"); if (b) select(b.getAttribute("data-zone"), false);
   });
@@ -82,6 +86,7 @@
       });
     })(zones[i]);
   }
-  root.classList.add("zs-on"); chips.hidden = false; mapWrap.hidden = false;
+  root.classList.add("zs-on"); chips.hidden = false;
+  if (mapWrap) mapWrap.hidden = true;
   select("all", false);
 })();

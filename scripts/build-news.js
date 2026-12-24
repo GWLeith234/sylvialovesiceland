@@ -3,7 +3,7 @@
  * Article files are the source of truth. This writes data/articles.json,
  * the news list in news.html, and the home Latest cards in index.html.
  * It also fills a missing canonical link, og:image, and twitter:image,
- * and inserts the Apollo website tracker once, early in <head>.
+ * and inserts the Apollo website tracker and AdSense verification tags once, early in <head>.
  * A missing meta description is an error: write that from the story.
  *
  *   node scripts/build-news.js
@@ -14,6 +14,7 @@
 var fs = require("fs");
 var path = require("path");
 var apollo = require("./apollo-tracker");
+var adsense = require("./adsense-head");
 
 var ROOT = path.join(__dirname, "..");
 var ORIGIN = "https://iceland365.is/";
@@ -186,7 +187,7 @@ function ensureHeads(file, html) {
   if (/edited by the(?: Iceland365)? newsroom|checked by the(?: Iceland365)? newsroom/i.test(next)) {
     throw new Error(file + " still says the newsroom edited or checked a story.");
   }
-  return apollo.insert(next);
+  return adsense.insert(apollo.insert(next));
 }
 
 function textOf(html, re) {

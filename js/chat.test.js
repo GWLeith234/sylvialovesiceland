@@ -16,7 +16,7 @@ assert.ok(fs.statSync(path.join(root, "sylvia.jpg")).size > 100000, "full portra
 
 assert.ok(chat.indexOf("img/sylvia-bar-96.webp") !== -1, "bar uses the small face");
 assert.ok(chat.indexOf('class="sy-face" src="sylvia.jpg"') === -1, "bar does not use the full portrait");
-assert.ok(chat.indexOf('sy-connect-face" src="sylvia.jpg"') !== -1, "opening panel uses the full portrait");
+assert.ok(chat.indexOf("sy-connect-face") !== -1 && chat.indexOf('asset("sylvia.jpg")') !== -1, "opening panel uses the full portrait");
 assert.ok(chat.indexOf("requestIdleCallback") !== -1, "idle load");
 assert.ok(chat.indexOf("saveData") !== -1 && chat.indexOf('"2g"') !== -1, "save-data and 2g stay on tap");
 assert.ok(chat.indexOf("Hi, I'm Sylvia. Opening the chat\u2026") !== -1, "greeting line");
@@ -50,7 +50,9 @@ assert.ok(sw.indexOf("function networkOnlyPage") !== -1, "HTML stays network onl
 assert.ok(sw.indexOf('req.mode === "navigate"') !== -1, "navigations still network only");
 
 assert.ok(privacy.indexOf("does not load when a page opens") !== -1, "privacy page matches the load rule");
-assert.ok(privacy.indexOf("shows that choice first") !== -1, "a tap with no answer shows the choice first");
+assert.ok(privacy.indexOf("opens the chat drawer immediately") !== -1, "a tap opens chat without waiting on analytics");
+assert.ok(chat.indexOf("sy-drawer") !== -1, "branded trip drawer");
+assert.ok(chat.indexOf("Answer the choice above to start chat.") === -1, "chat is not gated on the analytics banner");
 assert.ok(privacy.indexOf('If you click "No thanks", the chat code loads only when you tap') !== -1, "no thanks loads on tap");
 assert.ok(privacy.indexOf("No thanks") !== -1 && privacy.indexOf("Accept analytics") !== -1, "privacy page names both choices");
 
