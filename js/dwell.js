@@ -64,6 +64,10 @@
       var r = el.getBoundingClientRect();
       if (r.width === 0 && r.height === 0) return;
       if (r.height < 44) el.style.minHeight = "44px";
+      if (el.closest && (el.closest(".hd-nav") || el.closest(".sec"))) {
+        el.style.flexShrink = "0";
+        el.style.width = "auto";
+      }
       if (r.width < 44) el.style.minWidth = "44px";
     });
   }

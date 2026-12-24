@@ -17,12 +17,25 @@
   .story-page .hd-acct { white-space: nowrap; }
 }
 @media (max-width: 419px) {
-  .story-page .hd-right { gap: 8px; flex-shrink: 0; }
-  .story-page .hd-acct { padding: 8px 10px; }
-  .story-page .ask { padding: 0; gap: 0; border: 0; background: none; }
+  .story-page .hd-bar .inner {
+    flex-wrap: nowrap; gap: 6px; max-width: calc(100% - 12px); min-width: 0;
+  }
+  .story-page .hd-burger {
+    width: 44px; height: 44px; min-width: 44px; min-height: 44px;
+    padding: 0 10px; margin-right: 0;
+  }
+  .story-page .hd-right { gap: 4px; flex-shrink: 0; margin-left: auto; }
+  .story-page .hd-acct {
+    padding: 6px 8px; font-size: 12px; min-width: 44px; min-height: 44px;
+  }
+  .story-page .ask {
+    padding: 0; gap: 0; border: 0; background: none;
+    min-width: 44px; min-height: 44px; flex-shrink: 0;
+  }
   .story-page .ask span { display: none; }
-  .story-page .ask img { width: 34px; height: 34px; }
-  .story-page .wordmark img { height: 30px; }
+  .story-page .ask img { width: 32px; height: 32px; }
+  body.story-page .wordmark { min-width: 0; flex: 1 1 auto; }
+  body.story-page .wordmark img { height: 26px; width: auto; max-width: 100%; }
 }
 
 /* ===== SooToday baseline layout (Kit KQA-9 r2c, SOOTODAY-BASELINE.md section 5). Story pages only. =====

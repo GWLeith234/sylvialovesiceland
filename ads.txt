@@ -1,4 +1,2 @@
 # Iceland365 ads.txt
-# House ads render until a Google AdSense publisher ID is set in js/ads.js (ADSENSE_CLIENT_ID).
-# When the real ca-pub ID is added, replace the commented line below with:
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-5180253703498756, DIRECT, f08c47fec0942fa0

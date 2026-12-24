@@ -121,7 +121,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 
 /* ---------- Ask Sylvia drawer ---------- */
 .sy-drawer {
-  position: fixed; z-index: 2147482500; top: 0; right: 0; bottom: 0;
+  position: fixed; z-index: 2147483100; top: 0; right: 0; bottom: 0;
   width: min(400px, 100vw); background: var(--dwell-cream); color: var(--dwell-ink);
   border-left: 4px solid var(--dwell-teal);
   display: flex; flex-direction: column; font-family: "Open Sans", Arial, sans-serif;
@@ -230,6 +230,9 @@ body.sy-drawer-open:not(.sy-live-chat) iframe[id^="webchat-floating-iframe"] {
   a, button, .chip, .zs-chips button, .hd-nav a, .region-bar a, .nav-tools a, .nav-tools button,
   input, select, .btn, .tlink, .tile, .cat, .rg-a, .claim-strip, a.ask, .sec a {
     min-height: 44px; min-width: 44px;
+  }
+  .hd-nav a, .sec a {
+    flex-shrink: 0; width: auto;
   }
   a { display: inline-flex; align-items: center; }
   .wordmark, .home-lead-photo, .tile, .keep-card, .sy-cite, .feed-item, .news-card, .latest a {
