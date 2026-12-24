@@ -12,7 +12,15 @@
  */
 (function () {
   var CPT = "https://safetravel.is/wp-json/wp/v2/alert";
-  var CACHE = "data/safetravel-alerts-cache.json";
+  function siteRoot() {
+    var tag = document.querySelector('script[src*="safetravel-alerts.js"]');
+    var src = tag ? (tag.getAttribute("src") || "") : "";
+    var i = src.indexOf("js/safetravel-alerts.js");
+    return i > 0 ? src.slice(0, i) : "";
+  }
+  var ROOT = siteRoot();
+  var CACHE = ROOT + "data/safetravel-alerts-cache.json";
+  /* CACHE path ends with data/safetravel-alerts-cache.json */
   var ATTR = "Safetravel / ICE-SAR";
   var LS_KEY = "st-alerts-dismissed";
   var DISMISS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -121,7 +129,7 @@
       }
       var link = document.createElement("link");
       link.rel = "stylesheet";
-      link.href = "css/safetravel-alert.css";
+      link.href = ROOT + "css/safetravel-alert.css";
       link.setAttribute("data-st-alert-css", "1");
       link.addEventListener("load", function () { resolve(); });
       link.addEventListener("error", function () { resolve(); });

@@ -165,28 +165,33 @@
     }
     if (roads) roads.innerHTML = "Roads<small>Official IRCA maps</small>";
     if (alert) {
-      function cacheFresh(data) {
-        if (!data || !data.fetchedAt) return false;
-        var t = Date.parse(data.fetchedAt);
-        return isFinite(t) && (Date.now() - t) <= 7 * 24 * 60 * 60 * 1000;
-      }
       function paintAlert(items) {
+        alert.setAttribute("href", "practical.html");
         if (Array.isArray(items) && items.length) {
           var first = items[0];
           var label = first.title || first.headline || first.name || "";
+          var href = first.permalink || first.link || "";
           if (label) {
-            alert.innerHTML = esc(label) + "<small>SafeTravel / official alerts</small>";
+            if (href) alert.setAttribute("href", href);
+            if (href) {
+              alert.setAttribute("target", "_blank");
+              alert.setAttribute("rel", "noopener");
+            }
+            alert.innerHTML = "Safety<small>" + esc(label) + "</small>";
             return;
           }
         }
+        alert.removeAttribute("target");
+        alert.removeAttribute("rel");
         alert.innerHTML = "Safety<small>112 and SafeTravel</small>";
       }
+      alert.innerHTML = "Safety<small>Checking SafeTravel</small>";
       fetch("https://safetravel.is/wp-json/wp/v2/alert", { credentials: "omit" })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
         .then(function (arr) {
           var items = Array.isArray(arr) ? arr.map(function (a) {
             var title = (a.title && a.title.rendered) || a.title || "";
-            return { title: String(title).replace(/<[^>]+>/g, "") };
+            return { title: String(title).replace(/<[^>]+>/g, ""), permalink: a.link || a.permalink || "" };
           }) : [];
           paintAlert(items);
         })
@@ -194,8 +199,7 @@
           fetch("data/safetravel-alerts-cache.json", { credentials: "same-origin" })
             .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
             .then(function (data) {
-              if (!cacheFresh(data)) { paintAlert([]); return; }
-              paintAlert(data.alerts || []);
+              paintAlert((data && data.alerts) || []);
             })
             .catch(function () { paintAlert([]); });
         });

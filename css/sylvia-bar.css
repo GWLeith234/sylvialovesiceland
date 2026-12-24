@@ -74,8 +74,10 @@ iframe.sy-hide-launcher { visibility: hidden !important; pointer-events: none !i
   .sy-bar.sy-hint .sy-sub { display: block; max-width: 260px; }
   .sy-go { min-width: 0; height: 36px; padding: 0 14px; }
   html.sy-on body { padding-bottom: 0 !important; }
-  html.sy-on .ft { padding-bottom: 84px; }
-  html.sy-on body:not(:has(.ft)) { padding-bottom: 84px !important; }
+  html.sy-on .ft { padding-bottom: 108px; padding-right: 0; }
+  html.sy-on .ft .ft-legal,
+  html.sy-on .ft .ft-band { padding-right: 148px; }
+  html.sy-on body:not(:has(.ft)) { padding-bottom: 108px !important; }
 }
 @media (min-width: 991px) and (max-width: 1270px) {
   html.sy-on .sy-bar { display: none !important; }

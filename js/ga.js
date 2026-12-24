@@ -12,6 +12,12 @@
 
   var file = location.pathname.split("/").pop() || "index.html";
   if (SKIP[file]) return;
+  function privacyHref() {
+    var tag = document.querySelector('script[src*="js/ga.js"]');
+    var src = tag ? (tag.getAttribute("src") || "") : "";
+    var i = src.indexOf("js/ga.js");
+    return (i > 0 ? src.slice(0, i) : "") + "privacy.html";
+  }
   if (/PLACEHOLDER/.test(MEASUREMENT_ID) || !/^G-[A-Z0-9]{6,}$/.test(MEASUREMENT_ID)) return;
 
   window.dataLayer = window.dataLayer || [];
@@ -146,7 +152,7 @@
     d.setAttribute("aria-label", "Analytics choice");
     d.innerHTML =
       "<p>May we use Google Analytics to count visits, clicks and home screen opens on Iceland365? It sets cookies only if you say yes. " +
-      'We do not use it for advertising. <a href="privacy.html">Privacy</a></p>' +
+      'We do not use it for advertising. <a href="' + privacyHref() + '">Privacy</a></p>' +
       '<div class="row"><button type="button" data-c="granted">Accept analytics</button>' +
       '<button type="button" data-c="denied">No thanks</button></div>';
     d.addEventListener("click", function (e) {
@@ -161,6 +167,7 @@
       if (reload) location.reload();
     });
     document.body.appendChild(d);
+    window.__i365ConsentReady = true;
   }
 
   function footerLink() {
@@ -182,9 +189,9 @@
     b.addEventListener("click", function (e) { e.preventDefault(); banner(); });
     host.appendChild(document.createTextNode(" · "));
     host.appendChild(b);
-    if (!host.querySelector('a[href="privacy.html"]')) {
+    if (!host.querySelector('a[href$="privacy.html"]')) {
       var p = document.createElement("a");
-      p.href = "privacy.html";
+      p.href = privacyHref();
       p.textContent = "Privacy";
       host.appendChild(document.createTextNode(" · "));
       host.appendChild(p);
@@ -196,6 +203,7 @@
     var v = read();
     if (v === "granted") loadTag();
     else if (v !== "denied") banner();
+    window.__i365ConsentReady = true;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
