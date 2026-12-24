@@ -131,7 +131,12 @@
       cards[j].hidden = off; if (!off) shown++;
     }
     var bookHd = document.getElementById("book");
-    if (bookHd && cards.length) bookHd.hidden = !shown;
+    var bookFallback = document.getElementById("book-fallback");
+    if (bookHd) bookHd.hidden = false;
+    if (bookFallback) bookFallback.hidden = !!shown;
+    if (bookHd && location.hash === "#book") {
+      bookHd.scrollIntoView({ block: "start" });
+    }
   }
   cardsFor();
   /* Load failure guard (Dec 10, George's iPhone: the in feed 300x250 showed the label over an empty box with a broken

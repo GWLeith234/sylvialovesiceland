@@ -30,18 +30,12 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var nav = qs(".hd-nav .wrap");
+    var nav = qs(".hd-nav .inner") || qs(".hd-nav .wrap");
     var on = nav && nav.querySelector(".on");
     if (nav && on && nav.scrollWidth > nav.clientWidth) {
       nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - 120);
     }
-    applyTheme(theme());
-    var btn = qs(".theme-btn");
-    if (btn) {
-      btn.addEventListener("click", function () {
-        applyTheme(theme() === "dark" ? "light" : "dark");
-      });
-    }
+    applyTheme("light");
     wireSearch();
     wireList();
     wireMore();

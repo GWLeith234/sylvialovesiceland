@@ -138,20 +138,27 @@
     }
   });
 
+  function siteRoot() {
+    var tag = document.querySelector('script[src*="js/site.js"]');
+    var src = tag ? (tag.getAttribute("src") || "") : "";
+    var i = src.indexOf("js/site.js");
+    return i > 0 ? src.slice(0, i) : "";
+  }
+
   /* SafeTravel / ICE-SAR alert chip (George YES 2026-09-15) */
   (function loadSafeTravelAlerts() {
     if (document.querySelector("script[data-st-alerts]")) return;
     var s = document.createElement("script");
-    s.src = "js/safetravel-alerts.js";
+    s.src = siteRoot() + "js/safetravel-alerts.js";
     s.setAttribute("data-st-alerts", "1");
     document.head.appendChild(s);
   })();
 
   /* GA4 behind Consent Mode v2 (js/ga.js; nothing loads until the visitor accepts) */
   (function loadAnalytics() {
-    if (document.querySelector("script[data-sli-ga]")) return;
+    if (document.querySelector("script[data-sli-ga]") || document.querySelector('script[src*="js/ga.js"]')) return;
     var s = document.createElement("script");
-    s.src = "js/ga.js";
+    s.src = siteRoot() + "js/ga.js";
     s.setAttribute("data-sli-ga", "1");
     document.head.appendChild(s);
   })();

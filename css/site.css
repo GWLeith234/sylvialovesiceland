@@ -51,6 +51,16 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
+:target,
+#book,
+#iceland-today,
+#regions,
+#main,
+main [id],
+h2[id],
+section[id] {
+  scroll-margin-top: calc(var(--hd, 143px) + var(--st-alert-h, 0px) + 20px);
+}
 html, body {
   margin: 0;
   background: var(--paper-2);
@@ -801,6 +811,30 @@ h3 { font-size: 16.4px; line-height: 1.25; }
   min-height: 420px;
   margin: 0 0 16px;
 }
+.roads-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 18px 18px 16px;
+  background: #F7F4EA;
+  border: 1px solid var(--line);
+  border-left: 6px solid #0A3D38;
+}
+.roads-card h3 { margin: 0; font-size: 22px; }
+.roads-card p { margin: 0; }
+.roads-card .td-link,
+.roads-card a.roads-open {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  background: #0A3D38;
+  color: #F7F4EA;
+  font-weight: 800;
+  text-decoration: none;
+}
 .roads-frame iframe {
   display: block;
   width: 100%;
@@ -1462,7 +1496,7 @@ a.tour:not(.muted)::before {
 .gmap {
   position: relative;
   height: 300px;
-  background: #C9DDD5;
+  background: #F7F4EA;
   border: 1px solid var(--line);
   overflow: hidden;
 }
@@ -1484,6 +1518,7 @@ a.tour:not(.muted)::before {
   justify-content: center;
   gap: 8px;
   padding: 16px;
+  background: #F7F4EA;
 }
 .gmap.is-live .gmap-hold { display: none; }
 .gmap-show {
@@ -1566,8 +1601,11 @@ a.tour:not(.muted)::before {
   font-weight: 700;
   padding: 4px 8px;
 }
-.pin-legend { margin: 8px 0 0; padding-left: 1.2em; font-size: 13px; }
+.pin-legend { margin: 10px 0 0; padding: 10px 12px 10px 2em; font-size: 13px; background: #F7F4EA; border: 1px solid var(--line); }
 .pin-legend a { color: var(--forest); font-weight: 700; }
+.zone-legend {
+  margin: 0 0 18px;
+}
 .on-map { scroll-margin-top: 195px; }
 .on-map, .while-here {
   margin: 16px 0;
@@ -1704,10 +1742,12 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
 @media (min-width: 1050px) {
   .zone-stage {
     grid-template-columns: minmax(0, 1.4fr) minmax(220px, 1fr);
-    align-items: start;
+    align-items: stretch;
   }
   .zone-stage .zone-banner,
   .zone-stage .gmap { height: 380px; }
+  .zone-map-wrap { display: flex; flex-direction: column; min-height: 380px; }
+  .zone-map-wrap .gmap { flex: 1 1 auto; }
   body.zone-heroes .ad-lb-slot:not(.ad-skin-mobile) { display: none; }
   .home-hero-copy p.home-hero-title { font-size: 44px; }
 }

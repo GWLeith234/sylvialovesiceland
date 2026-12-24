@@ -446,16 +446,18 @@ function jsonScript(obj) {
 }
 function header(root) {
   var links = [
-    [root + "index.html", "Home", false],
-    [root + "news.html", "News", false],
-    [root + "index.html#iceland-today", "Iceland Today", false],
-    [root + "events.html", "Events", false],
-    [root + "practical.html", "Info", false],
-    [root + "roads.html", "Roads", false],
-    [root + "directory/", "Directory", true]
+    [root + "index.html", "Home", false, ""],
+    [root + "news.html", "News", false, ""],
+    [root + "index.html#iceland-today", "Iceland Today", false, ' class="nav-it"'],
+    [root + "events.html", "Events", false, ""],
+    [root + "practical.html", "Info", false, ""],
+    [root + "roads.html", "Roads", false, ""],
+    [root + "directory/", "Directory", true, ""],
+    [root + "index.html#book", "Book today", false, ""]
   ];
   var nav = links.map(function (l) {
-    return '<a href="' + l[0] + '"' + (l[2] ? ' class="on" aria-current="page"' : "") + ">" + l[1] + "</a>";
+    var cls = l[2] ? ' class="on" aria-current="page"' : l[3];
+    return "<a href=\"" + l[0] + "\"" + cls + ">" + l[1] + "</a>";
   }).join("");
   var regLinks = [
     [root + "index.html", "All Iceland"],
@@ -471,27 +473,86 @@ function header(root) {
     return '<a href="' + r[0] + '">' + r[1] + "</a>";
   }).join("");
   return '<a class="skip-link" href="#main">Skip to main content</a>' +
-    '<div class="mock" role="note"><div class="wrap"><b>Preview.</b><span>Free listings for visitors. A legal check still has to sign off before this directory is final.</span></div></div>' +
-    '<header class="hd"><div class="hd-bar"><div class="wrap">' +
-    '<a class="wordmark" href="' + root + 'index.html">Iceland365<small>News and travel conditions for Iceland</small></a>' +
-    '<a class="hd-it-dir" href="' + root + 'index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="' + root + 'img/brand/iceland-today-C-lockup-light-no-subline.svg" width="180" height="38" alt="Iceland Today"></a>' +
-    '<div class="hd-tools"><a class="hd-ask" href="#" data-open-chat><img class="face-photo" src="' + root + 'sylvia.jpg" alt="" width="36" height="36"><span>Ask Sylvia<small>Your AI travel expert</small></span></a>' +
-    '<button class="theme-btn" type="button" aria-pressed="false">' + icon('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>') + "<span>Dark mode</span></button>" +
-    "</div></div></div><nav class=\"hd-nav\" aria-label=\"Main\"><div class=\"wrap\">" + nav + "</div></nav><nav class=\"region-bar\" aria-label=\"Regions\"><div class=\"wrap\">" + regNav + "</div></nav></header>";
+    '<header class="site-hd">' +
+    '<div class="hd-bar"><div class="inner">' +
+    '<a class="wordmark" href="' + root + 'index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="' + root + 'img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>' +
+    '<a class="hd-it" href="' + root + 'index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="' + root + 'img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>' +
+    '<div class="hd-right"><a class="ask" href="#" data-open-chat aria-label="Ask Sylvia, your AI travel expert"><img src="' + root + 'sylvia.jpg" alt=""><span>Sylvia<small>Your AI travel expert · Iceland</small></span></a></div>' +
+    "</div></div>" +
+    '<nav class="hd-nav"><div class="inner">' + nav +
+    '<div class="nav-tools"><span class="heart" aria-hidden="true">♥</span>' +
+    '<button class="hd-search" type="button" aria-label="Search">⌕</button>' +
+    '<a class="hd-wx" href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener" title="Veðurstofa Íslands">Reykjavík · weather</a>' +
+    "</div></div></nav></header>" +
+    '<nav class="region-bar" aria-label="Regions"><div class="inner">' + regNav + "</div></nav>" +
+    '<div class="mock" role="note"><div class="wrap"><b>Preview.</b><span>Free listings for visitors. A legal check still has to sign off before this directory is final.</span></div></div>';
 }
 function footer(root, photo) {
-  return '<footer class="ft"><div class="wrap"><div class="ft-in">' +
-    '<a class="wordmark" href="' + root + 'index.html">Iceland365</a>' +
+  function a(href, label) {
+    return '<li><a href="' + href + '"><span>' + label + "</span></a></li>";
+  }
+  return '<footer class="ft" aria-label="Site footer">' +
+    '<div class="ft-social"><div class="wrap">' +
+    '<a class="soc" href="https://www.youtube.com/@Iceland365" target="_blank" rel="noopener" aria-label="Iceland365 on YouTube, @Iceland365"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C19.2 5.4 12 5.4 12 5.4s-7.2 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 1.6.4 8.8.4 8.8.4s7.2 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/></svg><span class="lbl">@Iceland365</span></a>' +
+    '<a class="soc" href="https://x.com/iceland365is" target="_blank" rel="noopener" aria-label="Iceland365 on X, @iceland365is"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 10.3 22.4 2h-1.8l-6.7 7.2L8.2 2H2l8.1 11.1L2 22h1.8l7.1-7.6L15.8 22H22l-7.3-11.7zm-2.5 2.7-.8-1.1L4.5 3.3h2.8l5.3 7.1.8 1.1 6.9 9.2h-2.8l-5.3-7.7z"/></svg><span class="lbl">@iceland365is</span></a>' +
+    "</div></div>" +
+    '<div class="wrap ft-map">' +
+    '<div class="ft-links a"><nav class="grp" aria-labelledby="g-news"><h2 id="g-news"><a href="' + root + 'news.html"><span>News</span></a></h2><ul>' +
+    a(root + "news.html", "All news") + a(root + "events.html", "Events") +
+    '</ul></nav><nav class="grp" aria-labelledby="g-regions"><h2 id="g-regions">News by region</h2><ul>' +
+    a(root + "region-reykjavik.html", "Reykjavík") + a(root + "region-reykjanes.html", "Reykjanes") +
+    a(root + "region-south.html", "South") + a(root + "region-west.html", "West") +
+    a(root + "region-westfjords.html", "Westfjords") + a(root + "region-north.html", "North") +
+    a(root + "region-east.html", "East") +
+    "</ul></nav></div>" +
+    '<div class="ft-links b"><nav class="grp" aria-labelledby="g-cond"><h2 id="g-cond">Travel conditions</h2><ul>' +
+    a(root + "roads.html", "Roads") +
+    '<li><a href="https://en.vedur.is/" target="_blank" rel="noopener"><span>Weather from the Met Office</span></a></li>' +
+    a(root + "practical.html", "Practical information") +
+    a(root + "practical.html#112-backup", "Safety and 112") +
+    '</ul></nav><nav class="grp" aria-labelledby="g-dir"><h2 id="g-dir"><a href="' + root + 'directory/"><span>Directory</span></a></h2><ul>' +
+    a(root + "directory/", "Business directory") +
+    a(root + "directory/category/tours/", "Tours") +
+    a(root + "directory/category/accommodation/", "Accommodation") +
+    a(root + "directory/category/restaurants-cafes/", "Restaurants and cafes") +
+    a(root + "directory/claim/", "Claim or add a free listing") +
+    a(root + "directory/claim/#remove", "Remove or correct this listing") +
+    a(root + "creators/", "Creators") +
+    "</ul></nav></div>" +
+    '<div class="ft-links c"><nav class="grp" aria-labelledby="g-watch"><h2 id="g-watch">Watch Iceland Today</h2><ul>' +
+    a(root + "index.html#iceland-today", "Latest episode") +
+    '<li><a href="https://www.youtube.com/playlist?list=PLUtXnXEuUuSQ" target="_blank" rel="noopener"><span>All episodes on YouTube</span></a></li>' +
+    '<li><a href="https://www.youtube.com/@Iceland365" target="_blank" rel="noopener"><span>Iceland365 on YouTube</span></a></li>' +
+    '<li><a href="https://x.com/iceland365is" target="_blank" rel="noopener"><span>Iceland365 on X</span></a></li>' +
+    '</ul></nav><nav class="grp" aria-labelledby="g-plan"><h2 id="g-plan">Plan your trip</h2><ul>' +
+    a(root + "index.html#book", "Book a tour") + a(root + "201.html", "201 Hotel") +
+    "</ul></nav></div>" +
+    '<div class="ft-brand"><a class="brand-lock" href="' + root + 'index.html" aria-label="Iceland365 home"><img src="' + root + 'img/brand/iceland365-A-lockup-dark-no-subline.svg" width="260" height="40" alt="Iceland365"></a>' +
+    '<p class="brand-line">Iceland365 and Sylvia, your AI travel expert.</p>' +
+    '<a class="ft-ask" href="#" data-open-chat><span class="av" aria-hidden="true">S</span><span class="t"><b>Ask Sylvia</b><small>Your AI travel expert</small></span><span class="pill">Chat</span></a>' +
+    '<nav class="grp" aria-labelledby="g-about" style="margin-top:22px"><h2 id="g-about">About</h2><ul>' +
+    a(root + "about.html", "About Iceland365") + a(root + "about.html", "Contact") +
+    a(root + "creators/work-with-creators/", "Work with creators") +
+    "</ul></nav></div></div>" +
+    '<div class="wrap ft-legal">' +
     "<p>Directory seed data: Byggt á gögnum frá Ferðamálastofu. Map data © OpenStreetMap contributors. Places data: Overture Maps Foundation, overturemaps.org.</p>" +
     '<p class="photo-credits">' + photo + "</p>" +
-    '<nav aria-label="Directory">' +
-    '<a href="' + root + 'directory/">Directory home</a>' +
-    '<a href="' + root + 'directory/claim/">Claim or add a free listing</a>' +
-    '<a href="' + root + 'directory/claim/#remove">Remove or correct this listing</a>' +
-    '<a href="' + root + 'directory/sources/">Data sources</a>' +
-    '<a href="' + root + 'privacy.html">Privacy</a>' +
-    '<a href="https://www.openstreetmap.org/copyright">OpenStreetMap licence</a>' +
-    "</nav></div></div></footer>";
+    "<ul>" +
+    '<li><a href="' + root + 'privacy.html">Privacy</a></li>' +
+    '<li><a href="' + root + 'directory/sources/">Sources and credits</a></li>' +
+    '<li><a href="' + root + 'directory/">Directory home</a></li>' +
+    '<li><a href="' + root + 'directory/claim/#remove">Remove or correct this listing</a></li>' +
+    '<li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap licence</a></li>' +
+    '<li><button type="button" data-sli-consent-link="1">Analytics choices</button></li>' +
+    "</ul>" +
+    "<p>Weather from the Icelandic Met Office. Road conditions from umferdin.is.</p>" +
+    "<p>© 2026 Iceland365</p>" +
+    '<div class="pay"><span>Secure checkout</span><img src="' + root + 'img/brand/payment-cards-cream.png" width="428" height="32" alt="Visa, Mastercard, American Express, Diners Club, Discover, JCB, UnionPay"></div>' +
+    "</div>" +
+    '<div class="ft-band"><div class="wrap">' +
+    '<a class="band-logo" href="' + root + 'index.html#iceland-today" aria-label="Iceland Today"><img src="' + root + 'img/brand/iceland-today-C-lockup-light-no-subline.svg" width="230" height="48" alt="Iceland Today"></a>' +
+    '<div class="band-note"><b>Iceland Today</b>News for visitors to Iceland, with AI-generated presenters.<ul class="band-links"><li><a href="' + root + 'index.html#iceland-today">Watch the latest episode</a></li></ul></div>' +
+    "</div></div></footer>";
 }
 function page(rel, opts) {
   var root = rootFor(rel);
@@ -500,7 +561,7 @@ function page(rel, opts) {
     return { label: c.label, abs: c.abs || canon };
   }))];
   if (opts.extraLd) ld.push(opts.extraLd);
-  var html = "<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n" +
+  var html = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n" +
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
     apollo.SNIPPET + "\n" +
     adsense.META + "\n" +
@@ -508,7 +569,12 @@ function page(rel, opts) {
     "<title>" + esc(opts.title) + "</title>\n" +
     '<meta name="description" content="' + esc(opts.description) + '">\n' +
     '<link rel="canonical" href="' + esc(canon) + '">\n' +
+    '<link rel="manifest" href="' + root + 'manifest.webmanifest">\n' +
     '<meta name="theme-color" content="#061820">\n' +
+    '<meta name="apple-mobile-web-app-capable" content="yes">\n' +
+    '<meta name="apple-mobile-web-app-title" content="Iceland365">\n' +
+    '<link rel="apple-touch-icon" href="' + root + 'img/pwa/apple-touch-icon.png">\n' +
+    '<script src="' + root + 'js/pwa.js" defer></script>\n' +
     '<meta property="og:title" content="' + esc(opts.title) + '">\n' +
     '<meta property="og:description" content="' + esc(opts.description) + '">\n' +
     '<meta property="og:type" content="website">\n<meta property="og:url" content="' + esc(canon) + '">\n' +
@@ -516,15 +582,17 @@ function page(rel, opts) {
     '<meta name="twitter:card" content="summary_large_image">\n' +
     '<meta name="twitter:image" content="' + ORIGIN + 'img/banner-east.jpg">\n' +
     '<link rel="icon" href="' + root + 'favicon.svg" type="image/svg+xml">\n' +
+    '<link rel="stylesheet" href="' + root + 'css/site.css">\n' +
     '<link rel="stylesheet" href="' + root + 'css/directory.css">\n' +
     '<link rel="stylesheet" href="' + root + 'css/sylvia-bar.css">\n' +
     '<link rel="stylesheet" href="' + root + 'css/dwell.css">\n' +
-    '<script>(function(){var K="iceland365_dir_theme",p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem(K);}catch(e){}var t=(p==="dark"||p==="light")?p:(s==="dark"?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>\n' +
-    ld.map(jsonScript).join("\n") + "\n</head>\n<body>\n" +
+    ld.map(jsonScript).join("\n") + "\n</head>\n<body class=\"dir-page\">\n" +
     header(root) + "\n" + crumbsHtml(root, opts.crumbs) + "\n" +
     '<main id="main" tabindex="-1">\n' + opts.body + "\n</main>\n" +
     footer(root, opts.photo) + "\n" +
     '<script src="' + root + 'js/directory.js" defer></script>\n' +
+    '<script src="' + root + 'js/site.js" defer></script>\n' +
+    '<script src="' + root + 'js/weather.js" defer></script>\n' +
     '<script src="' + root + 'js/chat.js" defer></script>\n' +
     '<script src="' + root + 'js/dwell.js" defer></script>\n' +
     '<script src="' + root + 'js/ga.js" defer></script>\n' +

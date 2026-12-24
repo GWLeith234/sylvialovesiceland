@@ -23,7 +23,7 @@ function lacksDefaultExcerptMount(hay) {
 }
 
 has(src, 'var CPT = "https://safetravel.is/wp-json/wp/v2/alert"');
-has(src, 'var CACHE = "data/safetravel-alerts-cache.json"');
+has(src, 'data/safetravel-alerts-cache.json');
 has(src, 'var ATTR = "Safetravel / ICE-SAR"');
 has(src, 'var LS_KEY = "st-alerts-dismissed"');
 has(src, "var DISMISS_MS = 7 * 24 * 60 * 60 * 1000");

@@ -90,11 +90,23 @@
   var scrolled = (window.pageYOffset || 0) > 0, scrollWait = false;
   window.addEventListener("scroll", function () { scrolled = true; if (scrollWait) { scrollWait = false; show(); } }, { passive: true, once: true });
 
+  function consentPending() {
+    if (document.getElementById("sli-consent")) return true;
+    try {
+      var v = localStorage.getItem("sli_analytics_consent");
+      if (v === "granted" || v === "denied") return false;
+    } catch (e) {}
+    var file = (location.pathname.split("/").pop() || "index.html");
+    if (file === "demo.html" || file === "style.html") return false;
+    /* ga.js is injected by site.js or loaded on directory pages. Wait until the banner appears or consent is stored. */
+    if (!document.querySelector('script[src*="js/ga.js"], script[data-sli-ga]')) return true;
+    return !document.getElementById("sli-consent") && !window.__i365ConsentReady;
+  }
   function show() {
     if (shown || !allowed() || document.visibilityState === "hidden") return;
     if (!(android && deferred) && !ios) return;
     if (!scrolled) { scrollWait = true; return; }
-    if (document.getElementById("sli-consent")) return waitForConsent();
+    if (consentPending()) return waitForConsent();
     shown = true; css();
     var el = document.createElement("aside");
     el.className = "i365-pwa"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Add Iceland365 to your home screen");
@@ -123,10 +135,17 @@
     write("shown"); /* counts as this period's one showing even if the visitor ignores it */
   }
 
-  function waitForConsent() { /* try again once the consent banner is answered; no polling */
-    if (mo || !window.MutationObserver) return;
-    mo = new MutationObserver(function () { if (!document.getElementById("sli-consent")) { mo.disconnect(); mo = null; show(); } });
-    mo.observe(document.body, { childList: true });
+  function waitForConsent() { /* try again once the consent banner is answered or never needed */
+    if (mo || !window.MutationObserver) {
+      setTimeout(show, 400);
+      return;
+    }
+    mo = new MutationObserver(function () {
+      if (!consentPending()) { mo.disconnect(); mo = null; show(); }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+    mo.observe(document.documentElement, { childList: true, subtree: true });
+    setTimeout(function () { if (!shown) show(); }, 1500);
   }
   function schedule() {
     if (timer || shown || !allowed()) return;

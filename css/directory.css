@@ -94,12 +94,11 @@
 *{box-sizing:border-box}
 [hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:400 15px/1.55 var(--sans);padding-bottom:88px}
-@media (min-width:768px){body{padding-bottom:96px}}
-a{color:var(--link)}
-img,svg{display:block;max-width:100%}
-h1,h2,h3{font-family:var(--serif);color:var(--text-strong);margin:0;font-weight:600;letter-spacing:-.005em}
-p{margin:0}
+body.dir-page{background:var(--bg);color:var(--text);font:400 15px/1.55 var(--sans)}
+body.dir-page main a,body.dir-page .crumbs a,body.dir-page .mock a{color:var(--link)}
+body.dir-page img,body.dir-page svg{display:block;max-width:100%}
+body.dir-page main h1,body.dir-page main h2,body.dir-page main h3{font-family:var(--serif);color:var(--text-strong);margin:0;font-weight:600;letter-spacing:-.005em}
+body.dir-page main p,body.dir-page .crumbs p,body.dir-page .mock p{margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 @media (min-width:768px){.wrap{padding:0 28px}}
 @media (min-width:1200px){.wrap{padding:0 40px}}
@@ -111,30 +110,9 @@ p{margin:0}
 .mock .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:36px;padding-top:6px;padding-bottom:6px}
 .mock span{font-weight:400;letter-spacing:.02em;text-transform:none}
 
-/* header, mirrors the live site header */
-.hd{background:var(--surface);border-bottom:1px solid var(--line)}
-.hd-bar .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
-.wordmark{display:inline-flex;flex-direction:column;font:600 26px/1 var(--serif);color:var(--text-strong);text-decoration:none}
-.wordmark small{display:none;font:400 10px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
-@media (min-width:768px){.hd-bar .wrap{min-height:84px}.wordmark{font-size:34px}.wordmark small{display:block}}
-.hd-tools{margin-left:auto;display:flex;align-items:center;gap:8px}
-.theme-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:22px;background:var(--surface);color:var(--text-strong);font:700 13px/1 var(--sans);cursor:pointer}
-.theme-btn svg{width:16px;height:16px}
-.hd-ask{display:none;align-items:center;gap:10px;color:var(--text-strong);text-decoration:none;font:800 14px/1.15 var(--sans);min-height:44px}
-.hd-ask small{display:block;font-weight:400;color:var(--muted);font-size:12px}
-.hd-ask .face{width:38px;height:38px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font:600 18px/1 var(--serif);color:var(--text-strong);border:2px solid var(--line)}
-.hd-ask .face-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--line)}
-.hd-it-dir{display:none}
-@media (min-width:768px){.hd-it-dir{display:inline-flex;align-items:center}}
-.hd-it-dir img{height:36px;width:auto}
+/* Directory pages use the main site header, nav, region bar and footer from css/site.css. */
 .dir-cat-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .dir-cat-pills .chip{min-height:44px;display:inline-flex;align-items:center}
-@media (min-width:1024px){.hd-ask{display:inline-flex}}
-.hd-nav{border-top:1px solid var(--line);background:var(--surface)}
-.hd-nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
-.hd-nav .wrap::-webkit-scrollbar{display:none}
-.hd-nav a{flex:none;display:flex;align-items:center;min-height:46px;padding:0 12px;color:var(--text);text-decoration:none;font:700 14px/1 var(--sans);border-bottom:3px solid transparent}
-.hd-nav a.on{color:var(--text-strong);border-bottom-color:var(--orange)}
 
 /* breadcrumb */
 .crumbs{font-size:13px;color:var(--muted);padding-top:6px}
@@ -382,17 +360,7 @@ legend{padding:0}
 .privacy{font-size:13px;color:var(--muted);background:var(--surface-2);padding:12px 14px;border-left:3px solid var(--line-strong)}
 .req{color:var(--text-strong)}
 
-/* footer, bottom right stays clear for the Ask Sylvia dock */
-.ft{margin-top:56px;border-top:1px solid var(--line);background:var(--surface);padding:28px 0 32px}
-.ft-in{display:grid;gap:14px;max-width:720px}
-.ft .wordmark{font-size:24px}
-.ft p{font-size:13px;color:var(--muted)}
-.ft nav{display:flex;flex-wrap:wrap;gap:0 18px}
-.ft nav a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--text);text-decoration:underline;text-underline-offset:3px}
-
 /* tap target pass */
-.hd .wordmark{min-height:44px;justify-content:center}
-.ft .wordmark{min-height:44px;justify-content:center;align-self:flex-start}
 .crumbs a{min-height:44px}
 .feat h3 a,.row h3 a{display:inline-flex;align-items:center;min-height:44px}
 .dl dd a{display:inline-flex;align-items:center;min-height:44px}
@@ -556,8 +524,7 @@ main:focus{outline:none}
 .up .file:focus-visible{outline:3px solid var(--focus);outline-offset:2px;box-shadow:0 0 0 2px var(--focus-inner)}
 .up .hint{display:block;font-size:13px;color:var(--muted);font-weight:400}
 .found.t{grid-template-columns:minmax(0,1fr) auto}
-.ft .gate{font-weight:700;color:var(--text-strong)}
-.ft .photo-credits{font-size:12px;color:var(--muted)}
+.ft .photo-credits{font-size:12px;color:var(--fm,#C9DDD5)}
 /* r3: two level geography (region, then city / town / village) */
 .s4 .search-row>:last-child{grid-column:1/-1}
 @media (min-width:768px){.search.s4{grid-template-columns:repeat(3,minmax(0,1fr))}.search.s4 .q,.search.s4 .btn{grid-column:1/-1}.s4 .search-row>:last-child{grid-column:auto}}
@@ -605,11 +572,6 @@ main:focus{outline:none}
 .src-list li{margin:6px 0}
 .hidden{display:none}
 /* Secondary region bar (matches index.html .zs-chips; style guide 61f9b3ee3053) */
-.region-bar{background:#0A3D38}
-.region-bar .wrap{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.region-bar .wrap::-webkit-scrollbar{display:none}
-.region-bar a{flex:0 0 auto;display:inline-flex;align-items:center;border:0;border-bottom:4px solid transparent;background:transparent;color:#F7F4EA;font:700 13px/1 var(--sans,"Open Sans",Arial,sans-serif);padding:12px 14px;white-space:nowrap;text-decoration:none}
-.region-bar a:first-child{color:#C9DDD5;font-weight:600;border-right:1px solid #F7F4EA}
-.region-bar a:hover{background:#061820;color:#F7F4EA}
-.region-bar a.on,.region-bar a[aria-current="page"]{background:#061820;border-bottom-color:#EFBC2A;color:#F7F4EA}
-.region-bar a:focus-visible{outline:3px solid #EFBC2A;outline-offset:-3px}
+/* Region bar styles come from css/site.css so Directory matches the rest of the site. */
+body.dir-page .mock{margin:0}
+body.dir-page .crumbs.wrap{max-width:1240px}
