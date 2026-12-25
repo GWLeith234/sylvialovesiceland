@@ -132,18 +132,84 @@
     }
   });
 
-  window.addEventListener("load", function () {
-    if (new URLSearchParams(location.search).get("chat") === "1" && window.SLI.openChat) {
-      window.SLI.openChat();
-    }
-  });
-
   function siteRoot() {
     var tag = document.querySelector('script[src*="js/site.js"]');
     var src = tag ? (tag.getAttribute("src") || "") : "";
     var i = src.indexOf("js/site.js");
     return i > 0 ? src.slice(0, i) : "";
   }
+
+  function pinNavTools() {
+    var nav = document.querySelector(".hd-nav");
+    var tools = nav && nav.querySelector(".nav-tools");
+    if (nav && tools && tools.parentNode !== nav) nav.appendChild(tools);
+    var inner = nav && nav.querySelector(".inner");
+    var on = inner && inner.querySelector(".on");
+    if (inner && on && inner.scrollWidth > inner.clientWidth) {
+      var left = on.offsetLeft;
+      var right = left + on.offsetWidth;
+      if (left < inner.scrollLeft || right > inner.scrollLeft + inner.clientWidth) {
+        inner.scrollLeft = Math.max(0, left - 12);
+      }
+    }
+    var wx = document.querySelector(".hd-wx");
+    if (wx && window.matchMedia && window.matchMedia("(max-width: 430px)").matches) {
+      if (!wx.getAttribute("data-wx-short")) {
+        wx.setAttribute("data-wx-short", "1");
+        wx.textContent = "Weather";
+      }
+    }
+  }
+
+  function wireHeaderSearch() {
+    var btn = document.querySelector(".hd-search");
+    if (!btn || btn.getAttribute("data-wired") === "1") return;
+    btn.setAttribute("data-wired", "1");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-controls", "hd-search-panel");
+    btn.addEventListener("click", function () {
+      var pageSearch = document.getElementById("q");
+      if (pageSearch) {
+        pageSearch.scrollIntoView({ block: "center", behavior: "smooth" });
+        pageSearch.focus();
+        return;
+      }
+      var panel = document.getElementById("hd-search-panel");
+      if (!panel) {
+        panel = document.createElement("div");
+        panel.id = "hd-search-panel";
+        panel.className = "hd-search-panel";
+        panel.innerHTML =
+          '<form role="search" action="' + siteRoot() + 'directory/">' +
+          '<label class="sr" for="hd-q">Search the directory</label>' +
+          '<input id="hd-q" name="q" type="search" placeholder="Business name or activity" autocomplete="off">' +
+          '<button type="submit">Search</button></form>';
+        var nav = document.querySelector(".hd-nav") || document.querySelector(".site-hd");
+        if (nav) nav.appendChild(panel);
+        else document.body.appendChild(panel);
+      }
+      var open = !panel.classList.contains("is-open");
+      panel.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        var input = panel.querySelector("input");
+        if (input) input.focus();
+      }
+    });
+  }
+
+  function bootHeader() {
+    pinNavTools();
+    wireHeaderSearch();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootHeader);
+  else bootHeader();
+
+  window.addEventListener("load", function () {
+    if (new URLSearchParams(location.search).get("chat") === "1" && window.SLI.openChat) {
+      window.SLI.openChat();
+    }
+  });
 
   /* SafeTravel / ICE-SAR alert chip (George YES 2026-09-15) */
   (function loadSafeTravelAlerts() {

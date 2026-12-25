@@ -145,7 +145,7 @@ a,button,.chip,.ccard,.btn,summary,.input{transition:background-color 160ms ease
 
 /* type helpers */
 .kicker{font:800 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--kicker)}
-.sec{padding-top:40px}
+.sec,section.sec{display:block;text-transform:none;letter-spacing:0;font-weight:400;border-bottom:0;padding-top:40px;margin:0}
 @media (min-width:768px){.sec{padding-top:56px}}
 .sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:2px solid var(--rule-strong)}
 .sec-hd h2{font-size:26px;line-height:1.15}

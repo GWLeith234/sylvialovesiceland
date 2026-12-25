@@ -98,6 +98,26 @@ body.dir-page{background:var(--bg);color:var(--text);font:400 15px/1.55 var(--sa
 body.dir-page main a,body.dir-page .crumbs a,body.dir-page .mock a{color:var(--link)}
 body.dir-page img,body.dir-page svg{display:block;max-width:100%}
 body.dir-page main h1,body.dir-page main h2,body.dir-page main h3{font-family:var(--serif);color:var(--text-strong);margin:0;font-weight:600;letter-spacing:-.005em}
+body.dir-page main .banner h1,body.dir-page .banner h1{color:#FFFFFF}
+body.dir-page main .claim h2,body.dir-page .claim h2{color:#FFFFFF}
+body.dir-page main a.btn,body.dir-page a.btn{text-decoration:none}
+body.dir-page main a.btn-primary,body.dir-page a.btn-primary,
+body.dir-page main a.btn-primary:hover,body.dir-page a.btn-primary:hover,
+body.dir-page main a.btn-primary:focus,body.dir-page a.btn-primary:focus,
+body.dir-page main a.btn-primary:focus-visible,body.dir-page a.btn-primary:focus-visible{color:var(--on-accent);background:var(--accent)}
+body.dir-page main a.btn-primary:hover,body.dir-page a.btn-primary:hover{background:var(--accent-hover)}
+body.dir-page main a.btn-orange,body.dir-page a.btn-orange,
+body.dir-page main a.btn-orange:hover,body.dir-page a.btn-orange:hover,
+body.dir-page main a.btn-orange:focus,body.dir-page a.btn-orange:focus,
+body.dir-page main a.btn-orange:focus-visible,body.dir-page a.btn-orange:focus-visible{color:var(--on-orange);background:var(--orange)}
+body.dir-page main a.btn-ghost,body.dir-page a.btn-ghost,
+body.dir-page main a.btn-ghost:hover,body.dir-page a.btn-ghost:hover,
+body.dir-page main a.btn-ghost:focus,body.dir-page a.btn-ghost:focus,
+body.dir-page main a.btn-ghost:focus-visible,body.dir-page a.btn-ghost:focus-visible{color:var(--text-strong)}
+body.dir-page main a.btn-ghost-inv,body.dir-page a.btn-ghost-inv,
+body.dir-page main a.btn-ghost-inv:hover,body.dir-page a.btn-ghost-inv:hover,
+body.dir-page main a.btn-ghost-inv:focus,body.dir-page a.btn-ghost-inv:focus,
+body.dir-page main a.btn-ghost-inv:focus-visible,body.dir-page a.btn-ghost-inv:focus-visible{color:#FFFFFF;border-color:#E4EEE8;background:transparent}
 body.dir-page main p,body.dir-page .crumbs p,body.dir-page .mock p{margin:0}
 .wrap{max-width:1240px;margin:0 auto;padding:0 16px}
 @media (min-width:768px){.wrap{padding:0 28px}}
@@ -123,10 +143,10 @@ body.dir-page main p,body.dir-page .crumbs p,body.dir-page .mock p{margin:0}
 
 /* kicker and section heads */
 .kicker{font:800 12px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--kicker)}
-.sec{padding-top:36px}
+.sec,.sec.wrap,section.sec{display:block;text-transform:none;letter-spacing:0;font-weight:400;border-bottom:0;padding-top:36px;padding-bottom:0;margin:0}
 .sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:2px solid var(--text-strong);margin-bottom:4px}
 .sec-hd h2{font-size:24px;line-height:1.15}
-.sec{} @media (min-width:768px){.sec{padding-top:48px}.sec-hd h2{font-size:30px}}
+@media (min-width:768px){.sec,.sec.wrap,section.sec{padding-top:48px}.sec-hd h2{font-size:30px}}
 .sec-hd .more{font:700 14px/1 var(--sans);color:var(--link);text-decoration:underline;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
 .sec-note{color:var(--muted);font-size:13px;margin:10px 0 0}
 
@@ -155,10 +175,12 @@ select.input{padding-right:40px;background-image:linear-gradient(45deg,transpare
 .search-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:4px;border:1px solid transparent;font:800 15px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn-primary{background:var(--accent);color:var(--on-accent)}
-.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary:hover,.btn-primary:focus,.btn-primary:focus-visible{background:var(--accent-hover);color:var(--on-accent)}
 .btn-orange{background:var(--orange);color:var(--on-orange)}
+.btn-orange:hover,.btn-orange:focus,.btn-orange:focus-visible{color:var(--on-orange);background:var(--orange)}
 .btn-ghost{background:transparent;color:var(--text-strong);border-color:var(--line-strong)}
-.btn-ghost-inv{background:transparent;color:var(--panel-text);border-color:var(--panel-sub)}
+.btn-ghost-inv{background:transparent;color:#FFFFFF;border-color:#E4EEE8}
+.btn-ghost-inv:hover,.btn-ghost-inv:focus,.btn-ghost-inv:focus-visible{color:#FFFFFF;border-color:#FFFFFF}
 .btn-block{width:100%}
 .search .btn{grid-column:1/-1}
 @media (min-width:768px){
@@ -169,10 +191,10 @@ select.input{padding-right:40px;background-image:linear-gradient(45deg,transpare
 .popular a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 /* claim panel */
-.claim{background:var(--panel);color:var(--panel-text);padding:22px;border-left:6px solid var(--orange)}
-.claim h2{color:var(--panel-text);font-size:26px;line-height:1.1;margin:8px 0 10px}
-.claim p{color:var(--panel-sub);font-size:15px}
-.claim .kicker{color:var(--panel-sub)}
+.claim{background:var(--panel);color:#FFFFFF;padding:22px;border-left:6px solid var(--orange)}
+.claim h2{color:#FFFFFF;font-size:26px;line-height:1.1;margin:8px 0 10px}
+.claim p{color:#E4EEE8;font-size:15px}
+.claim .kicker{color:#E4EEE8}
 .claim ul{list-style:none;margin:14px 0 18px;padding:0;display:grid;gap:8px;font-size:14px;color:var(--panel-text)}
 .claim li{display:flex;gap:10px;align-items:flex-start}
 .claim li svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--orange)}
@@ -488,6 +510,7 @@ main:focus{outline:none}
 .banner .scrim-cap{padding:48px 16px 14px;background:linear-gradient(to top,rgba(12,24,19,.94) 0,rgba(12,24,19,.84) 55%,rgba(12,24,19,0) 100%)}
 .banner .kick{font:800 11px/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#FFFFFF}
 .banner h1{font:700 28px/1.05 var(--serif);color:#FFFFFF;margin:6px 0 0}
+body.dir-page main .banner h1{color:#FFFFFF}
 @media (min-width:768px){.banner{aspect-ratio:2.6/1}.banner .scrim-cap{padding:80px 28px 22px}.banner h1{font-size:48px}}
 @media (min-width:1200px){.banner{aspect-ratio:3.2/1}.banner h1{font-size:60px}}
 .banner-cap{font:400 12px/1.4 var(--sans);color:var(--muted);margin-top:6px}

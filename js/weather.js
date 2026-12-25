@@ -58,7 +58,12 @@
     if (!chip || !row || row.t == null || row.t === "" || !cond) return;
     var t = Number(row.t);
     if (!isFinite(t)) return;
-    chip.textContent = "Reykjavík " + Math.round(t) + "°C · " + cond;
+    chip.setAttribute("title", "Reykjavík " + Math.round(t) + "°C · " + cond);
+    if (window.matchMedia && window.matchMedia("(max-width: 430px)").matches) {
+      chip.textContent = Math.round(t) + "°C";
+    } else {
+      chip.textContent = "Reykjavík " + Math.round(t) + "°C · " + cond;
+    }
   }
 
   function paintBox(box, row) {
