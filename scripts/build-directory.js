@@ -110,6 +110,7 @@ var STORIES = [
 var expected = {};
 var mismatches = [];
 var pageCount = 0;
+var pendingPages = [];
 
 function esc(s) {
   return String(s == null ? "" : s)
@@ -554,7 +555,84 @@ function footer(root, photo) {
     '<div class="band-note"><b>Iceland Today</b>News for visitors to Iceland, with AI-generated presenters.<ul class="band-links"><li><a href="' + root + 'index.html#iceland-today">Watch the latest episode</a></li></ul></div>' +
     "</div></div></footer>";
 }
-function page(rel, opts) {
+function titleHasPart(title, part) {
+  if (!part) return true;
+  return (" | " + title + " | ").indexOf(" | " + part + " | ") !== -1;
+}
+function withTitleQualifier(title, qualifier) {
+  if (!qualifier || titleHasPart(title, qualifier)) return title;
+  var cut = title.lastIndexOf(" | ");
+  if (cut === -1) return title + " | " + qualifier;
+  return title.slice(0, cut) + " | " + qualifier + title.slice(cut);
+}
+function titleQualifiers(rel, opts) {
+  var labels = (opts.crumbs || []).map(function (c) { return c.label; }).filter(Boolean);
+  var out = [];
+  var i;
+  /* Town first, then region: crumbs are Directory / region / town / leaf. */
+  for (i = labels.length - 2; i >= 1; i--) out.push(labels[i]);
+  var leaf = rel.replace(/\/index\.html$/, "").split("/").pop();
+  if (leaf && leaf !== "directory") out.push(leaf);
+  out.push(rel.replace(/\/index\.html$/, ""));
+  return out;
+}
+function isListingRel(rel) {
+  var parts = rel.split("/");
+  return parts.length === 5 && parts[0] === "directory" && parts[4] === "index.html" && !RESERVED[parts[3]];
+}
+function reservedSiteTitles() {
+  var reserved = {};
+  fs.readdirSync(ROOT).forEach(function (name) {
+    if (!name.endsWith(".html")) return;
+    var html = fs.readFileSync(path.join(ROOT, name), "utf8");
+    var m = /<title>([\s\S]*?)<\/title>/i.exec(html);
+    if (m) reserved[m[1]] = 1;
+  });
+  return reserved;
+}
+function applyNextQualifier(entry) {
+  var quals = titleQualifiers(entry.rel, entry.opts);
+  var q;
+  for (q = 0; q < quals.length; q++) {
+    var next = withTitleQualifier(entry.opts.title, quals[q]);
+    if (next !== entry.opts.title) {
+      entry.opts.title = next;
+      return true;
+    }
+  }
+  return false;
+}
+function uniquifyPendingTitles() {
+  var reserved = reservedSiteTitles();
+  var guard = 0;
+  while (guard < 8) {
+    guard += 1;
+    var counts = {};
+    pendingPages.forEach(function (entry) {
+      counts[entry.opts.title] = (counts[entry.opts.title] || 0) + 1;
+    });
+    var groups = {};
+    pendingPages.forEach(function (entry) {
+      var title = entry.opts.title;
+      if (counts[title] < 2 && !reserved[title]) return;
+      (groups[title] = groups[title] || []).push(entry);
+    });
+    var changed = 0;
+    Object.keys(groups).forEach(function (title) {
+      var group = groups[title];
+      var listings = group.filter(function (entry) { return isListingRel(entry.rel); });
+      var targets = group;
+      /* Keep hub titles when a listing is the colliding page. */
+      if (listings.length && listings.length < group.length) targets = listings;
+      else if (group.length === 1 && reserved[title] && listings.length) targets = listings;
+      targets.forEach(function (entry) {
+        if (applyNextQualifier(entry)) changed += 1;
+      });
+    });
+    if (!changed) break;
+  }
+}
+function renderPage(rel, opts) {
   var root = rootFor(rel);
   var canon = ORIGIN + rel.replace(/index\.html$/, "");
   var ld = [crumbLd(opts.crumbs.map(function (c) {
@@ -598,7 +676,15 @@ function page(rel, opts) {
     '<script src="' + root + 'js/ga.js" defer></script>\n' +
     "</body>\n</html>\n";
   emit(rel, html);
+}
+function page(rel, opts) {
+  pendingPages.push({ rel: rel, opts: opts });
   pageCount += 1;
+}
+function flushPages() {
+  uniquifyPendingTitles();
+  pendingPages.forEach(function (entry) { renderPage(entry.rel, entry.opts); });
+  pendingPages = [];
 }
 
 function inlineMap(root, highlight) {
@@ -1321,6 +1407,7 @@ function main() {
   buildClaim(model);
   buildSources(model);
   buildListings(model);
+  flushPages();
   if (!CHECK) {
     prune(path.join(ROOT, "directory"), function (rel) { return rel.endsWith(".html"); });
     prune(path.join(ROOT, "data/directory"), function (rel) { return rel.endsWith(".json"); });
