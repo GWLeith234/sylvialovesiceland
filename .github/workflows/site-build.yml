@@ -20,3 +20,10 @@ jobs:
           node-version: 22
       - name: News list, directory, sitemap, and Apollo tracker match the pages
         run: node scripts/build.js --check
+      - name: JavaScript tests
+        run: |
+          node js/ads-baked.test.js
+          node js/chat.test.js
+          node js/house-ads.test.js
+          node js/region-map.test.js
+          node js/safetravel-alerts.test.js
