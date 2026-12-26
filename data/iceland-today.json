@@ -1,19 +1,9 @@
 {
   "_comment": "Homepage 'Watch Iceland Today' module. Update this one file for each new episode: set episodeDate, youtubeId (once the episode is public on YouTube, after George's yes) and the stories highlighted in the episode, in running order. Titles come from data/articles.json, so the panel always shows the written story's live headline. If youtubeId is empty, the player falls back to the playlist in data-youtube-playlist (newest video first). The 'In this episode' heading, date kicker and story list appear only when youtubeId is a valid 11-character id; otherwise the original panel copy stays. The stories list must match the stories that air in that episode.",
-  "episodeDate": "2026-12-24",
-  "episodeDateLabel": "Thursday 24 December 2026",
-  "youtubeId": "zArVKSRKtJk",
+  "episodeDate": "2026-12-26",
+  "episodeDateLabel": "Saturday 26 December 2026",
+  "youtubeId": "Nxx4_EsrLPM",
   "poster": "",
   "storiesHeading": "In this episode",
-  "stories": [
-    {
-      "href": "article-2026-12-24-imo-expands-christmas-day-alerts-five-yellow-warnings.html"
-    },
-    {
-      "href": "article-2026-12-24-herjolfur-extends-thorlakshofn-switch-through-christmas-day.html"
-    },
-    {
-      "href": "article-2026-12-24-straeto-capital-region-bus-fare-increase-january-2027.html"
-    }
-  ]
+  "stories": []
 }
