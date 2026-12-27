@@ -24,6 +24,7 @@ jobs:
         run: |
           node js/ads-baked.test.js
           node js/chat.test.js
+          node js/pwa.test.js
           node js/house-ads.test.js
           node js/region-map.test.js
           node js/safetravel-alerts.test.js

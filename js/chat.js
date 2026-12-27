@@ -541,10 +541,47 @@
   };
   window.SLI.closeChat = function () { dismiss(); };
 
+  function queryFlag(name) {
+    try { return new URLSearchParams(location.search).get(name) === "1"; } catch (e) { return false; }
+  }
+  var qrSylviaOpened = false;
+  function consentSettled() {
+    if (document.getElementById("sli-consent")) return false;
+    return answered();
+  }
+  function pwaHoldingSylvia() {
+    return queryFlag("pwa") && window.SLI && window.SLI.qrHoldSylvia;
+  }
+  function openSylviaFromQr() {
+    if (!queryFlag("sylvia") || qrSylviaOpened) return;
+    if (!consentSettled() || pwaHoldingSylvia()) return;
+    qrSylviaOpened = true;
+    tap();
+  }
+  function watchQrSylvia() {
+    if (!queryFlag("sylvia")) return;
+    openSylviaFromQr();
+    if (qrSylviaOpened) return;
+    document.addEventListener("i365-pwa-qr-done", openSylviaFromQr);
+    var t = setInterval(function () {
+      openSylviaFromQr();
+      if (qrSylviaOpened) clearInterval(t);
+    }, 150);
+    if (window.MutationObserver && document.body) {
+      var mo = new MutationObserver(function () {
+        openSylviaFromQr();
+        if (qrSylviaOpened) mo.disconnect();
+      });
+      mo.observe(document.body, { childList: true, subtree: true });
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  }
+
   function boot() {
     build();
     if (accepted()) scheduleQuietLoad();
     else if (!answered()) watchConsent();
+    watchQrSylvia();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
