@@ -52,6 +52,10 @@ assert.ok(sw.indexOf('req.mode === "navigate"') !== -1, "navigations still netwo
 assert.ok(privacy.indexOf("does not load when a page opens") !== -1, "privacy page matches the load rule");
 assert.ok(privacy.indexOf("opens the chat drawer immediately") !== -1, "a tap opens chat without waiting on analytics");
 assert.ok(chat.indexOf("sy-drawer") !== -1, "branded trip drawer");
+assert.ok(chat.indexOf('queryFlag("sylvia")') !== -1, "QR ?sylvia=1 opens Ask Sylvia");
+assert.ok(chat.indexOf("qrHoldSylvia") !== -1, "Ask Sylvia waits while the QR install prompt is up");
+assert.ok(chat.indexOf("function tap(") !== -1 && chat.indexOf("tap();") !== -1, "QR open uses the existing drawer tap");
+assert.ok(chat.indexOf("startLive()") !== -1, "live chat still starts from the drawer button");
 assert.ok(chat.indexOf("Answer the choice above to start chat.") === -1, "chat is not gated on the analytics banner");
 assert.ok(privacy.indexOf('If you click "No thanks", the chat code loads only when you tap') !== -1, "no thanks loads on tap");
 assert.ok(privacy.indexOf("No thanks") !== -1 && privacy.indexOf("Accept analytics") !== -1, "privacy page names both choices");

@@ -4,6 +4,10 @@
  *   (sessionStorage sli_pwa_install_events) that js/ga.js may send after they accept analytics, and never before.
  * - Prompt: at the bottom of the screen, above the Ask Sylvia dock,
  *   not before 12 s on the page AND the reader's first scroll, not while the consent banner is open, once per 14 days at most, never when already installed.
+ * - ?pwa=1 (Iceland Today QR): same prompt on arrival, with no 12 s wait, no first-scroll wait, and no 14-day cooldown.
+ *   Still hidden when already installed or the kill switch is off, and still waits if the consent banner is open.
+ *   Android shows Add when beforeinstallprompt is ready, otherwise a short install hint. iOS Safari shows Share, then Add to Home Screen.
+ *   When ?sylvia=1 is also present, this prompt finishes first so Ask Sylvia can open after it.
  * - Stored on the device: localStorage "iceland365_pwa_prompt" (shown, dismissed or installed), and, only in this tab,
  *   sessionStorage "sli_pwa_install_events" until analytics accepts or refuses it. This file sends nothing off the device.
  * - KILL SWITCH: set ENABLED to false (or replace sw.js with sw.kill.js). See docs/PWA.md. */
@@ -21,11 +25,17 @@
   function read() { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } }
   function write(s) { try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), s: s })); } catch (e) { /* private mode: prompt may show again next visit */ } }
   function standalone() { return (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true; }
+  function queryFlag(name) {
+    try { return new URLSearchParams(location.search).get(name) === "1"; } catch (e) { return false; }
+  }
+  var qrPwa = queryFlag("pwa");
+  var qrSylvia = queryFlag("sylvia");
   function allowed() {
     if (standalone()) return false;
     var r = read();
+    if (r && r.s === "installed") return false;
+    if (qrPwa) return true;
     if (!r) return true;
-    if (r.s === "installed") return false;
     return Date.now() - r.t > DAYS * 86400000;
   }
 
@@ -59,7 +69,8 @@
       ".i365-pwa button.go{background:#1F4D3A;color:#fff}" +
       ".i365-pwa button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
       ".i365-pwa svg{vertical-align:-3px;margin:0}" +
-      ".i365-pwa.b{top:auto!important;bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px) + 8px)}";
+      ".i365-pwa.b{top:auto!important;bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px) + 8px)}" +
+      ".i365-pwa.qr{z-index:2147482500}";
     document.head.appendChild(st);
   }
 
@@ -84,7 +95,22 @@
   var SHARE = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#163528" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M5 11v9h14v-9"/></svg>';
 
   function remove(el) { if (el && el.parentNode) el.parentNode.removeChild(el); document.removeEventListener("keydown", onKey); }
-  function onKey(e) { if (e.key === "Escape" && current) { write("dismissed"); remove(current); current = null; } }
+  function onKey(e) { if (e.key === "Escape" && current) { write("dismissed"); remove(current); current = null; releaseSylvia(); } }
+
+  function releaseSylvia() {
+    if (!qrPwa || !qrSylvia) return;
+    window.SLI = window.SLI || {};
+    if (!window.SLI.qrHoldSylvia) return;
+    window.SLI.qrHoldSylvia = false;
+    try { document.dispatchEvent(new CustomEvent("i365-pwa-qr-done")); } catch (e) {}
+  }
+  function holdSylvia() {
+    if (!qrPwa || !qrSylvia) return;
+    window.SLI = window.SLI || {};
+    window.SLI.qrHoldSylvia = true;
+  }
+  holdSylvia();
+  if (qrPwa && qrSylvia && !allowed()) releaseSylvia();
 
   /* first scroll: the prompt (Android) and the add-to-home hint (iOS) wait for it, so neither covers the hero on arrival */
   var scrolled = (window.pageYOffset || 0) > 0, scrollWait = false;
@@ -102,19 +128,29 @@
     if (!document.querySelector('script[src*="js/ga.js"], script[data-sli-ga]')) return true;
     return !document.getElementById("sli-consent") && !window.__i365ConsentReady;
   }
+  function promptBody() {
+    if (android && deferred) {
+      return "<p>Open Iceland365 like an app, one tap from your home screen.</p><div class=\"row\"><button type=\"button\" class=\"go\" data-a=\"add\">Add</button><button type=\"button\" data-a=\"no\">Not now</button></div>";
+    }
+    if (ios) {
+      return "<p>Tap Share&nbsp;" + SHARE + ", then Add&nbsp;to&nbsp;Home&nbsp;Screen.<br>No Share button? Tap the Page&nbsp;Menu button (three&nbsp;dots)&nbsp;first.</p><div class=\"row\"><button type=\"button\" data-a=\"no\">Got it</button></div>";
+    }
+    return "<p>Open the browser menu and choose Install app or Add to Home screen.</p><div class=\"row\"><button type=\"button\" data-a=\"no\">Got it</button></div>";
+  }
+  function paint(el) {
+    el.innerHTML = "<strong>Add Iceland365 to your home screen</strong>" + promptBody();
+  }
   function show() {
     if (shown || !allowed() || document.visibilityState === "hidden") return;
-    if (!(android && deferred) && !ios) return;
-    if (!scrolled) { scrollWait = true; return; }
+    if (!(android && deferred) && !ios && !qrPwa) return;
+    if (!qrPwa && !scrolled) { scrollWait = true; return; }
     if (consentPending()) return waitForConsent();
     shown = true; css();
     var el = document.createElement("aside");
     el.className = "i365-pwa"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Add Iceland365 to your home screen");
-    if (document.documentElement.classList.contains("sy-on")) el.className += " b"; else el.style.top = (headerBottom() + 8) + "px";
-    el.innerHTML = "<strong>Add Iceland365 to your home screen</strong>" +
-      (android && deferred
-        ? "<p>Open Iceland365 like an app, one tap from your home screen.</p><div class=\"row\"><button type=\"button\" class=\"go\" data-a=\"add\">Add</button><button type=\"button\" data-a=\"no\">Not now</button></div>"
-        : "<p>Tap Share&nbsp;" + SHARE + ", then Add&nbsp;to&nbsp;Home&nbsp;Screen.<br>No Share button? Tap the Page&nbsp;Menu button (three&nbsp;dots)&nbsp;first.</p><div class=\"row\"><button type=\"button\" data-a=\"no\">Got it</button></div>");
+    if (qrPwa) el.className += " qr";
+    if (qrPwa || document.documentElement.classList.contains("sy-on")) el.className += " b"; else el.style.top = (headerBottom() + 8) + "px";
+    paint(el);
     el.addEventListener("click", function (e) {
       var a = e.target && e.target.getAttribute && e.target.getAttribute("data-a");
       if (!a) return;
@@ -126,8 +162,9 @@
           var accepted = c && c.outcome === "accepted";
           write(accepted ? "installed" : "dismissed");
           if (accepted) rememberInstall("beforeinstallprompt_accepted");
+          releaseSylvia();
         });
-      } else { write("dismissed"); remove(el); current = null; }
+      } else { write("dismissed"); remove(el); current = null; releaseSylvia(); }
     });
     document.body.appendChild(el);
     current = el;
@@ -137,7 +174,7 @@
 
   function waitForConsent() { /* try again once the consent banner is answered or never needed */
     if (mo || !window.MutationObserver) {
-      setTimeout(show, 400);
+      setTimeout(show, qrPwa ? 120 : 400);
       return;
     }
     mo = new MutationObserver(function () {
@@ -145,10 +182,21 @@
     });
     mo.observe(document.body, { childList: true, subtree: true });
     mo.observe(document.documentElement, { childList: true, subtree: true });
-    setTimeout(function () { if (!shown) show(); }, 1500);
+    setTimeout(function () { if (!shown) show(); }, qrPwa ? 250 : 1500);
   }
   function schedule() {
-    if (timer || shown || !allowed()) return;
+    if (shown || !allowed()) {
+      if (qrPwa && qrSylvia && !allowed()) releaseSylvia();
+      return;
+    }
+    if (qrPwa) {
+      if (timer) return;
+      var ready = function () { timer = null; show(); };
+      if (document.body) ready();
+      else document.addEventListener("DOMContentLoaded", ready);
+      return;
+    }
+    if (timer) return;
     var start = function () { timer = setTimeout(function () { timer = null; show(); }, DWELL_MS); };
     if (document.readyState === "complete") start(); else window.addEventListener("load", start);
   }
@@ -166,11 +214,16 @@
     try { document.dispatchEvent(new CustomEvent("i365-pwa-event")); } catch (e3) {}
   }
 
-  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; android = true; schedule(); });
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault(); deferred = e; android = true;
+    if (qrPwa && shown && current) { paint(current); return; }
+    schedule();
+  });
   window.addEventListener("appinstalled", function () {
     write("installed");
     rememberInstall("appinstalled");
     if (current) { remove(current); current = null; }
+    releaseSylvia();
   });
-  if (ios && !standalone()) schedule();
+  if (!standalone() && (ios || qrPwa)) schedule();
 })();
