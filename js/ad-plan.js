@@ -133,7 +133,7 @@
     var bookHd = document.getElementById("book");
     var bookFallback = document.getElementById("book-fallback");
     if (bookHd) bookHd.hidden = false;
-    if (bookFallback) bookFallback.hidden = !!shown;
+    if (bookFallback) bookFallback.hidden = true;
     if (bookHd && location.hash === "#book") {
       bookHd.scrollIntoView({ block: "start" });
     }

@@ -5,7 +5,7 @@
  * - Prompt: at the bottom of the screen, above the Ask Sylvia dock,
  *   not before 12 s on the page AND the reader's first scroll, not while the consent banner is open, once per 14 days at most, never when already installed.
  * - ?pwa=1 (Iceland Today QR): same prompt on arrival, with no 12 s wait, no first-scroll wait, and no 14-day cooldown.
- *   Still hidden when already installed or the kill switch is off, and still waits if the consent banner is open.
+ *   Still hidden when already installed or the kill switch is off. QR scans do not wait for the consent banner.
  *   Android shows Add when beforeinstallprompt is ready, otherwise a short install hint. iOS Safari shows Share, then Add to Home Screen.
  *   When ?sylvia=1 is also present, this prompt finishes first so Ask Sylvia can open after it.
  * - Stored on the device: localStorage "iceland365_pwa_prompt" (shown, dismissed or installed), and, only in this tab,
@@ -70,7 +70,12 @@
       ".i365-pwa button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
       ".i365-pwa svg{vertical-align:-3px;margin:0}" +
       ".i365-pwa.b{top:auto!important;bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px) + 8px)}" +
-      ".i365-pwa.qr{z-index:2147482500}";
+      ".i365-pwa.qr{z-index:2147482500;padding:8px 10px;max-width:none;left:0;right:0;border-radius:0}" +
+      ".i365-pwa.qr strong{font-size:13px;display:inline;margin:0 8px 0 0}" +
+      ".i365-pwa.qr p{display:inline}" +
+      ".i365-pwa.qr .row{display:inline-flex;margin:0 0 0 8px}" +
+      ".i365-pwa.qr button{min-height:36px;padding:4px 10px}" +
+      "body:has(#sli-consent) .i365-pwa.qr{bottom:calc(var(--sy-h,56px) + 56px + env(safe-area-inset-bottom,0px))}";
     document.head.appendChild(st);
   }
 
@@ -109,8 +114,8 @@
     window.SLI = window.SLI || {};
     window.SLI.qrHoldSylvia = true;
   }
-  holdSylvia();
-  if (qrPwa && qrSylvia && !allowed()) releaseSylvia();
+  /* QR scans open Ask Sylvia immediately; the install prompt stays visible beside it. */
+  if (qrPwa && qrSylvia) releaseSylvia();
 
   /* first scroll: the prompt (Android) and the add-to-home hint (iOS) wait for it, so neither covers the hero on arrival */
   var scrolled = (window.pageYOffset || 0) > 0, scrollWait = false;
@@ -144,7 +149,7 @@
     if (shown || !allowed() || document.visibilityState === "hidden") return;
     if (!(android && deferred) && !ios && !qrPwa) return;
     if (!qrPwa && !scrolled) { scrollWait = true; return; }
-    if (consentPending()) return waitForConsent();
+    if (!qrPwa && consentPending()) return waitForConsent();
     shown = true; css();
     var el = document.createElement("aside");
     el.className = "i365-pwa"; el.setAttribute("role", "region"); el.setAttribute("aria-label", "Add Iceland365 to your home screen");

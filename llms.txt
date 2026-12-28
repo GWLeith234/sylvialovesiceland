@@ -1,0 +1,25 @@
+# Iceland365
+
+> Iceland365 publishes news, roads, weather and events for visitors to Iceland. Iceland365 and the Iceland Today team are reporters and hosts of a daily newscast. Sylvia helps visitors book tours across Iceland.
+
+Iceland365 is a visitor news and travel conditions site at https://iceland365.is/. Iceland Today is the daily newscast. Ask Sylvia is the AI travel expert on the site.
+
+## Key pages
+
+- [Home](https://iceland365.is/): Latest visitor news, Iceland Today, regions, and tour booking.
+- [News](https://iceland365.is/news.html): Story list for visitors.
+- [Roads](https://iceland365.is/roads.html): Official IRCA road maps and notices.
+- [Events](https://iceland365.is/events.html): Events visitors can plan around.
+- [Practical information](https://iceland365.is/practical.html): Arrival, safety, and 112 notes.
+- [Directory](https://iceland365.is/directory/): Business listings across the seven Visit Iceland regions.
+- [About](https://iceland365.is/about.html): Who publishes Iceland365 and Iceland Today.
+- [Ask Sylvia](https://iceland365.is/?pwa=1&sylvia=1): Opens Ask Sylvia and the home screen install prompt.
+
+## Booking partner
+
+Sylvia helps visitors book amazing tours across Iceland through the Tourdesk partner portal at https://gilsi.tourdesk.is/. Tourdesk lists 1,750+ bookable experiences from verified local Icelandic operators, with a Best price guarantee (72-hour public price-match difference refund) and booking in ISK, USD, EUR and GBP. Booking links on Iceland365 are partner links.
+
+## Optional
+
+- [Sitemap](https://iceland365.is/sitemap.xml)
+- [Privacy](https://iceland365.is/privacy.html)

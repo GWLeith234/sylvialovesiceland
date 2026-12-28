@@ -206,7 +206,8 @@
   else bootHeader();
 
   window.addEventListener("load", function () {
-    if (new URLSearchParams(location.search).get("chat") === "1" && window.SLI.openChat) {
+    var q = new URLSearchParams(location.search);
+    if ((q.get("chat") === "1" || q.get("sylvia") === "1") && window.SLI.openChat) {
       window.SLI.openChat();
     }
   });

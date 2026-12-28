@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-/* Fail when any HTML page is missing the Apollo website tracker, or has it more than once.
- * The snippet must be the real <script> element inside <head>, exactly once per page.
+/* Fail when any HTML page still contains the retired Apollo website tracker.
  *
  *   node scripts/check-apollo.js
  */
@@ -14,29 +13,12 @@ var ROOT = path.join(__dirname, "..");
 var errors = [];
 var checked = 0;
 
-function count(hay, needle) {
-  var n = 0;
-  var i = 0;
-  while ((i = hay.indexOf(needle, i)) !== -1) {
-    n += 1;
-    i += needle.length;
-  }
-  return n;
-}
-
 function check(full) {
   var rel = path.relative(ROOT, full).split(path.sep).join("/");
   var html = fs.readFileSync(full, "utf8");
-  var total = count(html, apollo.SNIPPET);
-  var head = html.match(/<head>([\s\S]*?)<\/head>/);
   checked += 1;
-  if (!head) {
-    errors.push(rel + " has no <head>");
-    return;
-  }
-  var inHead = count(head[1], apollo.SNIPPET);
-  if (inHead !== 1 || total !== 1) {
-    errors.push(rel + " has the Apollo snippet " + total + " time(s) in the file and " + inHead + " time(s) in <head>");
+  if ((apollo.SNIPPET && html.indexOf(apollo.SNIPPET) !== -1) || html.indexOf("aplo-evnt.com") !== -1 || html.indexOf("assets.apollo.io/micro/website-tracker") !== -1) {
+    errors.push(rel + " still includes the retired Apollo tracker");
   }
 }
 
@@ -55,4 +37,4 @@ if (errors.length) {
   errors.slice(0, 20).forEach(function (line) { console.error("  " + line); });
   process.exit(1);
 }
-console.log("Apollo tracker is in <head> exactly once on " + checked + " HTML pages.");
+console.log("Apollo tracker is absent on " + checked + " HTML pages.");

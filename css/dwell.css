@@ -32,6 +32,11 @@ html, body { overflow-x: hidden; max-width: 100%; }
   font: 700 13px/1.25 "Open Sans", Arial, sans-serif;
 }
 .now-strip small { display: block; font-weight: 400; color: var(--dwell-line); margin-top: 2px; }
+@media (max-width: 430px) {
+  .now-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; }
+  .now-strip .now-kicker { flex: 0 0 auto; }
+  .now-strip a { flex: 0 0 auto; min-width: 120px; }
+}
 .now-strip a[data-now="alert"] small {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
@@ -44,11 +49,16 @@ html, body { overflow-x: hidden; max-width: 100%; }
   background: var(--dwell-cream); border: 1px solid var(--dwell-line);
   display: flex; flex-direction: column; min-height: 280px;
 }
-.home-lead img.home-lead-photo { width: 100%; height: 220px; object-fit: cover; display: block; }
+.home-lead picture { display: block; }
+.home-lead img.home-lead-photo { width: 100%; height: 220px; object-fit: cover; display: block; aspect-ratio: 16 / 10; }
 .home-lead-copy { padding: 14px 16px 16px; }
 .home-lead h1, .home-lead .home-lead-title {
   font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15;
   margin: 0 0 8px; color: var(--dwell-ink);
+}
+@media (max-width: 360px) {
+  .home-lead h1, .home-lead .home-lead-title { font-size: 22px; }
+  .home-lead img.home-lead-photo { height: 72px; }
 }
 .home-lead .dek { margin: 0 0 12px; color: var(--dwell-muted); font-size: 15px; }
 .home-lead-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -202,6 +212,8 @@ body.dir-page .dir-claim-slim a {
 }
 .ad-unit[data-ad-slot], .ad-lb-slot[data-ad-slot] { position: relative; }
 .ad-lb { min-height: 90px; }
+.ad-lb-slot { min-height: 120px; }
+.ad-unit img { width: auto; height: auto; }
 .ad-half { min-height: 600px; }
 .ad-box { min-height: 250px; }
 .ad-foot { min-height: 100px; }
@@ -211,7 +223,7 @@ body.dir-page .dir-claim-slim a {
 .thumb-nav { display: none; }
 @media (max-width: 767px) {
   .home-atf { grid-template-columns: 1fr; }
-  .home-lead img.home-lead-photo { height: 180px; }
+  .home-lead img.home-lead-photo { height: 88px; }
   .keep-grid, .dir-news-grid, .cond-box dl { grid-template-columns: 1fr; }
   .sy-drawer { width: 100vw; }
   .thumb-nav {

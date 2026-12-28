@@ -478,7 +478,7 @@ function header(root) {
     '<div class="hd-bar"><div class="inner">' +
     '<a class="wordmark" href="' + root + 'index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="' + root + 'img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>' +
     '<a class="hd-it" href="' + root + 'index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="' + root + 'img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>' +
-    '<div class="hd-right"><a class="ask" href="#" data-open-chat aria-label="Ask Sylvia, your AI travel expert"><img src="' + root + 'sylvia.jpg" alt=""><span>Sylvia<small>Your AI travel expert · Iceland</small></span></a></div>' +
+    '<div class="hd-right"><a class="ask" href="#" data-open-chat aria-label="Ask Sylvia, your AI travel expert"><picture><source type="image/webp" srcset="' + root + 'sylvia-96.webp 96w, ' + root + 'sylvia-192.webp 192w, ' + root + 'sylvia.webp 400w" sizes="40px"><img src="' + root + 'sylvia.jpg" alt="" width="40" height="40"></picture><span>Sylvia<small>Your AI travel expert · Iceland</small></span></a></div>' +
     "</div></div>" +
     '<nav class="hd-nav"><div class="inner">' + nav +
     '<div class="nav-tools"><span class="heart" aria-hidden="true">♥</span>' +
@@ -531,7 +531,7 @@ function footer(root, photo) {
     '<div class="ft-brand"><a class="brand-lock" href="' + root + 'index.html" aria-label="Iceland365 home"><img src="' + root + 'img/brand/iceland365-A-lockup-dark-no-subline.svg" width="260" height="40" alt="Iceland365"></a>' +
     '<p class="brand-line">Iceland365 and Sylvia, your AI travel expert.</p>' +
     '<a class="ft-ask" href="#" data-open-chat><span class="av" aria-hidden="true">S</span><span class="t"><b>Ask Sylvia</b><small>Your AI travel expert</small></span><span class="pill">Chat</span></a>' +
-    '<nav class="grp" aria-labelledby="g-about" style="margin-top:22px"><h2 id="g-about">About</h2><ul>' +
+    '<nav class="grp" aria-labelledby="g-about" style="margin-top:24px"><h2 id="g-about">About</h2><ul>' +
     a(root + "about.html", "About Iceland365") + a(root + "about.html", "Contact") +
     a(root + "creators/work-with-creators/", "Work with creators") +
     "</ul></nav></div></div>" +
@@ -641,7 +641,6 @@ function renderPage(rel, opts) {
   if (opts.extraLd) ld.push(opts.extraLd);
   var html = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n" +
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
-    apollo.SNIPPET + "\n" +
     adsense.META + "\n" +
     adsense.SCRIPT + "\n" +
     "<title>" + esc(opts.title) + "</title>\n" +
