@@ -6,8 +6,9 @@
 .article ul.story-list { margin: 0 0 1em 1.2em; padding: 0; }
 .article ul.story-list li { font-size: 16px; line-height: 1.55; margin: 0 0 .4em; }
 .article h2 { font-size: 22px; margin: 1.2em 0 8px; }
-.story-table-wrap { overflow-x: auto; margin: 0 0 1em; }
-.article table.story-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+.story-page .article, .story-page .rail { min-width: 0; }
+.story-table-wrap { overflow-x: auto; max-width: 100%; margin: 0 0 1em; -webkit-overflow-scrolling: touch; }
+.article table.story-table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
 .article table.story-table th, .article table.story-table td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
 .article table.story-table th { background: var(--mint-2); font-weight: 700; }
 .story-note { background: var(--yellow-panel); border-left: 4px solid #EFBC2A; padding: 10px 14px; font-size: 15px; }
