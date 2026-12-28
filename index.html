@@ -3,6 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove main.sheet. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "100px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <meta name="google-site-verification" content="BKd87QmKTXiP_nz6yUv1WZJoEKM0VGdfRWuIgl6Lu7Y">
@@ -36,10 +47,13 @@
   <meta property="og:description" content="News, events, roads and weather for visitors to Iceland, with Sylvia, your AI travel expert.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://iceland365.is/index.html">
-  <meta property="og:image" content="https://iceland365.is/img/banner-east.jpg">
+  <meta property="og:image" content="https://iceland365.is/img/lagoon-jokulsarlon.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://iceland365.is/img/banner-east.jpg">
+  <meta name="twitter:image" content="https://iceland365.is/img/lagoon-jokulsarlon.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/OpenSans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/OpenSans-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Newsreader-normal-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/zone-swap.css">
   <link rel="stylesheet" href="css/home-v4.css">
@@ -106,7 +120,7 @@
         <a data-now="alert" href="practical.html">Safety<small>112 and SafeTravel</small></a>
       </nav>
       <div class="zs-stage home-atf">
-        <article class="home-lead" id="home-lead">
+        <article class="home-lead" id="home-lead" data-lead-ready="1">
           <picture>
             <source type="image/webp" srcset="img/lagoon-jokulsarlon-400.webp 400w, img/lagoon-jokulsarlon-800.webp 800w, img/lagoon-jokulsarlon.webp 1280w" sizes="(max-width: 990px) 100vw, 640px">
             <img class="home-lead-photo" src="img/lagoon-jokulsarlon.jpg" width="1280" height="800" alt="Icebergs on Jökulsárlón glacial lagoon below a snow covered glacier" fetchpriority="high">

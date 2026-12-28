@@ -371,6 +371,7 @@
      Weather and Roads card (home) or the article byline (other pages). House mode only. */
   function oneAboveHero() {
     if (!HOUSE_ADS.length || !isMobile()) return;
+    if (document.getElementById("zone-home")) return; /* homepage: keep the first-paint slot to protect CLS */
     var slots = document.querySelectorAll(".ad-lb-slot:not(.ad-skin-mobile)");
     if (!slots.length) return;
     var slot = slots[0];

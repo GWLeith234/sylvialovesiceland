@@ -7,7 +7,7 @@ var root = path.join(__dirname, "..");
 var swSrc = fs.readFileSync(path.join(root, "sw.js"), "utf8");
 var ORIGIN = "https://iceland365.is";
 
-assert.ok(swSrc.indexOf('VERSION = "2026-12-28.1"') !== -1, "cache version bumped");
+assert.ok(swSrc.indexOf('VERSION = "2026-12-28.2"') !== -1, "cache version bumped");
 assert.ok(swSrc.indexOf("function cleanNavigationResponse") !== -1, "redirect cleaner is present");
 assert.ok(swSrc.indexOf("function networkOnlyPage") !== -1, "HTML stays network only");
 

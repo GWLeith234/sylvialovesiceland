@@ -25,7 +25,8 @@ var DEFAULT_IMAGE = ORIGIN + DEFAULT_PATH;
  * type card for this story's link preview on 15 Dec 2026 (CC BY-SA photos stay out of og:image). */
 var SHARE_OVERRIDE = {
   "article-2026-12-15-olfusa-bridge-tower-rises.html": "img/news/2026-12-15/08-olfusa-og-type-card-16x9.jpg",
-  "article-2026-12-27-late-december-sunrise-iceland-short-days.html": "img/lagoon-jokulsarlon.jpg"
+  "article-2026-12-27-late-december-sunrise-iceland-short-days.html": "img/lagoon-jokulsarlon.jpg",
+  "index.html": "img/lagoon-jokulsarlon.jpg"
 };
 function shareImageFor(file) {
   return ORIGIN + (SHARE_OVERRIDE[file] || DEFAULT_PATH);

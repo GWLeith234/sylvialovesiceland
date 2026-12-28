@@ -136,15 +136,14 @@
     st.textContent =
       "#sli-consent{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;max-width:none;margin:0;" +
       "background:#F7F4EA;color:#122126;border:0;border-top:3px solid #0A3D38;border-radius:0;" +
-      "padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px));font:12px/1.25 \"Open Sans\",system-ui,sans-serif;" +
-      "display:flex;flex-wrap:nowrap;align-items:center;gap:6px;box-shadow:0 -4px 16px rgba(0,0,0,.08)}" +
-      "#sli-consent p{margin:0;flex:1 1 auto;min-width:0}#sli-consent .row{display:flex;gap:6px;flex:0 0 auto}" +
-      "#sli-consent button{min-height:32px;padding:4px 8px;border:2px solid #0A3D38;border-radius:6px;" +
-      "background:#F7F4EA;color:#0A3D38;font:700 12px \"Open Sans\",system-ui,sans-serif;cursor:pointer;white-space:nowrap}" +
+      "padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));font:14px/1.35 \"Open Sans\",system-ui,sans-serif;" +
+      "display:flex;flex-wrap:wrap;align-items:center;gap:8px;box-shadow:0 -4px 16px rgba(0,0,0,.08)}" +
+      "#sli-consent p{margin:0;flex:1 1 180px}#sli-consent .row{display:flex;gap:8px;flex:0 0 auto}" +
+      "#sli-consent button{min-height:44px;min-width:44px;padding:8px 12px;border:2px solid #0A3D38;border-radius:6px;" +
+      "background:#F7F4EA;color:#0A3D38;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer}" +
       "#sli-consent button:hover{background:#C9DDD5}" +
       "#sli-consent button:focus-visible{outline:3px solid #0A3D38;outline-offset:2px}" +
-      "@media (max-width:767px){#sli-consent{bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px));padding-bottom:4px}}" +
-      "@media (max-width:360px){#sli-consent{flex-wrap:nowrap}#sli-consent p{font-size:11px}#sli-consent button{font-size:11px;padding:4px 6px}}" +
+      "@media (max-width:767px){#sli-consent{bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px));padding-bottom:8px}}" +
       "@media (min-width:768px){#sli-consent{bottom:0}}" +
       "#sli-consent a{color:#122126;text-decoration:underline}";
     document.head.appendChild(st);
@@ -153,7 +152,7 @@
     d.setAttribute("role", "region");
     d.setAttribute("aria-label", "Analytics choice");
     d.innerHTML =
-      "<p>Analytics? <a href=\"" + privacyHref() + "\">Privacy</a></p>" +
+      "<p>May we use Google Analytics to count visits? Cookies only if you accept. <a href=\"" + privacyHref() + "\">Privacy</a></p>" +
       '<div class="row"><button type="button" data-c="granted">Accept analytics</button>' +
       '<button type="button" data-c="denied">No thanks</button></div>';
     d.addEventListener("click", function (e) {
@@ -199,11 +198,25 @@
     }
   }
 
+  function armBanner() {
+    var shown = false;
+    function show() {
+      if (shown || read()) return;
+      shown = true;
+      banner();
+    }
+    window.addEventListener("scroll", function () {
+      if ((window.pageYOffset || 0) > 24) show();
+    }, { passive: true });
+    window.addEventListener("pointerdown", show, { once: true });
+    window.addEventListener("keydown", show, { once: true });
+  }
+
   function start() {
     footerLink();
     var v = read();
     if (v === "granted") loadTag();
-    else if (v !== "denied") banner();
+    else if (v !== "denied") armBanner();
     window.__i365ConsentReady = true;
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

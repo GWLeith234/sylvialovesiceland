@@ -102,7 +102,7 @@
     if (!document.getElementById("zone-home")) return;
     var latest = $(".latest a[href*='article-']") || $(".latest a");
     var leadHost = $("#home-lead");
-    if (leadHost && latest) {
+    if (leadHost && latest && leadHost.getAttribute("data-lead-ready") !== "1") {
       var href = latest.getAttribute("href");
       var kicker = ($(".latest .kicker") || {}).textContent || "Latest story";
       var title = (($(".latest h1") || $(".latest h2") || {}).textContent) || latest.textContent;
@@ -137,11 +137,7 @@
       fillNow(strip);
     }
 
-    if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
-      var slot = document.querySelector(".ad-lb-slot");
-      var after = document.getElementById("home-lead") || document.querySelector(".home-atf");
-      if (slot && after && after.parentNode) after.parentNode.insertBefore(slot, after.nextSibling);
-    }
+    /* Keep the leaderboard in its first-paint slot so moving it cannot shift main.sheet. */
 
     getJSON("data/iceland-today.json").then(function (ep) {
       var list = $("#chapter-jumps");

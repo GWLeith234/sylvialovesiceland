@@ -1,21 +1,29 @@
 @font-face {
+  font-family: 'Open Sans Fallback';
+  src: local('Arial');
+  size-adjust: 105.5%;
+  ascent-override: 96%;
+  descent-override: 26%;
+  line-gap-override: 0%;
+}
+@font-face {
   font-family: 'Open Sans';
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
   src: url(OpenSans-400.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Open Sans';
   font-style: normal;
   font-weight: 700;
-  font-display: swap;
+  font-display: optional;
   src: url(OpenSans-700.woff2) format('woff2');
 }
 @font-face {
   font-family: 'Open Sans';
   font-style: normal;
   font-weight: 800;
-  font-display: swap;
+  font-display: optional;
   src: url(OpenSans-800.woff2) format('woff2');
 }

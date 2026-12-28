@@ -150,6 +150,7 @@
     var old = document.querySelector(".slot-alert");
     if (old) old.parentNode.removeChild(old);
     document.body.classList.remove("has-st-alerts");
+    document.documentElement.classList.remove("st-alert-pending");
     document.documentElement.style.removeProperty("--st-alert-h");
     window.removeEventListener("resize", syncHeight);
   }
@@ -217,6 +218,7 @@
     slot.appendChild(bar);
     hd.parentNode.insertBefore(slot, hd);
     document.body.classList.add("has-st-alerts");
+    document.documentElement.classList.remove("st-alert-pending");
 
     var details = slot.querySelector("#st-alert-details");
     var toggle = slot.querySelector(".st-alert-toggle");
