@@ -5,6 +5,8 @@
  * - HTML (the homepage, every article, every other page): network only. This worker never stores an HTML page and never
  *   answers a navigation with a page it saved earlier. A new story is whatever the server sends now.
  *   fetch uses cache:"reload" so the browser HTTP cache cannot satisfy the navigation either.
+ *   Redirects are followed, then a clean Response is rebuilt when the network hop was redirected, because iOS Safari
+ *   rejects a navigation respondWith() whose Response.redirected is true.
  *   The only fallback is offline.html, and only when that fetch fails (offline, DNS, connection reset).
  * - CSS, JS and data/*.json: network first, revalidated, and a saved copy is used only when the network fails.
  *   There is no timer that prefers an old file while the network is still working, so a new page is not painted with old CSS.
@@ -12,7 +14,7 @@
  * - KILL SWITCH: replace this file with sw.kill.js (see docs/PWA.md). It clears every cache and unregisters itself.
  * Bump VERSION whenever this file or offline.html changes in a way you want clients to drop old caches for. */
 "use strict";
-var VERSION = "2026-12-09.2";
+var VERSION = "2026-12-27.1";
 var PREFIX = "iceland365-pwa-";
 var C_SHELL = PREFIX + "shell-" + VERSION;
 var C_ASSETS = PREFIX + "assets-" + VERSION;
@@ -76,6 +78,30 @@ function offline() {
   });
 }
 
+/* Navigation requests use redirect:"manual". WebKit then rejects event.respondWith() if the
+ * Response has redirected === true ("Response served by service worker has redirections").
+ * Fetch with redirect:"follow" so slash and http→https hops resolve inside the worker, then
+ * rebuild a clean Response when that hop was redirected. Returning opaqueredirect from
+ * redirect:"manual" is spec-legal, but iOS Safari standalone PWAs have mishandled it. */
+function cleanNavigationResponse(r) {
+  if (!r || !r.redirected) return r;
+  var read = typeof r.blob === "function" ? r.blob() : r.arrayBuffer();
+  return Promise.resolve(read).then(function (body) {
+    var headers = new Headers(r.headers);
+    /* Body is already decoded; copying encoding/length would make Safari decode it twice. */
+    headers.delete("content-encoding");
+    headers.delete("content-length");
+    headers.delete("transfer-encoding");
+    var status = r.status;
+    var nullBody = status === 204 || status === 205 || status === 304;
+    return new Response(nullBody ? null : body, {
+      status: status,
+      statusText: r.statusText,
+      headers: headers
+    });
+  });
+}
+
 /* Network only. Never reads or writes an HTML page cache.
  * A fresh Request (not the navigation Request itself) so cache:"reload" is actually applied.
  * Passing the navigate Request through and overriding cache can throw, and a throw here would
@@ -85,7 +111,7 @@ function networkOnlyPage(event) {
     cache: "reload",
     credentials: "same-origin",
     redirect: "follow"
-  }).catch(function () { return offline(); });
+  }).then(cleanNavigationResponse).catch(function () { return offline(); });
 }
 
 /* Network first with no short timeout. The saved copy is only for a failed network, never for a slow one. */
