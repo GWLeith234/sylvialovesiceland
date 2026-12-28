@@ -20,11 +20,13 @@
   display: none !important;
 }
 
-body.has-st-alerts {
+body.has-st-alerts,
+html.st-alert-pending body {
   padding-top: calc(var(--hd) + var(--st-alert-h, 0px)) !important;
 }
 
-body.has-st-alerts .site-hd {
+body.has-st-alerts .site-hd,
+html.st-alert-pending .site-hd {
   top: var(--st-alert-h, 0px);
 }
 

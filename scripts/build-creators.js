@@ -282,7 +282,6 @@ function page(rel, opts) {
   var ld = '<script type="application/ld+json">' + JSON.stringify(crumbLd(crumbs)).replace(/</g, "\\u003c") + "</script>";
   return "<!DOCTYPE html>\n<html lang=\"en\" data-theme=\"light\">\n<head>\n" +
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
-    apollo.SNIPPET + "\n" +
     adsense.META + "\n" +
     adsense.SCRIPT + "\n" +
     "<title>" + esc(opts.title) + "</title>\n" +

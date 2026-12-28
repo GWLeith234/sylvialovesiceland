@@ -44,7 +44,7 @@ assert.ok(block.indexOf("var(--forest, #1F4D3A)") !== -1, "forest has a fallback
 assert.ok(block.indexOf("0 4px 12px") !== -1, "panel uses the dock shadow");
 assert.ok(css.indexOf(".sy-btn picture") !== -1, "picture does not change the bar");
 
-assert.ok(sw.indexOf('VERSION = "2026-12-27.1"') !== -1, "cache version bumped");
+assert.ok(sw.indexOf('VERSION = "2026-12-28.2"') !== -1, "cache version bumped");
 assert.ok(sw.indexOf("sylvia-bar-96.webp") !== -1 && sw.indexOf("sylvia-bar-192.jpg") !== -1, "avatars precached");
 assert.ok(sw.indexOf("function networkOnlyPage") !== -1, "HTML stays network only");
 assert.ok(sw.indexOf('req.mode === "navigate"') !== -1, "navigations still network only");
@@ -53,7 +53,7 @@ assert.ok(privacy.indexOf("does not load when a page opens") !== -1, "privacy pa
 assert.ok(privacy.indexOf("opens the chat drawer immediately") !== -1, "a tap opens chat without waiting on analytics");
 assert.ok(chat.indexOf("sy-drawer") !== -1, "branded trip drawer");
 assert.ok(chat.indexOf('queryFlag("sylvia")') !== -1, "QR ?sylvia=1 opens Ask Sylvia");
-assert.ok(chat.indexOf("qrHoldSylvia") !== -1, "Ask Sylvia waits while the QR install prompt is up");
+assert.ok(chat.indexOf('queryFlag("sylvia")') !== -1, "Ask Sylvia opens from the QR Sylvia flag");
 assert.ok(chat.indexOf("function tap(") !== -1 && chat.indexOf("tap();") !== -1, "QR open uses the existing drawer tap");
 assert.ok(chat.indexOf("startLive()") !== -1, "live chat still starts from the drawer button");
 assert.ok(chat.indexOf("Answer the choice above to start chat.") === -1, "chat is not gated on the analytics banner");

@@ -102,19 +102,28 @@
     if (!document.getElementById("zone-home")) return;
     var latest = $(".latest a[href*='article-']") || $(".latest a");
     var leadHost = $("#home-lead");
-    if (leadHost && latest) {
+    if (leadHost && latest && leadHost.getAttribute("data-lead-ready") !== "1") {
       var href = latest.getAttribute("href");
       var kicker = ($(".latest .kicker") || {}).textContent || "Latest story";
-      var title = ($(".latest h1") || {}).textContent || latest.textContent;
+      var title = (($(".latest h1") || $(".latest h2") || {}).textContent) || latest.textContent;
       var dek = ($(".latest .teaser") || {}).textContent || "";
       var region = (kicker.split("·")[0] || "").trim();
       var dir = REGION_DIR[region] || "directory/";
-      var img = region === "South" ? "img/banner-south.jpg" : "img/banner-east.jpg";
+      var winterLead = href.indexOf("late-december-sunrise") !== -1;
+      var img = winterLead ? "img/lagoon-jokulsarlon.jpg" : (region === "South" ? "img/banner-south.jpg" : "img/banner-east.jpg");
+      var webp = winterLead
+        ? "img/lagoon-jokulsarlon-400.webp 400w, img/lagoon-jokulsarlon-800.webp 800w, img/lagoon-jokulsarlon.webp 1280w"
+        : (region === "South"
+          ? "img/banner-south-400.webp 400w, img/banner-south-800.webp 800w, img/banner-south.webp 1400w"
+          : "img/banner-east-400.webp 400w, img/banner-east-800.webp 800w, img/banner-east.webp 1400w");
+      var alt = winterLead ? "Icebergs on Jökulsárlón glacial lagoon below a snow covered glacier" : "";
+      var dim = winterLead ? ' width="1280" height="800"' : (region === "South" ? ' width="2400" height="1591"' : ' width="2400" height="1350"');
       leadHost.innerHTML =
-        '<img class="home-lead-photo" src="' + img + '" alt="">' +
+        '<picture><source type="image/webp" srcset="' + webp + '" sizes="(max-width: 990px) 100vw, 640px">' +
+        '<img class="home-lead-photo" src="' + img + '"' + dim + ' alt="' + alt + '" fetchpriority="high"></picture>' +
         '<div class="home-lead-copy">' +
           '<p class="kicker">' + esc(kicker) + "</p>" +
-          '<p class="home-lead-title">' + esc(title) + "</p>" +
+          '<h1 class="home-lead-title">' + esc(title) + "</h1>" +
           '<p class="dek">' + esc(dek) + "</p>" +
           '<div class="home-lead-actions">' +
             '<a class="read" href="' + esc(href) + '">Read full story</a>' +
@@ -128,11 +137,7 @@
       fillNow(strip);
     }
 
-    if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
-      var slot = document.querySelector(".ad-lb-slot");
-      var after = document.getElementById("home-lead") || document.querySelector(".home-atf");
-      if (slot && after && after.parentNode) after.parentNode.insertBefore(slot, after.nextSibling);
-    }
+    /* Keep the leaderboard in its first-paint slot so moving it cannot shift main.sheet. */
 
     getJSON("data/iceland-today.json").then(function (ep) {
       var list = $("#chapter-jumps");

@@ -546,11 +546,12 @@
   }
   var qrSylviaOpened = false;
   function consentSettled() {
+    if (queryFlag("sylvia")) return true;
     if (document.getElementById("sli-consent")) return false;
     return answered();
   }
   function pwaHoldingSylvia() {
-    return queryFlag("pwa") && window.SLI && window.SLI.qrHoldSylvia;
+    return false;
   }
   function openSylviaFromQr() {
     if (!queryFlag("sylvia") || qrSylviaOpened) return;

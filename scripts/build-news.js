@@ -3,7 +3,7 @@
  * Article files are the source of truth. This writes data/articles.json,
  * the news list in news.html, and the home Latest cards in index.html.
  * It also fills a missing canonical link, og:image, and twitter:image,
- * and inserts the Apollo website tracker and AdSense verification tags once, early in <head>.
+ * and inserts AdSense verification tags once, early in <head>. The retired Apollo tracker is stripped if found.
  * A missing meta description is an error: write that from the story.
  *
  *   node scripts/build-news.js
@@ -24,7 +24,9 @@ var DEFAULT_IMAGE = ORIGIN + DEFAULT_PATH;
 /* Per-story share image: one named exception to the rule above. George approved the
  * type card for this story's link preview on 15 Dec 2026 (CC BY-SA photos stay out of og:image). */
 var SHARE_OVERRIDE = {
-  "article-2026-12-15-olfusa-bridge-tower-rises.html": "img/news/2026-12-15/08-olfusa-og-type-card-16x9.jpg"
+  "article-2026-12-15-olfusa-bridge-tower-rises.html": "img/news/2026-12-15/08-olfusa-og-type-card-16x9.jpg",
+  "article-2026-12-27-late-december-sunrise-iceland-short-days.html": "img/lagoon-jokulsarlon.jpg",
+  "index.html": "img/lagoon-jokulsarlon.jpg"
 };
 function shareImageFor(file) {
   return ORIGIN + (SHARE_OVERRIDE[file] || DEFAULT_PATH);
@@ -259,7 +261,7 @@ function homeHtml(rows) {
   lines.push('        <article class="latest">');
   lines.push('          <a href="' + esc(lead.href) + '">');
   lines.push('            <p class="kicker">' + esc(lead.region) + " · " + esc(lead.dateLabel) + "</p>");
-  lines.push("            <h1>" + esc(lead.title) + "</h1>");
+  lines.push("            <h2>" + esc(lead.title) + "</h2>");
   lines.push('            <p class="teaser">' + esc(lead.summary) + "</p>");
   lines.push("          </a>");
   lines.push('          <p class="byline-note">' + esc(AI_LINE) + "</p>");

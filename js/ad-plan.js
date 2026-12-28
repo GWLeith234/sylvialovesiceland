@@ -99,9 +99,10 @@
   fill(document.querySelector(".rail .ad-half"), anchor(P.half, "300x600"));
   fill(document.querySelector(".rail .ad-box"), anchor(P.box, "300x250"));
   fill(document.querySelector(".ad-infeed"), anchor(P.feed, "300x250"));
-  /* leaderboard slot under the masthead: 728x90 on tablet, 300x120 on phone, hidden at 1050+ */
-  var lb = document.querySelector(".ad-lb-slot:not(.ad-skin-mobile) .ad-unit");
-  fill(lb, '<span class="ap-t">' + anchor(P.t728, "728x90") + '</span><span class="ap-p">' + anchor(P.ptop, "300x120") + "</span>");
+  /* leaderboard: masthead slot on tablet/desktop, static below-lead slot on phone, hidden at 1050+ */
+  var lbUnits = document.querySelectorAll(".ad-lb-slot:not(.ad-skin-mobile) .ad-unit");
+  var lbHtml = '<span class="ap-t">' + anchor(P.t728, "728x90") + '</span><span class="ap-p">' + anchor(P.ptop, "300x120") + "</span>";
+  for (var lbi = 0; lbi < lbUnits.length; lbi++) fill(lbUnits[lbi], lbHtml);
   /* phone footer slot: in flow, not sticky (the Ask Sylvia bar owns the sticky bottom position). Same unit, same creative.
      Home: before the Regions heading, so it is the second unit in the main column after the Latest Story block.
      Article pages: right after the first body paragraph. Other pages keep it where the markup puts it, after the main column. */
@@ -133,7 +134,7 @@
     var bookHd = document.getElementById("book");
     var bookFallback = document.getElementById("book-fallback");
     if (bookHd) bookHd.hidden = false;
-    if (bookFallback) bookFallback.hidden = !!shown;
+    if (bookFallback) bookFallback.hidden = true;
     if (bookHd && location.hash === "#book") {
       bookHd.scrollIntoView({ block: "start" });
     }
@@ -163,7 +164,7 @@
       unit.querySelectorAll("a.ap-a").forEach(function (a2) { var k2 = keyFor(a2); if (k2) live[k2] = null; });
       hide(unit);
       unit.setAttribute("data-ad-failed", "1");
-      if (unit === lb && unit.parentNode && unit.parentNode.classList.contains("ad-lb-slot")) hide(unit.parentNode);
+      if (unit.parentNode && unit.parentNode.classList.contains("ad-lb-slot") && unit.classList.contains("ad-lb")) hide(unit.parentNode);
     }
     function onFail(im) {
       if (done || !im || im.tagName !== "IMG") return;
@@ -201,5 +202,7 @@
   guard(document.querySelector(".rail .ad-box"), fixed("box"));
   guard(document.querySelector(".ad-infeed"), fixed("feed"));
   guard(foot, fixed("foot"));
-  guard(lb, function (a) { return a.closest(".ap-t") ? "t728" : a.closest(".ap-p") ? "ptop" : null; });
+  for (var lbj = 0; lbj < lbUnits.length; lbj++) {
+    guard(lbUnits[lbj], function (a) { return a.closest(".ap-t") ? "t728" : a.closest(".ap-p") ? "ptop" : null; });
+  }
 })();

@@ -34,7 +34,7 @@
   };
   var cred = hero.querySelector(".zs-credit");
   if (!cred) { cred = document.createElement("p"); cred.className = "zs-credit"; hero.appendChild(cred); }
-  var open = document.createElement("a"); open.className = "zs-open"; open.hidden = true; if (copy) copy.appendChild(open);
+  var open = document.createElement("a"); open.className = "zs-open"; open.href = "index.html"; open.hidden = true; if (copy) copy.appendChild(open);
   /* Homepage ATF no longer docks the Google map. Keep chip selection; leave the map hidden. */
   var live = false;
   var hold = document.createElement("div"); hold.className = "gmap-hold";

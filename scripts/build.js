@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Run the story index, the directory, the creator directory, the sitemap, and the Apollo tracker check.
+/* Run the story index, the directory, the creator directory, the sitemap, and the retired Apollo tracker check.
  *   node scripts/build.js
  *   node scripts/build.js --check
  *

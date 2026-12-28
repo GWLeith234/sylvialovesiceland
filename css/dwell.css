@@ -32,6 +32,11 @@ html, body { overflow-x: hidden; max-width: 100%; }
   font: 700 13px/1.25 "Open Sans", Arial, sans-serif;
 }
 .now-strip small { display: block; font-weight: 400; color: var(--dwell-line); margin-top: 2px; }
+@media (max-width: 430px) {
+  .now-strip { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 8px; }
+  .now-strip .now-kicker { flex: 0 0 auto; }
+  .now-strip a { flex: 0 0 auto; min-width: 120px; }
+}
 .now-strip a[data-now="alert"] small {
   display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 }
@@ -39,16 +44,30 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .home-atf {
   display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 14px;
   margin: 0 0 14px;
+  min-height: 280px;
 }
 .home-lead {
   background: var(--dwell-cream); border: 1px solid var(--dwell-line);
   display: flex; flex-direction: column; min-height: 280px;
+  max-width: 100%; min-width: 0; box-sizing: border-box;
 }
-.home-lead img.home-lead-photo { width: 100%; height: 220px; object-fit: cover; display: block; }
+.home-lead picture {
+  display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9;
+  background: #C9DDD5;
+}
+.home-lead img.home-lead-photo {
+  width: 100%; height: 100%; max-width: 100%; object-fit: cover; display: block;
+}
+@media (min-width: 375px) {
+  .home-lead picture { min-height: 180px; }
+}
 .home-lead-copy { padding: 14px 16px 16px; }
 .home-lead h1, .home-lead .home-lead-title {
   font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15;
   margin: 0 0 8px; color: var(--dwell-ink);
+}
+@media (max-width: 360px) {
+  .home-lead h1, .home-lead .home-lead-title { font-size: 22px; }
 }
 .home-lead .dek { margin: 0 0 12px; color: var(--dwell-muted); font-size: 15px; }
 .home-lead-actions { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -202,6 +221,8 @@ body.dir-page .dir-claim-slim a {
 }
 .ad-unit[data-ad-slot], .ad-lb-slot[data-ad-slot] { position: relative; }
 .ad-lb { min-height: 90px; }
+.ad-lb-slot { min-height: 120px; }
+.ad-unit img { width: auto; height: auto; }
 .ad-half { min-height: 600px; }
 .ad-box { min-height: 250px; }
 .ad-foot { min-height: 100px; }
@@ -209,9 +230,22 @@ body.dir-page .dir-claim-slim a {
 
 /* ---------- Mobile thumb nav + 44px targets ---------- */
 .thumb-nav { display: none; }
+.ad-lb-below-lead { display: none; }
 @media (max-width: 767px) {
-  .home-atf { grid-template-columns: 1fr; }
-  .home-lead img.home-lead-photo { height: 180px; }
+  /* Phone: lead story first, then the static leaderboard, then Right Now. Desktop keeps the masthead slot. */
+  body[data-ad-plan] .ad-lb-slot.ad-lb-top { display: none !important; }
+  .ad-lb-below-lead { display: block; padding: 12px 0 0; margin: 0; }
+  #zone-home { display: flex; flex-direction: column; gap: 12px; }
+  #zone-home .home-atf,
+  #zone-home.zs-on .zs-stage.home-atf { display: contents; }
+  .home-lead { order: 1; }
+  .ad-lb-below-lead { order: 2; }
+  #now-strip { order: 3; margin: 0; }
+  .zs-chips { order: 4; }
+  .home-hero-legacy { order: 5; }
+  .newscast-mod { order: 6; }
+  .zs-map { order: 7; }
+  .zs-status { order: 8; }
   .keep-grid, .dir-news-grid, .cond-box dl { grid-template-columns: 1fr; }
   .sy-drawer { width: 100vw; }
   .thumb-nav {

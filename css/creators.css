@@ -2,14 +2,14 @@
    Visual system follows the live directory and the approved 14 Dec 2026 mockup.
    Brand: forest #1F4D3A, ink #163528, orange #F28C28, cream #F5F1E8, sea #BFE3F2. Solid colours only. */
 
-@font-face{font-family:"Newsreader";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/Newsreader-normal-400.woff2") format("woff2")}
-@font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:swap;src:url("../fonts/Newsreader-italic-400.woff2") format("woff2")}
-@font-face{font-family:"Newsreader";font-weight:500;font-style:italic;font-display:swap;src:url("../fonts/Newsreader-italic-500.woff2") format("woff2")}
-@font-face{font-family:"Newsreader";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/Newsreader-normal-600.woff2") format("woff2")}
-@font-face{font-family:"Newsreader";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/Newsreader-normal-700.woff2") format("woff2")}
-@font-face{font-family:"Open Sans";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/OpenSans-400.woff2") format("woff2")}
-@font-face{font-family:"Open Sans";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/OpenSans-700.woff2") format("woff2")}
-@font-face{font-family:"Open Sans";font-weight:800;font-style:normal;font-display:swap;src:url("../fonts/OpenSans-800.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:normal;font-display:optional;src:url("../fonts/Newsreader-normal-400.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:400;font-style:italic;font-display:optional;src:url("../fonts/Newsreader-italic-400.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:500;font-style:italic;font-display:optional;src:url("../fonts/Newsreader-italic-500.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:600;font-style:normal;font-display:optional;src:url("../fonts/Newsreader-normal-600.woff2") format("woff2")}
+@font-face{font-family:"Newsreader";font-weight:700;font-style:normal;font-display:optional;src:url("../fonts/Newsreader-normal-700.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:400;font-style:normal;font-display:optional;src:url("../fonts/OpenSans-400.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;font-style:normal;font-display:optional;src:url("../fonts/OpenSans-700.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:800;font-style:normal;font-display:optional;src:url("../fonts/OpenSans-800.woff2") format("woff2")}
 
 :root{
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
