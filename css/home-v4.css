@@ -23,7 +23,7 @@ body[data-ad-plan].takeover-house .takeover-mark { display: none; }
   body[data-ad-plan] .ap-t { display: block; }
   body[data-ad-plan] .ad-foot { display: none !important; }
 }
-/* phone under 768: 300x120 above the headline, 320x100 footer slot inline (no sticky; Ask Sylvia owns the sticky bar) */
+/* phone under 768: 300x120 below the lead story, 320x100 footer slot inline (no sticky; Ask Sylvia owns the sticky bar) */
 @media (max-width: 767px) {
   body[data-ad-plan] .ap-t { display: none; }
   body[data-ad-plan] .ap-p { display: block; }

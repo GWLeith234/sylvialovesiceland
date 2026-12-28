@@ -49,9 +49,18 @@ html, body { overflow-x: hidden; max-width: 100%; }
 .home-lead {
   background: var(--dwell-cream); border: 1px solid var(--dwell-line);
   display: flex; flex-direction: column; min-height: 280px;
+  max-width: 100%; min-width: 0; box-sizing: border-box;
 }
-.home-lead picture { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 180px; background: #C9DDD5; }
-.home-lead img.home-lead-photo { width: 100%; height: auto; min-height: 180px; object-fit: cover; display: block; aspect-ratio: 16 / 9; }
+.home-lead picture {
+  display: block; width: 100%; max-width: 100%; aspect-ratio: 16 / 9;
+  background: #C9DDD5;
+}
+.home-lead img.home-lead-photo {
+  width: 100%; height: 100%; max-width: 100%; object-fit: cover; display: block;
+}
+@media (min-width: 375px) {
+  .home-lead picture { min-height: 180px; }
+}
 .home-lead-copy { padding: 14px 16px 16px; }
 .home-lead h1, .home-lead .home-lead-title {
   font-family: Newsreader, Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15;
@@ -221,9 +230,22 @@ body.dir-page .dir-claim-slim a {
 
 /* ---------- Mobile thumb nav + 44px targets ---------- */
 .thumb-nav { display: none; }
+.ad-lb-below-lead { display: none; }
 @media (max-width: 767px) {
-  .home-atf { grid-template-columns: 1fr; }
-  .home-lead picture, .home-lead img.home-lead-photo { min-height: 180px; aspect-ratio: 16 / 9; height: auto; }
+  /* Phone: lead story first, then the static leaderboard, then Right Now. Desktop keeps the masthead slot. */
+  body[data-ad-plan] .ad-lb-slot.ad-lb-top { display: none !important; }
+  .ad-lb-below-lead { display: block; padding: 12px 0 0; margin: 0; }
+  #zone-home { display: flex; flex-direction: column; gap: 12px; }
+  #zone-home .home-atf,
+  #zone-home.zs-on .zs-stage.home-atf { display: contents; }
+  .home-lead { order: 1; }
+  .ad-lb-below-lead { order: 2; }
+  #now-strip { order: 3; margin: 0; }
+  .zs-chips { order: 4; }
+  .home-hero-legacy { order: 5; }
+  .newscast-mod { order: 6; }
+  .zs-map { order: 7; }
+  .zs-status { order: 8; }
   .keep-grid, .dir-news-grid, .cond-box dl { grid-template-columns: 1fr; }
   .sy-drawer { width: 100vw; }
   .thumb-nav {
