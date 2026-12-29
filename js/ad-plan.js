@@ -91,7 +91,12 @@
   body.classList.remove("takeover-flora", "takeover-flora201", "takeover-nordurflug", "takeover-evx", "takeover-heli", "takeover-house");
   var w = C[P.wall];
   if (!(w.img && w.img.wall && w.img["300x600"]) || P.half !== P.wall) { release(); return; } /* house wallpaper pairs only */
-  body.classList.add("takeover-house"); if (bg) bg.style.backgroundImage = "url(" + w.img.wall + ")";
+  body.classList.add("takeover-house");
+  if (bg) {
+    bg.setAttribute("data-wall-src", w.img.wall);
+    if (typeof window.SLI_PLACE_WALL === "function") window.SLI_PLACE_WALL();
+    else bg.style.backgroundImage = "url(" + w.img.wall + ")";
+  }
   if (hit) { hit.setAttribute("data-adv", w.g); if (w.href) hit.setAttribute("href", String(w.href).replace("{size}", "1920x1200")); hit.setAttribute("aria-label", "Advertisement: " + (w.line || w.g)); hit.removeAttribute("data-ad"); }
   var marks = document.querySelectorAll(".takeover-mark");
   for (var i = 0; i < marks.length; i++) marks[i].textContent = "Advertisement";

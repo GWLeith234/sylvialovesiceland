@@ -109,7 +109,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 
 /* ---------- Story reading flow ---------- */
 .read-progress {
-  position: sticky; top: 0; z-index: 40; height: 4px; background: var(--dwell-line);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 4px; background: var(--dwell-line);
 }
 .read-progress > span { display: block; height: 4px; width: 0; background: var(--dwell-gold); }
 .read-time {
@@ -277,6 +277,14 @@ body.dir-page .dir-claim-slim a {
     flex-shrink: 0; width: auto;
   }
   a { display: inline-flex; align-items: center; }
+  a.st-alert-title {
+    display: -webkit-box;
+    min-height: 0;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
   .wordmark, .home-lead-photo, .tile, .keep-card, .sy-cite, .feed-item, .news-card, .latest a {
     display: revert;
   }
@@ -284,7 +292,16 @@ body.dir-page .dir-claim-slim a {
   .hd-search, .theme-btn, .sy-drawer-close, .st-alert-bar button, .st-alert-bar a {
     min-width: 44px; min-height: 44px;
   }
-  body.story-page .st-alert-title { min-width: 0; min-height: 0; }
+  .st-alert-bar a.st-alert-title, body.story-page .st-alert-title {
+    min-width: 0;
+    min-height: 0;
+    max-height: 32px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
   .zs-chips button, .region-bar a, .hd-nav a { min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
   .st-alert-bar { min-height: 44px; align-items: center; }
   body.story-page .st-alert-bar { height: auto; min-height: 44px; }

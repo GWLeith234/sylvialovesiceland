@@ -113,6 +113,24 @@ body.story-page .st-alert-details[hidden] { display: none !important; }
 
 /* Slots */
 .story-page .sx-slot:empty { display: none; }
+/* Empty billboard and rail slots keep their filled height until story-layout.js paints,
+   so DIV.sheet does not jump when the units arrive after first paint. */
+@media (min-width: 728px) and (max-width: 1049px) {
+  .story-page .sx-bb.sx-slot:empty,
+  .story-page .sx-bb { display: flex; min-height: 118px; }
+}
+@media (min-width: 991px) {
+  .story-page .rail .sx-half.sx-slot:empty,
+  .story-page .rail .sx-half { display: block; min-height: 623px; }
+  .story-page .rail .sx-box.sx-slot:empty,
+  .story-page .rail .sx-box { display: block; min-height: 273px; }
+}
+/* dwell.js inserts read-time, conditions, and the directory bridge after first paint.
+   Keep the article invisible until those nodes are in place so the story card does not jump.
+   A timeout in dwell.js reveals the article if the script stops early. */
+@media (scripting: enabled) {
+  body.story-page:not(.dwell-ready) .article { visibility: hidden; }
+}
 .story-page .sx-ad { width: auto; display: block; border: 1px solid #C9DDD5; background: #F7F4EA; max-width: 100%; }
 .story-page .sx-ad a { display: block; line-height: 0; overflow: hidden; }
 .story-page .sx-ad img { display: block; margin: 0 auto; height: auto; max-width: 100%; object-fit: contain; }

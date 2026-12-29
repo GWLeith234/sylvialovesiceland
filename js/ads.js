@@ -389,7 +389,8 @@
   function placeStoryWall() {
     var bg = document.querySelector(".takeover-bg");
     var src = bg && bg.getAttribute("data-wall-src");
-    if (!bg || !src || !document.body.classList.contains("story-page")) return;
+    if (!bg || !src) return;
+    if (!document.body.classList.contains("story-page") && !document.body.classList.contains("takeover-house") && !document.body.hasAttribute("data-ad-plan")) return;
     var W = window.innerWidth || 0;
     var sheet = 990;
     var gutter = Math.max(0, (W - sheet) / 2);
@@ -405,10 +406,17 @@
     var sizeR = Math.round(1920 * scaleR);
     var posL = Math.round(10 - 321 * scaleL);
     var posR = Math.round(W - 10 - (1468 + 130) * scaleR);
+    var yOff = 0;
+    var bar = document.querySelector(".region-bar");
+    if (bar) {
+      var br = bar.getBoundingClientRect();
+      var bgTop = bg.getBoundingClientRect().top;
+      if (br.height > 0) yOff = Math.max(0, Math.round(br.bottom - bgTop + 8));
+    }
     bg.style.backgroundImage = "url(\"" + src + "\"), url(\"" + src + "\")";
     bg.style.backgroundRepeat = "no-repeat, no-repeat";
     bg.style.backgroundSize = sizeL + "px auto, " + sizeR + "px auto";
-    bg.style.backgroundPosition = posL + "px top, " + posR + "px top";
+    bg.style.backgroundPosition = posL + "px " + yOff + "px, " + posR + "px " + yOff + "px";
   }
 
   function houseWall(el, num) {
@@ -562,6 +570,7 @@
     }
   }
 
+  window.SLI_PLACE_WALL = placeStoryWall;
   window.addEventListener("resize", placeStoryWall);
 
   if (document.readyState === "loading") {

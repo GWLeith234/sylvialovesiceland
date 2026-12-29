@@ -219,6 +219,7 @@
   /* ---------- story pages ---------- */
   function storyPage() {
     if (!document.body.classList.contains("story-page")) return;
+    setTimeout(function () { document.body.classList.add("dwell-ready"); }, 1200);
     var nav = $(".hd-nav .inner") || $(".hd-nav");
     if (nav && !nav.querySelector('a[href="directory/"], a[href$="/directory/"]')) {
       var a = document.createElement("a");
@@ -231,11 +232,8 @@
 
     var article = $(".article");
     if (!article) return;
-    if (window.matchMedia && window.matchMedia("(max-width: 767px)").matches) {
-      var topAd = document.querySelector(".ad-lb-slot, .sx-slot.sx-top, .sx-top");
-      var leadEnd = article.querySelector(".byline") || article.querySelector(".dek") || article.querySelector("h1");
-      if (topAd && leadEnd && leadEnd.parentNode) leadEnd.parentNode.insertBefore(topAd, leadEnd.nextSibling);
-    }
+    /* Keep the phone top unit where first paint reserved it. Moving it into the article
+       after load shoves DIV.sheet up and is the mobile story CLS jump. */
 
     if (!$(".read-progress")) {
       var bar = document.createElement("div");
@@ -342,6 +340,8 @@
         });
       }).catch(function () {});
     }
+
+    document.body.classList.add("dwell-ready");
   }
 
   /* ---------- directory ---------- */

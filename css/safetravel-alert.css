@@ -101,14 +101,41 @@ body.has-st-alerts .takeover-mark {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
+.st-alert-date { white-space: nowrap; }
 
 .st-alert-title:hover {
   color: #f2cd00;
 }
 @media (max-width: 430px) {
   .st-alert-attr { display: none; }
-  .st-alert-line { flex-wrap: nowrap; }
-  .st-alert-title { flex: 1 1 auto; }
+  .st-alert-line { flex-wrap: nowrap; align-items: center; }
+  .st-alert-bar { height: 44px; max-height: 44px; overflow: hidden; align-items: center; padding: 0; }
+  .st-alert-title {
+    display: -webkit-box;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 32px;
+    line-height: 16px;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+@media (max-width: 360px) {
+  .st-alert-bar { width: calc(100% - 12px); gap: 4px; }
+  .st-alert-more { display: none; }
+  .st-alert-toggle { padding: 0 4px; min-width: 44px; }
+  .st-alert-title {
+    font-size: 11px;
+    line-height: 15px;
+    max-height: 30px;
+    min-height: 0;
+    min-width: 0;
+  }
+  .st-alert-date { white-space: nowrap; }
 }
 
 .st-alert-more {

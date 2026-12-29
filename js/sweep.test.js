@@ -34,7 +34,7 @@ assert.ok(siteCss.indexOf('a[href="events.html"]') === -1 || siteCss.indexOf('.h
 assert.ok(siteCss.indexOf("max-width: 9.5em") === -1, "weather chip is not clipped at tablet");
 assert.ok(weather.indexOf('max-width: 990px') !== -1, "tablet weather label is shortened");
 
-["events.html", "about.html", "practical.html", "roads.html", "region-reykjavik.html", "region-south.html"].forEach(function (f) {
+["events.html", "about.html", "practical.html", "roads.html", "region-reykjavik.html", "region-south.html", "article-reykjavik.html", "article-north.html", "news.html"].forEach(function (f) {
   var t = read(f);
   assert.ok(t.indexOf("has-header-ad") !== -1, f + " has header ad class");
   assert.ok(t.indexOf('href="css/header-ad.css"') !== -1, f + " loads header-ad.css");
@@ -70,8 +70,20 @@ assert.ok(siteCss.indexOf(".book-adj {") !== -1 && siteCss.indexOf("min-height: 
 assert.ok(index.indexOf("gilsi.tourdesk.is") !== -1, "home booking stays on gilsi.tourdesk.is");
 assert.ok(index.indexOf("whatson.tourdesk.is") === -1, "home does not use whatson.tourdesk.is");
 assert.ok(index.indexOf('id="book"') < index.indexOf("Latest Story"), "Book today fills the left home column");
-assert.ok(layout.indexOf("skinOn") !== -1, "story rail avoids duplicating the visible skin creative");
-assert.ok(read("js/ads.js").indexOf("placeStoryWall") !== -1, "story wallpaper is placed so each gutter logo stays fully visible");
+assert.ok(layout.indexOf("c.adv === API.skin && c.img[\"300x600\"]") !== -1, "story rail 300x600 stays paired with the wallpaper advertiser");
+assert.ok(layout.indexOf("skinOn") === -1, "story rail does not swap the pair advertiser when the skin is visible");
+assert.ok(read("js/ads.js").indexOf("placeStoryWall") !== -1, "wallpaper is placed so each gutter logo stays fully visible");
+assert.ok(read("js/ads.js").indexOf("data-ad-plan") !== -1, "gutter wallpaper placement also runs on ad-plan templates");
+assert.ok(read("js/ad-plan.js").indexOf("SLI_PLACE_WALL") !== -1, "homepage and page templates call the gutter wallpaper placer");
+assert.ok(read("js/dwell.js").indexOf("insertBefore(topAd") === -1, "phone story top ad stays above the sheet");
+assert.ok(storyCss.indexOf("dwell-ready") !== -1, "story article stays hidden until dwell widgets mount");
+assert.ok(storyCss.indexOf("visibility: hidden") !== -1, "story article is invisible until dwell-ready");
+assert.ok(storyCss.indexOf(".story-page .sx-bb.sx-slot:empty") !== -1, "empty story billboard keeps its reserved height");
+assert.ok(siteCss.indexOf("scroll-margin-top: calc(var(--hd) + 16px)") !== -1, "headings clear the sticky header");
+assert.ok(siteCss.indexOf(".story-card") !== -1 && siteCss.indexOf("footer a") !== -1, "story cards and footer anchors clear the sticky header");
+assert.ok(read("css/safetravel-alert.css").indexOf("st-alert-date") !== -1, "alert dates stay on one line");
+assert.ok(read("js/ga.js").indexOf("max-height:64px") !== -1, "mobile consent banner stays at most 64px");
+assert.ok(read("article-reykjavik.html").indexOf("has-header-ad") !== -1, "Culture Night archive has the Option C header ad");
 assert.ok(read("js/ads.js").indexOf("(gutter - 20) / 283") !== -1, "left house art is scaled to the measured 283px logo width");
 assert.ok(storyCss.indexOf("body.story-page.takeover-house .takeover-mark { display: none; }") !== -1, "story wallpaper labels do not cover the scaled logo");
 assert.ok(siteCss.indexOf(".zone-stage .gmap { height: 132px; }") !== -1, "iPad map hold is tighter");
@@ -86,6 +98,6 @@ assert.ok(news.indexOf("New Year's Eve bonfires and fireworks in Reykjavík") !=
 assert.ok(dirBuild.indexOf("A legal check still has to sign off") === -1, "directory builder no longer emits the preview legal banner");
 assert.ok(region.indexOf("Lava Show Reykjavík Classic and Premium Experience") !== -1, "Reykjavík tour title has no spaced hyphen");
 assert.ok(story.indexOf(">https://") === -1, "story sources use short titles");
-assert.ok(read("sw.js").indexOf('VERSION = "2026-12-28.5"') !== -1, "service worker cache bumped");
+assert.ok(read("sw.js").indexOf('VERSION = "2026-12-29.1"') !== -1, "service worker cache bumped");
 
 console.log("ok ui/ux sweep regressions");
