@@ -1,0 +1,78 @@
+/* News page only: leaderboard sits between the masthead and the main nav.
+   Every rule is scoped to body.has-header-ad so other pages keep the shared header. */
+body.has-header-ad {
+  --header-ad-h: 171px;
+  --header-ad-scroll: 0px;
+  padding-top: calc(var(--hd) + var(--header-ad-h) + var(--st-alert-h, 0px));
+}
+body.has-header-ad.has-st-alerts,
+html.st-alert-pending body.has-header-ad {
+  padding-top: calc(var(--hd) + var(--header-ad-h) + var(--st-alert-h, 0px)) !important;
+}
+body.has-header-ad > .site-hd {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--hd) + var(--header-ad-h));
+  min-height: 0;
+  pointer-events: none;
+  clip-path: inset(0 0 -300px 0);
+}
+body.has-header-ad > .site-hd > * { pointer-events: auto; }
+body.has-header-ad .hd-bar {
+  z-index: 6;
+  flex: none;
+}
+body.has-header-ad .ad-lb-slot.header-ad {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  height: var(--header-ad-h);
+  min-height: var(--header-ad-h);
+  max-height: var(--header-ad-h);
+  margin: 0;
+  padding: 12px 0 16px;
+  background: var(--brand-bar);
+  z-index: 4;
+  overflow: hidden;
+  position: relative;
+  transform: translate3d(0, calc(-1 * var(--header-ad-scroll, 0px)), 0);
+}
+body.has-header-ad .site-hd .hd-nav {
+  z-index: 5;
+  flex: none;
+  transform: translate3d(0, calc(-1 * var(--header-ad-scroll, 0px)), 0);
+}
+body.has-header-ad .header-ad .ad-unit,
+body.has-header-ad .header-ad .ad-lb {
+  width: 375px;
+  max-width: 100%;
+  height: 143px;
+  min-height: 143px;
+  margin: 0 auto;
+}
+body.has-header-ad .header-ad .ad-unit img:not(.ad-lockup) {
+  width: auto !important;
+  height: auto !important;
+  max-width: 100%;
+  max-height: 120px;
+  object-fit: contain !important;
+}
+body.has-header-ad .header-ad .ap-p { display: block; }
+body.has-header-ad .header-ad .ap-t { display: none; }
+
+@media (min-width: 768px) {
+  body.has-header-ad { --header-ad-h: 141px; }
+  body.has-header-ad .ad-lb-slot.header-ad { padding: 8px 0 20px; }
+  body.has-header-ad .header-ad .ad-unit,
+  body.has-header-ad .header-ad .ad-lb {
+    width: 970px;
+    max-width: calc(100% - 24px);
+    height: 113px;
+    min-height: 113px;
+  }
+  body.has-header-ad .header-ad .ad-unit img:not(.ad-lockup) { max-height: 90px; }
+  body.has-header-ad .header-ad .ap-t { display: block; }
+  body.has-header-ad .header-ad .ap-p { display: none; }
+}
