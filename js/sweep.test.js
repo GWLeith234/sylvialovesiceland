@@ -27,7 +27,9 @@ var dirBuild = read("scripts/build-directory.js");
 var headerAd = read("css/header-ad.css");
 
 assert.ok(siteCss.indexOf(".hd-nav {\n  background: var(--brand-bar);\n  height: var(--hd-nav);\n  border-bottom: 3px solid var(--ink);\n  display: flex;") !== -1, "desktop hd-nav is flex so tools stay on the row");
-assert.ok(siteJs.indexOf("tools.parentNode !== inner") !== -1, "desktop keeps nav-tools inside .inner");
+assert.ok(siteCss.indexOf("flex: 0 1 var(--hd-inner);") !== -1, "desktop nav column stays centered at the header width");
+assert.ok(siteJs.indexOf("tools.parentNode !== nav") === -1, "nav-tools stay in place without JS reparenting");
+assert.ok(siteJs.indexOf(".nav-tools stays inside .inner") !== -1, "header layout stays pure CSS");
 assert.ok(siteJs.indexOf("homeRight - next < 8") !== -1, "nav scroll does not hide Home");
 assert.ok(dirJs.indexOf("nav.scrollLeft = 0") !== -1, "directory nav starts at Home");
 assert.ok(siteCss.indexOf('a[href="events.html"]') === -1 || siteCss.indexOf('.hd-nav a[href="events.html"]') === -1, "Events stays in the phone nav");
@@ -37,8 +39,8 @@ assert.ok(weather.indexOf('max-width: 990px') !== -1, "tablet weather label is s
 ["events.html", "about.html", "practical.html", "roads.html", "region-reykjavik.html", "region-south.html", "article-reykjavik.html", "article-north.html", "news.html"].forEach(function (f) {
   var t = read(f);
   assert.ok(t.indexOf("has-header-ad") !== -1, f + " has header ad class");
-  assert.ok(t.indexOf('href="css/header-ad.css"') !== -1, f + " loads header-ad.css");
-  assert.ok(/<script src="js\/header-ad\.js" defer><\/script>/.test(t), f + " loads header-ad.js");
+  assert.ok(/href="css\/header-ad\.css(?:\?v=[0-9a-f]+)?"/.test(t), f + " loads header-ad.css");
+  assert.ok(/<script src="js\/header-ad\.js(?:\?v=[0-9a-f]+)?" defer><\/script>/.test(t), f + " loads header-ad.js");
   var header = (t.match(/<header class="site-hd">([\s\S]*?)<\/header>/) || [])[1] || "";
   assert.ok(header.indexOf('<div class="hd-bar">') < header.indexOf('<div class="ad-lb-slot header-ad">'), f + " ad follows masthead");
   assert.ok(header.indexOf('<div class="ad-lb-slot header-ad">') < header.indexOf('<nav class="hd-nav">'), f + " ad sits above nav");
@@ -103,7 +105,7 @@ assert.ok(news.indexOf("New Year's Eve bonfires and fireworks in Reykjavík") !=
 assert.ok(dirBuild.indexOf("A legal check still has to sign off") === -1, "directory builder no longer emits the preview legal banner");
 assert.ok(region.indexOf("Lava Show Reykjavík Classic and Premium Experience") !== -1, "Reykjavík tour title has no spaced hyphen");
 assert.ok(story.indexOf(">https://") === -1, "story sources use short titles");
-assert.ok(read("sw.js").indexOf('VERSION = "2026-12-29.4"') !== -1, "service worker cache bumped");
+assert.ok(read("sw.js").indexOf('VERSION = "2026-12-29.5"') !== -1, "service worker cache bumped");
 assert.ok(story.indexOf("data-sli-story-critical") !== -1, "story pages inline the final layout before stylesheets arrive");
 
 console.log("ok ui/ux sweep regressions");

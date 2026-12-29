@@ -10,6 +10,8 @@
  *   When ?sylvia=1 is also present, this prompt finishes first so Ask Sylvia can open after it.
  * - Stored on the device: localStorage "iceland365_pwa_prompt" (shown, dismissed or installed), and, only in this tab,
  *   sessionStorage "sli_pwa_install_events" until analytics accepts or refuses it. This file sends nothing off the device.
+ * - When a new service worker replaces an existing controller, a fixed "Refresh now" bar asks the
+ *   open tab to reload. The first-ever install does not show it (controllerchange is ignored until a controller existed).
  * - KILL SWITCH: set ENABLED to false (or replace sw.js with sw.kill.js). See docs/PWA.md. */
 (function () {
   "use strict";
@@ -40,12 +42,23 @@
   }
 
   /* ---- service worker ---- */
+  var hadController = false;
+  var updateBar = null;
   if ("serviceWorker" in navigator) {
     if (!ENABLED) {
       navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { if (r.scope === scopeUrl) r.unregister(); }); });
       if (window.caches) caches.keys().then(function (ks) { ks.forEach(function (k) { if (k.indexOf("iceland365-pwa-") === 0) caches.delete(k); }); });
       return;
     }
+    hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      /* First visit: the installing worker claims the page. That is not an update. */
+      if (!hadController) {
+        hadController = true;
+        return;
+      }
+      showUpdateBar();
+    });
     window.addEventListener("load", function () {
       /* On load, not on an idle timeout: installability checks the worker as soon as the page has loaded. */
       navigator.serviceWorker.register(swUrl, { scope: scopeUrl, updateViaCache: "none" }).catch(function () {});
@@ -70,6 +83,18 @@
       ".i365-pwa button:focus-visible{outline:3px solid #1F4D3A;outline-offset:2px}" +
       ".i365-pwa svg{vertical-align:-3px;margin:0}" +
       ".i365-pwa.b{top:auto!important;bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px) + 8px)}" +
+      ".i365-update{position:fixed;left:calc(12px + env(safe-area-inset-left,0px));right:calc(12px + env(safe-area-inset-right,0px));" +
+      "top:calc(var(--hd,143px) + var(--st-alert-h,0px) + var(--header-ad-h,0px) + 8px);z-index:46;max-width:440px;margin:0 auto;" +
+      "box-sizing:border-box;background:#F7F4EA;color:#122126;border:1px solid #C9DDD5;border-left:4px solid #0A3D38;border-radius:8px;" +
+      "box-shadow:0 4px 18px rgba(18,33,38,.16);padding:10px 12px;font:14px/1.45 \"Open Sans\",system-ui,sans-serif;" +
+      "display:flex;align-items:center;flex-wrap:wrap;gap:10px}" +
+      ".i365-update p{margin:0;flex:1 1 auto}" +
+      ".i365-update .i365-update-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;white-space:nowrap;flex:0 0 auto}" +
+      ".i365-update button{min-height:44px;padding:8px 12px;border-radius:6px;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer;" +
+      "border:2px solid #0A3D38;background:#fff;color:#122126;white-space:nowrap}" +
+      ".i365-update button.go{background:#0A3D38;color:#F7F4EA}" +
+      ".i365-update button:focus-visible{outline:3px solid #0A3D38;outline-offset:2px}" +
+      "body:has(#sli-consent) .i365-update{z-index:46}" +
       ".i365-pwa.qr{z-index:2147482500;padding:8px 10px;max-width:none;left:0;right:0;border-radius:0}" +
       ".i365-pwa.qr strong{font-size:13px;display:inline;margin:0 8px 0 0}" +
       ".i365-pwa.qr p{display:inline}" +
@@ -78,6 +103,42 @@
       "body:has(#sli-consent) .i365-pwa.qr{bottom:calc(var(--sy-h,56px) + 56px + env(safe-area-inset-bottom,0px))}";
     document.head.appendChild(st);
   }
+
+  function hideUpdateBar() {
+    if (updateBar && updateBar.parentNode) updateBar.parentNode.removeChild(updateBar);
+    updateBar = null;
+  }
+  function showUpdateBar() {
+    if (updateBar) return;
+    function paint() {
+      if (updateBar || !document.body) return;
+      css();
+      var el = document.createElement("aside");
+      el.className = "i365-update";
+      el.setAttribute("role", "status");
+      el.setAttribute("aria-live", "polite");
+      el.setAttribute("aria-label", "Update available");
+      el.innerHTML = "<p>A new version of Iceland365 is ready.</p>" +
+        "<span class=\"i365-update-actions\">" +
+        "<button type=\"button\" class=\"go\" data-a=\"refresh\">Refresh now</button>" +
+        "<button type=\"button\" data-a=\"dismiss\" aria-label=\"Dismiss update notice\">Dismiss</button>" +
+        "</span>";
+      el.addEventListener("click", function (e) {
+        var a = e.target && e.target.getAttribute && e.target.getAttribute("data-a");
+        if (a === "refresh") location.reload();
+        else if (a === "dismiss") hideUpdateBar();
+      });
+      document.body.appendChild(el);
+      updateBar = el;
+      var go = el.querySelector("button.go");
+      if (go) go.focus();
+    }
+    if (document.body) paint();
+    else document.addEventListener("DOMContentLoaded", paint);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && updateBar) hideUpdateBar();
+  });
 
   /* ---- offline notice (only when the browser says it is offline) ---- */
   if (navigator.onLine === false) {

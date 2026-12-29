@@ -16,6 +16,7 @@ var fs = require("fs");
 var path = require("path");
 var apollo = require("./apollo-tracker");
 var adsense = require("./adsense-head");
+var assets = require("./asset-version");
 
 var ROOT = path.join(__dirname, "..");
 var ORIGIN = "https://iceland365.is/";
@@ -296,15 +297,15 @@ function page(rel, opts) {
     '<meta name="twitter:card" content="summary_large_image">\n' +
     '<meta name="twitter:image" content="' + ORIGIN + 'img/banner-east.jpg">\n' +
     '<link rel="icon" href="' + root + 'favicon.svg" type="image/svg+xml">\n' +
-    '<link rel="stylesheet" href="' + root + 'css/creators.css">\n' +
+    '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/creators.css") + '">\n' +
     '<script>(function(){var K="iceland365_dir_theme",p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem(K);}catch(e){}var t=(p==="dark"||p==="light")?p:(s==="dark"?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>\n' +
     ld + "\n</head>\n<body data-root=\"" + esc(root) + "\">\n" +
     header(root, opts.sub) + "\n" + crumbsHtml(crumbs) + "\n" +
     '<main id="main" tabindex="-1">\n' + opts.body + "\n</main>\n" +
     footer(root) + "\n" +
-    '<script src="' + root + 'js/creators-config.js"></script>\n' +
-    '<script src="' + root + 'js/creators.js" defer></script>\n' +
-    '<script src="' + root + 'js/ga.js" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/creators-config.js") + '"></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/creators.js") + '" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/ga.js") + '" defer></script>\n' +
     "</body>\n</html>\n";
 }
 function baseCrumbs(root, tail) {
