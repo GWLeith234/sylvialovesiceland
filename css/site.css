@@ -68,7 +68,7 @@ section[id],
 .ft [id],
 footer a,
 footer [id] {
-  scroll-margin-top: calc(var(--hd, 143px) + var(--st-alert-h, 0px) + var(--header-ad-h, 0px) + 16px);
+  scroll-margin-top: calc(var(--hd) + var(--st-alert-h, 0px) + 16px);
 }
 html, body {
   margin: 0;
