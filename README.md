@@ -35,7 +35,7 @@ It also adds a missing canonical link, `og:image`, and `twitter:image`, and inse
 
 `scripts/build-sitemap.js` rewrites `sitemap.xml` from the HTML pages that are allowed to be indexed. `lastmod` is that file's git commit date (`git log -1 --format=%cs`). Run it after the story commit, then commit `sitemap.xml` by itself. That second commit does not change the HTML dates, so the sitemap stays true. If you amend the story commit afterwards, run the sitemap script again and commit it again.
 
-`node scripts/build.js` runs the news index, the business directory, and the sitemap, then checks that every HTML page includes the Apollo website tracker exactly once inside `<head>`. `node scripts/build.js --check` exits with an error when a generated file does not match. It does not write.
+`node scripts/build.js` runs the news index, the business directory, the sitemap, and the local CSS/JS `?v=` content-hash stamp, then checks that every HTML page is free of the retired Apollo website tracker. `node scripts/build.js --check` exits with an error when a generated file does not match or a local stylesheet/script URL is missing the current hash. It does not write.
 
 The directory source is `data/directory-src/` (one JSON file per Visit Iceland region, plus `v2/` for local categories that are not on the public pages). `node scripts/build-directory.js` writes the HTML under `directory/` and the search shards under `data/directory/`. `node scripts/check-directory.js` fails the build if a public directory file contains a phone, email, kennitala, legal name, or street address, a banned website host, or a footer that drops the Ferðamálastofa, OpenStreetMap, or Overture credit.
 

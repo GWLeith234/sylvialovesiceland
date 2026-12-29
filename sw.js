@@ -10,11 +10,12 @@
  *   The only fallback is offline.html, and only when that fetch fails (offline, DNS, connection reset).
  * - CSS, JS and data/*.json: network first, revalidated, and a saved copy is used only when the network fails.
  *   There is no timer that prefers an old file while the network is still working, so a new page is not painted with old CSS.
+ *   An HTTP error (4xx/5xx) is returned as-is: the stale cached copy is deleted and never served for that URL.
  * - Images and fonts: stale while revalidate. Ad creatives (img/house/) and video are never cached.
  * - KILL SWITCH: replace this file with sw.kill.js (see docs/PWA.md). It clears every cache and unregisters itself.
  * Bump VERSION whenever this file or offline.html changes in a way you want clients to drop old caches for. */
 "use strict";
-var VERSION = "2026-12-29.4";
+var VERSION = "2026-12-29.5";
 var PREFIX = "iceland365-pwa-";
 var C_SHELL = PREFIX + "shell-" + VERSION;
 var C_ASSETS = PREFIX + "assets-" + VERSION;
@@ -114,12 +115,17 @@ function networkOnlyPage(event) {
   }).then(cleanNavigationResponse).catch(function () { return offline(); });
 }
 
-/* Network first with no short timeout. The saved copy is only for a failed network, never for a slow one. */
+/* Network first with no short timeout. The saved copy is only for a failed network, never for a slow one.
+ * HTTP errors are not treated as offline: drop the cached copy so a 404/500 cannot revive stale CSS or JS. */
 function networkFirstAsset(event) {
   var req = event.request;
   return caches.open(C_ASSETS).then(function (c) {
     var net = fetch(req, { cache: "no-cache" }).then(function (r) {
-      if (cacheable(r)) event.waitUntil(store(C_ASSETS, req.url, r, MAX_ASSETS));
+      if (cacheable(r)) {
+        event.waitUntil(store(C_ASSETS, req.url, r, MAX_ASSETS));
+        return r;
+      }
+      event.waitUntil(c.delete(req.url).catch(function () {}));
       return r;
     });
     return net.catch(function () {

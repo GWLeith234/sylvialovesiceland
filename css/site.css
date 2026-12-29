@@ -211,6 +211,7 @@ body.story-page .wordmark small { display: none; }
   display: flex;
   align-items: stretch;
   justify-content: center;
+  flex-wrap: nowrap;
 }
 .hd-nav .inner {
   display: flex;
@@ -221,8 +222,12 @@ body.story-page .wordmark small { display: none; }
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
-  flex: 1 1 auto;
+  flex: 0 1 var(--hd-inner);
+  width: var(--hd-inner);
+  max-width: calc(100% - 24px);
+  margin: 0 auto;
   min-width: 0;
+  flex-wrap: nowrap;
 }
 .hd-nav a, .hd-nav span {
   display: flex;
@@ -246,11 +251,14 @@ body.story-page .wordmark small { display: none; }
   margin-left: auto;
   display: flex;
   align-items: center;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
   gap: 10px;
   text-transform: none;
   font-weight: 400;
   letter-spacing: 0;
   color: var(--muted);
+  white-space: nowrap;
 }
 .hd-search {
   width: 36px; height: 36px;
@@ -1515,29 +1523,36 @@ a.tour:not(.muted)::before {
   .hd-nav {
     display: flex;
     align-items: stretch;
+    flex-wrap: nowrap;
   }
   .hd-nav .inner {
     flex: 1 1 auto;
     min-width: 0;
     width: auto;
     max-width: none;
+    margin: 0;
     gap: 10px;
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 12px), transparent 100%);
-    padding-right: 8px;
+    flex-wrap: nowrap;
+    mask-image: none;
+    -webkit-mask-image: none;
+    padding-right: 0;
   }
   .hd-nav .inner::-webkit-scrollbar { display: none; }
   .hd-nav .nav-tools {
     flex: 0 0 auto;
-    margin-left: 0;
+    flex-wrap: nowrap;
+    margin-left: auto;
     padding: 0 10px 0 8px;
     background: var(--brand-bar);
     border-left: 1px solid var(--line);
-    position: relative;
+    position: sticky;
+    right: 0;
     z-index: 3;
+    box-shadow: -12px 0 10px var(--brand-bar);
   }
   .hd-nav .heart { display: none; }
   .hd-nav .hd-wx {
@@ -1898,9 +1913,9 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
     overflow-y: hidden;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
-    padding-right: 8px;
-    -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--nav-cut, 0px)), transparent calc(100% - var(--nav-cut, 0px)));
-    mask-image: linear-gradient(to right, #000 0, #000 calc(100% - var(--nav-cut, 0px)), transparent calc(100% - var(--nav-cut, 0px)));
+    padding-right: 0;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
   .hd-nav a {
     flex: 0 0 auto;

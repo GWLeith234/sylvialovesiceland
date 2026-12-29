@@ -20,10 +20,10 @@ var siteCss = read("css/site.css");
 
 assert.ok(news.indexOf('class="has-takeover takeover-flora has-header-ad"') !== -1, "news.html body has has-header-ad");
 assert.ok(news.indexOf('data-ad-plan="page"') !== -1, "news.html keeps data-ad-plan=page");
-assert.ok(news.indexOf('href="css/header-ad.css"') !== -1, "news.html loads header-ad.css");
+assert.ok(/href="css\/header-ad\.css(?:\?v=[0-9a-f]+)?"/.test(news), "news.html loads header-ad.css");
 assert.ok(news.indexOf('css/page-ads.css') < news.indexOf('css/header-ad.css'), "header-ad.css follows page-ads.css");
-assert.ok(news.indexOf('src="js/header-ad.js"') !== -1, "news.html loads header-ad.js");
-assert.ok(/<script src="js\/header-ad\.js" defer><\/script>/.test(news), "header-ad.js is deferred");
+assert.ok(/src="js\/header-ad\.js(?:\?v=[0-9a-f]+)?"/.test(news), "news.html loads header-ad.js");
+assert.ok(/<script src="js\/header-ad\.js(?:\?v=[0-9a-f]+)?" defer><\/script>/.test(news), "header-ad.js is deferred");
 
 var headerMatch = news.match(/<header class="site-hd">([\s\S]*?)<\/header>/);
 assert.ok(headerMatch, "news.html has header.site-hd");
@@ -47,7 +47,7 @@ assert.strictEqual((news.match(/aria-label="Advertisement 2"/g) || []).length, 1
 assert.ok(events.indexOf("has-header-ad") !== -1, "events.html rolled out has-header-ad");
 assert.ok(events.indexOf('class="ad-lb-slot header-ad"') !== -1, "events.html has the header-ad slot");
 assert.ok(index.indexOf("has-header-ad") === -1, "index.html is unchanged");
-assert.ok(index.indexOf('href="css/header-ad.css"') === -1, "index.html does not load header-ad.css");
+assert.ok(index.indexOf("css/header-ad.css") === -1, "index.html does not load header-ad.css");
 assert.ok(siteCss.indexOf("has-header-ad") === -1, "shared site.css header rules stay untouched");
 assert.ok(pageAds.indexOf("has-header-ad") === -1, "page-ads.css stays shared and unscoped to the news header ad");
 

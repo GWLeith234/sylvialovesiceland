@@ -142,15 +142,7 @@
   function pinNavTools() {
     var nav = document.querySelector(".hd-nav");
     var inner = nav && nav.querySelector(".inner");
-    var tools = nav && nav.querySelector(".nav-tools");
-    var tablet = window.matchMedia && window.matchMedia("(max-width: 990px)").matches;
-    if (nav && inner && tools) {
-      if (tablet) {
-        if (tools.parentNode !== nav) nav.appendChild(tools);
-      } else if (tools.parentNode !== inner) {
-        inner.appendChild(tools);
-      }
-    }
+    /* Header layout is pure CSS: .nav-tools stays inside .inner at every viewport. */
     var on = inner && inner.querySelector(".on");
     var home = inner && inner.querySelector('a[href$="index.html"], a[href="index.html"]');
     if (inner && on && inner.scrollWidth > inner.clientWidth) {

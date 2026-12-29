@@ -15,6 +15,7 @@ var fs = require("fs");
 var path = require("path");
 var apollo = require("./apollo-tracker");
 var adsense = require("./adsense-head");
+var assets = require("./asset-version");
 
 var ROOT = path.join(__dirname, "..");
 var ORIGIN = "https://iceland365.is/";
@@ -652,7 +653,7 @@ function renderPage(rel, opts) {
     '<meta name="apple-mobile-web-app-capable" content="yes">\n' +
     '<meta name="apple-mobile-web-app-title" content="Iceland365">\n' +
     '<link rel="apple-touch-icon" href="' + root + 'img/pwa/apple-touch-icon.png">\n' +
-    '<script src="' + root + 'js/pwa.js" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/pwa.js") + '" defer></script>\n' +
     '<meta property="og:title" content="' + esc(opts.title) + '">\n' +
     '<meta property="og:description" content="' + esc(opts.description) + '">\n' +
     '<meta property="og:type" content="website">\n<meta property="og:url" content="' + esc(canon) + '">\n' +
@@ -660,20 +661,20 @@ function renderPage(rel, opts) {
     '<meta name="twitter:card" content="summary_large_image">\n' +
     '<meta name="twitter:image" content="' + ORIGIN + 'img/banner-east.jpg">\n' +
     '<link rel="icon" href="' + root + 'favicon.svg" type="image/svg+xml">\n' +
-    '<link rel="stylesheet" href="' + root + 'css/site.css">\n' +
-    '<link rel="stylesheet" href="' + root + 'css/directory.css">\n' +
-    '<link rel="stylesheet" href="' + root + 'css/sylvia-bar.css">\n' +
-    '<link rel="stylesheet" href="' + root + 'css/dwell.css">\n' +
+    '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/site.css") + '">\n' +
+    '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/directory.css") + '">\n' +
+    '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/sylvia-bar.css") + '">\n' +
+    '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/dwell.css") + '">\n' +
     ld.map(jsonScript).join("\n") + "\n</head>\n<body class=\"dir-page\">\n" +
     header(root) + "\n" + crumbsHtml(root, opts.crumbs) + "\n" +
     '<main id="main" tabindex="-1">\n' + opts.body + "\n</main>\n" +
     footer(root, opts.photo) + "\n" +
-    '<script src="' + root + 'js/directory.js" defer></script>\n' +
-    '<script src="' + root + 'js/site.js" defer></script>\n' +
-    '<script src="' + root + 'js/weather.js" defer></script>\n' +
-    '<script src="' + root + 'js/chat.js" defer></script>\n' +
-    '<script src="' + root + 'js/dwell.js" defer></script>\n' +
-    '<script src="' + root + 'js/ga.js" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/directory.js") + '" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/site.js") + '" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/weather.js") + '" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/chat.js") + '" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/dwell.js") + '" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/ga.js") + '" defer></script>\n' +
     "</body>\n</html>\n";
   emit(rel, html);
 }
