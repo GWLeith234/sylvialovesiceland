@@ -84,6 +84,7 @@ function startServer() {
         res.end();
         return;
       }
+      if (fs.existsSync(abs) && fs.statSync(abs).isDirectory()) abs = path.join(abs, "index.html");
       fs.readFile(abs, function (err, buf) {
         if (err) {
           res.writeHead(404);
@@ -177,7 +178,53 @@ var MEASURE = `(() => {
     rowSpread: maxC - minC,
     tallestChild: maxH,
     overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-    viewport: document.documentElement.clientWidth
+    viewport: document.documentElement.clientWidth,
+    viewportH: document.documentElement.clientHeight
+  };
+})()`;
+
+var MOBILE_NAV = `(() => {
+  var tools = document.querySelector(".nav-tools");
+  var inner = document.querySelector(".hd-nav .inner");
+  var tr = tools.getBoundingClientRect();
+  var vw = document.documentElement.clientWidth;
+  var links = Array.prototype.slice.call(document.querySelectorAll(".hd-nav .inner > a"));
+  var peekRight = [];
+  var badTaps = [];
+  links.forEach(function (a) {
+    var r = a.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return;
+    var visLeft = Math.max(r.left, 0);
+    var visRight = Math.min(r.right, vw);
+    if (visRight - visLeft <= 0.5) return;
+    if (visRight > tr.right + 0.5) peekRight.push(a.textContent.trim());
+    var tapLeft = visLeft;
+    var tapRight = Math.min(visRight, tr.left);
+    if (tapRight - tapLeft < 4) return;
+    var x = (tapLeft + tapRight) / 2;
+    var y = (Math.max(r.top, tr.top) + Math.min(r.bottom, tr.bottom)) / 2;
+    var hit = document.elementFromPoint(x, y);
+    if (!hit || (hit !== a && !a.contains(hit))) badTaps.push(a.textContent.trim());
+    if (hit && tools.contains(hit)) badTaps.push(a.textContent.trim() + " hit tools");
+  });
+  var before = inner.scrollLeft;
+  var prevBehavior = inner.style.scrollBehavior;
+  inner.style.scrollBehavior = "auto";
+  inner.scrollLeft = inner.scrollWidth;
+  var book = inner.querySelector('a[href$="#book"]');
+  var bookRect = book ? book.getBoundingClientRect() : null;
+  var toolsAfter = tools.getBoundingClientRect();
+  var bookVisible = !!(bookRect && bookRect.left >= -1 && bookRect.right <= toolsAfter.left + 1);
+  inner.scrollLeft = before;
+  inner.style.scrollBehavior = prevBehavior;
+  return {
+    toolsRight: tr.right,
+    toolsLeft: tr.left,
+    viewport: vw,
+    peekRight: peekRight,
+    badTaps: badTaps,
+    scrolled: inner.scrollWidth > inner.clientWidth + 1,
+    bookReachable: bookVisible || (bookRect && bookRect.right <= tr.left + 1)
   };
 })()`;
 
@@ -249,26 +296,54 @@ async function runBrowser() {
     await client.open;
     await client.send("Page.enable");
     await client.send("Runtime.enable");
+    var height = width === 375 ? 812 : width === 320 ? 640 : 900;
     await client.send("Emulation.setDeviceMetricsOverride", {
       width: width,
-      height: 900,
+      height: height,
       deviceScaleFactor: 1,
       mobile: width <= 768
     });
     await client.send("Page.navigate", { url: "http://127.0.0.1:" + port + pagePath });
-    await wait(700);
+    await wait(900);
     var result = await client.send("Runtime.evaluate", { expression: MEASURE, returnByValue: true });
+    var mobile = null;
+    if (width === 375 || width === 320) {
+      var mobileResult = await client.send("Runtime.evaluate", { expression: MOBILE_NAV, returnByValue: true });
+      mobile = mobileResult.result && mobileResult.result.value;
+    }
     client.close();
-    return result.result && result.result.value;
+    var value = result.result && result.result.value;
+    if (value) value.mobile = mobile;
+    return value;
+  }
+
+  function assertMobileNav(label, m) {
+    assert.ok(m && m.mobile, label + " collected mobile nav metrics");
+    var nav = m.mobile;
+    assert.ok(nav.toolsRight >= nav.viewport - 2, label + " .nav-tools reaches the right edge (" + nav.toolsRight + " vs " + nav.viewport + ")");
+    assert.strictEqual(nav.peekRight.length, 0, label + " no nav link peeks to the right of .nav-tools: " + nav.peekRight.join(", "));
+    assert.strictEqual(nav.badTaps.length, 0, label + " visible nav links stay tappable: " + nav.badTaps.join(", "));
+    assert.ok(nav.bookReachable, label + " Book today can scroll into view beside .nav-tools");
   }
 
   try {
+    var mobilePages = ["/index.html", "/news.html", "/events.html", "/region-reykjavik.html", "/directory/"];
     for (var v = 0; v < VIEWPORTS.length; v++) {
       var width = VIEWPORTS[v];
       var home = await measure("/index.html", width);
       assertLayout("index.html @" + width, home);
       var news = await measure("/news.html", width);
       assertLayout("news.html @" + width, news);
+      if (width === 375 || width === 320) {
+        assertMobileNav("index.html @" + width, home);
+        assertMobileNav("news.html @" + width, news);
+        for (var p = 0; p < mobilePages.length; p++) {
+          if (mobilePages[p] === "/index.html" || mobilePages[p] === "/news.html") continue;
+          var extra = await measure(mobilePages[p], width);
+          assertLayout(mobilePages[p] + " @" + width, extra);
+          assertMobileNav(mobilePages[p] + " @" + width, extra);
+        }
+      }
     }
     console.log("ok 12-viewport nav-tools layout");
   } finally {

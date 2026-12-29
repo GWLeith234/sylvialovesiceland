@@ -10,7 +10,7 @@
  *   When ?sylvia=1 is also present, this prompt finishes first so Ask Sylvia can open after it.
  * - Stored on the device: localStorage "iceland365_pwa_prompt" (shown, dismissed or installed), and, only in this tab,
  *   sessionStorage "sli_pwa_install_events" until analytics accepts or refuses it. This file sends nothing off the device.
- * - When a new service worker replaces an existing controller, a fixed "Update available — Refresh" bar asks the
+ * - When a new service worker replaces an existing controller, a fixed "Refresh now" bar asks the
  *   open tab to reload. The first-ever install does not show it (controllerchange is ignored until a controller existed).
  * - KILL SWITCH: set ENABLED to false (or replace sw.js with sw.kill.js). See docs/PWA.md. */
 (function () {
@@ -118,7 +118,7 @@
       el.setAttribute("aria-live", "polite");
       el.setAttribute("aria-label", "Update available");
       el.innerHTML = "<p>A new version of Iceland365 is ready.</p>" +
-        "<button type=\"button\" class=\"go\" data-a=\"refresh\">Update available — Refresh</button>" +
+        "<button type=\"button\" class=\"go\" data-a=\"refresh\">Refresh now</button>" +
         "<button type=\"button\" data-a=\"dismiss\" aria-label=\"Dismiss update notice\">Dismiss</button>";
       el.addEventListener("click", function (e) {
         var a = e.target && e.target.getAttribute && e.target.getAttribute("data-a");
