@@ -190,14 +190,20 @@ var MOBILE_NAV = `(() => {
   var vw = document.documentElement.clientWidth;
   var links = Array.prototype.slice.call(document.querySelectorAll(".hd-nav .inner > a"));
   var peekRight = [];
+  var clipped = [];
+  var whole = [];
   var badTaps = [];
   links.forEach(function (a) {
     var r = a.getBoundingClientRect();
     if (r.width <= 0 || r.height <= 0) return;
     var visLeft = Math.max(r.left, 0);
-    var visRight = Math.min(r.right, vw);
-    if (visRight - visLeft <= 0.5) return;
-    if (visRight > tr.right + 0.5) peekRight.push(a.textContent.trim());
+    var visRight = Math.min(r.right, vw, tr.left);
+    if (r.left < tr.left - 0.5 && r.right > 0.5) {
+      if (r.left >= -0.5 && r.right <= tr.left + 0.5) whole.push(a.textContent.trim());
+      else clipped.push(a.textContent.trim());
+    }
+    if (visRight - Math.max(r.left, 0) <= 0.5) return;
+    if (Math.min(r.right, vw) > tr.right + 0.5) peekRight.push(a.textContent.trim());
     var tapLeft = visLeft;
     var tapRight = Math.min(visRight, tr.left);
     if (tapRight - tapLeft < 4) return;
@@ -222,6 +228,8 @@ var MOBILE_NAV = `(() => {
     toolsLeft: tr.left,
     viewport: vw,
     peekRight: peekRight,
+    clipped: clipped,
+    whole: whole,
     badTaps: badTaps,
     scrolled: inner.scrollWidth > inner.clientWidth + 1,
     bookReachable: bookVisible || (bookRect && bookRect.right <= tr.left + 1)
@@ -322,6 +330,14 @@ async function runBrowser() {
     var nav = m.mobile;
     assert.ok(nav.toolsRight >= nav.viewport - 2, label + " .nav-tools reaches the right edge (" + nav.toolsRight + " vs " + nav.viewport + ")");
     assert.strictEqual(nav.peekRight.length, 0, label + " no nav link peeks to the right of .nav-tools: " + nav.peekRight.join(", "));
+    assert.strictEqual(nav.clipped.length, 0, label + " initial load shows only whole nav labels: " + nav.clipped.join(", "));
+    if (nav.viewport >= 375) {
+      assert.ok(nav.whole.indexOf("Directory") !== -1, label + " Directory is fully visible beside search");
+      assert.ok(nav.whole.indexOf("Book today") === -1, label + " Book today stays off the initial row");
+    } else {
+      assert.ok(nav.whole.indexOf("Roads") !== -1, label + " Roads is fully visible beside search");
+      assert.ok(nav.whole.indexOf("Directory") === -1, label + " Directory stays off the initial row");
+    }
     assert.strictEqual(nav.badTaps.length, 0, label + " visible nav links stay tappable: " + nav.badTaps.join(", "));
     assert.ok(nav.bookReachable, label + " Book today can scroll into view beside .nav-tools");
   }

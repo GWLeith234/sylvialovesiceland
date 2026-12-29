@@ -39,4 +39,6 @@ has(pwa, "Refresh now", "open tabs get a one-click refresh prompt");
 assert.ok(pwa.indexOf("\u2014") === -1 && pwa.indexOf("\u2013") === -1, "pwa.js visible copy has no em or en dashes");
 has(pwa, "data-a=\\\"dismiss\\\"", "update bar is dismissible");
 has(pwa, "i365-update", "update bar uses a dedicated class so it does not shift layout");
+has(pwa, "i365-update-actions", "desktop update buttons stay in one nowrap group");
+has(pwa, "flex-wrap:nowrap", "update buttons do not wrap onto a second line");
 console.log("ok pwa qr wiring");

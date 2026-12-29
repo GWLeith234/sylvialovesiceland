@@ -89,8 +89,9 @@
       "box-shadow:0 4px 18px rgba(18,33,38,.16);padding:10px 12px;font:14px/1.45 \"Open Sans\",system-ui,sans-serif;" +
       "display:flex;align-items:center;flex-wrap:wrap;gap:10px}" +
       ".i365-update p{margin:0;flex:1 1 auto}" +
+      ".i365-update .i365-update-actions{display:flex;flex-wrap:nowrap;align-items:center;gap:8px;white-space:nowrap;flex:0 0 auto}" +
       ".i365-update button{min-height:44px;padding:8px 12px;border-radius:6px;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer;" +
-      "border:2px solid #0A3D38;background:#fff;color:#122126}" +
+      "border:2px solid #0A3D38;background:#fff;color:#122126;white-space:nowrap}" +
       ".i365-update button.go{background:#0A3D38;color:#F7F4EA}" +
       ".i365-update button:focus-visible{outline:3px solid #0A3D38;outline-offset:2px}" +
       "body:has(#sli-consent) .i365-update{z-index:46}" +
@@ -118,8 +119,10 @@
       el.setAttribute("aria-live", "polite");
       el.setAttribute("aria-label", "Update available");
       el.innerHTML = "<p>A new version of Iceland365 is ready.</p>" +
+        "<span class=\"i365-update-actions\">" +
         "<button type=\"button\" class=\"go\" data-a=\"refresh\">Refresh now</button>" +
-        "<button type=\"button\" data-a=\"dismiss\" aria-label=\"Dismiss update notice\">Dismiss</button>";
+        "<button type=\"button\" data-a=\"dismiss\" aria-label=\"Dismiss update notice\">Dismiss</button>" +
+        "</span>";
       el.addEventListener("click", function (e) {
         var a = e.target && e.target.getAttribute && e.target.getAttribute("data-a");
         if (a === "refresh") location.reload();
