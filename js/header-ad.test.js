@@ -65,18 +65,171 @@ assert.ok(css.indexOf("clip-path: inset(0 0 -300px 0)") !== -1, "search dropdown
 assert.ok(css.indexOf("pointer-events: none") !== -1, "collapsed header chrome does not steal clicks");
 
 assert.ok(js.indexOf("(function () {") !== -1, "header-ad.js is an IIFE");
-assert.ok(!/\bwindow\.[A-Za-z]/.test(js.replace(/window\.(scrollY|addEventListener)/g, "")), "header-ad.js sets no globals");
+assert.ok(!/\bwindow\.[A-Za-z]/.test(js.replace(/window\.(scrollY|addEventListener|getComputedStyle|innerHeight|scrollTo)/g, "")), "header-ad.js sets no globals");
 assert.ok(js.indexOf('{ passive: true }') !== -1, "scroll listener is passive");
 assert.ok(js.indexOf("requestAnimationFrame") !== -1, "updates are rAF-coalesced");
 assert.ok(js.indexOf('"resize"') !== -1 && js.indexOf('"pageshow"') !== -1, "resize and pageshow remeasure");
 assert.ok(js.indexOf("getBoundingClientRect().height") !== -1, "offset uses the live ad height");
 assert.ok(js.indexOf("--header-ad-scroll") !== -1, "scroll offset is written to the header");
 assert.ok(js.indexOf('ad.style.pointerEvents') !== -1, "collapsed ad ignores pointer events");
+assert.ok(js.indexOf("sli-consent") !== -1, "search clearance checks the analytics consent banner");
+assert.ok(js.indexOf("z-index") === -1, "header-ad.js does not raise search above consent");
+assert.ok(css.indexOf("2147483000") === -1, "header-ad.css does not raise search above consent");
 
 assert.ok(plan.indexOf('.ad-lb-slot:not(.ad-skin-mobile) .ad-unit') !== -1, "ad-plan.js still fills non-skin leaderboard slots");
 assert.ok(plan.indexOf('"728x90"') !== -1 && plan.indexOf('"300x120"') !== -1, "ad-plan.js still supplies desktop and phone creatives");
 assert.ok(buildNews.indexOf("<!-- BUILD:NEWS -->") !== -1, "build-news.js rewrites only the marked news list");
 assert.ok(buildNews.indexOf("header-ad") === -1, "build-news.js does not rewrite header ad markup");
 assert.ok(buildNews.indexOf("ad-lb-slot") === -1, "build-news.js does not touch ad slots");
+
+/* 320x640 first visit: SafeTravel alert + consent banner, search opens at scrollY 0. */
+(function overlapCase() {
+  var vm = require("vm");
+  var AD_H = 171;
+  var CONSENT_TOP = 442.1;
+  var state = {
+    scrollY: 0,
+    open: false,
+    focused: null,
+    scrollCalls: []
+  };
+
+  function rect(top, height, left, width) {
+    return {
+      top: top,
+      bottom: top + height,
+      left: left || 0,
+      right: (left || 0) + (width || 320),
+      width: width || 320,
+      height: height,
+      x: left || 0,
+      y: top
+    };
+  }
+
+  function classList(names) {
+    var set = {};
+    String(names || "").split(/\s+/).forEach(function (n) { if (n) set[n] = true; });
+    return {
+      contains: function (n) { return !!set[n]; },
+      add: function (n) { set[n] = true; },
+      remove: function (n) { delete set[n]; }
+    };
+  }
+
+  var input = {
+    id: "hd-q",
+    focus: function () { state.focused = input; },
+    getBoundingClientRect: function () {
+      var shift = Math.min(state.scrollY, AD_H);
+      return rect(448 - shift, 44, 12, 220);
+    }
+  };
+  var panel = {
+    id: "hd-search-panel",
+    classList: classList(""),
+    querySelector: function (sel) { return sel === "input" ? input : null; },
+    getBoundingClientRect: function () {
+      if (!state.open) return rect(0, 0, 0, 0);
+      var shift = Math.min(state.scrollY, AD_H);
+      return rect(438 - shift, 68, 0, 320);
+    }
+  };
+  panel.classList.add = function () { state.open = true; panel.classList = classList("hd-search-panel is-open"); panel.classList.add = function () { state.open = true; }; };
+  var consent = {
+    id: "sli-consent",
+    hidden: false,
+    getBoundingClientRect: function () { return rect(CONSENT_TOP, 133.9, 0, 320); }
+  };
+  var alertBar = {
+    className: "slot-alert",
+    getBoundingClientRect: function () { return rect(0, 114, 0, 320); }
+  };
+  var ad = {
+    className: "ad-lb-slot header-ad",
+    style: {},
+    getBoundingClientRect: function () { return rect(206, AD_H, 0, 320); }
+  };
+  var header = {
+    className: "site-hd",
+    style: {
+      props: {},
+      setProperty: function (k, v) { this.props[k] = v; }
+    },
+    querySelector: function (sel) { return sel === ".ad-lb-slot.header-ad" ? ad : null; }
+  };
+  var searchBtn = {
+    className: "hd-search",
+    closest: function (sel) { return sel === ".hd-search" ? searchBtn : null; }
+  };
+  var listeners = { click: [], scroll: [], resize: [], pageshow: [] };
+
+  var document = {
+    body: { className: "has-header-ad has-st-alerts" },
+    querySelector: function (sel) {
+      if (sel === "body.has-header-ad > .site-hd") return header;
+      if (sel === ".thumb-nav, .sy-bar") return null;
+      return null;
+    },
+    getElementById: function (id) {
+      if (id === "hd-search-panel") return state.open || panel.classList.contains("is-open") ? panel : panel;
+      if (id === "sli-consent") return consent;
+      if (id === "thumb-nav") return null;
+      return null;
+    },
+    addEventListener: function (type, fn) {
+      if (!listeners[type]) listeners[type] = [];
+      listeners[type].push(fn);
+    }
+  };
+
+  var windowObj = {
+    scrollY: 0,
+    innerHeight: 640,
+    getComputedStyle: function () { return { display: "block", visibility: "visible" }; },
+    addEventListener: function (type, fn) {
+      if (!listeners[type]) listeners[type] = [];
+      listeners[type].push(fn);
+    },
+    scrollTo: function (a, b) {
+      var top = typeof a === "object" ? a.top : b;
+      state.scrollCalls.push(top);
+      state.scrollY = top;
+      windowObj.scrollY = top;
+    },
+    requestAnimationFrame: function (fn) { fn(); }
+  };
+
+  panel.classList = classList("hd-search-panel");
+
+  var sandbox = {
+    document: document,
+    window: windowObj,
+    requestAnimationFrame: windowObj.requestAnimationFrame
+  };
+  sandbox.window.document = document;
+  vm.createContext(sandbox);
+  vm.runInContext(js, sandbox);
+
+  assert.strictEqual(header.style.props["--header-ad-scroll"], "0px", "starts unscrolled");
+
+  /* site.js opens and focuses the panel on the same click, then the event bubbles. */
+  state.open = true;
+  panel.classList = classList("hd-search-panel is-open");
+  input.focus();
+  listeners.click.forEach(function (fn) {
+    fn({ target: searchBtn });
+  });
+
+  assert.ok(state.scrollCalls.length === 1, "overlap scrolls once");
+  assert.strictEqual(state.scrollCalls[0], AD_H, "scrolls instantly to header ad height");
+  assert.strictEqual(windowObj.scrollY, AD_H, "scrollY lands on h");
+  assert.strictEqual(header.style.props["--header-ad-scroll"], AD_H + "px", "--header-ad-scroll updates immediately");
+  assert.strictEqual(state.focused, input, "search input keeps focus");
+  var inputRect = input.getBoundingClientRect();
+  assert.ok(inputRect.bottom < CONSENT_TOP, "search input sits clear of the consent banner");
+  assert.ok(alertBar.getBoundingClientRect().height > 0, "SafeTravel alert stays visible");
+  console.log("ok 320x640 search clears consent banner");
+})();
 
 console.log("ok news header ad placement");
