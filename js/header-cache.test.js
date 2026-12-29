@@ -206,28 +206,40 @@ async function runBrowser() {
   assert.ok(chrome, "Chrome is available for the 12-viewport header check");
   var server = await startServer();
   var port = server.address().port;
-  var debugPort = 9222 + Math.floor(Math.random() * 1000);
   var userDir = fs.mkdtempSync(path.join(require("os").tmpdir(), "i365-chrome-"));
+  var chromeLog = "";
   var child = spawn(chrome, [
     "--headless=new",
     "--disable-gpu",
     "--no-sandbox",
     "--disable-dev-shm-usage",
+    "--remote-debugging-address=127.0.0.1",
+    "--remote-debugging-port=0",
     "--user-data-dir=" + userDir,
-    "--remote-debugging-port=" + debugPort,
     "about:blank"
-  ], { stdio: "ignore" });
+  ], { stdio: ["ignore", "pipe", "pipe"] });
+  child.stdout.on("data", function (chunk) { chromeLog += chunk; });
+  child.stderr.on("data", function (chunk) { chromeLog += chunk; });
 
+  var debugPort = 0;
   var version = null;
-  for (var i = 0; i < 40; i++) {
-    try {
-      version = await getJson("http://127.0.0.1:" + debugPort + "/json/version");
-      break;
-    } catch (e) {
-      await wait(150);
+  for (var i = 0; i < 80; i++) {
+    var found = /(?:127\.0\.0\.1|localhost|\[::1\]):(\d+)/.exec(chromeLog);
+    if (found) debugPort = parseInt(found[1], 10);
+    if (debugPort) {
+      try {
+        version = await getJson("http://127.0.0.1:" + debugPort + "/json/version");
+        if (version && version.webSocketDebuggerUrl) break;
+      } catch (e1) {
+        try {
+          version = await getJson("http://localhost:" + debugPort + "/json/version");
+          if (version && version.webSocketDebuggerUrl) break;
+        } catch (e2) {}
+      }
     }
+    await wait(250);
   }
-  assert.ok(version && version.webSocketDebuggerUrl, "Chrome DevTools is reachable");
+  assert.ok(version && version.webSocketDebuggerUrl, "Chrome DevTools is reachable" + (chromeLog ? " (" + chromeLog.trim().split("\n").slice(-3).join(" | ") + ")" : ""));
 
   async function measure(pagePath, width) {
     var targets = await getJson("http://127.0.0.1:" + debugPort + "/json/list");
