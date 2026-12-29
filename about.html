@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>About | Iceland365</title>
@@ -41,10 +53,12 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/page-ads.css">
+  <link rel="stylesheet" href="css/header-ad.css">
 <link rel="stylesheet" href="css/sylvia-bar.css">
 <link rel="stylesheet" href="css/dwell.css">
+  <script src="js/header-ad.js" defer></script>
 </head>
-<body class="has-takeover takeover-flora" data-ad-plan="page">
+<body class="has-takeover takeover-flora has-header-ad" data-ad-plan="page">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -68,6 +82,17 @@
         </div>
       </div>
     </div>
+
+  <div class="ad-lb-slot header-ad">
+    <aside class="ad-unit ad-lb ad-flora ad-flora201 ad-baked" aria-label="Advertisement 2">
+      <span class="ad-lbl">Advertisement</span>
+      <a data-ad="flora201" href="https://201hotel.is/" target="_blank" rel="noopener">
+        <img src="img/hotel201-ad-wide.jpg" alt="">
+        <img class="ad-lockup" src="img/flora-201-logo.jpg" alt="201 Hotel">
+        <span class="ad-copy">A great stay in Iceland starts at 201 Hotel</span>
+      </a>
+    </aside>
+  </div>
     <nav class="hd-nav">
       <div class="inner">
         <a href="index.html">Home</a>
@@ -98,16 +123,6 @@
       <a href="region-reykjanes.html">Reykjanes</a>
     </div>
   </nav>
-  <div class="ad-lb-slot">
-    <aside class="ad-unit ad-lb ad-flora ad-flora201 ad-baked" aria-label="Advertisement 2">
-      <span class="ad-lbl">Advertisement</span>
-      <a data-ad="flora201" href="https://201hotel.is/" target="_blank" rel="noopener">
-        <img src="img/hotel201-ad-wide.jpg" alt="">
-        <img class="ad-lockup" src="img/flora-201-logo.jpg" alt="201 Hotel">
-        <span class="ad-copy">A great stay in Iceland starts at 201 Hotel</span>
-      </a>
-    </aside>
-  </div>
   <main class="sheet">
     <div class="article-grid">
       <article class="article">
@@ -139,7 +154,7 @@
         </div>
         <div class="rail-box most">
           <p class="kicker">On the site</p>
-          <a href="events.html">Christmas in Reykjavík this December</a>
+          <a href="events.html">New Year's Eve bonfires and fireworks in Reykjavík</a>
           <a href="roads.html">Road conditions before you drive</a>
           <a href="practical.html">Practical information for a first week</a>
           <a href="practical.html#112-backup">112 backup number: check safetravel.is</a>

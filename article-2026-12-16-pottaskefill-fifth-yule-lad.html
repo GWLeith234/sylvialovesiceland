@@ -3,6 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style data-sli-story-critical>
+html,body{margin:0;padding:0}
+body.story-page{--hd:111px;padding-top:calc(111px + var(--st-alert-h,0px));background:#F7F4EA}
+html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(111px + var(--st-alert-h,44px))}
+body.story-page .site-hd{position:fixed;top:var(--st-alert-h,0px);left:0;right:0;height:111px;z-index:40}
+body.story-page .region-bar{min-height:41px}body.story-page .hd-bar{height:60px}body.story-page .hd-bar .inner{display:flex;align-items:center;height:60px;flex-wrap:nowrap;box-sizing:border-box}body.story-page .hd-nav{height:51px;display:flex;align-items:stretch}body.story-page .wordmark img{height:36px;width:auto}body.story-page .slot-alert{position:fixed;top:0;left:0;right:0;min-height:44px}
+body.story-page .sheet{width:990px;max-width:100%;margin:0 auto;padding:12px 15px 48px;background:#fff;position:relative;box-sizing:border-box}
+body.story-page .article-grid{display:grid;grid-template-columns:630px 300px;gap:30px;width:960px;max-width:100%;margin:0 auto}
+body.story-page .sx-top,body.story-page .sx-bb{display:none;margin:12px auto 4px}
+body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
+@media (min-width:991px){body.story-page .sx-half{min-height:623px}body.story-page .sx-box{min-height:273px}}
+@media (min-width:728px) and (max-width:1049px){body.story-page .sx-bb{display:flex;min-height:118px}}
+@media (max-width:990px){body.story-page{--hd:60px;padding-top:calc(60px + var(--st-alert-h,0px))}html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(60px + var(--st-alert-h,44px))}body.story-page .site-hd{height:60px}body.story-page .article-grid{grid-template-columns:1fr;width:100%}body.story-page .hd-nav{display:none}}
+@media (max-width:727px){body.story-page .sx-top{display:flex;min-height:123px}}
+@media (scripting:enabled){body.story-page:not(.dwell-ready) .article{visibility:hidden}}
+</style>
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Pottaskefill, the fifth Yule Lad | Iceland365</title>
@@ -105,7 +133,7 @@
         <p>Families in Reykjavík can look to the National Museum of Iceland, whose homepage lists Yule Lad visits at 11:00, running from 12 December until Christmas Eve. The homepage adds that Grýla, the lads and their sisters entertain children and tell stories there through December, and that a Yule Lad village called Jólgeirsstaðir is on display alongside Christmas trees from the collection.</p>
         <p class="story-note"><strong>Before you go:</strong> the full programme is at thjodminjasafn.is.</p>
         <p>Related: <a href="events.html">Events</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>The Reykjavík Grapevine, "Leave A Dirty Pot For Pottaskefill (Potscraper), The Fifth Yule Lad", 15 Dec 2026. Accessed 16 Dec 2026. <a href="https://grapevine.is/icelandic-culture/history-language/2026/12/15/leave-a-dirty-pot-for-pottaskefill-potscraper-the-fifth-yule-lad/" target="_blank" rel="noopener">https://grapevine.is/icelandic-culture/history-language/2026/12/15/leave-a-dirty-pot-for-pottaskefill-potscraper-the-fifth-yule-lad/</a></li><li>National Museum of Iceland, homepage. Accessed 16 Dec 2026. <a href="https://www.thjodminjasafn.is/" target="_blank" rel="noopener">https://www.thjodminjasafn.is/</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://grapevine.is/icelandic-culture/history-language/2026/12/15/leave-a-dirty-pot-for-pottaskefill-potscraper-the-fifth-yule-lad/" target="_blank" rel="noopener">The Reykjavík Grapevine, "Leave A Dirty Pot For Pottaskefill (Potscraper), The Fifth Yule Lad", 15 Dec 2026. Accessed 16 Dec 2026</a></li><li><a href="https://www.thjodminjasafn.is/" target="_blank" rel="noopener">National Museum of Iceland, homepage. Accessed 16 Dec 2026</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

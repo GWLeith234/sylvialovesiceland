@@ -3,6 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style data-sli-story-critical>
+html,body{margin:0;padding:0}
+body.story-page{--hd:111px;padding-top:calc(111px + var(--st-alert-h,0px));background:#F7F4EA}
+html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(111px + var(--st-alert-h,44px))}
+body.story-page .site-hd{position:fixed;top:var(--st-alert-h,0px);left:0;right:0;height:111px;z-index:40}
+body.story-page .region-bar{min-height:41px}body.story-page .hd-bar{height:60px}body.story-page .hd-bar .inner{display:flex;align-items:center;height:60px;flex-wrap:nowrap;box-sizing:border-box}body.story-page .hd-nav{height:51px;display:flex;align-items:stretch}body.story-page .wordmark img{height:36px;width:auto}body.story-page .slot-alert{position:fixed;top:0;left:0;right:0;min-height:44px}
+body.story-page .sheet{width:990px;max-width:100%;margin:0 auto;padding:12px 15px 48px;background:#fff;position:relative;box-sizing:border-box}
+body.story-page .article-grid{display:grid;grid-template-columns:630px 300px;gap:30px;width:960px;max-width:100%;margin:0 auto}
+body.story-page .sx-top,body.story-page .sx-bb{display:none;margin:12px auto 4px}
+body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
+@media (min-width:991px){body.story-page .sx-half{min-height:623px}body.story-page .sx-box{min-height:273px}}
+@media (min-width:728px) and (max-width:1049px){body.story-page .sx-bb{display:flex;min-height:118px}}
+@media (max-width:990px){body.story-page{--hd:60px;padding-top:calc(60px + var(--st-alert-h,0px))}html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(60px + var(--st-alert-h,44px))}body.story-page .site-hd{height:60px}body.story-page .article-grid{grid-template-columns:1fr;width:100%}body.story-page .hd-nav{display:none}}
+@media (max-width:727px){body.story-page .sx-top{display:flex;min-height:123px}}
+@media (scripting:enabled){body.story-page:not(.dwell-ready) .article{visibility:hidden}}
+</style>
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Northern lights forecast for Iceland: global Kp 3.67 | Iceland365</title>
@@ -107,7 +135,7 @@
         <p>The Met Office (Veðurstofa Íslands) expects Wednesday morning to be bright and cold in most places, with cloud on the southwest coast, according to a forecaster's note issued at 16:05 GMT. With high pressure over the northeast, the wind is fairly light and from varying directions, but the southwest coast gets a fresh easterly and milder air. The 15:41 GMT land forecast gives 0 to 10 degrees of frost, none in the far south, where an afternoon easterly reaches 10 to 18 m/s. Late on Wednesday, precipitation may spread towards the southwest coast. If it reaches inland it is likely to be sleet or snow, and near the shore possibly rain.</p>
         <p>On Thursday, the outlook issued at 08:49 GMT turns milder in the west, with a little rain and temperatures above freezing there, while the east stays bright and cold.</p>
         <p>The Met Office warning feed showed no active warnings at 17:14 GMT. An empty feed is not a sign that conditions carry no risk. Check vedur.is, umferdin.is and safetravel.is. More: <a href="practical.html">Practical information</a>.</p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Veðurstofa Íslands, forecaster's note "Bjartviðri víðast hvar í fyrramálið og kalt í veðri en skýjað við suðvesturströndina.", issued 16:05 GMT, 8 Dec 2026: <a href="https://www.vedur.is/vaktin/bjartvidri-vidast-hvar-i-fyrramalid-og-kalt-i-vedri-en-skyjad-vid-sudvesturstrondina/" target="_blank" rel="noopener">https://www.vedur.is/vaktin/bjartvidri-vidast-hvar-i-fyrramalid-og-kalt-i-vedri-en-skyjad-vid-sudvesturstrondina/</a> (read 17:07 GMT; Editor re-read 17:14 GMT)</li><li>Veðurstofa Íslands, text forecasts: land (id 2) created 15:41:58 GMT, next days (id 5) created 08:49:43 GMT, 8 Dec 2026: <a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7</a> (read 17:07 GMT; Editor re-read 17:14 GMT)</li><li>Veðurstofa Íslands, active warnings feed (CAP), no items at 17:14 GMT, 8 Dec 2026 (Editor read 17:14:49 GMT, lastBuildDate 17:14:51 GMT; the Writer's read at 17:07 GMT also had no items): <a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">https://api.vedur.is/cap/v1/capbroker/active/feed/met</a></li><li>NOAA Space Weather Prediction Center, 3-Day Forecast, issued 12:30 UTC, 8 Dec 2026: <a href="https://services.swpc.noaa.gov/text/3-day-forecast.txt" target="_blank" rel="noopener">https://services.swpc.noaa.gov/text/3-day-forecast.txt</a> (read 17:07 GMT; Editor re-read 17:14 GMT)</li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised and translated from Icelandic by Iceland365; meaning not changed.</li></ul><p class="rechecked">Sources re-checked 17:14 GMT 8 Dec 2026 (Editor re-fetch; Writer read 17:07 GMT).</p></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://www.vedur.is/vaktin/bjartvidri-vidast-hvar-i-fyrramalid-og-kalt-i-vedri-en-skyjad-vid-sudvesturstrondina/" target="_blank" rel="noopener">Veðurstofa Íslands, forecaster's note "Bjartviðri víðast hvar í fyrramálið og kalt í veðri en skýjað við suðvesturströndina.", issued 16:05 GMT, 8 Dec 2026</a> (read 17:07 GMT; Editor re-read 17:14 GMT)</li><li><a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">Veðurstofa Íslands, text forecasts: land (id 2) created 15:41:58 GMT, next days (id 5) created 08:49:43 GMT, 8 Dec 2026</a> (read 17:07 GMT; Editor re-read 17:14 GMT)</li><li><a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">Veðurstofa Íslands, active warnings feed (CAP), no items at 17:14 GMT, 8 Dec 2026 (Editor read 17:14:49 GMT, lastBuildDate 17:14:51 GMT; the Writer's read at 17:07 GMT also had no items)</a></li><li><a href="https://services.swpc.noaa.gov/text/3-day-forecast.txt" target="_blank" rel="noopener">NOAA Space Weather Prediction Center, 3-Day Forecast, issued 12:30 UTC, 8 Dec 2026</a> (read 17:07 GMT; Editor re-read 17:14 GMT)</li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised and translated from Icelandic by Iceland365; meaning not changed.</li></ul><p class="rechecked">Sources re-checked 17:14 GMT 8 Dec 2026 (Editor re-fetch; Writer read 17:07 GMT).</p></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

@@ -109,7 +109,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 
 /* ---------- Story reading flow ---------- */
 .read-progress {
-  position: sticky; top: 0; z-index: 40; height: 4px; background: var(--dwell-line);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 40; height: 4px; background: var(--dwell-line);
 }
 .read-progress > span { display: block; height: 4px; width: 0; background: var(--dwell-gold); }
 .read-time {
@@ -198,6 +198,7 @@ body.dir-page .dir-claim-slim a {
   background: var(--dwell-teal); color: #F7F4EA; text-decoration: none;
   font: 800 13px/1 "Open Sans", Arial, sans-serif;
 }
+.dir-news-grid { min-height: 168px; }
 .dir-news-strip, .dir-plan-bar {
   margin: 16px 0; padding: 14px 16px; background: var(--dwell-cream);
   border: 1px solid var(--dwell-line);
@@ -263,8 +264,9 @@ body.dir-page .dir-claim-slim a {
     padding: 6px 4px;
   }
   html.sy-on .sy-bar { display: none !important; }
-  html.thumb-on body { padding-bottom: calc(var(--thumb-h) + env(safe-area-inset-bottom, 0px)) !important; }
-  html.thumb-on .ft { padding-bottom: calc(var(--thumb-h) + 28px + env(safe-area-inset-bottom, 0px)); }
+  html.thumb-on body { padding-bottom: calc(var(--thumb-h) + env(safe-area-inset-bottom, 0px) + var(--consent-h, 0px)) !important; }
+  html.thumb-on .ft { padding-bottom: calc(var(--thumb-h) + 28px + env(safe-area-inset-bottom, 0px) + var(--consent-h, 0px)); }
+  body.consent-on main, body.consent-on .sheet { padding-bottom: calc(24px + var(--consent-h, 0px)); }
   html.thumb-on .ft .ft-legal,
   html.thumb-on .ft .ft-band { padding-right: 12px; }
   a, button, .chip, .zs-chips button, .hd-nav a, .region-bar a, .nav-tools a, .nav-tools button,
@@ -275,12 +277,30 @@ body.dir-page .dir-claim-slim a {
     flex-shrink: 0; width: auto;
   }
   a { display: inline-flex; align-items: center; }
+  a.st-alert-title {
+    display: -webkit-box;
+    min-height: 0;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
   .wordmark, .home-lead-photo, .tile, .keep-card, .sy-cite, .feed-item, .news-card, .latest a {
     display: revert;
   }
   .hd-it { display: none; }
   .hd-search, .theme-btn, .sy-drawer-close, .st-alert-bar button, .st-alert-bar a {
     min-width: 44px; min-height: 44px;
+  }
+  .st-alert-bar a.st-alert-title, body.story-page .st-alert-title {
+    min-width: 0;
+    min-height: 0;
+    max-height: 32px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
   }
   .zs-chips button, .region-bar a, .hd-nav a { min-height: 44px; padding-top: 10px; padding-bottom: 10px; }
   .st-alert-bar { min-height: 44px; align-items: center; }

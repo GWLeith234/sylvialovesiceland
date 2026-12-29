@@ -3,6 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style data-sli-story-critical>
+html,body{margin:0;padding:0}
+body.story-page{--hd:111px;padding-top:calc(111px + var(--st-alert-h,0px));background:#F7F4EA}
+html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(111px + var(--st-alert-h,44px))}
+body.story-page .site-hd{position:fixed;top:var(--st-alert-h,0px);left:0;right:0;height:111px;z-index:40}
+body.story-page .region-bar{min-height:41px}body.story-page .hd-bar{height:60px}body.story-page .hd-bar .inner{display:flex;align-items:center;height:60px;flex-wrap:nowrap;box-sizing:border-box}body.story-page .hd-nav{height:51px;display:flex;align-items:stretch}body.story-page .wordmark img{height:36px;width:auto}body.story-page .slot-alert{position:fixed;top:0;left:0;right:0;min-height:44px}
+body.story-page .sheet{width:990px;max-width:100%;margin:0 auto;padding:12px 15px 48px;background:#fff;position:relative;box-sizing:border-box}
+body.story-page .article-grid{display:grid;grid-template-columns:630px 300px;gap:30px;width:960px;max-width:100%;margin:0 auto}
+body.story-page .sx-top,body.story-page .sx-bb{display:none;margin:12px auto 4px}
+body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
+@media (min-width:991px){body.story-page .sx-half{min-height:623px}body.story-page .sx-box{min-height:273px}}
+@media (min-width:728px) and (max-width:1049px){body.story-page .sx-bb{display:flex;min-height:118px}}
+@media (max-width:990px){body.story-page{--hd:60px;padding-top:calc(60px + var(--st-alert-h,0px))}html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(60px + var(--st-alert-h,44px))}body.story-page .site-hd{height:60px}body.story-page .article-grid{grid-template-columns:1fr;width:100%}body.story-page .hd-nav{display:none}}
+@media (max-width:727px){body.story-page .sx-top{display:flex;min-height:123px}}
+@media (scripting:enabled){body.story-page:not(.dwell-ready) .article{visibility:hidden}}
+</style>
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Iceland in December: pools, roads, whaling | Iceland365</title>
@@ -106,7 +134,7 @@
         <p>A third was whaling. The government's legislative plan for this parliamentary session lists a bill, scheduled for February, that proposes a full revision of the Whaling Act, which dates from 1949. The plan says the bill will draw on a 2025 working group report, with particular attention to the views in that report on a permanent ban on whaling and to the constitutional questions involved. It is a proposal, and any bill would have to pass Alþingi. According to Ísland.is, the Ministry of Industries issues whaling permits for five years at a time, currently 2025 to 2029.</p>
         <p class="story-note"><strong>Before you go:</strong> check vedur.is for the forecast, umferdin.is/en for road conditions and safetravel.is for travel advice.</p>
         <p>Related: <a href="practical.html">Practical</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Reykjavík City, swimming pool rules page. <a href="https://reykjavik.is/en/swimming-pools/rules-on-safety-and-conduct" target="_blank" rel="noopener">https://reykjavik.is/en/swimming-pools/rules-on-safety-and-conduct</a></li><li>Reykjavík City, "How do I go swimming?". <a href="https://reykjavik.is/en/how-do-i-go-swimming" target="_blank" rel="noopener">https://reykjavik.is/en/how-do-i-go-swimming</a></li><li>SafeTravel (ICE-SAR), "Winter driving". <a href="https://safetravel.is/driving/winter-driving/" target="_blank" rel="noopener">https://safetravel.is/driving/winter-driving/</a></li><li>Vegagerðin, winter and road guidance page. <a href="https://www.vegagerdin.is/en/home/exploring-iceland/driving-safely-in-iceland" target="_blank" rel="noopener">https://www.vegagerdin.is/en/home/exploring-iceland/driving-safely-in-iceland</a></li><li>Government of Iceland, legislative plan (Þingmálaskrá) for the 158th session 2026 to 2027, Minister of Industries (Atvinnuvegaráðherra), February, bill on the Whaling Act no. 26/1949. <a href="https://www.stjornarradid.is/rikisstjorn/thingmalaskra/" target="_blank" rel="noopener">https://www.stjornarradid.is/rikisstjorn/thingmalaskra/</a></li><li>Ísland.is, "Whaling permit". <a href="https://island.is/en/hvalveidileyfi" target="_blank" rel="noopener">https://island.is/en/hvalveidileyfi</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://reykjavik.is/en/swimming-pools/rules-on-safety-and-conduct" target="_blank" rel="noopener">Reykjavík City, swimming pool rules page</a></li><li><a href="https://reykjavik.is/en/how-do-i-go-swimming" target="_blank" rel="noopener">Reykjavík City, "How do I go swimming?"</a></li><li><a href="https://safetravel.is/driving/winter-driving/" target="_blank" rel="noopener">SafeTravel (ICE-SAR), "Winter driving"</a></li><li><a href="https://www.vegagerdin.is/en/home/exploring-iceland/driving-safely-in-iceland" target="_blank" rel="noopener">Vegagerðin, winter and road guidance page</a></li><li><a href="https://www.stjornarradid.is/rikisstjorn/thingmalaskra/" target="_blank" rel="noopener">Government of Iceland, legislative plan (Þingmálaskrá) for the 158th session 2026 to 2027, Minister of Industries (Atvinnuvegaráðherra), February, bill on the Whaling Act no. 26/1949</a></li><li><a href="https://island.is/en/hvalveidileyfi" target="_blank" rel="noopener">Ísland.is, "Whaling permit"</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

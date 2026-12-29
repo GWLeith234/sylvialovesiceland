@@ -3,6 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style data-sli-story-critical>
+html,body{margin:0;padding:0}
+body.story-page{--hd:111px;padding-top:calc(111px + var(--st-alert-h,0px));background:#F7F4EA}
+html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(111px + var(--st-alert-h,44px))}
+body.story-page .site-hd{position:fixed;top:var(--st-alert-h,0px);left:0;right:0;height:111px;z-index:40}
+body.story-page .region-bar{min-height:41px}body.story-page .hd-bar{height:60px}body.story-page .hd-bar .inner{display:flex;align-items:center;height:60px;flex-wrap:nowrap;box-sizing:border-box}body.story-page .hd-nav{height:51px;display:flex;align-items:stretch}body.story-page .wordmark img{height:36px;width:auto}body.story-page .slot-alert{position:fixed;top:0;left:0;right:0;min-height:44px}
+body.story-page .sheet{width:990px;max-width:100%;margin:0 auto;padding:12px 15px 48px;background:#fff;position:relative;box-sizing:border-box}
+body.story-page .article-grid{display:grid;grid-template-columns:630px 300px;gap:30px;width:960px;max-width:100%;margin:0 auto}
+body.story-page .sx-top,body.story-page .sx-bb{display:none;margin:12px auto 4px}
+body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
+@media (min-width:991px){body.story-page .sx-half{min-height:623px}body.story-page .sx-box{min-height:273px}}
+@media (min-width:728px) and (max-width:1049px){body.story-page .sx-bb{display:flex;min-height:118px}}
+@media (max-width:990px){body.story-page{--hd:60px;padding-top:calc(60px + var(--st-alert-h,0px))}html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(60px + var(--st-alert-h,44px))}body.story-page .site-hd{height:60px}body.story-page .article-grid{grid-template-columns:1fr;width:100%}body.story-page .hd-nav{display:none}}
+@media (max-width:727px){body.story-page .sx-top{display:flex;min-height:123px}}
+@media (scripting:enabled){body.story-page:not(.dwell-ready) .article{visibility:hidden}}
+</style>
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Iceland&#x27;s November swung from a 12°C thaw to a blizzard and ended calm and cold | Iceland365</title>
@@ -105,7 +133,7 @@
         <ul class="story-list"><li><strong>1 to 12 November:</strong> mild southerly winds and very little snow. Lowland temperatures reached 10 to 12 degrees in many places, and avalanche forecasts were green across the country.</li><li><strong>13 to 15 November:</strong> a deep low brought a northerly blizzard, with orange weather warnings in North Iceland and Strandir. A snow depth gauge on Traðarhyrna above Bolungarvík recorded more than 60 cm. One small avalanche reached the road at Súðavíkurhlíð, and another near Ólafsfjarðarvegur stopped in the roadside ditch.</li><li><strong>16 to 18 November:</strong> cold, clear and still, letting surface hoar form on the snow, which the office confirmed in field observations in the Westfjords.</li><li><strong>19 to 23 November:</strong> milder air and rain high into the mountains on 21 and 22 November, followed by several small wet avalanches, including in Súgandafjörður.</li><li><strong>24 to 29 November:</strong> colder again, with snow showers in the hills and a snowline of about 300 to 400 metres in the southwest. The Eastfjords had heavy rain, which was mainly watched for landslide risk.</li></ul>
         <p>The office says avalanche danger was generally low early in the month and rose to yellow for a time after the storms.</p>
         <p class="story-note"><strong>Planning a winter hike?</strong> Read the avalanche forecast and current warnings at vedur.is before you go, and tell someone your plans through safetravel.is.</p>
-        <div class="story-sources"><h2><strong>Sources</strong> (checked 5 Dec 2026, 05:19 GMT)</h2><ul><li>Veðurstofa Íslands, "Mánaðaryfirlit nóvember", 2 Dec 2026, 11:52 GMT: <a href="https://www.vedur.is/vaktin/manadaryfirlit-nylidins-novembermanadar/" target="_blank" rel="noopener">https://www.vedur.is/vaktin/manadaryfirlit-nylidins-novembermanadar/</a></li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised and translated from Icelandic by Iceland365; meaning not changed.</li></ul><p class="rechecked">Sources re-checked 5 Dec 2026, 16:14 to 16:16 GMT.</p></div>
+        <div class="story-sources"><h2><strong>Sources</strong> (checked 5 Dec 2026, 05:19 GMT)</h2><ul><li><a href="https://www.vedur.is/vaktin/manadaryfirlit-nylidins-novembermanadar/" target="_blank" rel="noopener">Veðurstofa Íslands, "Mánaðaryfirlit nóvember", 2 Dec 2026, 11:52 GMT</a></li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised and translated from Icelandic by Iceland365; meaning not changed.</li></ul><p class="rechecked">Sources re-checked 5 Dec 2026, 16:14 to 16:16 GMT.</p></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

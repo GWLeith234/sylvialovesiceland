@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>News | Iceland365</title>
@@ -574,7 +586,7 @@
         </div>
         <div class="rail-box most">
           <p class="kicker">On the site</p>
-          <a href="events.html">Christmas in Reykjavík this December</a>
+          <a href="events.html">New Year's Eve bonfires and fireworks in Reykjavík</a>
           <a href="roads.html">Road conditions before you drive</a>
           <a href="practical.html">Practical information for a first week</a>
           <a href="practical.html#112-backup">112 backup number: check safetravel.is</a>

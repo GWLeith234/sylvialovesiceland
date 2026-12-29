@@ -61,6 +61,8 @@
     chip.setAttribute("title", "Reykjavík " + Math.round(t) + "°C · " + cond);
     if (window.matchMedia && window.matchMedia("(max-width: 430px)").matches) {
       chip.textContent = Math.round(t) + "°C";
+    } else if (window.matchMedia && window.matchMedia("(max-width: 990px)").matches) {
+      chip.textContent = "Reykjavík " + Math.round(t) + "°C";
     } else {
       chip.textContent = "Reykjavík " + Math.round(t) + "°C · " + cond;
     }

@@ -3,6 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style data-sli-story-critical>
+html,body{margin:0;padding:0}
+body.story-page{--hd:111px;padding-top:calc(111px + var(--st-alert-h,0px));background:#F7F4EA}
+html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(111px + var(--st-alert-h,44px))}
+body.story-page .site-hd{position:fixed;top:var(--st-alert-h,0px);left:0;right:0;height:111px;z-index:40}
+body.story-page .region-bar{min-height:41px}body.story-page .hd-bar{height:60px}body.story-page .hd-bar .inner{display:flex;align-items:center;height:60px;flex-wrap:nowrap;box-sizing:border-box}body.story-page .hd-nav{height:51px;display:flex;align-items:stretch}body.story-page .wordmark img{height:36px;width:auto}body.story-page .slot-alert{position:fixed;top:0;left:0;right:0;min-height:44px}
+body.story-page .sheet{width:990px;max-width:100%;margin:0 auto;padding:12px 15px 48px;background:#fff;position:relative;box-sizing:border-box}
+body.story-page .article-grid{display:grid;grid-template-columns:630px 300px;gap:30px;width:960px;max-width:100%;margin:0 auto}
+body.story-page .sx-top,body.story-page .sx-bb{display:none;margin:12px auto 4px}
+body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
+@media (min-width:991px){body.story-page .sx-half{min-height:623px}body.story-page .sx-box{min-height:273px}}
+@media (min-width:728px) and (max-width:1049px){body.story-page .sx-bb{display:flex;min-height:118px}}
+@media (max-width:990px){body.story-page{--hd:60px;padding-top:calc(60px + var(--st-alert-h,0px))}html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(60px + var(--st-alert-h,44px))}body.story-page .site-hd{height:60px}body.story-page .article-grid{grid-template-columns:1fr;width:100%}body.story-page .hd-nav{display:none}}
+@media (max-width:727px){body.story-page .sx-top{display:flex;min-height:123px}}
+@media (scripting:enabled){body.story-page:not(.dwell-ready) .article{visibility:hidden}}
+</style>
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Jökulsá á Fjöllum bridge, no new limits | Iceland365</title>
@@ -107,7 +135,7 @@
         <p>Next, the damage will be patched temporarily so that the outer layer does not unravel further. The cable will get lasting protection against the weather when conditions allow. Over the past two years the bridge has had new bearings and three quarters of its cables painted. A new bridge over the river is in the transport plan for 2034 to 2036.</p>
         <p class="story-note"><strong>Road information:</strong> current limits and closures are on umferdin.is/en, or call 1777.</p>
         <p>Related: <a href="roads.html">Roads</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Vegagerðin (Icelandic Road and Coastal Administration), "Jökulsá á Fjöllum þjónar sömu umferð og áður þrátt fyrir óhapp", 16 Dec 2026 (feed time 12:41 GMT). Accessed 16 Dec 2026, 16:45 GMT. <a href="https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/jokulsa-a-fjollum-thjonar-somu-umferd-og-adur-thratt-fyrir-ohapp" target="_blank" rel="noopener">https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/jokulsa-a-fjollum-thjonar-somu-umferd-og-adur-thratt-fyrir-ohapp</a></li><li>Vegagerðin, English notice on resumed maintenance work, "Jökulsá á Fjöllum: maintenance work to resume on August 17th", 20 Aug 2026 (places the bridge by Grímsstaðir on the Ring Road (1)). Accessed 16 Dec 2026, 16:45 GMT. <a href="https://www.vegagerdin.is/en/about-us/operation/news/jokulsa-a-fjollum-maintenance-work-to-resume-on-august-17th" target="_blank" rel="noopener">https://www.vegagerdin.is/en/about-us/operation/news/jokulsa-a-fjollum-maintenance-work-to-resume-on-august-17th</a></li><li>Vegagerðin, "Ekið á kapal brúarinnar yfir Jökulsá á fjöllum", 10 Dec 2026 (background, feed time 13:05 GMT). Accessed 16 Dec 2026, 16:45 GMT. <a href="https://vegagerdin.is/vegagerdin/starfsemi/frettir/ekid-a-kapal-bruarinnar-yfir-jokulsa-a-fjollum" target="_blank" rel="noopener">https://vegagerdin.is/vegagerdin/starfsemi/frettir/ekid-a-kapal-bruarinnar-yfir-jokulsa-a-fjollum</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/jokulsa-a-fjollum-thjonar-somu-umferd-og-adur-thratt-fyrir-ohapp" target="_blank" rel="noopener">Vegagerðin (Icelandic Road and Coastal Administration), "Jökulsá á Fjöllum þjónar sömu umferð og áður þrátt fyrir óhapp", 16 Dec 2026 (feed time 12:41 GMT). Accessed 16 Dec 2026, 16:45 GMT</a></li><li><a href="https://www.vegagerdin.is/en/about-us/operation/news/jokulsa-a-fjollum-maintenance-work-to-resume-on-august-17th" target="_blank" rel="noopener">Vegagerðin, English notice on resumed maintenance work, "Jökulsá á Fjöllum: maintenance work to resume on August 17th", 20 Aug 2026 (places the bridge by Grímsstaðir on the Ring Road (1)). Accessed 16 Dec 2026, 16:45 GMT</a></li><li><a href="https://vegagerdin.is/vegagerdin/starfsemi/frettir/ekid-a-kapal-bruarinnar-yfir-jokulsa-a-fjollum" target="_blank" rel="noopener">Vegagerðin, "Ekið á kapal brúarinnar yfir Jökulsá á fjöllum", 10 Dec 2026 (background, feed time 13:05 GMT). Accessed 16 Dec 2026, 16:45 GMT</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

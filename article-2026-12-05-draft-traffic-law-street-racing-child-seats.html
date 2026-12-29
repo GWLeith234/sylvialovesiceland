@@ -3,6 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style data-sli-story-critical>
+html,body{margin:0;padding:0}
+body.story-page{--hd:111px;padding-top:calc(111px + var(--st-alert-h,0px));background:#F7F4EA}
+html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(111px + var(--st-alert-h,44px))}
+body.story-page .site-hd{position:fixed;top:var(--st-alert-h,0px);left:0;right:0;height:111px;z-index:40}
+body.story-page .region-bar{min-height:41px}body.story-page .hd-bar{height:60px}body.story-page .hd-bar .inner{display:flex;align-items:center;height:60px;flex-wrap:nowrap;box-sizing:border-box}body.story-page .hd-nav{height:51px;display:flex;align-items:stretch}body.story-page .wordmark img{height:36px;width:auto}body.story-page .slot-alert{position:fixed;top:0;left:0;right:0;min-height:44px}
+body.story-page .sheet{width:990px;max-width:100%;margin:0 auto;padding:12px 15px 48px;background:#fff;position:relative;box-sizing:border-box}
+body.story-page .article-grid{display:grid;grid-template-columns:630px 300px;gap:30px;width:960px;max-width:100%;margin:0 auto}
+body.story-page .sx-top,body.story-page .sx-bb{display:none;margin:12px auto 4px}
+body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
+@media (min-width:991px){body.story-page .sx-half{min-height:623px}body.story-page .sx-box{min-height:273px}}
+@media (min-width:728px) and (max-width:1049px){body.story-page .sx-bb{display:flex;min-height:118px}}
+@media (max-width:990px){body.story-page{--hd:60px;padding-top:calc(60px + var(--st-alert-h,0px))}html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(60px + var(--st-alert-h,44px))}body.story-page .site-hd{height:60px}body.story-page .article-grid{grid-template-columns:1fr;width:100%}body.story-page .hd-nav{display:none}}
+@media (max-width:727px){body.story-page .sx-top{display:flex;min-height:123px}}
+@media (scripting:enabled){body.story-page:not(.dwell-ready) .article{visibility:hidden}}
+</style>
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Iceland drafts tougher traffic rules on racing, police radar jammers and child seats | Iceland365</title>
@@ -106,7 +134,7 @@
         <ul class="story-list"><li>A ban on street racing, unlicensed racing and other reckless driving, with fines, loss of licence and possible seizure of the vehicle.</li><li>Police could take a vehicle off the road for up to 28 days after reckless driving, for example when a driver keeps offending and ignores police.</li><li>Permanent confiscation of a vehicle driven with more than 2 per mille alcohol in the blood, or used in racing that endangers others.</li><li>Children up to 150 cm tall would need approved restraints suited to their size, up from 135 cm, on the advice of the Icelandic Transportation Safety Board.</li><li>A ban on using, importing or selling devices that jam police speed checks.</li><li>Strict liability for the owner or keeper of a vehicle for speeding and red light offences.</li><li>Updated rules so that parking charges by private operators are also covered.</li></ul>
         <p>The ministry's summary does not say how the owner liability rule would apply to rental cars.</p>
         <p class="story-note"><strong>For visitors:</strong> these are proposals only. The current traffic rules apply until parliament passes any change, so follow posted limits and check the Icelandic Transport Authority (samgongustofa.is) for the rules in force.</p>
-        <div class="story-sources"><h2><strong>Sources</strong> (checked 5 Dec 2026, 05:16 GMT)</h2><ul><li>Government of Iceland (Stjórnarráðið), "Samráð: Umferðarlögum breytt til að stemma stigu við hraðakstri og efla umferðaröryggi", 4 Dec 2026: <a href="https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-04-samrad-umferdarlogum-breytt-til-ad-stemma-stigu-vid-hradakstri-og-efla-umferdaroryggi" target="_blank" rel="noopener">https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-04-samrad-umferdarlogum-breytt-til-ad-stemma-stigu-vid-hradakstri-og-efla-umferdaroryggi</a></li><li>Content from the Government of Iceland, used under its free use with credit terms. Summarised and translated from Icelandic by Iceland365.</li></ul><p class="rechecked">Sources re-checked 5 Dec 2026, 16:14 to 16:16 GMT.</p></div>
+        <div class="story-sources"><h2><strong>Sources</strong> (checked 5 Dec 2026, 05:16 GMT)</h2><ul><li><a href="https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2026-12-04-samrad-umferdarlogum-breytt-til-ad-stemma-stigu-vid-hradakstri-og-efla-umferdaroryggi" target="_blank" rel="noopener">Government of Iceland (Stjórnarráðið), "Samráð: Umferðarlögum breytt til að stemma stigu við hraðakstri og efla umferðaröryggi", 4 Dec 2026</a></li><li>Content from the Government of Iceland, used under its free use with credit terms. Summarised and translated from Icelandic by Iceland365.</li></ul><p class="rechecked">Sources re-checked 5 Dec 2026, 16:14 to 16:16 GMT.</p></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

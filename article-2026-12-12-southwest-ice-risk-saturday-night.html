@@ -3,6 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style data-sli-story-critical>
+html,body{margin:0;padding:0}
+body.story-page{--hd:111px;padding-top:calc(111px + var(--st-alert-h,0px));background:#F7F4EA}
+html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(111px + var(--st-alert-h,44px))}
+body.story-page .site-hd{position:fixed;top:var(--st-alert-h,0px);left:0;right:0;height:111px;z-index:40}
+body.story-page .region-bar{min-height:41px}body.story-page .hd-bar{height:60px}body.story-page .hd-bar .inner{display:flex;align-items:center;height:60px;flex-wrap:nowrap;box-sizing:border-box}body.story-page .hd-nav{height:51px;display:flex;align-items:stretch}body.story-page .wordmark img{height:36px;width:auto}body.story-page .slot-alert{position:fixed;top:0;left:0;right:0;min-height:44px}
+body.story-page .sheet{width:990px;max-width:100%;margin:0 auto;padding:12px 15px 48px;background:#fff;position:relative;box-sizing:border-box}
+body.story-page .article-grid{display:grid;grid-template-columns:630px 300px;gap:30px;width:960px;max-width:100%;margin:0 auto}
+body.story-page .sx-top,body.story-page .sx-bb{display:none;margin:12px auto 4px}
+body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
+@media (min-width:991px){body.story-page .sx-half{min-height:623px}body.story-page .sx-box{min-height:273px}}
+@media (min-width:728px) and (max-width:1049px){body.story-page .sx-bb{display:flex;min-height:118px}}
+@media (max-width:990px){body.story-page{--hd:60px;padding-top:calc(60px + var(--st-alert-h,0px))}html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(60px + var(--st-alert-h,44px))}body.story-page .site-hd{height:60px}body.story-page .article-grid{grid-template-columns:1fr;width:100%}body.story-page .hd-nav{display:none}}
+@media (max-width:727px){body.story-page .sx-top{display:flex;min-height:123px}}
+@media (scripting:enabled){body.story-page:not(.dwell-ready) .article{visibility:hidden}}
+</style>
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Southwest Iceland ice risk tonight | Iceland365</title>
@@ -106,7 +134,7 @@
         <p>IMO's texts fit that picture. Its capital area text, issued at 15:45 GMT, has a light easterly and cloud until evening, then a little sleet or rain, at 0 to 4°C. The land forecast of 15:44 GMT expects light wet weather in the southwest this evening, with temperatures around freezing.</p>
         <p>We have not read the warning on umferdin.is itself. Neither Vegagerðin's news feed nor SafeTravel's alerts list carried it at 16:44 GMT. IMO's warnings feed lists two yellow wind warnings, both for Sunday evening, one for South Iceland and one for Faxaflói; none covers ice tonight.</p>
         <p>More: <a href="roads.html">roads</a>. <strong>Before you drive tonight:</strong> check umferdin.is/en for live road conditions.</p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Icelandic Met Office (Veðurstofa Íslands): forecaster note "Gengur í hvassa austanátt seinnipartinn á morgun, sunnudag", 16:05 GMT (<a href="https://www.vedur.is/vaktin/gengur-i-hvassa-austanatt-seinnipartinn-a-morgun,-sunnudag/" target="_blank" rel="noopener">https://www.vedur.is/vaktin/gengur-i-hvassa-austanatt-seinnipartinn-a-morgun,-sunnudag/</a>); forecast texts of 12 December 2026, capital area 15:45 GMT and land 15:44 GMT (<a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=is&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=is&amp;view=xml&amp;ids=2;3;5;6;7</a>); active warnings feed (<a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">https://api.vedur.is/cap/v1/capbroker/active/feed/met</a>). mbl.is, "Vara við frostrigningu og flughálku suðvestan til", 15:47 GMT (<a href="https://www.mbl.is/frettir/innlent/2026/12/12/vara_vid_frostrigningu_og_flughalku/" target="_blank" rel="noopener">https://www.mbl.is/frettir/innlent/2026/12/12/vara_vid_frostrigningu_og_flughalku/</a>). RÚV, "Varað við flughálku suðvestanlands í kvöld", 14:34 GMT (<a href="https://www.ruv.is/frettir/innlent/2026-12-12-varad-vid-flughalku-sudvestanlands-i-kvold-495799/" target="_blank" rel="noopener">https://www.ruv.is/frettir/innlent/2026-12-12-varad-vid-flughalku-sudvestanlands-i-kvold-495799/</a>). Vegagerðin news feed (<a href="https://www.vegagerdin.is/rss.xml" target="_blank" rel="noopener">https://www.vegagerdin.is/rss.xml</a>) and SafeTravel alerts (<a href="https://safetravel.is/wp-json/wp/v2/alert" target="_blank" rel="noopener">https://safetravel.is/wp-json/wp/v2/alert</a>), checked. Read 16:42 GMT and re-read 16:44 GMT 12 December 2026. IMO data used under CC BY 4.0. Summarised and translated from Icelandic by Iceland365.</li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Icelandic Met Office (Veðurstofa Íslands): forecaster note "Gengur í hvassa austanátt seinnipartinn á morgun, sunnudag", 16:05 GMT (<a href="https://www.vedur.is/vaktin/gengur-i-hvassa-austanatt-seinnipartinn-a-morgun,-sunnudag/" target="_blank" rel="noopener">vedur.is: gengur i hvassa austanatt seinnipartinn a morgun, sunnudag</a>); forecast texts of 12 December 2026, capital area 15:45 GMT and land 15:44 GMT (<a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=is&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">xmlweather.vedur.is</a>); active warnings feed (<a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">api.vedur.is</a>). mbl.is, "Vara við frostrigningu og flughálku suðvestan til", 15:47 GMT (<a href="https://www.mbl.is/frettir/innlent/2026/12/12/vara_vid_frostrigningu_og_flughalku/" target="_blank" rel="noopener">mbl.is: vara vid frostrigningu og flughalku</a>). RÚV, "Varað við flughálku suðvestanlands í kvöld", 14:34 GMT (<a href="https://www.ruv.is/frettir/innlent/2026-12-12-varad-vid-flughalku-sudvestanlands-i-kvold-495799/" target="_blank" rel="noopener">ruv.is: 2026 12 12 varad vid flughalku sudvestanlands i kvold 495799</a>). Vegagerðin news feed (<a href="https://www.vegagerdin.is/rss.xml" target="_blank" rel="noopener">vegagerdin.is</a>) and SafeTravel alerts (<a href="https://safetravel.is/wp-json/wp/v2/alert" target="_blank" rel="noopener">safetravel.is: alert</a>), checked. Read 16:42 GMT and re-read 16:44 GMT 12 December 2026. IMO data used under CC BY 4.0. Summarised and translated from Icelandic by Iceland365.</li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

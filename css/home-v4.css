@@ -51,10 +51,23 @@ body[data-ad-plan] .gold[hidden], body[data-ad-plan] #book[hidden], body[data-ad
 .book-fallback a { font-weight: 700; text-decoration: underline; }
 .book-tours { margin: 0 0 16px; }
 .book-tours p { margin: 0 0 8px; }
-.book-tour-list { margin: 0 0 12px; padding: 0 0 0 20px; }
-.book-tour-list li { margin: 0 0 8px; }
-.book-browse { font-weight: 700; }
+.book-tour-list { margin: 0 0 12px; padding: 0; list-style: none; }
+.book-tour-list li { margin: 0 0 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.book-tour-list a {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 14px; border-radius: 4px;
+  background: var(--forest, #0A3D38); color: #F7F4EA; font-weight: 800;
+}
+.book-tour-list a:hover { background: var(--forest-hover, #061820); color: #F7F4EA; }
+.book-browse {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px;
+  border-radius: 4px; background: var(--forest, #0A3D38); color: #F7F4EA; font-weight: 800;
+}
+.book-browse:hover { background: var(--forest-hover, #061820); color: #F7F4EA; }
 .partner-note, .book-adj .meta { color: var(--muted); font-size: 13px; }
+@media (min-width: 991px) {
+  body[data-ad-plan="v6"] .grid-3 > div:first-child { min-height: 100%; }
+}
 body[data-ad-plan] .gold a.gold-more { display: block; padding: 0 10px 10px; color: var(--aurora); font-weight: 700; font-size: 12px; }
 /* v6: IAB native size. The 1px unit border sat inside the 300px box (border-box), scaling creatives to 298 wide.
    Draw it as an outline outside the box so 300x600 and 300x250 render at native size. */

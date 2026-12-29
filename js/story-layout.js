@@ -117,6 +117,7 @@
     if (m === "mid" || m === "desktop") used.push(API.skin);
 
     fill(top, null); fill(bb, null); fill(half, null); fill(box, null);
+    if (bb) bb.classList.remove("sx-bb-empty");
     if (m === "phone") {
       var t = pick("320x100", used, 0);
       fill(top, t, "320x100", "top");
@@ -124,12 +125,15 @@
     } else {
       var b = pick("728x90", used, 0);
       fill(bb, b, "728x90", "bb");
+      if (bb && !b) bb.classList.add("sx-bb-empty");
       if (b) { used.push(b.adv); prev = b.adv; }
     }
     if (m === "mid" || m === "desktop") {
+      /* Same advertiser as the wallpaper. The 300x600 is the rail creative, not a second copy of the skin photo. */
       var h = null;
       cands.forEach(function (c) { if (!h && c.adv === API.skin && c.img["300x600"]) h = c; });
       fill(half, h, "300x600", "half");
+      if (h) used.push(h.adv);
       var x = pick("300x250", used, 2);
       fill(box, x, "300x250", "box");
       if (x) used.push(x.adv);

@@ -76,27 +76,61 @@ body.story-page { --hd-blue: 60px; --hd: 111px; }
   .story-page .wordmark small { display: none; }
 }
 
-/* Alert bar: 28px, one line, fixed top (SooToday NET_Alert). Attribution stays on the line. */
-body.story-page .slot-alert { height: 28px; overflow: hidden; border-bottom: 0; }
-body.story-page .st-alert-bar { height: 28px; padding: 0; align-items: center; flex-wrap: nowrap; }
+/* Alert bar: compact, sizes to the headline, never slices glyphs. */
+body.story-page .slot-alert { height: auto; min-height: 28px; overflow: visible; border-bottom: 0; }
+body.story-page .st-alert-bar { height: auto; min-height: 28px; padding: 4px 0; align-items: center; flex-wrap: nowrap; }
 body.story-page .st-alert-mark { margin-top: 0; }
 body.story-page .st-alert-main { overflow: hidden; }
-body.story-page .st-alert-line { flex-wrap: nowrap; align-items: center; height: 28px; overflow: hidden; }
+body.story-page .st-alert-line { flex-wrap: nowrap; align-items: center; height: auto; overflow: hidden; }
 body.story-page .st-alert-title {
-  display: block; max-height: none; flex: 1 1 auto; min-width: 0;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-line-clamp: unset; line-clamp: unset;
+  display: -webkit-box; max-height: 2.7em; flex: 1 1 auto; min-width: 0;
+  white-space: normal; overflow: hidden; text-overflow: ellipsis;
+  -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2;
 }
 body.story-page .st-alert-attr { flex: 0 0 auto; }
-body.story-page .st-alert-details { position: fixed; left: 0; right: 0; top: 28px; z-index: 51; background: var(--crimson, #a30b37); padding: 8px 12px; margin: 0; max-height: 60vh; overflow-y: auto; }
+body.story-page .st-alert-details { position: fixed; left: 0; right: 0; top: var(--st-alert-h, 44px); z-index: 51; background: var(--crimson, #a30b37); padding: 8px 12px; margin: 0; max-height: 60vh; overflow-y: auto; }
 body.story-page .st-alert-details[hidden] { display: none !important; }
 @media (max-width: 767px) {
+  body.story-page .slot-alert { min-height: 44px; }
+  body.story-page .st-alert-bar { min-height: 44px; align-items: center; }
   body.story-page .st-alert-kicker, body.story-page .st-alert-more { display: none; }
-  body.story-page .st-alert-attr { font-size: 0; }
-  body.story-page .st-alert-attr::after { content: "Safetravel / ICE-SAR"; font-size: 10px; }
+  body.story-page .st-alert-attr { display: none; }
+  body.story-page .st-alert-line { flex-wrap: nowrap; align-items: center; }
+  body.story-page .st-alert-title {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    min-height: 0;
+    max-height: 2.7em;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+}
+@media (max-width: 360px) {
+  body.story-page .st-alert-title { -webkit-line-clamp: 2; line-clamp: 2; max-height: 2.7em; }
 }
 
 /* Slots */
 .story-page .sx-slot:empty { display: none; }
+/* Empty billboard and rail slots keep their filled height until story-layout.js paints,
+   so DIV.sheet does not jump when the units arrive after first paint. */
+@media (min-width: 728px) and (max-width: 1049px) {
+  .story-page .sx-bb.sx-slot:empty,
+  .story-page .sx-bb { display: flex; min-height: 118px; }
+}
+@media (min-width: 991px) {
+  .story-page .rail .sx-half.sx-slot:empty,
+  .story-page .rail .sx-half { display: block; min-height: 623px; }
+  .story-page .rail .sx-box.sx-slot:empty,
+  .story-page .rail .sx-box { display: block; min-height: 273px; }
+}
+/* dwell.js inserts read-time, conditions, and the directory bridge after first paint.
+   Keep the article invisible until those nodes are in place so the story card does not jump.
+   A timeout in dwell.js reveals the article if the script stops early. */
+@media (scripting: enabled) {
+  body.story-page:not(.dwell-ready) .article { visibility: hidden; }
+}
 .story-page .sx-ad { width: auto; display: block; border: 1px solid #C9DDD5; background: #F7F4EA; max-width: 100%; }
 .story-page .sx-ad a { display: block; line-height: 0; overflow: hidden; }
 .story-page .sx-ad img { display: block; margin: 0 auto; height: auto; max-width: 100%; object-fit: contain; }
@@ -113,10 +147,11 @@ body.story-page .st-alert-details[hidden] { display: none !important; }
 .story-page .sx-bb { display: none; }
 @media (min-width: 728px) {
   .story-page .sx-top { display: none; }
-  .story-page .sx-bb:not(:empty) { display: flex; }
+  .story-page .sx-bb { display: flex; min-height: 118px; }
+  .story-page .sx-bb.sx-bb-empty { display: none; min-height: 0; }
 }
 @media (min-width: 1050px) {
-  .story-page .sx-bb { display: none !important; }
+  .story-page .sx-bb { display: none !important; min-height: 0; }
 }
 
 /* Inline units, centred, and rail units (991 up only) */
@@ -162,9 +197,7 @@ body.story-page.takeover-house .takeover-bg { background-size: 1920px 1200px; ba
 body.story-page.takeover-house .takeover-bg::after { display: none; }
 /* Wallpaper "Advertisement" marks sit just above the house art (art starts 200px down the 1920x1200
    wallpaper, in 130px columns at x 322 and x 1468), so the label never covers the creative. */
-body.story-page.takeover-house .takeover-mark { top: calc(var(--hd) + var(--st-alert-h, 0px) + 174px); width: 130px; max-width: 130px; text-align: left; }
-body.story-page.takeover-house .takeover-mark-l { left: calc(50% - 638px); right: auto; }
-body.story-page.takeover-house .takeover-mark-r { right: calc(50% - 638px); left: auto; }
+body.story-page.takeover-house .takeover-mark { display: none; }
 /* The house art needs a 1325px wide layout (art starts at x 322 of the 1920 wallpaper, centred: (1325 - 1920) / 2 + 322
    is about 24px). The media query counts the scrollbar, so with a classic 15px scrollbar the skin shows only from
    a 1340px window (1325px layout). Below that the wallpaper stays off rather than show a clipped creative. */

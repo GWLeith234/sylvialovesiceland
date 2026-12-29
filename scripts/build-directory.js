@@ -485,8 +485,7 @@ function header(root) {
     '<button class="hd-search" type="button" aria-label="Search">⌕</button>' +
     '<a class="hd-wx" href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener" title="Veðurstofa Íslands">Reykjavík · weather</a>' +
     "</div></div></nav></header>" +
-    '<nav class="region-bar" aria-label="Regions"><div class="inner">' + regNav + "</div></nav>" +
-    '<div class="mock" role="note"><div class="wrap"><b>Preview.</b><span>Free listings for visitors. A legal check still has to sign off before this directory is final.</span></div></div>';
+    '<nav class="region-bar" aria-label="Regions"><div class="inner">' + regNav + "</div></nav>";
 }
 function footer(root, photo) {
   function a(href, label) {
@@ -641,6 +640,8 @@ function renderPage(rel, opts) {
   if (opts.extraLd) ld.push(opts.extraLd);
   var html = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n" +
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+    '<style data-sli-dir-critical>html.st-alert-pending body,body.has-st-alerts{padding-top:calc(143px + var(--st-alert-h,44px))}.slot-alert{position:fixed;top:0;left:0;right:0;min-height:44px}.dir-cat-pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px;margin:12px 0}.popular{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr));gap:8px;margin-top:14px}.popular span{grid-column:1/-1}.dir-cat-pills .chip,.popular a{box-sizing:border-box;width:100%;display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}</style>\n' +
+    '<script>(function(){try{var rec=JSON.parse(localStorage.getItem("st-alerts-dismissed")||"null");if(rec&&typeof rec.until==="number"&&Date.now()<rec.until)return;}catch(e){}document.documentElement.style.setProperty("--st-alert-h","44px");document.documentElement.classList.add("st-alert-pending");})();</script>\n' +
     adsense.META + "\n" +
     adsense.SCRIPT + "\n" +
     "<title>" + esc(opts.title) + "</title>\n" +

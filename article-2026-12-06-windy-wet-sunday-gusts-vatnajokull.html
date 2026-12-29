@@ -3,6 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style data-sli-story-critical>
+html,body{margin:0;padding:0}
+body.story-page{--hd:111px;padding-top:calc(111px + var(--st-alert-h,0px));background:#F7F4EA}
+html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(111px + var(--st-alert-h,44px))}
+body.story-page .site-hd{position:fixed;top:var(--st-alert-h,0px);left:0;right:0;height:111px;z-index:40}
+body.story-page .region-bar{min-height:41px}body.story-page .hd-bar{height:60px}body.story-page .hd-bar .inner{display:flex;align-items:center;height:60px;flex-wrap:nowrap;box-sizing:border-box}body.story-page .hd-nav{height:51px;display:flex;align-items:stretch}body.story-page .wordmark img{height:36px;width:auto}body.story-page .slot-alert{position:fixed;top:0;left:0;right:0;min-height:44px}
+body.story-page .sheet{width:990px;max-width:100%;margin:0 auto;padding:12px 15px 48px;background:#fff;position:relative;box-sizing:border-box}
+body.story-page .article-grid{display:grid;grid-template-columns:630px 300px;gap:30px;width:960px;max-width:100%;margin:0 auto}
+body.story-page .sx-top,body.story-page .sx-bb{display:none;margin:12px auto 4px}
+body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
+@media (min-width:991px){body.story-page .sx-half{min-height:623px}body.story-page .sx-box{min-height:273px}}
+@media (min-width:728px) and (max-width:1049px){body.story-page .sx-bb{display:flex;min-height:118px}}
+@media (max-width:990px){body.story-page{--hd:60px;padding-top:calc(60px + var(--st-alert-h,0px))}html.st-alert-pending body.story-page,body.story-page.has-st-alerts{padding-top:calc(60px + var(--st-alert-h,44px))}body.story-page .site-hd{height:60px}body.story-page .article-grid{grid-template-columns:1fr;width:100%}body.story-page .hd-nav{display:none}}
+@media (max-width:727px){body.story-page .sx-top{display:flex;min-height:123px}}
+@media (scripting:enabled){body.story-page:not(.dwell-ready) .article{visibility:hidden}}
+</style>
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Wind eases Sunday, then rain or sleet in the south | Iceland365</title>
@@ -106,7 +134,7 @@
         <p>Monday morning brings light winds, mostly clear skies and frost over most of the country. Through Monday an east wind builds in the south, cloud thickens and it turns milder later in the day. By Monday evening the national forecast has east 10 to 18 m/s with rain or sleet in the south, windiest in the far south, and lighter winds, mostly dry, in the North. The capital area has east 3 to 8 m/s, cloud after midday and rain by evening, at 3 to 6°C.</p>
         <p>At 11:48 GMT on 6 December, the Met Office warning feed listed no active warnings. An empty warning feed does not mean there is no risk.</p>
         <p class="story-note"><strong>Before you set out:</strong> read the latest forecast and warnings at vedur.is, and road conditions at umferdin.is. More: <a href="practical.html">Practical information</a>.</p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Veðurstofa Íslands, text forecasts: Iceland (id 2) created 09:33 GMT 6 Dec, capital area (id 3) created 09:32 GMT 6 Dec, outlook (id 5) created 08:17 GMT 6 Dec, English outlook (id 7) created 09:33 GMT 6 Dec: <a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7</a> (read 11:48 GMT, 6 Dec 2026)</li><li>Veðurstofa Íslands, forecaster's note, issued 03:45 GMT, 6 Dec 2026: <a href="https://www.vedur.is/vaktin/athugasemd-vedurfraedings/" target="_blank" rel="noopener">https://www.vedur.is/vaktin/athugasemd-vedurfraedings/</a> (read 08:06 GMT); English notice "Local strong gusts in the southeast", updated 07:44 GMT, 6 Dec 2026: <a href="https://www.vedur.is/en/vaktin/local-strong-gusts-in-the-southeast/" target="_blank" rel="noopener">https://www.vedur.is/en/vaktin/local-strong-gusts-in-the-southeast/</a> (read 08:06 GMT)</li><li>Veðurstofa Íslands, forecaster commentary, issued 06:33 GMT, 6 Dec 2026: <a href="https://www.vedur.is/vaktin/vaegir-umhleypingar/" target="_blank" rel="noopener">https://www.vedur.is/vaktin/vaegir-umhleypingar/</a> (read 08:06 GMT)</li><li>Veðurstofa Íslands, active warnings feed (CAP), no items at 11:48 GMT, 6 Dec 2026: <a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">https://api.vedur.is/cap/v1/capbroker/active/feed/met</a></li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised and translated from Icelandic by Iceland365; meaning not changed (read 11:49 GMT).</li></ul><p class="rechecked">Sources re-checked 11:49 GMT 6 Dec 2026.</p></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">Veðurstofa Íslands, text forecasts: Iceland (id 2) created 09:33 GMT 6 Dec, capital area (id 3) created 09:32 GMT 6 Dec, outlook (id 5) created 08:17 GMT 6 Dec, English outlook (id 7) created 09:33 GMT 6 Dec</a> (read 11:48 GMT, 6 Dec 2026)</li><li>Veðurstofa Íslands, forecaster's note, issued 03:45 GMT, 6 Dec 2026: <a href="https://www.vedur.is/vaktin/athugasemd-vedurfraedings/" target="_blank" rel="noopener">vedur.is: athugasemd vedurfraedings</a> (read 08:06 GMT); English notice "Local strong gusts in the southeast", updated 07:44 GMT, 6 Dec 2026: <a href="https://www.vedur.is/en/vaktin/local-strong-gusts-in-the-southeast/" target="_blank" rel="noopener">vedur.is: local strong gusts in the southeast</a> (read 08:06 GMT)</li><li><a href="https://www.vedur.is/vaktin/vaegir-umhleypingar/" target="_blank" rel="noopener">Veðurstofa Íslands, forecaster commentary, issued 06:33 GMT, 6 Dec 2026</a> (read 08:06 GMT)</li><li><a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">Veðurstofa Íslands, active warnings feed (CAP), no items at 11:48 GMT, 6 Dec 2026</a></li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised and translated from Icelandic by Iceland365; meaning not changed (read 11:49 GMT).</li></ul><p class="rechecked">Sources re-checked 11:49 GMT 6 Dec 2026.</p></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

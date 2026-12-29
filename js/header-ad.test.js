@@ -44,8 +44,8 @@ assert.ok(betweenRegionAndMain.indexOf("ad-lb-slot") === -1, "no duplicate .ad-l
 assert.strictEqual((news.match(/class="ad-lb-slot header-ad"/g) || []).length, 1, "exactly one header-ad slot");
 assert.strictEqual((news.match(/aria-label="Advertisement 2"/g) || []).length, 1, "Advertisement 2 is not duplicated");
 
-assert.ok(events.indexOf("has-header-ad") === -1, "events.html is unchanged");
-assert.ok(events.indexOf("header-ad") === -1, "events.html has no header-ad markup");
+assert.ok(events.indexOf("has-header-ad") !== -1, "events.html rolled out has-header-ad");
+assert.ok(events.indexOf('class="ad-lb-slot header-ad"') !== -1, "events.html has the header-ad slot");
 assert.ok(index.indexOf("has-header-ad") === -1, "index.html is unchanged");
 assert.ok(index.indexOf('href="css/header-ad.css"') === -1, "index.html does not load header-ad.css");
 assert.ok(siteCss.indexOf("has-header-ad") === -1, "shared site.css header rules stay untouched");

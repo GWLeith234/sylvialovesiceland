@@ -38,6 +38,12 @@
     return String(s == null ? "" : s).replace(/\s+[\u2013\u2014]\s+/g, ": ");
   }
 
+  /* Keep a leading "December 30, 2026" together so a 320px bar does not split the date. */
+  function wrapAlertDate(s) {
+    var t = escapeHtml(s);
+    return t.replace(/^([A-Z][a-z]+ \d{1,2}, \d{4})/, '<span class="st-alert-date">$1</span>');
+  }
+
   function escapeHtml(s) {
     return String(s)
       .replace(/&/g, "&amp;")
@@ -171,9 +177,12 @@
   }
 
   function mount(alerts) {
-    removeSlot();
-    if (!alerts || !alerts.length) return;
-    if (shouldHide(alerts)) return;
+    if (!alerts || !alerts.length || shouldHide(alerts)) {
+      removeSlot();
+      return;
+    }
+    var previous = document.querySelector(".slot-alert");
+    if (previous) previous.parentNode.removeChild(previous);
 
     var hd = document.querySelector("header.site-hd");
     if (!hd || !hd.parentNode) return;
@@ -200,7 +209,7 @@
         '<p class="st-alert-line">' +
           '<span class="st-alert-kicker">Alert</span>' +
           '<a class="st-alert-title" href="' + escapeHtml(first.permalink) + '" target="_blank" rel="noopener">' +
-            escapeHtml(noDash(first.title)) +
+            wrapAlertDate(noDash(first.title)) +
           "</a>" +
           more +
           '<span class="st-alert-attr">Source: ' + ATTR +
