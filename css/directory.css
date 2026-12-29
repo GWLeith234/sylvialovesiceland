@@ -131,8 +131,8 @@ body.dir-page main p,body.dir-page .crumbs p,body.dir-page .mock p{margin:0}
 .mock span{font-weight:400;letter-spacing:.02em;text-transform:none}
 
 /* Directory pages use the main site header, nav, region bar and footer from css/site.css. */
-.dir-cat-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;min-height:44px}
-.dir-cat-pills .chip{box-sizing:border-box;height:44px;min-height:44px;display:inline-flex;align-items:center;white-space:nowrap}
+.dir-cat-pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:8px;margin:12px 0;min-height:44px}
+.dir-cat-pills .chip{box-sizing:border-box;width:100%;height:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* breadcrumb */
 .crumbs{font-size:13px;color:var(--muted);padding-top:6px}
@@ -277,7 +277,10 @@ select.input{padding-right:40px;background-image:linear-gradient(45deg,transpare
 .page-hd .dek{font:400 17px/1.5 var(--serif);max-width:44em}
 @media (min-width:768px){.page-hd h1{font-size:48px}}
 .toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:20px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px;align-items:center}
+.chips .chip{box-sizing:border-box;width:100%;justify-content:center;overflow:hidden;text-overflow:ellipsis}
+.toolbar .chips{display:flex;flex-wrap:wrap}
+.toolbar .chips .chip{width:auto}
 .chip{box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;height:44px;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line-strong);background:var(--chip-bg);color:var(--text-strong);font:700 14px/1 var(--sans);text-decoration:none;white-space:nowrap}
 .chip.on{background:var(--chip-on-bg);color:var(--chip-on-text);border-color:var(--chip-on-bg)}
 .chip svg{width:14px;height:14px}
@@ -403,13 +406,9 @@ legend{padding:0}
 .claim-strip svg{flex:none;width:20px;height:20px;color:var(--orange)}
 @media (min-width:1200px){.claim-strip{display:none}}
 .btn svg{width:18px;height:18px;flex:none}
-.popular{gap:8px;min-height:44px}
-.popular a{box-sizing:border-box;height:44px;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:22px;text-decoration:none;background:var(--chip-bg);color:var(--text-strong);white-space:nowrap}
-.popular span{width:100%}
-@media (min-width:768px){.popular span{width:auto}}
-@media (max-width:900px){.dir-cat-pills,.popular{min-height:96px}}
-@media (max-width:767px){.dir-cat-pills{min-height:148px}.popular{min-height:176px}}
-@media (max-width:360px){.dir-cat-pills{min-height:200px}}
+.popular{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,108px),1fr));gap:8px;min-height:44px}
+.popular a{box-sizing:border-box;width:100%;height:44px;min-height:44px;padding:0 14px;border:1px solid var(--line-strong);border-radius:22px;text-decoration:none;background:var(--chip-bg);color:var(--text-strong);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:inline-flex;align-items:center;justify-content:center}
+.popular span{grid-column:1/-1;width:auto}
 @media (min-width:1200px){.hero h1{font-size:58px}}
 [data-theme="dark"] .mock{background:#21382D;color:#F6F1E7;border-bottom:1px solid #6F887B}
 [data-theme="dark"] .mock span{color:#F6F1E7}

@@ -84,8 +84,8 @@ assert.ok(siteCss.indexOf("scroll-margin-top: calc(var(--hd) + var(--st-alert-h,
 assert.ok(siteCss.indexOf("scroll-margin-top: calc(var(--hd, 143px) + var(--st-alert-h, 0px) + var(--header-ad-h, 0px)") === -1, "anchor jumps do not reserve the sliding header ad");
 assert.ok(siteCss.indexOf(".story-card") !== -1 && siteCss.indexOf(".news-list > li") !== -1 && siteCss.indexOf("footer a") !== -1, "story cards, news rows, and footer anchors clear the sticky header");
 assert.ok(siteCss.indexOf(".zone-banner { height: 260px; }") !== -1, "mobile region hero leaves the photo credit above the consent banner");
-assert.ok(read("css/directory.css").indexOf(".dir-cat-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;min-height:44px}") !== -1, "directory category chips reserve their final height");
-assert.ok(read("directory/index.html").indexOf("dir-cat-pills") !== -1 && read("directory/index.html").indexOf("min-height:96px") !== -1, "directory home inlines the chip reservation before first paint");
+assert.ok(read("css/directory.css").indexOf(".dir-cat-pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))") !== -1, "directory category chips use width-locked grid columns");
+assert.ok(read("directory/index.html").indexOf("minmax(min(100%,240px),1fr)") !== -1, "directory home inlines the chip grid before first paint");
 assert.ok(read("css/safetravel-alert.css").indexOf("st-alert-date") !== -1, "alert dates stay on one line");
 assert.ok(read("js/ga.js").indexOf("max-height:64px") !== -1, "mobile consent banner stays at most 64px");
 assert.ok(read("article-reykjavik.html").indexOf("has-header-ad") !== -1, "Culture Night archive has the Option C header ad");
@@ -103,7 +103,7 @@ assert.ok(news.indexOf("New Year's Eve bonfires and fireworks in Reykjavík") !=
 assert.ok(dirBuild.indexOf("A legal check still has to sign off") === -1, "directory builder no longer emits the preview legal banner");
 assert.ok(region.indexOf("Lava Show Reykjavík Classic and Premium Experience") !== -1, "Reykjavík tour title has no spaced hyphen");
 assert.ok(story.indexOf(">https://") === -1, "story sources use short titles");
-assert.ok(read("sw.js").indexOf('VERSION = "2026-12-29.3"') !== -1, "service worker cache bumped");
+assert.ok(read("sw.js").indexOf('VERSION = "2026-12-29.4"') !== -1, "service worker cache bumped");
 assert.ok(story.indexOf("data-sli-story-critical") !== -1, "story pages inline the final layout before stylesheets arrive");
 
 console.log("ok ui/ux sweep regressions");
