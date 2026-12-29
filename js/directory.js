@@ -31,10 +31,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var nav = qs(".hd-nav .inner") || qs(".hd-nav .wrap");
-    var on = nav && nav.querySelector(".on");
-    if (nav && on && nav.scrollWidth > nav.clientWidth) {
-      nav.scrollLeft = Math.max(0, on.offsetLeft - nav.offsetLeft - 120);
-    }
+    if (nav) nav.scrollLeft = 0;
     applyTheme("light");
     fillSearchForm();
     wireSearch();

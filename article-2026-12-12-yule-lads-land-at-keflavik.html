@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Yule Lads land at Keflavík Airport | Iceland365</title>
@@ -106,7 +118,7 @@
         <p>The first Lad, Stekkjarstaur (Isavia spells it Stekkjastaur), was due just after midnight as Friday turned into Saturday 12 December. The last JólAir flight is planned for Christmas Eve, when Kertasníkir lands and all 13 have arrived. The notice gives no arrival times for the Lads in between.</p>
         <p>The Reykjavík Grapevine marks the first Lad's day with some folklore. Stekkjarstaur is the one who tries to drink milk from the farmers' ewes; Grapevine, using historian Árni Björnsson's translation, calls him Sheepfold Stick. These days, children get a small gift from each Lad, and a potato if they have misbehaved, Grapevine adds.</p>
         <p>If you are passing through Keflavík this month, the arrivals board may raise a smile. More: <a href="events.html">events</a>. <strong>Flying this month?</strong> Check real flight times at kefairport.is or with your airline.</p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Keflavík Airport (Isavia), "Jólasveinarnir koma við á KEF frá 12. desember", 11 December 2026 (<a href="https://www.kefairport.is/frettir/jolasveinar-a-kef" target="_blank" rel="noopener">https://www.kefairport.is/frettir/jolasveinar-a-kef</a>). The Reykjavík Grapevine, "Stekkjarstaur, The First Yule Lad, Arrives", 12 December 2026 (<a href="https://grapevine.is/icelandic-culture/history-language/2026/12/12/stekkjarstaur-the-first-yule-lad-arrives/" target="_blank" rel="noopener">https://grapevine.is/icelandic-culture/history-language/2026/12/12/stekkjarstaur-the-first-yule-lad-arrives/</a>). Read 16:42 GMT and re-read 16:44 GMT 12 December 2026. Summarised and translated from Icelandic by Iceland365.</li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Keflavík Airport (Isavia), "Jólasveinarnir koma við á KEF frá 12. desember", 11 December 2026 (<a href="https://www.kefairport.is/frettir/jolasveinar-a-kef" target="_blank" rel="noopener">kefairport.is: jolasveinar a kef</a>). The Reykjavík Grapevine, "Stekkjarstaur, The First Yule Lad, Arrives", 12 December 2026 (<a href="https://grapevine.is/icelandic-culture/history-language/2026/12/12/stekkjarstaur-the-first-yule-lad-arrives/" target="_blank" rel="noopener">grapevine.is: stekkjarstaur the first yule lad arrives</a>). Read 16:42 GMT and re-read 16:44 GMT 12 December 2026. Summarised and translated from Icelandic by Iceland365.</li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

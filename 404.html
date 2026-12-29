@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
   <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <meta name="robots" content="noindex">

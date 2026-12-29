@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Svínafellsjökull uncertainty phase | Iceland365</title>
@@ -107,7 +119,7 @@
         <p>IMO's landslide watch has stepped up monitoring, and IMO publishes news on vedur.is one to two times weekly, more often when needed. A residents' meeting is due after the weekend.</p>
         <p class="story-note"><strong>Before you go:</strong> follow notices from Civil Protection (almannavarnir.is) and IMO (vedur.is).</p>
         <p>Related: <a href="region-south.html">South</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Almannavarnir (Department of Civil Protection and Emergency Management), "Óvissustig almannavarna vegna hreyfinga í Svínafellsheiði", 16 Dec 2026 13:13 GMT. Accessed 16 Dec 2026, 16:45 GMT. <a href="https://www.almannavarnir.is/frettir/ovissustig-almannavarna-vegna-hreyfinga-i-svinafellsheidi/" target="_blank" rel="noopener">https://www.almannavarnir.is/frettir/ovissustig-almannavarna-vegna-hreyfinga-i-svinafellsheidi/</a></li><li>Icelandic Met Office (IMO), note "Óvissustig almannavarna vegna hreyfinga í Svínafellsheiði", 16 Dec 2026 13:57 GMT. Accessed 16 Dec 2026, 16:45 GMT. <a href="https://www.vedur.is/vaktin/ovissustig-almannavarna-vegna-hreyfinga-i-svinafellsheidi/" target="_blank" rel="noopener">https://www.vedur.is/vaktin/ovissustig-almannavarna-vegna-hreyfinga-i-svinafellsheidi/</a></li><li>Ferðamálastofa (Icelandic Tourist Board), "Hættuástand við Svínafellsjökul", 16 Dec 2026. Accessed 16 Dec 2026, 16:45 GMT. <a href="https://www.ferdamalastofa.is/is/um-ferdamalastofu/frettir/haettuastand-vid-svinafellsjokul" target="_blank" rel="noopener">https://www.ferdamalastofa.is/is/um-ferdamalastofu/frettir/haettuastand-vid-svinafellsjokul</a></li><li>IMO CAP warnings feed. Accessed 16 Dec 2026, 16:45 GMT. <a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">https://api.vedur.is/cap/v1/capbroker/active/feed/met</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://www.almannavarnir.is/frettir/ovissustig-almannavarna-vegna-hreyfinga-i-svinafellsheidi/" target="_blank" rel="noopener">Almannavarnir (Department of Civil Protection and Emergency Management), "Óvissustig almannavarna vegna hreyfinga í Svínafellsheiði", 16 Dec 2026 13:13 GMT. Accessed 16 Dec 2026, 16:45 GMT</a></li><li><a href="https://www.vedur.is/vaktin/ovissustig-almannavarna-vegna-hreyfinga-i-svinafellsheidi/" target="_blank" rel="noopener">Icelandic Met Office (IMO), note "Óvissustig almannavarna vegna hreyfinga í Svínafellsheiði", 16 Dec 2026 13:57 GMT. Accessed 16 Dec 2026, 16:45 GMT</a></li><li><a href="https://www.ferdamalastofa.is/is/um-ferdamalastofu/frettir/haettuastand-vid-svinafellsjokul" target="_blank" rel="noopener">Ferðamálastofa (Icelandic Tourist Board), "Hættuástand við Svínafellsjökul", 16 Dec 2026. Accessed 16 Dec 2026, 16:45 GMT</a></li><li><a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">IMO CAP warnings feed. Accessed 16 Dec 2026, 16:45 GMT</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Colder northerly spell, Wednesday snow in the north | Iceland365</title>
@@ -115,7 +127,7 @@
         <p>RÚV said high pressure could settle over Iceland on New Year's Eve and the following day, with more settled weather possible.</p>
         <p class="story-note"><strong>Planning a trip:</strong> forecasts are on vedur.is, road conditions on umferdin.is.</p>
         <p>Related: <a href="news.html">News</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Icelandic Met Office text forecasts. <a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7</a></li><li>Icelandic Met Office forecaster commentary. <a href="https://www.vedur.is/rss.xml/vaktin/" target="_blank" rel="noopener">https://www.vedur.is/rss.xml/vaktin/</a></li><li>RÚV English, weather set to improve ahead of New Year's Eve, 28 December 2026. <a href="https://www.ruv.is/english/2026-12-28-weather-set-to-improve-ahead-of-new-years-eve-497065/" target="_blank" rel="noopener">https://www.ruv.is/english/2026-12-28-weather-set-to-improve-ahead-of-new-years-eve-497065/</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">Icelandic Met Office text forecasts</a></li><li><a href="https://www.vedur.is/rss.xml/vaktin/" target="_blank" rel="noopener">Icelandic Met Office forecaster commentary</a></li><li><a href="https://www.ruv.is/english/2026-12-28-weather-set-to-improve-ahead-of-new-years-eve-497065/" target="_blank" rel="noopener">RÚV English, weather set to improve ahead of New Year's Eve, 28 December 2026</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

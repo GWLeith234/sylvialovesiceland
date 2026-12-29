@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Salthamrar 1 named Reykjavík&#x27;s most Christmassy house of 2026 | Iceland365</title>
@@ -107,7 +119,7 @@
         <p>According to the city, houses dressed with Christmas lights and figures bring joy both to those who live in them and to people walking past, especially children as dusk falls, and the decorations fill the city's neighbourhoods with light on dark December afternoons.</p>
         <p class="story-note"><strong>Seeing the lights:</strong> Salthamrar 1 is a private home on a residential street, so anyone who goes to see the lights should stay on the public pavement and respect the residents' privacy.</p>
         <p>Related: <a href="region-reykjavik.html">Reykjavík</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>City of Reykjavík, "The most Christmassy house, Salthamrar 1", 23 Dec 2026 24 Dec 2026. <a href="https://reykjavik.is/en/news/2026/most-christmassy-house-salthamrar-1" target="_blank" rel="noopener">https://reykjavik.is/en/news/2026/most-christmassy-house-salthamrar-1</a></li><li>RÚV, "Jólalegasta húsið í Reykjavík", 23 Dec 2026 18:42 GMT. <a href="https://www.ruv.is/frettir/innlent/2026-12-23-jolalegasta-husid-i-reykjavik-496847/" target="_blank" rel="noopener">https://www.ruv.is/frettir/innlent/2026-12-23-jolalegasta-husid-i-reykjavik-496847/</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://reykjavik.is/en/news/2026/most-christmassy-house-salthamrar-1" target="_blank" rel="noopener">City of Reykjavík, "The most Christmassy house, Salthamrar 1", 23 Dec 2026 24 Dec 2026</a></li><li><a href="https://www.ruv.is/frettir/innlent/2026-12-23-jolalegasta-husid-i-reykjavik-496847/" target="_blank" rel="noopener">RÚV, "Jólalegasta húsið í Reykjavík", 23 Dec 2026 18:42 GMT</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

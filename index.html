@@ -10,7 +10,7 @@
         var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
         if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
       } catch (e) {}
-      document.documentElement.style.setProperty("--st-alert-h", "100px");
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
       document.documentElement.classList.add("st-alert-pending");
     })();
   </script>
@@ -198,6 +198,30 @@
           <h3>Practical information for a first week in Iceland</h3>
           <p>How to arrive, who to call, and the basics of the country.</p>
         </a>
+
+        <h2 class="sec" id="book" style="margin-top:24px">Book today</h2>
+        <div class="book-tours" id="book-tours">
+          <p>Sylvia helps visitors book amazing tours across Iceland. Tourdesk lists 1,750+ bookable experiences from verified local Icelandic operators, with a Best price guarantee (72-hour public price-match difference refund) and booking in ISK, USD, EUR and GBP.</p>
+          <p class="partner-note">Partner links. Iceland365 may earn a commission if you book.</p>
+          <ul class="book-tour-list">
+            <li><a href="https://gilsi.tourdesk.is/Tour/Item/76/37/golden-circle-direct?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=home-book" target="_blank" rel="noopener sponsored">Golden Circle Direct</a> <span class="meta">(Partner link)</span></li>
+            <li><a href="https://gilsi.tourdesk.is/Tour/Item/349969/1/northern-lights-small-group-tour-with-hot-cocoa-free-photos?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=home-book" target="_blank" rel="noopener sponsored">Northern Lights Small Group Tour with Hot Cocoa and Free Photos</a> <span class="meta">(Partner link)</span></li>
+            <li><a href="https://gilsi.tourdesk.is/Tour/Item/150541/1/south-coast-small-group-tour-waterfalls-glacier-black-sand-beach?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=home-book" target="_blank" rel="noopener sponsored">South Coast Small Group Tour: Waterfalls, Glacier and Black Sand Beach</a> <span class="meta">(Partner link)</span></li>
+            <li><a href="https://gilsi.tourdesk.is/Tour/Item/38/37/south-coast-wonders?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=home-book" target="_blank" rel="noopener sponsored">South Coast Wonders</a> <span class="meta">(Partner link)</span></li>
+          </ul>
+          <p><a class="book-browse" href="https://gilsi.tourdesk.is/Tour" target="_blank" rel="noopener sponsored">Browse 1,750+ tours (Partner portal)</a></p>
+        </div>
+        <p class="book-fallback" id="book-fallback" hidden>Ask Sylvia to book a tour, or open the <a href="201.html">201 Hotel</a> page.</p>
+        <div class="gold" data-adv="Flóra Collection" hidden>
+          <span class="gold-lbl">Sponsored</span>
+          <a data-ad="flora201" href="https://201hotel.is/" target="_blank" rel="noopener">
+            <p class="kicker">Stay · Kópavogur</p>
+            <h3>201 Hotel</h3>
+            <p>Comfort, simplicity, and great value in Kópavogur, just minutes from Reykjavík.</p>
+            <span class="go">A great stay in Iceland starts at 201 Hotel</span>
+          </a>
+          <a class="gold-more" href="201.html?src=201&src_name=201-hotel-flora&closer=sylvia">More deals &gt;</a>
+        </div>
       </div>
 
       <div>
@@ -276,29 +300,6 @@
           </div>
         </div>
 
-        <h2 class="sec" id="book" style="margin-top:24px">Book today</h2>
-        <div class="book-tours" id="book-tours">
-          <p>Sylvia helps visitors book amazing tours across Iceland. Tourdesk lists 1,750+ bookable experiences from verified local Icelandic operators, with a Best price guarantee (72-hour public price-match difference refund) and booking in ISK, USD, EUR and GBP.</p>
-          <p class="partner-note">Partner links. Iceland365 may earn a commission if you book.</p>
-          <ul class="book-tour-list">
-            <li><a href="https://gilsi.tourdesk.is/Tour/Item/76/37/golden-circle-direct?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=home-book" target="_blank" rel="noopener sponsored">Golden Circle Direct</a> <span class="meta">(Partner link)</span></li>
-            <li><a href="https://gilsi.tourdesk.is/Tour/Item/349969/1/northern-lights-small-group-tour-with-hot-cocoa-free-photos?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=home-book" target="_blank" rel="noopener sponsored">Northern Lights Small Group Tour with Hot Cocoa and Free Photos</a> <span class="meta">(Partner link)</span></li>
-            <li><a href="https://gilsi.tourdesk.is/Tour/Item/150541/1/south-coast-small-group-tour-waterfalls-glacier-black-sand-beach?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=home-book" target="_blank" rel="noopener sponsored">South Coast Small Group Tour: Waterfalls, Glacier and Black Sand Beach</a> <span class="meta">(Partner link)</span></li>
-            <li><a href="https://gilsi.tourdesk.is/Tour/Item/38/37/south-coast-wonders?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=home-book" target="_blank" rel="noopener sponsored">South Coast Wonders</a> <span class="meta">(Partner link)</span></li>
-          </ul>
-          <p><a class="book-browse" href="https://gilsi.tourdesk.is/Tour" target="_blank" rel="noopener sponsored">Browse 1,750+ tours (Partner portal)</a></p>
-        </div>
-        <p class="book-fallback" id="book-fallback" hidden>Ask Sylvia to book a tour, or open the <a href="201.html">201 Hotel</a> page.</p>
-        <div class="gold" data-adv="Flóra Collection" hidden>
-          <span class="gold-lbl">Sponsored</span>
-          <a data-ad="flora201" href="https://201hotel.is/" target="_blank" rel="noopener">
-            <p class="kicker">Stay · Kópavogur</p>
-            <h3>201 Hotel</h3>
-            <p>Comfort, simplicity, and great value in Kópavogur, just minutes from Reykjavík.</p>
-            <span class="go">A great stay in Iceland starts at 201 Hotel</span>
-          </a>
-          <a class="gold-more" href="201.html?src=201&src_name=201-hotel-flora&closer=sylvia">More deals &gt;</a>
-        </div>
       </div>
 
       <div class="rail">

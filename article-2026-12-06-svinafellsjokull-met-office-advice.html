@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Icelandic Met Office advises against Svínafellsjökull trips | Iceland365</title>
@@ -110,7 +122,7 @@
         <p>In Skaftafell, Vatnajökull National Park says its visitor centre runs all year, and rangers there give information on hiking trails.</p>
         <p>At 10:38 GMT on 6 December, this was still the newest post on the Met Office's Svínafellsheiði timeline.</p>
         <p class="story-note"><strong>Before you travel:</strong> read the latest updates and warnings at vedur.is, and check conditions at safetravel.is. More on the region: <a href="region-south.html">South Iceland</a>.</p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Veðurstofa Íslands, "Status update for Svínafellsheiði" (IMO English), issued 12:13 GMT, 1 Dec 2026: <a href="https://www.vedur.is/en/vaktin/stodu-a-svinafellsheidi/" target="_blank" rel="noopener">https://www.vedur.is/en/vaktin/stodu-a-svinafellsheidi/</a> (read 02:11 GMT, 6 Dec 2026)</li><li>Veðurstofa Íslands, "Continued monitoring of slope movements at Svínafellsheiði" (IMO English), issued 14:31 GMT, 27 Nov 2026 (Skaftafell station distance): <a href="https://www.vedur.is/en/vaktin/fylgst-afram-med-hreyfingum-a-svinafellsheidi/" target="_blank" rel="noopener">https://www.vedur.is/en/vaktin/fylgst-afram-med-hreyfingum-a-svinafellsheidi/</a> (read 02:11 GMT, 6 Dec 2026)</li><li>Veðurstofa Íslands, Svínafellsheiði timeline, newest post checked 10:38 GMT, 6 Dec 2026: <a href="https://www.vedur.is/en/atburdir/svinafellsheidi/" target="_blank" rel="noopener">https://www.vedur.is/en/atburdir/svinafellsheidi/</a></li><li>Vatnajökull National Park, "Skaftafell" area page (last updated 24 Jun 2024), visitor centre and rangers: <a href="https://www.vatnajokulsthjodgardur.is/en/areas/skaftafell" target="_blank" rel="noopener">https://www.vatnajokulsthjodgardur.is/en/areas/skaftafell</a> (read 02:25 GMT, 6 Dec 2026)</li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised by Iceland365 from IMO's and the park's English pages; meaning not changed.</li></ul><p class="rechecked">Sources re-checked 11:49 GMT 6 Dec 2026.</p></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://www.vedur.is/en/vaktin/stodu-a-svinafellsheidi/" target="_blank" rel="noopener">Veðurstofa Íslands, "Status update for Svínafellsheiði" (IMO English), issued 12:13 GMT, 1 Dec 2026</a> (read 02:11 GMT, 6 Dec 2026)</li><li><a href="https://www.vedur.is/en/vaktin/fylgst-afram-med-hreyfingum-a-svinafellsheidi/" target="_blank" rel="noopener">Veðurstofa Íslands, "Continued monitoring of slope movements at Svínafellsheiði" (IMO English), issued 14:31 GMT, 27 Nov 2026 (Skaftafell station distance)</a> (read 02:11 GMT, 6 Dec 2026)</li><li><a href="https://www.vedur.is/en/atburdir/svinafellsheidi/" target="_blank" rel="noopener">Veðurstofa Íslands, Svínafellsheiði timeline, newest post checked 10:38 GMT, 6 Dec 2026</a></li><li><a href="https://www.vatnajokulsthjodgardur.is/en/areas/skaftafell" target="_blank" rel="noopener">Vatnajökull National Park, "Skaftafell" area page (last updated 24 Jun 2024), visitor centre and rangers</a> (read 02:25 GMT, 6 Dec 2026)</li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised by Iceland365 from IMO's and the park's English pages; meaning not changed.</li></ul><p class="rechecked">Sources re-checked 11:49 GMT 6 Dec 2026.</p></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Northern lights outlook: Kp 4 Thursday | Iceland365</title>
@@ -106,7 +118,7 @@
         <p>IMO's aurora page says the lights need dark skies with some clear patches, and it maps forecast cloud cover for the coming days, from cloudy to clear. If you head out, the lights may show away from town lamps and where cloud allows.</p>
         <p class="story-note"><strong>Before you head out:</strong> check IMO's cloud cover map at en.vedur.is/weather/forecasts/aurora/.</p>
         <p>Related: <a href="practical.html">Practical</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>NOAA Space Weather Prediction Center, 3-Day Forecast, issued 16 Dec 2026 00:30 GMT. Accessed 16 Dec 2026, 07:50 GMT. <a href="https://services.swpc.noaa.gov/text/3-day-forecast.txt" target="_blank" rel="noopener">https://services.swpc.noaa.gov/text/3-day-forecast.txt</a></li><li>Icelandic Met Office (IMO), forecaster note "Kólnandi veður", 16 Dec 2026 06:30 GMT. Accessed 16 Dec 2026, 07:58 GMT. <a href="https://www.vedur.is/vaktin/kolnandi-vedur/" target="_blank" rel="noopener">https://www.vedur.is/vaktin/kolnandi-vedur/</a></li><li>Icelandic Met Office, aurora forecast page (cloud cover map and activity forecast). Accessed 16 Dec 2026. <a href="https://en.vedur.is/weather/forecasts/aurora/" target="_blank" rel="noopener">https://en.vedur.is/weather/forecasts/aurora/</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://services.swpc.noaa.gov/text/3-day-forecast.txt" target="_blank" rel="noopener">NOAA Space Weather Prediction Center, 3-Day Forecast, issued 16 Dec 2026 00:30 GMT. Accessed 16 Dec 2026, 07:50 GMT</a></li><li><a href="https://www.vedur.is/vaktin/kolnandi-vedur/" target="_blank" rel="noopener">Icelandic Met Office (IMO), forecaster note "Kólnandi veður", 16 Dec 2026 06:30 GMT. Accessed 16 Dec 2026, 07:58 GMT</a></li><li><a href="https://en.vedur.is/weather/forecasts/aurora/" target="_blank" rel="noopener">Icelandic Met Office, aurora forecast page (cloud cover map and activity forecast). Accessed 16 Dec 2026</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

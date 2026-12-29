@@ -1,4 +1,4 @@
-/* News page only: leaderboard sits between the masthead and the main nav.
+/* Page-plan templates: leaderboard sits between the masthead and the main nav.
    Every rule is scoped to body.has-header-ad so other pages keep the shared header. */
 body.has-header-ad {
   --header-ad-h: 171px;
@@ -76,3 +76,4 @@ body.has-header-ad .header-ad .ap-t { display: none; }
   body.has-header-ad .header-ad .ap-t { display: block; }
   body.has-header-ad .header-ad .ap-p { display: none; }
 }
+body.has-header-ad.zone-heroes .ad-lb-slot.header-ad { display: flex !important; }

@@ -63,9 +63,10 @@ iframe.sy-hide-launcher { visibility: hidden !important; pointer-events: none !i
    From 991 to 1270 the 960px grid puts the right rail under that corner, so the pill is hidden there. */
 @media (min-width: 768px) {
   html.sy-on .sy-bar {
-    left: auto; right: 20px; bottom: 20px; width: max-content; max-width: calc(100vw - 40px);
+    left: auto; right: 20px; bottom: calc(20px + var(--consent-h, 0px)); width: max-content; max-width: calc(100vw - 40px);
     border-radius: 30px; padding-bottom: 0;
   }
+  html.sy-on body.consent-on .sy-bar { bottom: calc(20px + var(--consent-h, 0px)); }
   .sy-btn { padding: 0 8px 0 6px; border-radius: 30px; width: auto; gap: 8px; }
   .sy-ttl { display: none; }
   .sy-sub { display: none; }
@@ -147,7 +148,7 @@ iframe.sy-hide-launcher { visibility: hidden !important; pointer-events: none !i
 .sy-connect-retry:focus-visible { outline: 3px solid var(--forest, #1F4D3A); outline-offset: 2px; }
 @media (min-width: 768px) {
   .sy-connect {
-    left: auto; right: 20px; bottom: 84px;
+    left: auto; right: 20px; bottom: calc(84px + var(--consent-h, 0px));
     width: min(360px, calc(100vw - 40px));
     margin: 0;
   }

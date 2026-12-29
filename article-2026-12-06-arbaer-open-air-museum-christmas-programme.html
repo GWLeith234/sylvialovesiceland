@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Christmas at Árbær Open Air Museum, 13 and 20 Dec | Iceland365</title>
@@ -108,7 +120,7 @@
         <p>Around the old houses, the museum lists laufabrauð (leaf bread) being cut and decorated and wool spinning at the Árbær farm, a taste of hangikjöt (smoked lamb) at Hábær, fermented skate cooking at Efstibær, a printer making Christmas cards at Miðhús and candle making in the stable at Garðastræti. Suðurgata 7 shows how better off families kept Christmas in the early 20th century. Dillon's Café serves coffee and hot chocolate.</p>
         <p>Entry is free for children under 18, disabled visitors and holders of the Reykjavík Culture Card (Menningarkort). Adults pay ISK 2,550, according to the museum's admission list checked on 6 December. The programme finishes at 16:00, though the museum welcomes visitors until 17:00. Its paths are mainly gravel, and many houses have steps and thresholds. The nearest bus stop is Árbæjarsafn, a one-minute walk, and parking is free.</p>
         <p class="story-note"><strong>Before you go:</strong> check the museum's own event page at borgarsogusafn.is for the price and hours. More: <a href="events.html">What's on in Iceland</a> and <a href="region-reykjavik.html">Reykjavík</a>.</p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Reykjavík City Museum (Borgarsögusafn), "Christmas Programme at Árbær Open Air Museum" (English and Icelandic), no publish date shown: <a href="https://borgarsogusafn.is/en/events/joladagskra-arbaejarsafns-727874" target="_blank" rel="noopener">https://borgarsogusafn.is/en/events/joladagskra-arbaejarsafns-727874</a> (read 16:38 GMT, 6 Dec 2026); the 20 December page: <a href="https://borgarsogusafn.is/en/events/joladagskra-arbaejarsafns-727876" target="_blank" rel="noopener">https://borgarsogusafn.is/en/events/joladagskra-arbaejarsafns-727876</a> (read 16:38 GMT)</li><li>Reykjavík City Museum, Árbær Open Air Museum page, Admission section: <a href="https://borgarsogusafn.is/en/arbaer-open-air-museum" target="_blank" rel="noopener">https://borgarsogusafn.is/en/arbaer-open-air-museum</a> (read 16:40 GMT, 6 Dec 2026)</li><li>City of Reykjavík, "A varied program in Christmas City Reykjavík", 2 Dec 2026: <a href="https://reykjavik.is/en/news/2026/varied-program-christmas-city-reykjavik" target="_blank" rel="noopener">https://reykjavik.is/en/news/2026/varied-program-christmas-city-reykjavik</a> (read 16:38 GMT, 6 Dec 2026)</li><li>Organiser sources only: Reykjavík City Museum and the City of Reykjavík.</li></ul><p class="rechecked">Sources re-checked 16:40 GMT 6 Dec 2026.</p></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Reykjavík City Museum (Borgarsögusafn), "Christmas Programme at Árbær Open Air Museum" (English and Icelandic), no publish date shown: <a href="https://borgarsogusafn.is/en/events/joladagskra-arbaejarsafns-727874" target="_blank" rel="noopener">borgarsogusafn.is: joladagskra arbaejarsafns 727874</a> (read 16:38 GMT, 6 Dec 2026); the 20 December page: <a href="https://borgarsogusafn.is/en/events/joladagskra-arbaejarsafns-727876" target="_blank" rel="noopener">borgarsogusafn.is: joladagskra arbaejarsafns 727876</a> (read 16:38 GMT)</li><li><a href="https://borgarsogusafn.is/en/arbaer-open-air-museum" target="_blank" rel="noopener">Reykjavík City Museum, Árbær Open Air Museum page, Admission section</a> (read 16:40 GMT, 6 Dec 2026)</li><li><a href="https://reykjavik.is/en/news/2026/varied-program-christmas-city-reykjavik" target="_blank" rel="noopener">City of Reykjavík, "A varied program in Christmas City Reykjavík", 2 Dec 2026</a> (read 16:38 GMT, 6 Dec 2026)</li><li>Organiser sources only: Reykjavík City Museum and the City of Reykjavík.</li></ul><p class="rechecked">Sources re-checked 16:40 GMT 6 Dec 2026.</p></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

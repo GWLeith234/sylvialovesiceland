@@ -30,3 +30,4 @@ jobs:
           node js/region-map.test.js
           node js/safetravel-alerts.test.js
           node js/header-ad.test.js
+          node js/sweep.test.js

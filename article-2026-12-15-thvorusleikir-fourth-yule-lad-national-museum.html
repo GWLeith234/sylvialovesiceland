@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Þvörusleikir, the fourth Yule Lad | Iceland365</title>
@@ -107,7 +119,7 @@
         <p>Next in line, on 16 December according to the Grapevine guide, is the pot licker, who goes after unwashed pots.</p>
         <p class="story-note"><strong>Before you go:</strong> check thjodminjasafn.is for the museum's programme and visiting hours.</p>
         <p>Related: <a href="events.html">Events</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Bæjarins besta, "Þvörusleikir", 14 Dec 2026 05:08 GMT. <a href="https://bb.is/2026/12/thvorusleikir/" target="_blank" rel="noopener">https://bb.is/2026/12/thvorusleikir/</a></li><li>The Reykjavík Grapevine, Yule Lad guide, 8 Dec 2025. <a href="https://grapevine.is/society/article/2025/12/08/know-your-yule-lad-basics-we-keep-getting-older-yule-lads-stay-the-same-age/" target="_blank" rel="noopener">https://grapevine.is/society/article/2025/12/08/know-your-yule-lad-basics-we-keep-getting-older-yule-lads-stay-the-same-age/</a></li><li>National Museum of Iceland (official event page), "Jólasveinarnir heimsækja safnið 12.-24. desember". <a href="https://www.thjodminjasafn.is/vidburdir/jolasveinarnir-heimsaekja-safnid-12--24-desember" target="_blank" rel="noopener">https://www.thjodminjasafn.is/vidburdir/jolasveinarnir-heimsaekja-safnid-12--24-desember</a></li><li>National Museum of Iceland (official homepage: ticket price, address). <a href="https://www.thjodminjasafn.is/" target="_blank" rel="noopener">https://www.thjodminjasafn.is/</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://bb.is/2026/12/thvorusleikir/" target="_blank" rel="noopener">Bæjarins besta, "Þvörusleikir", 14 Dec 2026 05:08 GMT</a></li><li><a href="https://grapevine.is/society/article/2025/12/08/know-your-yule-lad-basics-we-keep-getting-older-yule-lads-stay-the-same-age/" target="_blank" rel="noopener">The Reykjavík Grapevine, Yule Lad guide, 8 Dec 2025</a></li><li><a href="https://www.thjodminjasafn.is/vidburdir/jolasveinarnir-heimsaekja-safnid-12--24-desember" target="_blank" rel="noopener">National Museum of Iceland (official event page), "Jólasveinarnir heimsækja safnið 12.-24. desember"</a></li><li><a href="https://www.thjodminjasafn.is/" target="_blank" rel="noopener">National Museum of Iceland (official homepage: ticket price, address)</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Ölfusá bridge tower rises | Iceland365</title>
@@ -107,7 +119,7 @@
         <p>The update does not say when the new bridge will carry traffic.</p>
         <p class="story-note"><strong>Road information:</strong> see umferdin.is/en or call 1777.</p>
         <p>Related: <a href="region-south.html">Region south</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Vegagerðin, "Brúarturninn rís við Ölfusá", 15 Dec 2026 (feed time 12:58 GMT). <a href="https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/bruarturninn-ris-vid-olfusa" target="_blank" rel="noopener">https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/bruarturninn-ris-vid-olfusa</a></li><li>Roads: <a href="https://umferdin.is/en" target="_blank" rel="noopener">https://umferdin.is/en</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/bruarturninn-ris-vid-olfusa" target="_blank" rel="noopener">Vegagerðin, "Brúarturninn rís við Ölfusá", 15 Dec 2026 (feed time 12:58 GMT)</a></li><li><a href="https://umferdin.is/en" target="_blank" rel="noopener">Roads</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

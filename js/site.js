@@ -141,15 +141,26 @@
 
   function pinNavTools() {
     var nav = document.querySelector(".hd-nav");
-    var tools = nav && nav.querySelector(".nav-tools");
-    if (nav && tools && tools.parentNode !== nav) nav.appendChild(tools);
     var inner = nav && nav.querySelector(".inner");
+    var tools = nav && nav.querySelector(".nav-tools");
+    var tablet = window.matchMedia && window.matchMedia("(max-width: 990px)").matches;
+    if (nav && inner && tools) {
+      if (tablet) {
+        if (tools.parentNode !== nav) nav.appendChild(tools);
+      } else if (tools.parentNode !== inner) {
+        inner.appendChild(tools);
+      }
+    }
     var on = inner && inner.querySelector(".on");
+    var home = inner && inner.querySelector('a[href$="index.html"], a[href="index.html"]');
     if (inner && on && inner.scrollWidth > inner.clientWidth) {
       var left = on.offsetLeft;
       var right = left + on.offsetWidth;
+      var homeRight = home ? home.offsetLeft + home.offsetWidth : 0;
       if (left < inner.scrollLeft || right > inner.scrollLeft + inner.clientWidth) {
-        inner.scrollLeft = Math.max(0, left - 12);
+        var next = Math.max(0, left - 12);
+        if (home && next > 0 && homeRight - next < 8) next = 0;
+        inner.scrollLeft = next;
       }
     }
     var wx = document.querySelector(".hd-wx");
@@ -157,6 +168,10 @@
       if (!wx.getAttribute("data-wx-short")) {
         wx.setAttribute("data-wx-short", "1");
         wx.textContent = "Weather";
+      }
+    } else if (wx && window.matchMedia && window.matchMedia("(max-width: 990px)").matches) {
+      if (!wx.getAttribute("data-wx-short") && /weather/i.test(wx.textContent || "")) {
+        wx.textContent = "Reykjavík";
       }
     }
   }
@@ -204,6 +219,7 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootHeader);
   else bootHeader();
+  window.addEventListener("resize", pinNavTools);
 
   window.addEventListener("load", function () {
     var q = new URLSearchParams(location.search);

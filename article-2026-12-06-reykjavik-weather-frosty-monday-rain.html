@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Reykjavík weather: frosty Monday, rain by evening | Iceland365</title>
@@ -105,7 +117,7 @@
         <p>Across the country, Monday morning brings light winds, mostly clear skies, frost in most places and fairly cold air. After midday an east wind picks up in the south, cloud thickens and it turns milder. By evening the national forecast has east 10 to 18 m/s with rain or sleet in the south, windiest in the far south. North of the highlands the wind stays lighter and it is mostly dry, though milder there too. Late on Monday evening, temperatures are 3 to 8°C in many places.</p>
         <p>When we checked the Met Office warning feed at 16:38 GMT on 6 December, it listed no active warnings. An empty warning feed does not mean there is no risk, and forecasts change.</p>
         <p class="story-note"><strong>Before you set out:</strong> read the latest forecast and warnings at vedur.is, road conditions at umferdin.is and travel alerts at safetravel.is. More: <a href="region-reykjavik.html">Reykjavík</a> and <a href="practical.html">Practical information</a>.</p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Veðurstofa Íslands, text forecasts: Iceland (id 2) created 14:40 GMT, English outlook (id 7) created 14:41 GMT, capital area (id 3) created 14:47 GMT, 6 Dec 2026: <a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7</a> (read 16:38 GMT, 6 Dec 2026; no newer issue)</li><li>Veðurstofa Íslands, forecaster's comment "Bjart og kalt, en rigning sunnantil annað kvöld", issued 15:35 GMT, 6 Dec 2026: <a href="https://www.vedur.is/vaktin/bjart-og-kalt,-en-riging-sunnantil-annad-kvold/" target="_blank" rel="noopener">https://www.vedur.is/vaktin/bjart-og-kalt,-en-riging-sunnantil-annad-kvold/</a> (read via the IMO RSS feed at 16:38 GMT)</li><li>Veðurstofa Íslands, active warnings feed (CAP), no items at 16:38 GMT, 6 Dec 2026: <a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">https://api.vedur.is/cap/v1/capbroker/active/feed/met</a></li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised and translated from Icelandic by Iceland365; meaning not changed.</li></ul><p class="rechecked">Sources re-checked 16:38 GMT 6 Dec 2026.</p></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=en&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">Veðurstofa Íslands, text forecasts: Iceland (id 2) created 14:40 GMT, English outlook (id 7) created 14:41 GMT, capital area (id 3) created 14:47 GMT, 6 Dec 2026</a> (read 16:38 GMT, 6 Dec 2026; no newer issue)</li><li><a href="https://www.vedur.is/vaktin/bjart-og-kalt,-en-riging-sunnantil-annad-kvold/" target="_blank" rel="noopener">Veðurstofa Íslands, forecaster's comment "Bjart og kalt, en rigning sunnantil annað kvöld", issued 15:35 GMT, 6 Dec 2026</a> (read via the IMO RSS feed at 16:38 GMT)</li><li><a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">Veðurstofa Íslands, active warnings feed (CAP), no items at 16:38 GMT, 6 Dec 2026</a></li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised and translated from Icelandic by Iceland365; meaning not changed.</li></ul><p class="rechecked">Sources re-checked 16:38 GMT 6 Dec 2026.</p></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

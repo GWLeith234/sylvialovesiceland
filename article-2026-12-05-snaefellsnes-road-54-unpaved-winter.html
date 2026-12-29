@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Part of Road 54 on Snæfellsnes will stay unpaved this winter, limit cut to 50 km/h | Iceland365</title>
@@ -105,7 +117,7 @@
         <p>Once the asphalt is removed, the stretch will have no bound surface through the winter, and the speed limit there is being lowered to 50 km/h. Vegagerðin says it will go over the section first thing next spring and lay a new surface then.</p>
         <p>Vegagerðin added that it is still working out why the surface failed, noting that it was laid only recently. RÚV also reported on the damaged stretch on 4 December.</p>
         <p class="story-note"><strong>What it means for your trip:</strong> expect a short unpaved section and a lower limit on Road 54 between Brúarhraun and Hraunsmúli. Check umferdin.is for current road conditions before you drive, and follow the posted speed limit.</p>
-        <div class="story-sources"><h2><strong>Sources</strong> (checked 5 Dec 2026, 05:15 GMT)</h2><ul><li>Vegagerðin, "Hluti Snæfellsnesvegar án slitlags í vetur", 4 Dec 2026: <a href="https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/hluti-snaefellsnesvegar-an-slitlags-i-vetur" target="_blank" rel="noopener">https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/hluti-snaefellsnesvegar-an-slitlags-i-vetur</a></li><li>RÚV, headline lead, 4 Dec 2026, 16:14 GMT (media lead only): <a href="https://www.ruv.is/frettir/innlent/2026-12-04-hluti-snaefellsnesvegar-ein-hola-skommu-eftir-endurbaetur-495035" target="_blank" rel="noopener">https://www.ruv.is/frettir/innlent/2026-12-04-hluti-snaefellsnesvegar-ein-hola-skommu-eftir-endurbaetur-495035</a></li><li>Summarised and translated from Icelandic by Iceland365.</li></ul><p class="rechecked">Sources re-checked 5 Dec 2026, 16:14 to 16:16 GMT.</p></div>
+        <div class="story-sources"><h2><strong>Sources</strong> (checked 5 Dec 2026, 05:15 GMT)</h2><ul><li><a href="https://www.vegagerdin.is/vegagerdin/starfsemi/frettir/hluti-snaefellsnesvegar-an-slitlags-i-vetur" target="_blank" rel="noopener">Vegagerðin, "Hluti Snæfellsnesvegar án slitlags í vetur", 4 Dec 2026</a></li><li><a href="https://www.ruv.is/frettir/innlent/2026-12-04-hluti-snaefellsnesvegar-ein-hola-skommu-eftir-endurbaetur-495035" target="_blank" rel="noopener">RÚV, headline lead, 4 Dec 2026, 16:14 GMT (media lead only)</a></li><li>Summarised and translated from Icelandic by Iceland365.</li></ul><p class="rechecked">Sources re-checked 5 Dec 2026, 16:14 to 16:16 GMT.</p></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

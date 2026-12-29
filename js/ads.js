@@ -386,6 +386,31 @@
     2: "img/house/ad-2-transcend-intake-1920x1200.png",
     3: "img/house/ad-3-evolved-pros-podcast-1920x1200.png"
   };
+  function placeStoryWall() {
+    var bg = document.querySelector(".takeover-bg");
+    var src = bg && bg.getAttribute("data-wall-src");
+    if (!bg || !src || !document.body.classList.contains("story-page")) return;
+    var W = window.innerWidth || 0;
+    var sheet = 990;
+    var gutter = Math.max(0, (W - sheet) / 2);
+    if (gutter < 150) {
+      bg.style.backgroundImage = "none";
+      return;
+    }
+    /* Left house art is 283px wide (x 321 to 603). Right art is 130px (x 1468 to 1597).
+       Scale each side independently so the full logo stays inside its gutter. */
+    var scaleL = Math.min(1, (gutter - 20) / 283);
+    var scaleR = Math.min(1, (gutter - 20) / 130);
+    var sizeL = Math.round(1920 * scaleL);
+    var sizeR = Math.round(1920 * scaleR);
+    var posL = Math.round(10 - 321 * scaleL);
+    var posR = Math.round(W - 10 - (1468 + 130) * scaleR);
+    bg.style.backgroundImage = "url(\"" + src + "\"), url(\"" + src + "\")";
+    bg.style.backgroundRepeat = "no-repeat, no-repeat";
+    bg.style.backgroundSize = sizeL + "px auto, " + sizeR + "px auto";
+    bg.style.backgroundPosition = posL + "px top, " + posR + "px top";
+  }
+
   function houseWall(el, num) {
     var ad = null;
     for (var k = 0; k < HOUSE_ADS.length; k++) if (HOUSE_ADS[k].n === num) ad = HOUSE_ADS[k];
@@ -397,7 +422,10 @@
       b.classList.add("takeover-house");
       b.setAttribute("data-wall", "house" + num);
       var bg = document.querySelector(".takeover-bg");
-      if (bg) bg.style.backgroundImage = "url(\"" + src + "\")";
+      if (bg) {
+        bg.setAttribute("data-wall-src", src);
+        placeStoryWall();
+      }
       el.setAttribute("href", String(ad.href || "").replace("{size}", "1920x1200"));
       el.setAttribute("target", "_blank");
       el.setAttribute("rel", "noopener");
@@ -533,6 +561,8 @@
       }
     }
   }
+
+  window.addEventListener("resize", placeStoryWall);
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", run);

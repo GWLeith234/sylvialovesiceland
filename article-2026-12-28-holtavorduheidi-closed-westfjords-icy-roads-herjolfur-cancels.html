@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Holtavörðuheiði closed, Westfjords ice, Herjólfur cancels | Iceland365</title>
@@ -114,7 +126,7 @@
         <p>Meanwhile, the Icelandic Met Office forecaster said at 08:08 GMT that a fairly strong westerly wind with showers of snow or sleet was expected in the south and west, and that mountain roads could become harder to drive.</p>
         <p class="story-note"><strong>Before you drive:</strong> look up current road conditions on umferdin.is, check safetravel.is for travel alerts and see vedur.is for forecasts.</p>
         <p>Related: <a href="practical.html">Practical information</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>RÚV, Holtavörðuheiði closed, 28 December 2026. <a href="https://www.ruv.is/frettir/innlent/2026-12-28-holtavorduheidi-lokad-497082/" target="_blank" rel="noopener">https://www.ruv.is/frettir/innlent/2026-12-28-holtavorduheidi-lokad-497082/</a></li><li>mbl.is, innlent feed. <a href="https://www.mbl.is/feeds/innlent/" target="_blank" rel="noopener">https://www.mbl.is/feeds/innlent/</a></li><li>Bæjarins besta, Westfjords roads, 28 December 2026. <a href="https://bb.is/2026/12/flughalt-vida-a-vegum-a-vestfjordum/" target="_blank" rel="noopener">https://bb.is/2026/12/flughalt-vida-a-vegum-a-vestfjordum/</a></li><li>Herjólfur notices. <a href="https://herjolfur.is/tilkynningar/" target="_blank" rel="noopener">https://herjolfur.is/tilkynningar/</a></li><li>Icelandic Met Office forecaster commentary. <a href="https://www.vedur.is/rss.xml/vaktin/" target="_blank" rel="noopener">https://www.vedur.is/rss.xml/vaktin/</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://www.ruv.is/frettir/innlent/2026-12-28-holtavorduheidi-lokad-497082/" target="_blank" rel="noopener">RÚV, Holtavörðuheiði closed, 28 December 2026</a></li><li><a href="https://www.mbl.is/feeds/innlent/" target="_blank" rel="noopener">mbl.is, innlent feed</a></li><li><a href="https://bb.is/2026/12/flughalt-vida-a-vegum-a-vestfjordum/" target="_blank" rel="noopener">Bæjarins besta, Westfjords roads, 28 December 2026</a></li><li><a href="https://herjolfur.is/tilkynningar/" target="_blank" rel="noopener">Herjólfur notices</a></li><li><a href="https://www.vedur.is/rss.xml/vaktin/" target="_blank" rel="noopener">Icelandic Met Office forecaster commentary</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Late December sunrise in Iceland: planning around a 4-hour day | Iceland365</title>
@@ -184,7 +196,7 @@
         <p class="story-note"><strong>Sunrise and sunset times</strong> from timeanddate.com, read 27 December 2026. Check road conditions on umferdin.is on the day you drive.</p>
         <p>Related: <a href="region-reykjavik.html">Reykjavík</a> · <a href="region-south.html">South</a> · <a href="practical.html">Practical information</a></p>
         <div class="story-sources"><h2><strong>Sources</strong></h2><ul>
-          <li>timeanddate.com sunrise and sunset tables for Reykjavík, Akureyri and Ísafjörður, December 2026, read 27 December 2026. <a href="https://www.timeanddate.com/sun/iceland/reykjavik?month=12&amp;year=2026" target="_blank" rel="noopener">https://www.timeanddate.com/sun/iceland/reykjavik?month=12&amp;year=2026</a></li>
+          <li><a href="https://www.timeanddate.com/sun/iceland/reykjavik?month=12&amp;year=2026" target="_blank" rel="noopener">timeanddate.com sunrise and sunset tables for Reykjavík, Akureyri and Ísafjörður, December 2026, read 27 December 2026</a></li>
           <li>@shaunvlog_ on X, 26 December 2026: <a href="https://x.com/shaunvlog_/status/2136920857389748411" target="_blank" rel="noopener">sunrise post</a>, checked through official X oEmbed (HTTP 200) on 27 December 2026.</li>
           <li>Google Maps route links returned HTTP 200 on 27 December 2026.</li>
         </ul></div>

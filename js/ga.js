@@ -143,7 +143,9 @@
       "background:#F7F4EA;color:#0A3D38;font:700 14px \"Open Sans\",system-ui,sans-serif;cursor:pointer}" +
       "#sli-consent button:hover{background:#C9DDD5}" +
       "#sli-consent button:focus-visible{outline:3px solid #0A3D38;outline-offset:2px}" +
-      "@media (max-width:767px){#sli-consent{bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px));padding-bottom:8px}}" +
+      "@media (max-width:767px){#sli-consent{bottom:calc(var(--sy-h,56px) + env(safe-area-inset-bottom,0px));padding:6px 8px;gap:6px;flex-wrap:nowrap;align-items:center}" +
+      "#sli-consent p{flex:1 1 auto;font-size:11px;line-height:1.25}#sli-consent .row{flex-wrap:nowrap}" +
+      "#sli-consent button{padding:6px 8px;font-size:12px;min-height:44px}}" +
       "@media (min-width:768px){#sli-consent{bottom:0}}" +
       "#sli-consent a{color:#122126;text-decoration:underline}";
     document.head.appendChild(st);
@@ -159,15 +161,28 @@
       var c = e.target && e.target.getAttribute && e.target.getAttribute("data-c");
       if (!c) return;
       write(c);
-      if (c === "granted") { loadTag(); d.remove(); return; }
+      if (c === "granted") { loadTag(); d.remove(); clearConsentOffset(); return; }
       clearInstallQueue(); /* No thanks: drop any install note, send nothing */
       var reload = revoke();
       d.remove();
+      clearConsentOffset();
       /* George YES 2026-12-05: reload on No thanks so tracking stops straight away, but only if Google Analytics had been running here. */
       if (reload) location.reload();
     });
     document.body.appendChild(d);
+    setConsentOffset(d);
     window.__i365ConsentReady = true;
+  }
+
+  function setConsentOffset(el) {
+    var h = el ? Math.ceil(el.getBoundingClientRect().height) : 0;
+    document.documentElement.style.setProperty("--consent-h", h + "px");
+    document.body.classList.add("consent-on");
+  }
+
+  function clearConsentOffset() {
+    document.documentElement.style.removeProperty("--consent-h");
+    document.body.classList.remove("consent-on");
   }
 
   function footerLink() {

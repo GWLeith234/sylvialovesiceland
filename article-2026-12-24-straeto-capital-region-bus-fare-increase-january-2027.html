@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Strætó raises Reykjavík bus fares from 4 January 2027 | Iceland365</title>
@@ -107,7 +119,7 @@
         <p>RÚV English reported the changes on Wednesday 23 December at 17:37 GMT, confirming the new single fare, the 30-day adult pass and the student pass.</p>
         <p class="story-note"><strong>Plan your fares:</strong> for visitors using city buses over the new year, the current fares apply until Sunday 3 January, and the new ones from the following day.</p>
         <p>Related: <a href="region-reykjavik.html">Reykjavík</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Strætó, "Breytingar á gjaldskrá Strætó 4. janúar 2027", 23 Dec 2026 24 Dec 2026. <a href="https://straeto.is/frettir/breytingar-a-gjaldskra-straeto-4-januar-2027" target="_blank" rel="noopener">https://straeto.is/frettir/breytingar-a-gjaldskra-straeto-4-januar-2027</a></li><li>RÚV English, "Strætó to increase bus fares", 23 Dec 2026 17:37 GMT. <a href="https://www.ruv.is/english/2026-12-23-straeto-to-increase-bus-fares-496841/" target="_blank" rel="noopener">https://www.ruv.is/english/2026-12-23-straeto-to-increase-bus-fares-496841/</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://straeto.is/frettir/breytingar-a-gjaldskra-straeto-4-januar-2027" target="_blank" rel="noopener">Strætó, "Breytingar á gjaldskrá Strætó 4. janúar 2027", 23 Dec 2026 24 Dec 2026</a></li><li><a href="https://www.ruv.is/english/2026-12-23-straeto-to-increase-bus-fares-496841/" target="_blank" rel="noopener">RÚV English, "Strætó to increase bus fares", 23 Dec 2026 17:37 GMT</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

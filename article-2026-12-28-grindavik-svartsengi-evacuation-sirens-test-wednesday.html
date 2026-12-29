@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Grindavík and Svartsengi evacuation siren test, 30 December | Iceland365</title>
@@ -112,7 +124,7 @@
         <p>According to SafeTravel, the alarms in Grindavík will be tested twice, and the alarms at Svartsengi will be tested as well. The notice names only Grindavík and Svartsengi as the places where the alarms will sound.</p>
         <p>Before heading to Reykjanes: anyone staying in or travelling through the area on Wednesday morning may hear sirens at 11:00 GMT as part of this planned test. Visitors to Grindavík and the Svartsengi area that morning should keep in mind that the sirens are part of the test announced by SafeTravel. Current travel alerts and notices are listed on safetravel.is.</p>
         <p>Related: <a href="region-south.html">South</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>SafeTravel, December 30 2026 evacuation alarms tested. <a href="https://safetravel.is/alert/december-30-2026-evacuation-alarms-tested/" target="_blank" rel="noopener">https://safetravel.is/alert/december-30-2026-evacuation-alarms-tested/</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://safetravel.is/alert/december-30-2026-evacuation-alarms-tested/" target="_blank" rel="noopener">SafeTravel, December 30 2026 evacuation alarms tested</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

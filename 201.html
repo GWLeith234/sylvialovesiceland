@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>201 Hotel | Iceland365</title>
@@ -41,6 +53,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/page-ads.css">
+  <link rel="stylesheet" href="css/header-ad.css">
   <style>
     /* 201.html only, phones (Kit 2:41 PM CST): offer cards sideways with a 112px thumbnail so the first card's
        title and link sit above the fold; the dek is left out on phones (the Ask Sylvia card repeats it). */
@@ -62,8 +75,9 @@
   </style>
 <link rel="stylesheet" href="css/sylvia-bar.css">
 <link rel="stylesheet" href="css/dwell.css">
+  <script src="js/header-ad.js" defer></script>
 </head>
-<body class="has-takeover takeover-house" data-ad-plan="page" data-ad-exclude="Norðurflug,Flóra Collection">
+<body class="has-takeover takeover-house has-header-ad" data-ad-plan="page" data-ad-exclude="Norðurflug,Flóra Collection">
   <div class="takeover-bg" aria-hidden="true" style="background-image:url(img/house/ad-3-evolved-pros-podcast-1920x1200.png)"></div>
   <a class="takeover-hit" data-adv="Evolved Pros" href="https://www.evolvedpros.com/podcast" target="_blank" rel="noopener" aria-label="Advertisement: Evolved Pros podcast"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Advertisement</p>
@@ -81,7 +95,11 @@
         </div>
       </div>
     </div>
-        <nav class="hd-nav">
+    
+  <div class="ad-lb-slot header-ad">
+    <aside class="ad-unit ad-lb ap-unit" aria-label="Advertisement"><span class="ad-lbl">Advertisement</span><span class="ap-t"><a class="ap-a" href="https://www.evolvex360.com/al-solutions/" target="_blank" rel="noopener" data-adv="EvolveX360" data-cre="EVX1" aria-label="Advertisement: EvolveX360 AI Workforce"><img src="img/house/ad-1-evx-ai-workforce-728x90.png" width="728" height="90" alt=""></a></span><span class="ap-p"><a class="ap-a" href="https://www.evolvex360.com/al-solutions/" target="_blank" rel="noopener" data-adv="EvolveX360" data-cre="EVX1" aria-label="Advertisement: EvolveX360 AI Workforce"><img src="img/house/ad-1-evx-ai-workforce-300x120.png" width="300" height="120" alt=""></a></span></aside>
+  </div>
+    <nav class="hd-nav">
       <div class="inner">
         <a href="index.html">Home</a>
         <a href="news.html">News</a>
@@ -118,9 +136,6 @@
         &nbsp; You scanned in the lobby at Hlíðasmári 5, Kópavogur.
       </div>
     </div>
-  </div>
-  <div class="ad-lb-slot">
-    <aside class="ad-unit ad-lb ap-unit" aria-label="Advertisement"><span class="ad-lbl">Advertisement</span><span class="ap-t"><a class="ap-a" href="https://www.evolvex360.com/al-solutions/" target="_blank" rel="noopener" data-adv="EvolveX360" data-cre="EVX1" aria-label="Advertisement: EvolveX360 AI Workforce"><img src="img/house/ad-1-evx-ai-workforce-728x90.png" width="728" height="90" alt=""></a></span><span class="ap-p"><a class="ap-a" href="https://www.evolvex360.com/al-solutions/" target="_blank" rel="noopener" data-adv="EvolveX360" data-cre="EVX1" aria-label="Advertisement: EvolveX360 AI Workforce"><img src="img/house/ad-1-evx-ai-workforce-300x120.png" width="300" height="120" alt=""></a></span></aside>
   </div>
   <main class="sheet">
     <div class="article-grid">

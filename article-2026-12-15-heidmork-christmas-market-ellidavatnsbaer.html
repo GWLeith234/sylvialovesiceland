@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Heiðmörk Christmas market | Iceland365</title>
@@ -106,7 +118,7 @@
         <p>The association asks visitors to dress warmly and suggests the car park at Helluvatn, a short walk along the lake, when spaces near the farmhouse fill up.</p>
         <p class="story-note"><strong>Before you go:</strong> check heidmork.is for the latest, and vedur.is for the weather.</p>
         <p>Related: <a href="events.html">Events</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Skógræktarfélag Reykjavíkur (Reykjavík Forestry Association), "Jólamarkaður, jólaskógur og jólatrjáasala", dated 30 Nov 2026. <a href="https://heidmork.is/jolamarkadur-jolaskogur-og-jolatrjaasala/" target="_blank" rel="noopener">https://heidmork.is/jolamarkadur-jolaskogur-og-jolatrjaasala/</a></li><li>Skógræktarfélag Reykjavíkur, Christmas page with visitor questions (hours, parking). <a href="https://heidmork.is/jol" target="_blank" rel="noopener">https://heidmork.is/jol</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://heidmork.is/jolamarkadur-jolaskogur-og-jolatrjaasala/" target="_blank" rel="noopener">Skógræktarfélag Reykjavíkur (Reykjavík Forestry Association), "Jólamarkaður, jólaskógur og jólatrjáasala", dated 30 Nov 2026</a></li><li><a href="https://heidmork.is/jol" target="_blank" rel="noopener">Skógræktarfélag Reykjavíkur, Christmas page with visitor questions (hours, parking)</a></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

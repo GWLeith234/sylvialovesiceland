@@ -3,6 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    /* Reserve the SafeTravel alert slot before first paint so the late bar does not shove content. */
+    (function () {
+      try {
+        var rec = JSON.parse(localStorage.getItem("st-alerts-dismissed") || "null");
+        if (rec && typeof rec.until === "number" && Date.now() < rec.until) return;
+      } catch (e) {}
+      document.documentElement.style.setProperty("--st-alert-h", "44px");
+      document.documentElement.classList.add("st-alert-pending");
+    })();
+  </script>
+
     <meta name="google-adsense-account" content="ca-pub-5180253703498756">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5180253703498756" crossorigin="anonymous"></script>
   <title>Iceland bathing lagoons: 16 plans, 13 operating | Iceland365</title>
@@ -106,7 +118,7 @@
         <p>RÚV counts six proposals in West Iceland, although a summary line on its page says seven. Hvammsvík, Krauma, Giljaböðin and Guðlaug in Akranes already operate. If every plan went ahead, RÚV says, ten lagoons could be visited across Hvalfjörður, Borgarfjörður and Snæfellsnes, roughly six hours of driving.</p>
         <p>Projects are at different stages. RÚV says a hotel and lagoon planned at Litli Botn in Hvalfjörður has asked the planning authority whether it needs an environmental impact assessment, the proposal for Langisandur in Akranes is described by its backers as dormant, and the plan at Krossavík on Snæfellsnes has changed from a lagoon to a spa centred on steam baths. In Grundarfjörður, the town council approved an agreement in November to keep working on a lagoon, with design, planning, licensing and financing still ahead.</p>
         <p>These are plans, not promises. More: <a href="region-west.html">West Iceland</a>.</p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Umhverfis- og orkustofnun, news item on Orkuspá Íslands 2026 to 2050, 2 December 2026 (<a href="https://uos.is/frettir/orkuspa-islands-2026-2050" target="_blank" rel="noopener">https://uos.is/frettir/orkuspa-islands-2026-2050</a>), and <a href="https://orkuspaislands.is/" target="_blank" rel="noopener">https://orkuspaislands.is/</a>. RÚV, "Hvar á að reisa baðlón?", 10 December 2026, 16:40 GMT (<a href="https://www.ruv.is/frettir/innlent/2026-12-10-hvar-a-ad-reisa-badlon-495587/" target="_blank" rel="noopener">https://www.ruv.is/frettir/innlent/2026-12-10-hvar-a-ad-reisa-badlon-495587/</a>), and RÚV English, "Where are new lagoons planned?", 11 December 2026, 07:00 GMT (<a href="https://www.ruv.is/english/2026-12-11-where-are-new-lagoons-planned-495657/" target="_blank" rel="noopener">https://www.ruv.is/english/2026-12-11-where-are-new-lagoons-planned-495657/</a>). All read 07:50 GMT and re-read 07:57 GMT 11 December 2026.</li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Umhverfis- og orkustofnun, news item on Orkuspá Íslands 2026 to 2050, 2 December 2026 (<a href="https://uos.is/frettir/orkuspa-islands-2026-2050" target="_blank" rel="noopener">uos.is: orkuspa islands 2026 2050</a>), and <a href="https://orkuspaislands.is/" target="_blank" rel="noopener">orkuspaislands.is</a>. RÚV, "Hvar á að reisa baðlón?", 10 December 2026, 16:40 GMT (<a href="https://www.ruv.is/frettir/innlent/2026-12-10-hvar-a-ad-reisa-badlon-495587/" target="_blank" rel="noopener">ruv.is: 2026 12 10 hvar a ad reisa badlon 495587</a>), and RÚV English, "Where are new lagoons planned?", 11 December 2026, 07:00 GMT (<a href="https://www.ruv.is/english/2026-12-11-where-are-new-lagoons-planned-495657/" target="_blank" rel="noopener">ruv.is: 2026 12 11 where are new lagoons planned 495657</a>). All read 07:50 GMT and re-read 07:57 GMT 11 December 2026.</li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">

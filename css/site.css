@@ -50,7 +50,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hd, 143px) + var(--st-alert-h, 0px) + var(--header-ad-h, 0px) + 20px); }
 :target,
 #book,
 #iceland-today,
@@ -59,7 +59,7 @@ html { scroll-behavior: smooth; }
 main [id],
 h2[id],
 section[id] {
-  scroll-margin-top: calc(var(--hd, 143px) + var(--st-alert-h, 0px) + 20px);
+  scroll-margin-top: calc(var(--hd, 143px) + var(--st-alert-h, 0px) + var(--header-ad-h, 0px) + 20px);
 }
 html, body {
   margin: 0;
@@ -199,6 +199,9 @@ body.story-page .wordmark small { display: none; }
   background: var(--brand-bar);
   height: var(--hd-nav);
   border-bottom: 3px solid var(--ink);
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
 }
 .hd-nav .inner {
   display: flex;
@@ -209,6 +212,8 @@ body.story-page .wordmark small { display: none; }
   font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
+  flex: 1 1 auto;
+  min-width: 0;
 }
 .hd-nav a, .hd-nav span {
   display: flex;
@@ -607,9 +612,28 @@ h3 { font-size: 16.4px; line-height: 1.25; }
 .tour-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .tour-row h3 { font-size: 16.4px; font-weight: 700; margin: 0 0 4px; }
 .tour-row p { margin: 0; color: var(--muted); font-size: 14px; }
-.book-adj { flex: 0 0 auto; align-self: center; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--aurora); border-bottom: 1px solid var(--aurora); }
-.book-adj:hover { color: var(--aurora-hover); border-color: var(--aurora-hover); }
-.article a.book-adj { font-weight: 800; }
+.book-adj {
+  flex: 0 0 auto;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #F7F4EA;
+  background: var(--forest);
+  border: 0;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.book-adj:hover { color: #F7F4EA; background: var(--forest-hover); }
+.book-adj .meta { color: #C9DDD5; font-weight: 700; text-transform: none; letter-spacing: 0; }
+.article a.book-adj { font-weight: 800; color: #F7F4EA; }
 .says {
   margin: -2px 0 12px;
   padding: 0 0 10px 12px;
@@ -1507,7 +1531,14 @@ a.tour:not(.muted)::before {
     z-index: 3;
   }
   .hd-nav .heart { display: none; }
-  .hd-nav .hd-wx { max-width: 9.5em; }
+  .hd-nav .hd-wx {
+    max-width: none;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  .hd-nav a { padding-left: 6px; padding-right: 6px; }
+  .hd-nav .inner { gap: 4px; }
+  .hd-nav a[href$="#book"] { flex: 0 0 auto; }
   .grid-3, .article-grid { grid-template-columns: 1fr; width: 100%; }
   .takeover-bg, .takeover-hit, .takeover-mark { display: none; }
   html, body { background: var(--paper-2); }
@@ -1837,6 +1868,12 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
   .zone-banner h1 { font-size: 30px; }
   .zone-stage .gmap { height: 300px; }
 }
+@media (min-width: 768px) and (max-width: 1049px) {
+  .zone-stage { gap: 8px; margin-bottom: 12px; }
+  .zone-map-wrap { min-height: 0; }
+  .zone-stage .gmap { height: 132px; }
+  .gmap-hold { padding: 10px 12px; gap: 6px; justify-content: center; }
+}
 @media (max-width: 767px) {
   .home-hero, .on-map { scroll-margin-top: 213px; }
   .home-hero { min-height: 300px; }
@@ -1847,11 +1884,7 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
 @media (max-width: 430px) {
   .hd-nav .inner { gap: 2px; padding-right: 14px; }
   .hd-nav a { padding-left: 6px; padding-right: 6px; font-size: 13px; }
-  .hd-nav a.nav-it,
-  .hd-nav a[href="events.html"],
-  .hd-nav a[href$="/events.html"],
-  .hd-nav a[href="directory/"],
-  .hd-nav a[href$="/directory/"] { display: none; }
+  .hd-nav a.nav-it { display: none; }
   .hd-nav a[href$="#book"] { padding-right: 10px; }
   .hd-nav .hd-wx { display: none; }
 }
@@ -1869,10 +1902,6 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
 @media (max-width: 360px) {
   .hd-nav a { padding-left: 3px; padding-right: 3px; font-size: 12px; }
   .hd-nav .nav-tools { padding: 0 6px; }
-  .hd-nav a[href="directory/"],
-  .hd-nav a[href$="/directory/"],
-  .hd-nav a[href="practical.html"],
-  .hd-nav a[href$="/practical.html"] { display: none; }
 }
 @media (max-width: 390px) {
   .hd-bar .inner { gap: 8px; min-width: 0; }
