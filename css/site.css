@@ -50,7 +50,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--hd, 143px) + var(--st-alert-h, 0px) + var(--header-ad-h, 0px) + 16px); }
+html { scroll-behavior: smooth; }
 :target,
 #book,
 #iceland-today,
@@ -63,11 +63,11 @@ h2[id],
 h3,
 section[id],
 .story-card,
+.news-list > li,
 .ft a,
 .ft [id],
 footer a,
 footer [id] {
-  scroll-margin-top: calc(var(--hd) + 16px);
   scroll-margin-top: calc(var(--hd, 143px) + var(--st-alert-h, 0px) + var(--header-ad-h, 0px) + 16px);
 }
 html, body {
@@ -1889,6 +1889,7 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
   .zone-select button { scroll-margin-top: 213px; }
   .zone-credit { font-size: 10px; }
   .home-hero-title { font-size: 30px; }
+  .zone-banner { height: 260px; }
 }
 @media (max-width: 767px) {
   .hd-nav .inner {

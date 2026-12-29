@@ -640,6 +640,7 @@ function renderPage(rel, opts) {
   if (opts.extraLd) ld.push(opts.extraLd);
   var html = "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n" +
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+    '<style data-sli-dir-critical>html.st-alert-pending body,body.has-st-alerts{padding-top:calc(143px + var(--st-alert-h,44px))}.slot-alert{position:fixed;top:0;left:0;right:0;min-height:44px}.dir-cat-pills,.popular{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dir-cat-pills{margin:12px 0;min-height:44px}.popular{margin-top:14px;min-height:44px}.dir-cat-pills .chip,.popular a{box-sizing:border-box;display:inline-flex;align-items:center;height:44px;min-height:44px;white-space:nowrap}@media (max-width:900px){.dir-cat-pills,.popular{min-height:96px}}@media (max-width:767px){.dir-cat-pills{min-height:148px}.popular{min-height:176px}}@media (max-width:360px){.dir-cat-pills{min-height:200px}}</style>\n' +
     '<script>(function(){try{var rec=JSON.parse(localStorage.getItem("st-alerts-dismissed")||"null");if(rec&&typeof rec.until==="number"&&Date.now()<rec.until)return;}catch(e){}document.documentElement.style.setProperty("--st-alert-h","44px");document.documentElement.classList.add("st-alert-pending");})();</script>\n' +
     adsense.META + "\n" +
     adsense.SCRIPT + "\n" +

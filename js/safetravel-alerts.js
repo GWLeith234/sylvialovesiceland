@@ -177,9 +177,12 @@
   }
 
   function mount(alerts) {
-    removeSlot();
-    if (!alerts || !alerts.length) return;
-    if (shouldHide(alerts)) return;
+    if (!alerts || !alerts.length || shouldHide(alerts)) {
+      removeSlot();
+      return;
+    }
+    var previous = document.querySelector(".slot-alert");
+    if (previous) previous.parentNode.removeChild(previous);
 
     var hd = document.querySelector("header.site-hd");
     if (!hd || !hd.parentNode) return;

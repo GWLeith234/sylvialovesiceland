@@ -57,7 +57,7 @@ assert.ok(dwell.indexOf("body.story-page .st-alert-bar { height: auto; min-heigh
 assert.ok(ga.indexOf("--consent-h") !== -1, "consent height is published as a CSS variable");
 assert.ok(ga.indexOf("consent-on") !== -1, "consent sets a body class");
 assert.ok(sylvia.indexOf("var(--consent-h, 0px)") !== -1, "Ask Sylvia pill offsets above consent");
-assert.ok(siteCss.indexOf("scroll-padding-top") !== -1, "sticky headers keep scrolled targets clear");
+assert.ok(siteCss.indexOf("scroll-padding-top") === -1, "sticky header offset is applied once, on the target");
 
 assert.ok(storyCss.indexOf(".story-page .sx-bb { display: flex; min-height: 118px; }") !== -1, "story billboard height is reserved");
 assert.ok(layout.indexOf("sx-bb-empty") !== -1, "empty billboard can collapse after ads resolve");
@@ -79,8 +79,12 @@ assert.ok(read("js/dwell.js").indexOf("insertBefore(topAd") === -1, "phone story
 assert.ok(storyCss.indexOf("dwell-ready") !== -1, "story article stays hidden until dwell widgets mount");
 assert.ok(storyCss.indexOf("visibility: hidden") !== -1, "story article is invisible until dwell-ready");
 assert.ok(storyCss.indexOf(".story-page .sx-bb.sx-slot:empty") !== -1, "empty story billboard keeps its reserved height");
-assert.ok(siteCss.indexOf("scroll-margin-top: calc(var(--hd) + 16px)") !== -1, "headings clear the sticky header");
-assert.ok(siteCss.indexOf(".story-card") !== -1 && siteCss.indexOf("footer a") !== -1, "story cards and footer anchors clear the sticky header");
+assert.ok(siteCss.indexOf("scroll-padding-top") === -1, "scroll offset is not doubled with scroll padding");
+assert.ok(siteCss.indexOf("scroll-margin-top: calc(var(--hd, 143px)") !== -1, "headings clear the sticky header");
+assert.ok(siteCss.indexOf(".story-card") !== -1 && siteCss.indexOf(".news-list > li") !== -1 && siteCss.indexOf("footer a") !== -1, "story cards, news rows, and footer anchors clear the sticky header");
+assert.ok(siteCss.indexOf(".zone-banner { height: 260px; }") !== -1, "mobile region hero leaves the photo credit above the consent banner");
+assert.ok(read("css/directory.css").indexOf(".dir-cat-pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;min-height:44px}") !== -1, "directory category chips reserve their final height");
+assert.ok(read("directory/index.html").indexOf("dir-cat-pills") !== -1 && read("directory/index.html").indexOf("min-height:96px") !== -1, "directory home inlines the chip reservation before first paint");
 assert.ok(read("css/safetravel-alert.css").indexOf("st-alert-date") !== -1, "alert dates stay on one line");
 assert.ok(read("js/ga.js").indexOf("max-height:64px") !== -1, "mobile consent banner stays at most 64px");
 assert.ok(read("article-reykjavik.html").indexOf("has-header-ad") !== -1, "Culture Night archive has the Option C header ad");
@@ -98,6 +102,7 @@ assert.ok(news.indexOf("New Year's Eve bonfires and fireworks in Reykjavík") !=
 assert.ok(dirBuild.indexOf("A legal check still has to sign off") === -1, "directory builder no longer emits the preview legal banner");
 assert.ok(region.indexOf("Lava Show Reykjavík Classic and Premium Experience") !== -1, "Reykjavík tour title has no spaced hyphen");
 assert.ok(story.indexOf(">https://") === -1, "story sources use short titles");
-assert.ok(read("sw.js").indexOf('VERSION = "2026-12-29.1"') !== -1, "service worker cache bumped");
+assert.ok(read("sw.js").indexOf('VERSION = "2026-12-29.2"') !== -1, "service worker cache bumped");
+assert.ok(story.indexOf("data-sli-story-critical") !== -1, "story pages inline the final layout before stylesheets arrive");
 
 console.log("ok ui/ux sweep regressions");
