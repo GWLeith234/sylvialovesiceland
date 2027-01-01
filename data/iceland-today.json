@@ -1,9 +1,72 @@
 {
-  "_comment": "Homepage 'Watch Iceland Today' module. Update this one file for each new episode: set episodeDate, youtubeId (once the episode is public on YouTube, after George's yes) and the stories highlighted in the episode, in running order. Titles come from data/articles.json, so the panel always shows the written story's live headline. If youtubeId is empty, the player falls back to the playlist in data-youtube-playlist (newest video first). The 'In this episode' heading, date kicker and story list appear only when youtubeId is a valid 11-character id; otherwise the original panel copy stays. The stories list must match the stories that air in that episode.",
+  "_comment": "Homepage 'Watch Iceland Today' module. Update this one file for each new episode: set episodeDate, youtubeId (once the episode is public on YouTube, after George's yes) and the stories highlighted in the episode, in running order. Titles come from data/articles.json, so the panel always shows the written story's live headline. If youtubeId is empty, the player falls back to the playlist in data-youtube-playlist (newest video first). The 'In this episode' heading, date kicker and story list appear only when youtubeId is a valid 11-character id; otherwise the original panel copy stays. The stories list must match the stories that air in that episode. The shorts array records the homepage Iceland Today Shorts strip. Cards stay in static HTML and are not injected after load.",
   "episodeDate": "2027-01-01",
   "episodeDateLabel": "Friday 1 January 2027",
   "youtubeId": "6LN5-f4ddgw",
   "poster": "",
   "storiesHeading": "In this episode",
-  "stories": []
+  "stories": [],
+  "shorts": [
+    {
+      "youtubeId": "O5XYxJGw3_8",
+      "title": "7 Iceland Road Sections Closed on New Year's Day",
+      "dateLabel": "Jan 1, 2027",
+      "topic": "Roads",
+      "href": "roads.html",
+      "poster": "img/video/short-O5XYxJGw3_8.webp"
+    },
+    {
+      "youtubeId": "ExBJRg259Go",
+      "title": "2 Yellow Wind Warnings in Iceland Until 16:00 GMT",
+      "dateLabel": "Jan 1, 2027",
+      "topic": "Weather",
+      "href": "practical.html",
+      "poster": "img/video/short-ExBJRg259Go.webp"
+    },
+    {
+      "youtubeId": "530PSh4mBO4",
+      "title": "East Iceland Regional Buses Launch New 2027 Route Network",
+      "dateLabel": "Jan 1, 2027",
+      "topic": "Field Report",
+      "href": "roads.html",
+      "poster": "img/video/short-530PSh4mBO4.webp"
+    },
+    {
+      "youtubeId": "CwY6WMRWSvw",
+      "title": "New Year's Day in Reykjavík: Hallgrímskirkja & Harpa Times",
+      "dateLabel": "Jan 1, 2027",
+      "topic": "Events",
+      "href": "events.html",
+      "poster": "img/video/short-CwY6WMRWSvw.webp"
+    },
+    {
+      "youtubeId": "yCI0KKZtAy0",
+      "title": "Northern Lights Small Group Tour With Hot Cocoa",
+      "dateLabel": "Dec 31",
+      "topic": "Sylvia's Desk Pick",
+      "href": "article-2026-12-31-sylvia-northern-lights-small-group-hot-cocoa.html",
+      "bookingUrl": "https://gilsi.tourdesk.is/Tour/Item/349969/1/northern-lights-small-group-tour-with-hot-cocoa-free-photos?utm_source=iceland365&utm_medium=referral&utm_campaign=tourdesk&utm_content=home-shorts",
+      "partner": true,
+      "poster": "img/video/short-yCI0KKZtAy0.webp"
+    }
+  ],
+  "tourdeskShorts": [
+    {
+      "youtubeId": "yCI0KKZtAy0",
+      "title": "Northern Lights Small Group Tour With Hot Cocoa",
+      "href": "article-2026-12-31-sylvia-northern-lights-small-group-hot-cocoa.html",
+      "bookingUrl": "https://gilsi.tourdesk.is/Tour/Item/349969/1/northern-lights-small-group-tour-with-hot-cocoa-free-photos?utm_source=iceland365&utm_medium=referral&utm_campaign=tourdesk&utm_content=home-tourdesk"
+    },
+    {
+      "youtubeId": "7rwynD8g7YA",
+      "title": "Sky Lagoon Saman Pass With Transfer",
+      "href": "article-2026-12-30-sylvia-sky-lagoon-saman-pass-transfer.html",
+      "bookingUrl": "https://gilsi.tourdesk.is/Tour/Item/17/37/sky-lagoon-saman-pass-with-transfer-hotel-pickup?utm_source=iceland365&utm_medium=referral&utm_campaign=tourdesk&utm_content=home-tourdesk"
+    },
+    {
+      "youtubeId": "l7sXjHHkpiY",
+      "title": "Ask Sylvia: Plan Iceland and Book Verified Local Tours",
+      "href": "index.html?chat=1"
+    }
+  ]
 }
