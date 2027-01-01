@@ -14,7 +14,7 @@ var path = require("path");
 var spawnSync = require("child_process").spawnSync;
 
 var args = process.argv.slice(2);
-["build-news.js", "build-directory.js", "build-creators.js", "build-sitemap.js", "check-directory.js", "check-apollo.js", "asset-version.js"].forEach(function (name) {
+["build-news.js", "build-directory.js", "build-creators.js", "build-sitemap.js", "check-directory.js", "check-apollo.js", "build-sylvia-video-ads.js", "asset-version.js"].forEach(function (name) {
   var r = spawnSync(process.execPath, [path.join(__dirname, name)].concat(args), { stdio: "inherit" });
   if (r.status) process.exit(r.status || 1);
 });

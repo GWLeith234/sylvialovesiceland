@@ -563,9 +563,20 @@ function main() {
   if (indexNext.indexOf("<!-- BUILD:HOME-PROMOS -->") !== -1) {
     indexNext = replaceMarked(indexNext, "<!-- BUILD:HOME-PROMOS -->", "<!-- /BUILD:HOME-PROMOS -->", promoHtml(rows, "mf-home-promos"));
   }
-  var newsNext = replaceMarked(read("news.html"), "<!-- BUILD:NEWS -->", "<!-- /BUILD:NEWS -->", newsHtml(rows));
+  var newsBeforeSva = read("news.html");
+  var svaNews = "";
+  var svaMatch = newsBeforeSva.match(/<!-- SVA:START -->[\s\S]*?<!-- SVA:END -->/);
+  if (svaMatch) svaNews = svaMatch[0];
+  var newsNext = replaceMarked(newsBeforeSva, "<!-- BUILD:NEWS -->", "<!-- /BUILD:NEWS -->", newsHtml(rows));
   if (newsNext.indexOf("<!-- BUILD:NEWS-PROMOS -->") !== -1) {
     newsNext = replaceMarked(newsNext, "<!-- BUILD:NEWS-PROMOS -->", "<!-- /BUILD:NEWS-PROMOS -->", promoHtml(rows, "mf-news-promos"));
+  }
+  if (svaNews && newsNext.indexOf("<!-- SVA:START -->") === -1) {
+    if (newsNext.indexOf("<!-- BUILD:NEWS-PROMOS -->") !== -1) {
+      newsNext = newsNext.replace("<!-- BUILD:NEWS-PROMOS -->", svaNews + "\n        <!-- BUILD:NEWS-PROMOS -->");
+    } else {
+      newsNext = newsNext.replace("<!-- /BUILD:NEWS -->", "<!-- /BUILD:NEWS -->\n        " + svaNews);
+    }
   }
   var jsonNext = jsonText(rows);
   var indexBefore = read("index.html");

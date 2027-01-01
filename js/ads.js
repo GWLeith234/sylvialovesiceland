@@ -121,6 +121,7 @@
       if (el.getAttribute("data-ad") === "heli") continue;
       if (el.classList.contains("gold") || el.classList.contains("tour")) continue;
       if (el.closest(".gold") || el.closest(".tour")) continue;
+      if (document.body && document.body.hasAttribute("data-sva-page") && shapeOf(el) === "box") continue;
       out.push(el);
     }
     return out;
@@ -473,6 +474,7 @@
       }
       var size = slotSize(el);
       if (!el.getAttribute("data-ad-size")) el.setAttribute("data-ad-size", size);
+      if (document.body && document.body.hasAttribute("data-sva-page") && size === "300x250") continue;
       if (size !== "responsive" && size !== "970x250") {
         var parts = size.split("x");
         if (parts[1]) el.style.minHeight = parts[1] + "px";

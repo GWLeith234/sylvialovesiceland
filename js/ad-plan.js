@@ -102,8 +102,10 @@
   for (var i = 0; i < marks.length; i++) marks[i].textContent = "Advertisement";
   /* rail */
   fill(document.querySelector(".rail .ad-half"), anchor(P.half, "300x600"));
-  fill(document.querySelector(".rail .ad-box"), anchor(P.box, "300x250"));
-  fill(document.querySelector(".ad-infeed"), anchor(P.feed, "300x250"));
+  if (!body.hasAttribute("data-sva-page")) {
+    fill(document.querySelector(".rail .ad-box"), anchor(P.box, "300x250"));
+    fill(document.querySelector(".ad-infeed"), anchor(P.feed, "300x250"));
+  }
   /* leaderboard: masthead slot on tablet/desktop, static below-lead slot on phone, hidden at 1050+ */
   var lbUnits = document.querySelectorAll(".ad-lb-slot:not(.ad-skin-mobile) .ad-unit");
   var lbHtml = '<span class="ap-t">' + anchor(P.t728, "728x90") + '</span><span class="ap-p">' + anchor(P.ptop, "300x120") + "</span>";
@@ -206,8 +208,10 @@
   }
   function fixed(k) { return function () { return k; }; }
   guard(document.querySelector(".rail .ad-half"), fixed("half"));
-  guard(document.querySelector(".rail .ad-box"), fixed("box"));
-  guard(document.querySelector(".ad-infeed"), fixed("feed"));
+  if (!body.hasAttribute("data-sva-page")) {
+    guard(document.querySelector(".rail .ad-box"), fixed("box"));
+    guard(document.querySelector(".ad-infeed"), fixed("feed"));
+  }
   guard(foot, fixed("foot"));
   for (var lbj = 0; lbj < lbUnits.length; lbj++) {
     guard(lbUnits[lbj], function (a) { return a.closest(".ap-t") ? "t728" : a.closest(".ap-p") ? "ptop" : null; });

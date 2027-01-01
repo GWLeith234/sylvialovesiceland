@@ -116,7 +116,8 @@
        so the pair advertiser is reserved there only. */
     if (m === "mid" || m === "desktop") used.push(API.skin);
 
-    fill(top, null); fill(bb, null); fill(half, null); fill(box, null);
+    fill(top, null); fill(bb, null); fill(half, null);
+    if (!body.hasAttribute("data-sva-page")) fill(box, null);
     if (bb) bb.classList.remove("sx-bb-empty");
     if (m === "phone") {
       var t = pick("320x100", used, 0);
@@ -134,9 +135,11 @@
       cands.forEach(function (c) { if (!h && c.adv === API.skin && c.img["300x600"]) h = c; });
       fill(half, h, "300x600", "half");
       if (h) used.push(h.adv);
-      var x = pick("300x250", used, 2);
-      fill(box, x, "300x250", "box");
-      if (x) used.push(x.adv);
+      if (!body.hasAttribute("data-sva-page")) {
+        var x = pick("300x250", used, 2);
+        fill(box, x, "300x250", "box");
+        if (x) used.push(x.adv);
+      }
     }
 
     /* inline units after body paragraphs 5, 10, 15, 20, 24, 29; one at the end of a short body */
@@ -147,7 +150,7 @@
     var atEnd = !spots.length && art;
     var railUsed = used.slice(); /* pair advertiser (skin) is always in used */
     var last = prev;
-    var count = atEnd ? 1 : spots.length;
+    var count = body.hasAttribute("data-sva-page") ? 0 : (atEnd ? 1 : spots.length);
     for (var i = 0; i < count; i++) {
       var avoid = railUsed.slice();
       if (last) avoid.push(last);
