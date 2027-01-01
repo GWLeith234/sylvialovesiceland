@@ -124,7 +124,7 @@
   }
 
   function bookingNodes() {
-    return $all(".mf-booking a, .mf-booking button, .book-tour-list a, .book-browse, .mf-tour-prompt button, .mf-tour-prompt a, main a[href^='https://gilsi.tourdesk.is']");
+    return $all(".mf-booking a, .mf-booking button, .book-tour-list a, .book-browse, .mf-tour-prompt button, .mf-tour-prompt a, .sva-book, .book-adj, [data-booking-cta], a[href*='gilsi.tourdesk.is'], a[href*='tourdesk.is']");
   }
 
   function checkFabAvoid() {
@@ -269,31 +269,41 @@
     }
   }
 
+  function mfRoot() {
+    var tag = document.querySelector('script[src*="js/mobile-fixes.js"]');
+    var src = tag ? (tag.getAttribute("src") || "") : "";
+    var i = src.indexOf("js/mobile-fixes.js");
+    return i > 0 ? src.slice(0, i) : "";
+  }
+
   function ensureSearchPanel() {
     var panel = document.getElementById("hd-search-panel");
-    var hd = document.querySelector("header.site-hd");
-    if (panel && hd && mqMobile.matches && panel.parentNode !== hd) hd.appendChild(panel);
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "hd-search-panel";
+      panel.className = "hd-search-panel";
+      panel.innerHTML =
+        '<form role="search" action="' + mfRoot() + 'directory/">' +
+        '<label class="sr" for="hd-q">Search the directory</label>' +
+        '<input id="hd-q" name="q" type="search" placeholder="Business name or activity" autocomplete="off">' +
+        '<button type="submit">Search</button></form>';
+      var hd = document.querySelector("header.site-hd");
+      var nav = document.querySelector(".hd-nav");
+      if (mqMobile.matches && hd) hd.appendChild(panel);
+      else if (nav) nav.appendChild(panel);
+      else if (hd) hd.appendChild(panel);
+      else document.body.appendChild(panel);
+    }
+    var host = document.querySelector("header.site-hd");
+    if (panel && host && mqMobile.matches && panel.parentNode !== host) host.appendChild(panel);
     return panel;
   }
 
   function toggleSearch(trigger) {
     searchTrigger = trigger || $(".mf-search") || $(".hd-search");
-    var pageSearch = document.getElementById("q");
-    if (pageSearch) {
-      closeMenu(false);
-      pageSearch.scrollIntoView({ block: "center", behavior: "smooth" });
-      pageSearch.focus();
-      return;
-    }
     closeMenu(false);
     closeAlert();
-    var panel = document.getElementById("hd-search-panel");
-    if (!panel) {
-      var existing = $(".hd-search");
-      if (existing) existing.click();
-      panel = document.getElementById("hd-search-panel");
-    }
-    panel = ensureSearchPanel() || panel;
+    var panel = ensureSearchPanel();
     if (!panel) return;
     var open = !panel.classList.contains("is-open");
     panel.classList.toggle("is-open", open);
@@ -302,7 +312,9 @@
     });
     if (open) {
       var input = panel.querySelector("input");
-      if (input) input.focus();
+      if (input) {
+        try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+      }
     }
   }
 
@@ -329,7 +341,7 @@
       return;
     }
     var drawer = document.getElementById("sy-drawer");
-    if (drawer && !drawer.hidden) return;
+    if ((drawer && !drawer.hidden) || body.classList.contains("sy-drawer-open") || body.classList.contains("sy-live-chat")) return;
     var panel = document.getElementById("hd-search-panel");
     if (panel && panel.classList.contains("is-open")) {
       e.preventDefault();

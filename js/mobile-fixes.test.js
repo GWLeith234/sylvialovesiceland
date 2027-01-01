@@ -68,4 +68,17 @@ var newsItems = news.match(/<ol class="news-list">[\s\S]*?<\/ol>/)[0];
 assert.ok(newsItems.indexOf("sylvia-northern-lights") === -1, "promotional stories stay out of the news list");
 assert.ok((newsItems.match(/<li data-mf-category=/g) || []).length >= 12, "news list keeps every editorial story in static HTML");
 
+assert.ok(js.indexOf("existing.click()") === -1, "search toggle does not click the header button");
+assert.ok(js.indexOf('panel.id = "hd-search-panel"') !== -1, "search toggle creates the header panel");
+assert.ok(read("js/site.js").indexOf("window.SLI.toggleSearch(btn)") !== -1, "header search delegates to the shared toggle");
+assert.ok(css.indexOf("height: auto !important") !== -1, "opened mobile nav drops the legacy 51px height");
+assert.ok(css.indexOf("gap: 4px") !== -1, "Book tours keeps a gap between the two words");
+assert.ok(js.indexOf(".sva-book") !== -1 && js.indexOf("[data-booking-cta]") !== -1, "launcher collision query covers booking CTAs on the full document");
+assert.ok(css.indexOf("color: var(--paper) !important") !== -1, "episode title uses cream on the night panel");
+assert.ok(css.indexOf("roads-frame-live iframe") !== -1 && css.indexOf("max-height: 100% !important") !== -1, "Vegasja iframe stays inside the mobile map frame");
+assert.ok(css.indexOf("min-width: 0") !== -1 && css.indexOf("max-width: 100%") !== -1, "news and roads grids stay inside the viewport");
+assert.ok(chat.indexOf("hideLiveStatus") !== -1, "live chat hides the opening status once the iframe is ready");
+assert.ok(chat.indexOf("watchLiveSlot()") !== -1, "related stories remeasure the live chat slot");
+assert.ok(read("js/dwell.js").indexOf(".slot-alert .st-alert-bar") !== -1, "tap inflation skips the collapsed alert bar");
+
 console.log("mobile-fixes.test.js ok");

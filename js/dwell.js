@@ -61,6 +61,7 @@
   function enforceTap() {
     if (!window.matchMedia || !window.matchMedia("(max-width: 767px)").matches) return;
     $$("a, button, input, select, textarea, [role='button']").forEach(function (el) {
+      if (el.closest && el.closest(".slot-alert .st-alert-bar")) return;
       var r = el.getBoundingClientRect();
       if (r.width === 0 && r.height === 0) return;
       if (r.height < 44) el.style.minHeight = "44px";

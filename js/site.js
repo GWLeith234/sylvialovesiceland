@@ -200,14 +200,8 @@
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-controls", "hd-search-panel");
     btn.addEventListener("click", function () {
-      if (window.SLI && typeof window.SLI.toggleSearch === "function" && document.body.classList.contains("mf")) {
+      if (window.SLI && typeof window.SLI.toggleSearch === "function") {
         window.SLI.toggleSearch(btn);
-        return;
-      }
-      var pageSearch = document.getElementById("q");
-      if (pageSearch) {
-        pageSearch.scrollIntoView({ block: "center", behavior: "smooth" });
-        pageSearch.focus();
         return;
       }
       var panel = document.getElementById("hd-search-panel");

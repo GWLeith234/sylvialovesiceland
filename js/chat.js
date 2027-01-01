@@ -48,7 +48,21 @@
   var bar, btn, live, state = "idle"; /* idle | waiting-consent | loading | open | error */
   var consentTimer = 0, io = null, wasOpen = false;
   var sdkPromise = null, quietArmed = false, openTimer = 0;
+  var liveWatchArmed = false;
+  var chatArmed = false;
   var scriptReadyAt = 0, attemptAt = 0, asked = false, dismissed = false;
+
+  function keepDrawerEscapeFocus() {
+    if (chatArmed) return;
+    var d = document.getElementById("sy-drawer");
+    if (!d || d.hidden) return;
+    var closeBtn = d.querySelector(".sy-drawer-close");
+    if (!closeBtn) return;
+    var active = document.activeElement;
+    if (active === closeBtn) return;
+    if (active && d.contains(active) && active !== widgetFrame()) return;
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+  }
 
   function file() { return location.pathname.split("/").pop() || "index.html"; }
   function consent() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
@@ -143,7 +157,7 @@
     });
     btn.addEventListener("click", function () { tap(PROMPTS[0]); });
     btn.setAttribute("aria-controls", "sy-drawer");
-    document.addEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey, true);
   }
 
   function pageContext() {
@@ -183,6 +197,7 @@
     el.querySelector(".sy-drawer-close").addEventListener("click", function () { dismiss(); });
     el.querySelector("#sy-drawer-live").addEventListener("click", function () { startLive(); });
     document.body.appendChild(el);
+    watchLiveSlot();
     return el;
   }
 
@@ -280,14 +295,13 @@
 
   function lockPage(on) {
     if (on) {
-      inertAdded = [];
       Array.prototype.forEach.call(document.body.children, function (el) {
         if (el.id === "sy-drawer" || el.id === "sy-connect") return;
         if (el.tagName === "SCRIPT") return;
         if (!el.hasAttribute("inert")) {
           el.setAttribute("inert", "");
           el.setAttribute("data-sy-inert", "1");
-          inertAdded.push(el);
+          if (inertAdded.indexOf(el) === -1) inertAdded.push(el);
         }
       });
       document.documentElement.style.overflow = "hidden";
@@ -298,28 +312,55 @@
           el.removeAttribute("data-sy-inert");
         }
       });
+      Array.prototype.forEach.call(document.querySelectorAll("[data-sy-inert]"), function (el) {
+        el.removeAttribute("inert");
+        el.removeAttribute("data-sy-inert");
+      });
       inertAdded = [];
       document.documentElement.style.overflow = "";
     }
+  }
+
+  function hideLiveStatus() {
+    var status = document.getElementById("sy-drawer-status");
+    if (!status) return;
+    status.textContent = "";
+    status.hidden = true;
   }
 
   function alignLive() {
     var slot = document.getElementById("mf-live-slot");
     var f = widgetFrame();
     var drawerEl = document.getElementById("sy-drawer");
-    if (!slot || !f || !drawerEl || drawerEl.hidden) return;
-    var r = slot.getBoundingClientRect();
-    f.style.position = "fixed";
-    f.style.top = r.top + "px";
-    f.style.left = r.left + "px";
-    f.style.width = r.width + "px";
-    f.style.height = r.height + "px";
-    f.style.zIndex = "2147483120";
-    f.style.pointerEvents = "auto";
+    if (!slot || !drawerEl || drawerEl.hidden) return;
     if (window.visualViewport && window.innerWidth <= 990) {
       drawerEl.style.top = window.visualViewport.offsetTop + "px";
       drawerEl.style.height = window.visualViewport.height + "px";
     }
+    if (!f) return;
+    var r = slot.getBoundingClientRect();
+    var h = Math.max(0, Math.round(r.height));
+    var w = Math.max(0, Math.round(r.width));
+    f.style.setProperty("position", "fixed", "important");
+    f.style.setProperty("top", Math.round(r.top) + "px", "important");
+    f.style.setProperty("left", Math.round(r.left) + "px", "important");
+    f.style.setProperty("right", "auto", "important");
+    f.style.setProperty("bottom", "auto", "important");
+    f.style.setProperty("width", w + "px", "important");
+    f.style.setProperty("height", h + "px", "important");
+    f.style.setProperty("max-width", w + "px", "important");
+    f.style.setProperty("max-height", h + "px", "important");
+    document.documentElement.style.setProperty("--mf-live-w", w + "px");
+    document.documentElement.style.setProperty("--mf-live-h", h + "px");
+    document.documentElement.style.setProperty("--mf-live-t", Math.round(r.top) + "px");
+    document.documentElement.style.setProperty("--mf-live-l", Math.round(r.left) + "px");
+    f.style.setProperty("min-width", "0", "important");
+    f.style.setProperty("min-height", "0", "important");
+    f.style.setProperty("margin", "0", "important");
+    f.style.setProperty("border", "0", "important");
+    f.style.setProperty("z-index", "2147483120", "important");
+    f.style.setProperty("pointer-events", "auto", "important");
+    if (h > 40 && w > 40) hideLiveStatus();
   }
 
   /* sy-connect: opening panel. Styles live in the sy-connect block in css/sylvia-bar.css. */
@@ -375,14 +416,19 @@
     if (e.key !== "Escape") return;
     var d = document.getElementById("sy-drawer");
     var el = document.getElementById("sy-connect");
-    if ((!d || d.hidden) && (!el || el.hidden)) return;
+    var drawerOpen = (d && !d.hidden) || document.body.classList.contains("sy-drawer-open") || document.body.classList.contains("sy-live-chat");
+    var connectOpen = el && !el.hidden;
+    if (!drawerOpen && !connectOpen) return;
     e.preventDefault();
+    e.stopPropagation();
     dismiss();
   }
   function dismiss() {
     dismissed = true;
     asked = false;
-    if (state !== "open") state = "idle";
+    chatArmed = false;
+    state = "idle";
+    wasOpen = false;
     if (openTimer) { clearInterval(openTimer); openTimer = 0; }
     hideConnect();
     var d = document.getElementById("sy-drawer");
@@ -393,6 +439,8 @@
     }
     document.body.classList.remove("sy-drawer-open");
     document.body.classList.remove("sy-live-chat");
+    if (bar) bar.classList.remove("sy-open");
+    if (btn) btn.setAttribute("aria-expanded", "false");
     lockPage(false);
     chatActive = false;
     var f = widgetFrame();
@@ -428,6 +476,7 @@
     if (prompt) pendingPrompt = prompt === PROMPTS[0] ? TOUR_FILL : prompt;
     if (!pendingPrompt) pendingPrompt = TOUR_FILL;
     openerEl = document.activeElement;
+    chatArmed = false;
     fillDrawer(pendingPrompt || "");
     startLive();
     var closeBtn = document.querySelector("#sy-drawer .sy-drawer-close");
@@ -479,11 +528,15 @@
       wasOpen = true; state = "open"; chatActive = true;
       if (openTimer) { clearInterval(openTimer); openTimer = 0; }
       hideConnect();
+      hideLiveStatus();
       bar.classList.add("sy-open"); btn.setAttribute("aria-expanded", "true");
       setHint(); say("");
       alignLive();
       if (pendingPrompt) fillComposer(pendingPrompt);
-      setTimeout(function () { focusPanel(f); }, 60);
+      setTimeout(function () {
+        keepDrawerEscapeFocus();
+        alignLive();
+      }, 60);
     }
   }
   function findField(root, depth) {
@@ -517,7 +570,23 @@
       f.setAttribute("data-sy-obs", "1");
       if (io) io.disconnect();
       if (window.ResizeObserver) { io = new ResizeObserver(sync); io.observe(f); }
-      new MutationObserver(sync).observe(f, { attributes: true, attributeFilter: ["style"] });
+      new MutationObserver(function () {
+        sync();
+        var d = document.getElementById("sy-drawer");
+        var slot = document.getElementById("mf-live-slot");
+        if (!d || d.hidden || !slot) return;
+        var sr = slot.getBoundingClientRect();
+        var ir = f.getBoundingClientRect();
+        if (Math.abs(ir.height - sr.height) > 2 || Math.abs(ir.width - sr.width) > 2 || Math.abs(ir.top - sr.top) > 2) alignLive();
+      }).observe(f, { attributes: true, attributeFilter: ["style"] });
+      f.addEventListener("load", function () {
+        hideLiveStatus();
+        alignLive();
+        sync();
+        keepDrawerEscapeFocus();
+      });
+      f.addEventListener("pointerdown", function () { chatArmed = true; });
+      f.addEventListener("focus", function () { keepDrawerEscapeFocus(); });
     }
     sync();
     return true;
@@ -697,13 +766,32 @@
       liveObs = new ResizeObserver(alignLive);
       liveObs.observe(slot);
     }
-    window.addEventListener("resize", alignLive);
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener("resize", alignLive);
-      window.visualViewport.addEventListener("scroll", alignLive);
+    if (!liveWatchArmed) {
+      liveWatchArmed = true;
+      window.addEventListener("resize", alignLive);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener("resize", alignLive);
+        window.visualViewport.addEventListener("scroll", alignLive);
+      }
+      setInterval(function () {
+        var d = document.getElementById("sy-drawer");
+        if (d && !d.hidden) {
+          alignLive();
+          keepDrawerEscapeFocus();
+        }
+      }, 250);
+      window.addEventListener("blur", function () {
+        setTimeout(keepDrawerEscapeFocus, 0);
+      });
     }
     var related = document.getElementById("mf-related");
-    if (related) related.addEventListener("toggle", alignLive);
+    if (related && related.getAttribute("data-sy-toggle") !== "1") {
+      related.setAttribute("data-sy-toggle", "1");
+      related.addEventListener("toggle", function () {
+        alignLive();
+        requestAnimationFrame(alignLive);
+      });
+    }
   }
 
   function boot() {
