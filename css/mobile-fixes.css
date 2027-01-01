@@ -54,6 +54,7 @@ html body.mf.sy-live-chat iframe[id^="webchat-floating-iframe"] {
   min-height: 0 !important;
   right: auto !important;
   bottom: auto !important;
+  overflow: visible !important;
 }
 html body.mf #mf-map.mf-map-expanded { z-index: 2147483200; }
 
@@ -267,6 +268,15 @@ html body.mf iframe.sy-hide-launcher { pointer-events: none !important; }
   html body.mf #sy-drawer > .sy-drawer-hd { height: 52px; }
   html body.mf #sy-drawer > .sy-drawer-hd p { display: none; }
   html body.mf #sy-drawer > #sy-drawer-follow { padding: 4px 8px; }
+  html body.mf.sy-live-chat #sy-drawer > #sy-drawer-follow,
+  html body.mf.sy-drawer-open #sy-drawer > #sy-drawer-follow {
+    display: none !important;
+  }
+  html body.mf #mf-live-slot {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: visible;
+  }
 }
 @media (min-width: 991px) {
   html body.mf #sy-drawer { left: auto; width: 420px; border-left: 1px solid var(--line); }
@@ -794,6 +804,7 @@ html body.mf summary:focus-visible {
   html body.mf .slot-alert {
     top: 0 !important;
     overflow: visible;
+    border-bottom: 2px solid var(--gold);
   }
   html body.mf .st-alert-main {
     overflow: hidden;
@@ -810,26 +821,41 @@ html body.mf summary:focus-visible {
     max-height: 44px !important;
     box-sizing: border-box !important;
     gap: 4px;
-    padding: 0 !important;
+    padding: 0 2px 0 8px !important;
     margin: 0 !important;
     width: 100%;
     align-items: center;
     color: var(--paper);
-    border-bottom: 2px solid var(--gold);
+    border-bottom: 0;
     overflow: hidden;
   }
-  html body.mf .st-alert-bar .st-alert-title,
-  html body.mf .st-alert-bar .st-alert-toggle,
-  html body.mf .st-alert-bar .st-alert-dismiss,
-  html body.mf .st-alert-bar a,
-  html body.mf .st-alert-bar button {
-    min-height: 0 !important;
-    max-height: 44px;
-    box-sizing: border-box;
+  html body.mf .st-alert-bar .st-alert-mark {
+    margin-left: 0;
+    margin-top: 0;
+    flex: 0 0 16px;
   }
-  html body.mf .st-alert-bar .st-alert-title {
+  html body.mf .st-alert-bar .st-alert-title,
+  html body.mf .st-alert-bar a.st-alert-title {
+    min-height: 0 !important;
+    min-width: 0 !important;
     max-height: 32px;
     line-height: 16px;
+    box-sizing: border-box;
+  }
+  html body.mf .st-alert-bar .st-alert-toggle,
+  html body.mf .st-alert-bar .st-alert-dismiss,
+  html body.mf .st-alert-bar button {
+    flex: 0 0 44px;
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    min-height: 44px !important;
+    max-height: 44px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
   }
   html body.mf .st-alert-details {
     position: absolute;

@@ -80,5 +80,10 @@ assert.ok(css.indexOf("min-width: 0") !== -1 && css.indexOf("max-width: 100%") !
 assert.ok(chat.indexOf("hideLiveStatus") !== -1, "live chat hides the opening status once the iframe is ready");
 assert.ok(chat.indexOf("watchLiveSlot()") !== -1, "related stories remeasure the live chat slot");
 assert.ok(read("js/dwell.js").indexOf(".slot-alert .st-alert-bar") !== -1, "tap inflation skips the collapsed alert bar");
+assert.ok(css.indexOf("min-height: 44px !important") !== -1 && css.indexOf("st-alert-toggle") !== -1, "alert Details and Dismiss keep 44px tap targets");
+assert.ok(css.indexOf("padding: 0 2px 0 8px !important") !== -1, "alert icon is inset from the left viewport edge");
+assert.ok(js.indexOf('body.classList.contains("dir-page")') !== -1, "Directory header Search focuses the page field");
+assert.ok(chat.indexOf("filledPrompt === prompt") !== -1, "tour prompt is filled into the composer once");
+assert.ok(css.indexOf("max-height: 600px") !== -1 && css.indexOf("#sy-drawer-follow") !== -1, "short screens free chat slot height");
 
 console.log("mobile-fixes.test.js ok");

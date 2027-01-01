@@ -204,6 +204,12 @@
         window.SLI.toggleSearch(btn);
         return;
       }
+      var pageSearch = document.getElementById("q");
+      if (pageSearch && document.body.classList.contains("dir-page")) {
+        pageSearch.scrollIntoView({ block: "center", behavior: "smooth" });
+        pageSearch.focus();
+        return;
+      }
       var panel = document.getElementById("hd-search-panel");
       if (!panel) {
         panel = document.createElement("div");

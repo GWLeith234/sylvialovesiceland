@@ -301,6 +301,15 @@
 
   function toggleSearch(trigger) {
     searchTrigger = trigger || $(".mf-search") || $(".hd-search");
+    var pageSearch = document.getElementById("q");
+    if (pageSearch && body.classList.contains("dir-page")) {
+      closeMenu(false);
+      closeAlert();
+      closeSearch(false);
+      pageSearch.scrollIntoView({ block: "center", behavior: "smooth" });
+      try { pageSearch.focus({ preventScroll: true }); } catch (e) { pageSearch.focus(); }
+      return;
+    }
     closeMenu(false);
     closeAlert();
     var panel = ensureSearchPanel();

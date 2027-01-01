@@ -177,8 +177,7 @@
       document.documentElement.style.removeProperty("--st-alert-h");
       return;
     }
-    var bar = slot.querySelector(".st-alert-bar");
-    var h = bar ? bar.offsetHeight : slot.offsetHeight;
+    var h = slot.offsetHeight;
     document.documentElement.style.setProperty("--st-alert-h", Math.ceil(h) + "px");
   }
 

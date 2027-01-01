@@ -288,8 +288,10 @@
   }
 
   function fillComposer(prompt) {
-    if (prompt && window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
+    if (!prompt || filledPrompt === prompt) return;
+    if (window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
       window.webchatAPI.fillMessage(prompt, WIDGET_ID);
+      filledPrompt = prompt;
     }
   }
 
@@ -427,6 +429,7 @@
     dismissed = true;
     asked = false;
     chatArmed = false;
+    filledPrompt = "";
     state = "idle";
     wasOpen = false;
     if (openTimer) { clearInterval(openTimer); openTimer = 0; }
@@ -472,6 +475,7 @@
   }
 
   var pendingPrompt = "";
+  var filledPrompt = "";
   function tap(prompt) {
     if (prompt) pendingPrompt = prompt === PROMPTS[0] ? TOUR_FILL : prompt;
     if (!pendingPrompt) pendingPrompt = TOUR_FILL;
@@ -493,9 +497,7 @@
     if (state === "open") {
       var f = widgetFrame();
       if (f) focusPanel(f);
-      if (prompt && window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
-        window.webchatAPI.fillMessage(prompt, WIDGET_ID);
-      }
+      if (prompt) fillComposer(prompt);
       return;
     }
     start(prompt);
@@ -673,9 +675,7 @@
       if (dismissed) return;
       observe();
       openPanel();
-      if (prompt && window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
-        window.webchatAPI.fillMessage(prompt, WIDGET_ID);
-      }
+      if (prompt) fillComposer(prompt);
     }).catch(function () {
       if (dismissed) return;
       state = "error";
