@@ -1,8 +1,8 @@
 {
   "_comment": "Homepage 'Watch Iceland Today' module. Update this one file for each new episode: set episodeDate, youtubeId (once the episode is public on YouTube, after George's yes) and the stories highlighted in the episode, in running order. Titles come from data/articles.json, so the panel always shows the written story's live headline. If youtubeId is empty, the player falls back to the playlist in data-youtube-playlist (newest video first). The 'In this episode' heading, date kicker and story list appear only when youtubeId is a valid 11-character id; otherwise the original panel copy stays. The stories list must match the stories that air in that episode.",
-  "episodeDate": "",
-  "episodeDateLabel": "",
-  "youtubeId": "",
+  "episodeDate": "2027-01-01",
+  "episodeDateLabel": "Friday 1 January 2027",
+  "youtubeId": "6LN5-f4ddgw",
   "poster": "",
   "storiesHeading": "In this episode",
   "stories": []

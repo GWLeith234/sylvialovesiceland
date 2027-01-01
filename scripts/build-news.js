@@ -189,6 +189,7 @@ function ensureHeads(file, html) {
   if (/edited by the(?: Iceland365)? newsroom|checked by the(?: Iceland365)? newsroom/i.test(next)) {
     throw new Error(file + " still says the newsroom edited or checked a story.");
   }
+  if (isArticle) next = ensureVideoLd(next);
   return adsense.insert(apollo.insert(next));
 }
 
@@ -229,6 +230,65 @@ function summaryOf(html) {
   return dek;
 }
 
+var YT_ID = /^[A-Za-z0-9_-]{11}$/;
+var VIDEO_LD = /<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"VideoObject"[\s\S]*?<\/script>/;
+
+function attrOf(html, name) {
+  var m = html.match(new RegExp(name + '="([^"]*)"'));
+  return m ? decode(m[1]) : "";
+}
+
+function captionOf(figureHtml) {
+  var raw = (figureHtml.match(/<figcaption>([\s\S]*?)<\/figcaption>/) || [])[1] || "";
+  raw = raw.replace(/<noscript>[\s\S]*?<\/noscript>/g, " ");
+  return decode(raw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+}
+
+function videoOf(html) {
+  var fig = html.match(/<figure class="yt-facade"[^>]*>[\s\S]*?<\/figure>/);
+  if (!fig) return null;
+  var block = fig[0];
+  var youtubeId = attrOf(block, "data-yt-id").trim();
+  if (!YT_ID.test(youtubeId)) return null;
+  var kind = attrOf(block, "data-yt-kind").trim();
+  var aspect = kind === "episode" ? "16:9" : "9:16";
+  var title = attrOf(block, "data-yt-title").trim();
+  var caption = captionOf(block);
+  var uploadDate = attrOf(block, "data-yt-upload").trim();
+  if (!title || !caption || !uploadDate) return null;
+  return {
+    youtubeId: youtubeId,
+    aspect: aspect,
+    title: title,
+    caption: caption,
+    uploadDate: uploadDate
+  };
+}
+
+function videoJsonLd(video) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.caption,
+    thumbnailUrl: "https://i.ytimg.com/vi/" + video.youtubeId + "/hqdefault.jpg",
+    uploadDate: video.uploadDate,
+    embedUrl: "https://www.youtube-nocookie.com/embed/" + video.youtubeId,
+    contentUrl: "https://www.youtube.com/watch?v=" + video.youtubeId
+  };
+}
+
+function ensureVideoLd(html) {
+  var video = videoOf(html);
+  var next = html.replace(/\n  <script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"VideoObject"[\s\S]*?<\/script>/, "");
+  if (!video) return next;
+  var tag = '  <script type="application/ld+json">' + JSON.stringify(videoJsonLd(video)) + "</script>";
+  if (/<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"Article"[\s\S]*?<\/script>/.test(next)) {
+    return next.replace(/(<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","@type":"Article"[\s\S]*?<\/script>)/, "$1\n" + tag);
+  }
+  return insertAfter(next, /(<link rel="canonical" href="[^"]*">)/, tag);
+}
+
 function catalog() {
   var rows = articleFiles().map(function (file) {
     var html = read(file);
@@ -238,7 +298,7 @@ function catalog() {
     if (!title) throw new Error(file + " has no h1.");
     var summary = summaryOf(html);
     if (!summary) throw new Error(file + " has no summary.");
-    return {
+    var row = {
       href: file,
       title: title,
       date: iso,
@@ -246,6 +306,9 @@ function catalog() {
       region: regionOf(file, html),
       summary: summary
     };
+    var video = videoOf(html);
+    if (video) row.video = video;
+    return row;
   });
   rows.sort(function (a, b) {
     if (a.date !== b.date) return a.date < b.date ? 1 : -1;
