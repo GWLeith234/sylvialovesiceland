@@ -200,8 +200,12 @@
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-controls", "hd-search-panel");
     btn.addEventListener("click", function () {
+      if (window.SLI && typeof window.SLI.toggleSearch === "function") {
+        window.SLI.toggleSearch(btn);
+        return;
+      }
       var pageSearch = document.getElementById("q");
-      if (pageSearch) {
+      if (pageSearch && document.body.classList.contains("dir-page")) {
         pageSearch.scrollIntoView({ block: "center", behavior: "smooth" });
         pageSearch.focus();
         return;

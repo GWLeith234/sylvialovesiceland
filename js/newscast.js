@@ -84,12 +84,41 @@
       var title = titles[href] || (s && typeof s.title === 'string' ? s.title : '');
       if (title) items.push({ href: href, title: title });
     });
-    if (!items.length) return;
     var copy = mod.querySelector('.newscast-copy');
     if (!copy) return;
-    var oldH = copy.querySelector('h3');
-    var oldP = oldH ? oldH.nextElementSibling : null;
+    var titleEl = copy.querySelector('.mf-episode-title');
+    if (!titleEl) {
+      titleEl = document.createElement('h3');
+      titleEl.className = 'mf-episode-title';
+      var kicker0 = copy.querySelector('.kicker');
+      if (kicker0 && kicker0.nextSibling) copy.insertBefore(titleEl, kicker0.nextSibling);
+      else copy.insertBefore(titleEl, copy.firstChild);
+    }
+    if (typeof ep.episodeTitle === 'string' && ep.episodeTitle.trim()) titleEl.textContent = ep.episodeTitle.trim();
+    var desc = copy.querySelector('p:not(.kicker):not(.newscast-ai)');
+    if (desc) desc.textContent = 'Weather, roads and travel news for your trip.';
+    var details = copy.querySelector('details.mf-episode-stories');
+    if (!items.length) {
+      if (details) details.hidden = true;
+      var kickerEmpty = copy.querySelector('.kicker');
+      if (kickerEmpty && typeof ep.episodeDateLabel === 'string' && ep.episodeDateLabel.trim()) {
+        kickerEmpty.textContent = 'Iceland Today · ' + ep.episodeDateLabel.trim();
+      }
+      return;
+    }
+    if (!details) {
+      details = document.createElement('details');
+      details.className = 'mf-episode-stories';
+      var sum = document.createElement('summary');
+      sum.textContent = 'Stories in this episode';
+      details.appendChild(sum);
+      copy.appendChild(details);
+    }
+    details.hidden = false;
+    var oldH = details.querySelector('h3');
+    var oldP = null;
     var h = document.createElement('h3');
+    h.hidden = true;
     h.textContent = (typeof ep.storiesHeading === 'string' && ep.storiesHeading.trim()) ? ep.storiesHeading.trim() : 'In this episode';
     var ul = document.createElement('ul');
     ul.className = 'newscast-stories';
@@ -101,8 +130,12 @@
       li.appendChild(a);
       ul.appendChild(li);
     });
-    if (oldH) copy.replaceChild(h, oldH); else copy.appendChild(h);
-    if (oldP && oldP.tagName === 'P' && !oldP.className) copy.replaceChild(ul, oldP); else copy.insertBefore(ul, h.nextSibling);
+    var oldUl = details.querySelector('ul');
+    if (oldUl) details.replaceChild(ul, oldUl); else details.appendChild(ul);
+    if (oldH) details.removeChild(oldH);
+    details.appendChild(h);
+    var jumps = document.getElementById('chapter-jumps');
+    if (jumps) jumps.innerHTML = '';
     var kicker = copy.querySelector('.kicker');
     if (kicker && typeof ep.episodeDateLabel === 'string' && ep.episodeDateLabel.trim()) {
       kicker.textContent = 'Iceland Today · ' + ep.episodeDateLabel.trim();

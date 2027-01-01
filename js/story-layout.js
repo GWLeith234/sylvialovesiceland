@@ -169,6 +169,43 @@
       last = c.adv;
     }
     buildFoot(foot);
+    placePartnerAds();
+  }
+
+  function isPartnerArticle() {
+    var kicker = document.querySelector(".article .kicker");
+    return !!(kicker && /^Our desk's pick/.test((kicker.textContent || "").trim()) && document.querySelector('.article a[href*="gilsi.tourdesk.is"]'));
+  }
+
+  function bodyParas(art) {
+    return art ? art.querySelectorAll(":scope > p:not(.kicker):not(.dek):not(.byline):not(.byline-note):not(.story-note):not(.updated):not(.last-updated):not(.age-note)") : [];
+  }
+
+  function placePartnerAds() {
+    if (window.innerWidth > 990) return;
+    var art = document.querySelector(".article");
+    if (!art) return;
+    var booking = art.querySelector(".mf-booking");
+    var sources = art.querySelector(".story-sources");
+    var paras = bodyParas(art);
+    if (isPartnerArticle() && booking) {
+      var inline = art.querySelector(".sx-inline");
+      if (inline && sources) {
+        sources.parentNode.insertBefore(inline, sources.nextSibling);
+        inline.style.marginTop = "24px";
+        inline.style.marginBottom = "24px";
+      }
+      var top = document.querySelector('[data-sx="top"]');
+      if (top && paras[2]) paras[2].parentNode.insertBefore(top, paras[2].nextSibling);
+      var foot = document.querySelector('[data-sx="foot"]');
+      var grid = document.querySelector(".article-grid");
+      if (foot && grid && grid.parentNode) grid.parentNode.insertBefore(foot, grid.nextSibling);
+    } else {
+      var topAd = document.querySelector('[data-sx="top"]');
+      var bb = document.querySelector('[data-sx="bb"]');
+      if (topAd && paras[2]) paras[2].parentNode.insertBefore(topAd, paras[2].nextSibling);
+      if (bb && paras[2] && window.innerWidth <= 990) paras[2].parentNode.insertBefore(bb, paras[2].nextSibling);
+    }
   }
 
   /* ---------- phone footer slot (in flow; the Ask Sylvia bar owns the sticky bottom position) ---------- */
@@ -196,6 +233,11 @@
 
   /* ---------- masthead: hamburger at 990 and below, hides on scroll down ---------- */
   function masthead() {
+    if (body.classList.contains("mf")) {
+      var navMf = document.querySelector(".hd-nav");
+      if (navMf) navMf.id = "mf-site-nav";
+      return;
+    }
     var inner = document.querySelector(".hd-bar .inner");
     if (inner && !inner.querySelector(".hd-burger")) {
       var b = document.createElement("button");
@@ -220,7 +262,9 @@
   function onScroll() {
     var y = window.pageYOffset || 0;
     if (window.innerWidth <= 990) {
-      if (y > lastY + 4 && y > 80) { body.classList.add("hd-away"); body.classList.remove("nav-open"); }
+      if (body.classList.contains("mf")) {
+        body.classList.remove("hd-away");
+      } else if (y > lastY + 4 && y > 80) { body.classList.add("hd-away"); body.classList.remove("nav-open"); }
       else if (y < lastY - 4 || y <= 80) body.classList.remove("hd-away");
     } else {
       body.classList.remove("hd-away", "nav-open");

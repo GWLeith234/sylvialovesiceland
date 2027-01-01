@@ -53,14 +53,16 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css?v=4950b79370">
   <link rel="stylesheet" href="css/page-ads.css?v=bada5bf1b9">
-  <link rel="stylesheet" href="css/header-ad.css?v=666c1bba29">
+  <link rel="stylesheet" href="css/header-ad.css?v=9f043b0720">
 <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
 <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
-  <script src="js/header-ad.js?v=605db26e6f" defer></script>
+  <script src="js/header-ad.js?v=65a93f4a97" defer></script>
   <link rel="stylesheet" href="css/video-embed.css?v=1e166b00af">
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=d24925f963">
+  <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
   <link rel="stylesheet" href="css/sylvia-video-ads.css?v=e153a400a4">
 </head>
-<body class="has-takeover takeover-flora has-header-ad" data-ad-plan="page" data-sva-page="feed" data-sva-slug="events" data-sva-category="upcoming">
+<body class="has-takeover takeover-flora has-header-ad mf" data-ad-plan="page" data-sva-page="feed" data-sva-slug="events" data-sva-category="upcoming">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -74,7 +76,12 @@
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
+        <button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="mf-site-nav"><span></span><span></span><span></span></button>
         <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>
+        <a class="mf-hd-it" href="index.html#iceland-today"><span>Iceland</span> <span>Today</span></a>
+        <button type="button" class="mf-search" aria-label="Search" aria-expanded="false" aria-controls="hd-search-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+        <a class="mf-book" href="index.html#book"><span>Book</span> <span>tours</span></a>
+        
         <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>
         <div class="hd-right">
           <a class="ask" href="#" data-open-chat aria-label="Ask Sylvia, your AI travel expert">
@@ -95,7 +102,7 @@
       </a>
     </aside>
   </div>
-    <nav class="hd-nav">
+    <nav class="hd-nav" id="mf-site-nav">
       <div class="inner">
         <a href="index.html">Home</a>
         <a href="news.html">News</a>
@@ -104,6 +111,8 @@
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
         <a href="directory/">Directory</a>
+        <a class="mf-nav-tours" href="directory/category/tours/">Tours</a>
+        
         <a href="index.html#book">Book today</a>
         <div class="nav-tools">
           <span class="heart" aria-hidden="true">♥</span>
@@ -228,6 +237,7 @@
           </div>
         </div>
         <p>Dates come from the organizers or the public-holiday calendar. <a href="https://www.visiticeland.com/annual-events-in-iceland/" target="_blank" rel="noopener">Visit Iceland, festivals</a></p>
+      <div class="mf-ad-target"></div>
       </article>
       <aside class="rail">
         <aside class="ad-unit ad-half ad-flora" aria-label="Advertisement 3">
@@ -398,11 +408,11 @@
       </div>
     </div>
   </footer>
-  <script src="js/site.js?v=07d81a81f9"></script>
-  <script src="js/ads.js?v=fd65ce3d5b"></script>
-  <script src="js/ad-plan.js?v=5461aaec76"></script>
-  <script src="js/chat.js?v=5b452297ab"></script>
-  <script src="js/dwell.js?v=91f6a6f449"></script>
+  <script src="js/site.js?v=1bab7b8642"></script>
+  <script src="js/ads.js?v=7e6c2d21e3"></script>
+  <script src="js/ad-plan.js?v=ab4e90af12"></script>
+  <script src="js/chat.js?v=f87788e0f1"></script>
+  <script src="js/dwell.js?v=05576a2025"></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
   <dialog id="shorts-dialog" class="shorts-dialog" aria-labelledby="shorts-dialog-title">
     <div class="shorts-dialog-head">
@@ -415,6 +425,7 @@
     <div class="shorts-foot"></div>
   </dialog>
   <script src="js/video-embed.js?v=9c3d9b9d3c" defer></script>
+  <script src="js/mobile-fixes.js?v=a749ddd5ae"></script>
   <script src="js/sylvia-video-ads.js?v=9ae155284c" defer></script>
 </body>
 </html>

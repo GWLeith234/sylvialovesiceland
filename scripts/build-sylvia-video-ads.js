@@ -333,6 +333,9 @@ function insertHome(html, card) {
 
 function insertNews(html, card) {
   var block = '<section class="sva-news" aria-label="Sylvia video pick">\n        ' + card + "\n        </section>";
+  if (html.indexOf("<!-- BUILD:NEWS-PROMOS -->") !== -1) {
+    return html.replace("<!-- BUILD:NEWS-PROMOS -->", block + "\n        <!-- BUILD:NEWS-PROMOS -->");
+  }
   if (html.indexOf('id="mf-news-promos"') !== -1) {
     return html.replace(/<[^>]+id="mf-news-promos"/, block + "\n        $&");
   }

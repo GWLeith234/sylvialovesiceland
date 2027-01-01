@@ -155,7 +155,7 @@
     d.setAttribute("role", "region");
     d.setAttribute("aria-label", "Analytics choice");
     d.innerHTML =
-      "<p>Analytics cookies only if you accept. <a href=\"" + privacyHref() + "\">Privacy</a></p>" +
+      "<p>Optional analytics cookies. <a href=\"" + privacyHref() + "\">Privacy</a></p>" +
       '<div class="row"><button type="button" data-c="granted">Accept</button>' +
       '<button type="button" data-c="denied">No thanks</button></div>';
     d.addEventListener("click", function (e) {

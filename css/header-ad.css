@@ -48,9 +48,11 @@ body.has-header-ad .header-ad .ad-unit,
 body.has-header-ad .header-ad .ad-lb {
   width: 375px;
   max-width: 100%;
+  min-width: 0;
   height: 143px;
   min-height: 143px;
   margin: 0 auto;
+  box-sizing: border-box;
 }
 body.has-header-ad .header-ad .ad-unit img:not(.ad-lockup) {
   width: auto !important;

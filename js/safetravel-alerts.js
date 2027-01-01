@@ -32,10 +32,38 @@
     return (d.textContent || d.innerText || "").replace(/\s+/g, " ").trim();
   }
 
-  /* Display only (Kit KQA-9 ad-fix item 4): a spaced en or em dash in SafeTravel text shows as a colon.
-     The stored alert and the official link are unchanged. */
+  /* Display only. Stored alert text and official permalinks stay unchanged. */
+  var MONTH = "(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)";
+  var DATE = MONTH + "\\.?\\s+\\d{1,2}(?:,?\\s+\\d{4})?";
   function noDash(s) {
-    return String(s == null ? "" : s).replace(/\s+[\u2013\u2014]\s+/g, ": ");
+    var t = String(s == null ? "" : s);
+    t = t.replace(new RegExp("(" + DATE + ")\\s*[\\u2013\\u2014\\-]\\s*(" + DATE + ")", "gi"), "$1 to $2");
+    t = t.replace(new RegExp("^(" + DATE + ")\\s*:\\s*\\1\\s*:", "i"), "$1:");
+    t = t.replace(/\s+[\u2013\u2014]\s+/g, ", ");
+    t = t.replace(/(\d)\s*[\u2013\u2014]\s*(\d)/g, "$1 to $2");
+    return t;
+  }
+
+  function convertUnits(s) {
+    return String(s == null ? "" : s).replace(/(\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*m\/s(?:\s*\((\d+(?:\.\d+)?)\s*(?:-|to)\s*(\d+(?:\.\d+)?)\s*km\/h\))?/gi, function (_, a, b, k1, k2) {
+      var ms1 = Number(a), ms2 = Number(b);
+      if (!isFinite(ms1) || !isFinite(ms2)) return _;
+      var mph1 = Math.round(ms1 * 2.236936);
+      var mph2 = Math.round(ms2 * 2.236936);
+      var km1 = k1 != null ? k1 : String(Math.round(ms1 * 3.6));
+      var km2 = k2 != null ? k2 : String(Math.round(ms2 * 3.6));
+      return mph1 + "-" + mph2 + " mph / " + km1 + "-" + km2 + " km/h";
+    }).replace(/(\d+(?:\.\d+)?)\s*m\/s(?:\s*\((\d+(?:\.\d+)?)\s*km\/h\))?/gi, function (all, a, k) {
+      var ms = Number(a);
+      if (!isFinite(ms)) return all;
+      var mph = Math.round(ms * 2.236936);
+      var km = k != null ? k : String(Math.round(ms * 3.6));
+      return mph + " mph / " + km + " km/h";
+    });
+  }
+
+  function displayText(s) {
+    return convertUnits(noDash(s));
   }
 
   /* Keep a leading "December 30, 2026" together so a 320px bar does not split the date. */
@@ -149,7 +177,8 @@
       document.documentElement.style.removeProperty("--st-alert-h");
       return;
     }
-    document.documentElement.style.setProperty("--st-alert-h", Math.ceil(slot.offsetHeight) + "px");
+    var h = slot.offsetHeight;
+    document.documentElement.style.setProperty("--st-alert-h", Math.ceil(h) + "px");
   }
 
   function removeSlot() {
@@ -166,9 +195,9 @@
       return (
         '<article class="st-alert-item" data-alert-id="' + escapeHtml(String(a.id)) + '">' +
           '<h2 class="st-alert-item-title"><a href="' + escapeHtml(a.permalink) + '" target="_blank" rel="noopener">' +
-            escapeHtml(noDash(a.title)) +
+            escapeHtml(displayText(a.title)) +
           "</a></h2>" +
-          (a.excerpt ? '<p class="st-alert-body">' + escapeHtml(noDash(a.excerpt)) + "</p>" : "") +
+          (a.excerpt ? '<p class="st-alert-body">' + escapeHtml(displayText(a.excerpt)) + "</p>" : "") +
           '<p class="st-alert-item-attr">Source: ' + ATTR +
             ' · <a href="' + escapeHtml(a.permalink) + '" target="_blank" rel="noopener">Official alert</a></p>' +
         "</article>"
@@ -209,15 +238,12 @@
         '<p class="st-alert-line">' +
           '<span class="st-alert-kicker">Alert</span>' +
           '<a class="st-alert-title" href="' + escapeHtml(first.permalink) + '" target="_blank" rel="noopener">' +
-            wrapAlertDate(noDash(first.title)) +
+            wrapAlertDate(displayText(first.title)) +
           "</a>" +
           more +
           '<span class="st-alert-attr">Source: ' + ATTR +
             ' · <a href="' + escapeHtml(first.permalink) + '" target="_blank" rel="noopener">Official alert</a></span>' +
         "</p>" +
-        (hasDetails
-          ? '<div class="st-alert-details" id="st-alert-details" hidden>' + detailsHtml(alerts) + "</div>"
-          : "") +
       "</div>" +
       (hasDetails
         ? '<button type="button" class="st-alert-toggle" aria-expanded="false" aria-controls="st-alert-details" aria-label="Show alert details">Details</button>'
@@ -225,6 +251,17 @@
       '<button type="button" class="st-alert-dismiss" aria-label="Hide SafeTravel alerts" title="Hide alerts for 7 days">×</button>';
 
     slot.appendChild(bar);
+    if (hasDetails) {
+      var detailsEl = document.createElement("div");
+      detailsEl.className = "st-alert-details";
+      detailsEl.id = "st-alert-details";
+      detailsEl.hidden = true;
+      detailsEl.innerHTML =
+        '<div class="mf-alert-scroll">' + detailsHtml(alerts) + "</div>" +
+        '<div class="mf-alert-source">Source: SafeTravel / ICE-SAR ' +
+          '<a href="' + escapeHtml(first.permalink) + '" target="_blank" rel="noopener">Official alert</a></div>';
+      slot.appendChild(detailsEl);
+    }
     hd.parentNode.insertBefore(slot, hd);
     document.body.classList.add("has-st-alerts");
     document.documentElement.classList.remove("st-alert-pending");
@@ -239,7 +276,28 @@
         toggle.setAttribute("aria-expanded", open ? "true" : "false");
         toggle.setAttribute("aria-label", open ? "Hide alert details" : "Show alert details");
         toggle.textContent = open ? "Hide" : "Details";
-        syncHeight();
+        if (open) {
+          var scroller = details.querySelector(".mf-alert-scroll");
+          if (scroller) scroller.scrollTop = 0;
+          if (document.body) document.body.classList.remove("mf-compact");
+        }
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "Escape") return;
+        if (details.hasAttribute("hidden")) return;
+        details.setAttribute("hidden", "");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Show alert details");
+        toggle.textContent = "Details";
+        try { toggle.focus({ preventScroll: true }); } catch (err) { toggle.focus(); }
+      });
+      document.addEventListener("click", function (e) {
+        if (details.hasAttribute("hidden")) return;
+        if (e.target && e.target.closest && e.target.closest(".slot-alert")) return;
+        details.setAttribute("hidden", "");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Show alert details");
+        toggle.textContent = "Details";
       });
     }
 

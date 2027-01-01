@@ -289,7 +289,66 @@ function ensureVideoLd(html) {
   return insertAfter(next, /(<link rel="canonical" href="[^"]*">)/, tag);
 }
 
+function editorialMap() {
+  var file = path.join(ROOT, "data/mobile-editorial.json");
+  if (!fs.existsSync(file)) return {};
+  try {
+    var data = JSON.parse(fs.readFileSync(file, "utf8"));
+    return (data && data.articles) || {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function icelandToday() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Atlantic/Reykjavik", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+}
+
+function detectKind(file, html, meta) {
+  if (meta && meta.kind) return meta.kind;
+  var kicker = textOf(html, /<p class="kicker">([\s\S]*?)<\/p>/);
+  if (/^Our desk's pick/.test(kicker) || /^Sponsored/.test(kicker) || file === "article-gilsi.html") return "promo";
+  return "news";
+}
+
+function detectSafety(html, meta) {
+  if (meta && typeof meta.safety === "boolean") return meta.safety;
+  var kicker = textOf(html, /<p class="kicker">([\s\S]*?)<\/p>/);
+  var title = textOf(html, /<h1>([\s\S]*?)<\/h1>/);
+  if (!/(Safety|Roads|Weather|River hazard)/i.test(kicker)) return false;
+  return /(warning|closure|closed|avalanche|eruption|hazard|disruption)/i.test(title);
+}
+
+function detectCategory(html, meta) {
+  if (meta && meta.category) return meta.category;
+  var kicker = textOf(html, /<p class="kicker">([\s\S]*?)<\/p>/);
+  var title = textOf(html, /<h1>([\s\S]*?)<\/h1>/);
+  var blob = kicker + " " + title;
+  if (/(Safety|Roads|avalanche|closure|closed)/i.test(blob)) return "safety-and-roads";
+  if (/Weather|wind|snow|frost|warning/i.test(blob)) return "weather";
+  if (/Event|festival|bonfire|culture|museum|concert/i.test(blob)) return "events-and-culture";
+  if (/Our desk's pick|tour|lagoon|hotel/i.test(blob)) return "travel";
+  return "business-and-local-news";
+}
+
+function regionSlugs(region) {
+  var raw = String(region || "");
+  var out = [];
+  function add(s) { if (out.indexOf(s) === -1) out.push(s); }
+  if (/Nationwide|Countrywide|National|All Iceland|^Iceland$/i.test(raw)) add("all");
+  if (/Capital|Reykjav/i.test(raw)) add("capital");
+  if (/South/i.test(raw)) add("south");
+  if (/North/i.test(raw)) add("north");
+  if (/East/i.test(raw)) add("east");
+  if (/Westfjord/i.test(raw)) add("westfjords");
+  else if (/\bWest\b/i.test(raw)) add("west");
+  if (/Reykjanes/i.test(raw)) add("reykjanes");
+  if (!out.length) add("all");
+  return out;
+}
+
 function catalog() {
+  var editorial = editorialMap();
   var rows = articleFiles().map(function (file) {
     var html = read(file);
     var iso = isoFrom(file, html);
@@ -298,13 +357,21 @@ function catalog() {
     if (!title) throw new Error(file + " has no h1.");
     var summary = summaryOf(html);
     if (!summary) throw new Error(file + " has no summary.");
+    var meta = editorial[file] || {};
+    var region = regionOf(file, html);
     var row = {
       href: file,
       title: title,
       date: iso,
       dateLabel: dateLabel(iso),
-      region: regionOf(file, html),
-      summary: summary
+      region: region,
+      summary: summary,
+      kind: detectKind(file, html, meta),
+      category: detectCategory(html, meta),
+      regions: regionSlugs(region),
+      safety: detectSafety(html, meta),
+      safetyPriority: typeof meta.safetyPriority === "number" ? meta.safetyPriority : 0,
+      expiresAt: meta.expiresAt || ""
     };
     var video = videoOf(html);
     if (video) row.video = video;
@@ -317,18 +384,49 @@ function catalog() {
   return rows;
 }
 
+function newsRows(rows) {
+  return rows.filter(function (row) { return row.kind !== "promo"; });
+}
+
+function promoRows(rows) {
+  return rows.filter(function (row) { return row.kind === "promo"; });
+}
+
+function pickLead(rows) {
+  var today = icelandToday();
+  var cutoff = new Date(today + "T00:00:00Z");
+  cutoff.setUTCDate(cutoff.getUTCDate() - 2);
+  var cutoffIso = cutoff.toISOString().slice(0, 10);
+  var news = newsRows(rows);
+  var safety = news.filter(function (row) {
+    if (!row.safety) return false;
+    if (row.date < cutoffIso) return false;
+    if (row.expiresAt && row.expiresAt < today) return false;
+    return true;
+  });
+  safety.sort(function (a, b) {
+    if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+    if (a.safetyPriority !== b.safetyPriority) return b.safetyPriority - a.safetyPriority;
+    return 0;
+  });
+  return safety[0] || news[0] || rows[0];
+}
+
 function homeHtml(rows) {
-  var lead = rows[0];
-  var rest = rows.slice(1, 4);
+  var lead = pickLead(rows);
+  var news = newsRows(rows).filter(function (row) { return row.href !== lead.href; });
+  var latest = news[0];
+  var rest = news.slice(1, 4);
   var lines = [];
-  lines.push('        <article class="latest">');
-  lines.push('          <a href="' + esc(lead.href) + '">');
-  lines.push('            <p class="kicker">' + esc(lead.region) + " · " + esc(lead.dateLabel) + "</p>");
-  lines.push("            <h2>" + esc(lead.title) + "</h2>");
-  lines.push('            <p class="teaser">' + esc(lead.summary) + "</p>");
-  lines.push("          </a>");
-  lines.push('          <p class="byline-note">' + esc(AI_LINE) + "</p>");
-  lines.push("        </article>");
+  if (latest) {
+    lines.push('        <article class="latest">');
+    lines.push('          <a href="' + esc(latest.href) + '">');
+    lines.push('            <p class="kicker">' + esc(latest.region) + " · " + esc(latest.dateLabel) + "</p>");
+    lines.push("            <h2>" + esc(latest.title) + "</h2>");
+    lines.push('            <p class="teaser">' + esc(latest.summary) + "</p>");
+    lines.push("          </a>");
+    lines.push("        </article>");
+  }
   lines.push('        <div class="latest-more">');
   rest.forEach(function (row) {
     lines.push('          <a class="news-card" href="' + esc(row.href) + '">');
@@ -342,12 +440,9 @@ function homeHtml(rows) {
 }
 
 function newsHtml(rows) {
-  var lines = [
-    '        <p class="byline-note">' + esc(AI_LINE) + "</p>",
-    '        <ol class="news-list">'
-  ];
-  rows.forEach(function (row) {
-    lines.push("          <li>");
+  var lines = ['        <ol class="news-list">'];
+  newsRows(rows).forEach(function (row) {
+    lines.push('          <li data-mf-category="' + esc(row.category) + '" data-mf-regions="' + esc(row.regions.join(" ")) + '">');
     lines.push('            <a href="' + esc(row.href) + '">');
     lines.push('              <p class="kicker">' + esc(row.region) + " · " + esc(row.dateLabel) + "</p>");
     lines.push("              <h2>" + esc(row.title) + "</h2>");
@@ -357,6 +452,51 @@ function newsHtml(rows) {
   });
   lines.push("        </ol>");
   return lines.join("\n");
+}
+
+function promoHtml(rows, id) {
+  var promo = promoRows(rows)[0];
+  if (!promo) return '        <section id="' + id + '" hidden></section>';
+  return '        <section id="' + id + '">\n' +
+    "          <h2>Tour picks from our desk</h2>\n" +
+    '          <article class="mf-promo-card">\n' +
+    '            <p class="mf-pick">Our desk\'s pick</p>\n' +
+    '            <p class="partner-note">Partner link</p>\n' +
+    '            <h3><a href="' + esc(promo.href) + '">' + esc(promo.title) + "</a></h3>\n" +
+    "            <p>" + esc(promo.summary) + "</p>\n" +
+    "          </article>\n" +
+    "        </section>";
+}
+
+function leadHtml(lead) {
+  var winter = /siglufjordur|late-december-sunrise|lagoon/.test(lead.href);
+  var img = winter ? "img/lagoon-jokulsarlon.jpg" : "img/banner-east.jpg";
+  var webp = winter
+    ? "img/lagoon-jokulsarlon-400.webp 400w, img/lagoon-jokulsarlon-800.webp 800w, img/lagoon-jokulsarlon.webp 1280w"
+    : "img/banner-east-400.webp 400w, img/banner-east-800.webp 800w, img/banner-east.webp 1400w";
+  var alt = winter ? "Icebergs on Jökulsárlón glacial lagoon below a snow covered glacier" : "";
+  var credit = winter ? '\n            <p class="mf-file-credit">File photo: Jökulsárlón</p>' : "";
+  var kicker = lead.href.indexOf("siglufjordur-roads-closed") !== -1
+    ? "North Iceland · 31 December 2026"
+    : (lead.region + " · " + lead.dateLabel);
+  var dek = lead.href.indexOf("siglufjordur-roads-closed") !== -1
+    ? "North Iceland: RÚV reported both roads into Siglufjörður closed because of avalanche danger on Wednesday afternoon, leaving the town cut off before New Year."
+    : lead.summary;
+  return '<article class="home-lead" id="home-lead" data-lead-ready="1">\n' +
+    "          <picture>\n" +
+    '            <source type="image/webp" srcset="' + webp + '" sizes="(max-width: 990px) 100vw, 640px">\n' +
+    '            <img class="home-lead-photo" src="' + img + '" width="1280" height="800" alt="' + esc(alt) + '" fetchpriority="high">\n' +
+    "          </picture>\n" +
+    '          <div class="home-lead-copy">\n' +
+    '            <p class="kicker">' + esc(kicker) + "</p>\n" +
+    '            <h1 class="home-lead-title">' + esc(lead.title) + "</h1>\n" +
+    '            <p class="dek">' + esc(dek) + "</p>" + credit + "\n" +
+    '            <div class="home-lead-actions">\n' +
+    '              <a class="read" href="' + esc(lead.href) + '">Read full story</a>\n' +
+    '              <a class="dir" href="directory/">Explore Iceland listings</a>\n' +
+    "            </div>\n" +
+    "          </div>\n" +
+    "        </article>";
 }
 
 function replaceMarked(html, start, end, inner) {
@@ -417,14 +557,26 @@ function main() {
   });
 
   var rows = catalog();
+  var lead = pickLead(rows);
   var indexNext = replaceMarked(read("index.html"), "<!-- BUILD:HOME-LATEST -->", "<!-- /BUILD:HOME-LATEST -->", homeHtml(rows));
+  indexNext = indexNext.replace(/<article class="home-lead" id="home-lead"[\s\S]*?<\/article>/, leadHtml(lead));
+  if (indexNext.indexOf("<!-- BUILD:HOME-PROMOS -->") !== -1) {
+    indexNext = replaceMarked(indexNext, "<!-- BUILD:HOME-PROMOS -->", "<!-- /BUILD:HOME-PROMOS -->", promoHtml(rows, "mf-home-promos"));
+  }
   var newsBeforeSva = read("news.html");
   var svaNews = "";
   var svaMatch = newsBeforeSva.match(/<!-- SVA:START -->[\s\S]*?<!-- SVA:END -->/);
   if (svaMatch) svaNews = svaMatch[0];
   var newsNext = replaceMarked(newsBeforeSva, "<!-- BUILD:NEWS -->", "<!-- /BUILD:NEWS -->", newsHtml(rows));
+  if (newsNext.indexOf("<!-- BUILD:NEWS-PROMOS -->") !== -1) {
+    newsNext = replaceMarked(newsNext, "<!-- BUILD:NEWS-PROMOS -->", "<!-- /BUILD:NEWS-PROMOS -->", promoHtml(rows, "mf-news-promos"));
+  }
   if (svaNews && newsNext.indexOf("<!-- SVA:START -->") === -1) {
-    newsNext = newsNext.replace("<!-- /BUILD:NEWS -->", "<!-- /BUILD:NEWS -->\n        " + svaNews);
+    if (newsNext.indexOf("<!-- BUILD:NEWS-PROMOS -->") !== -1) {
+      newsNext = newsNext.replace("<!-- BUILD:NEWS-PROMOS -->", svaNews + "\n        <!-- BUILD:NEWS-PROMOS -->");
+    } else {
+      newsNext = newsNext.replace("<!-- /BUILD:NEWS -->", "<!-- /BUILD:NEWS -->\n        " + svaNews);
+    }
   }
   var jsonNext = jsonText(rows);
   var indexBefore = read("index.html");

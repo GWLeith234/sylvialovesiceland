@@ -455,6 +455,7 @@ function header(root) {
     [root + "practical.html", "Info", false, ""],
     [root + "roads.html", "Roads", false, ""],
     [root + "directory/", "Directory", true, ""],
+    [root + "directory/category/tours/", "Tours", false, ' class="mf-nav-tours"'],
     [root + "index.html#book", "Book today", false, ""]
   ];
   var nav = links.map(function (l) {
@@ -477,11 +478,15 @@ function header(root) {
   return '<a class="skip-link" href="#main">Skip to main content</a>' +
     '<header class="site-hd">' +
     '<div class="hd-bar"><div class="inner">' +
+    '<button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="mf-site-nav"><span></span><span></span><span></span></button>' +
     '<a class="wordmark" href="' + root + 'index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="' + root + 'img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>' +
+    '<a class="mf-hd-it" href="' + root + 'index.html#iceland-today"><span>Iceland</span> <span>Today</span></a>' +
+    '<button type="button" class="mf-search" aria-label="Search" aria-expanded="false" aria-controls="hd-search-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>' +
+    '<a class="mf-book" href="' + root + 'index.html#book"><span>Book</span> <span>tours</span></a>' +
     '<a class="hd-it" href="' + root + 'index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="' + root + 'img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>' +
     '<div class="hd-right"><a class="ask" href="#" data-open-chat aria-label="Ask Sylvia, your AI travel expert"><picture><source type="image/webp" srcset="' + root + 'sylvia-96.webp 96w, ' + root + 'sylvia-192.webp 192w, ' + root + 'sylvia.webp 400w" sizes="40px"><img src="' + root + 'sylvia.jpg" alt="" width="40" height="40"></picture><span>Sylvia<small>Your AI travel expert · Iceland</small></span></a></div>' +
     "</div></div>" +
-    '<nav class="hd-nav"><div class="inner">' + nav +
+    '<nav class="hd-nav" id="mf-site-nav"><div class="inner">' + nav +
     '<div class="nav-tools"><span class="heart" aria-hidden="true">♥</span>' +
     '<button class="hd-search" type="button" aria-label="Search">⌕</button>' +
     '<a class="hd-wx" href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener" title="Veðurstofa Íslands">Reykjavík · weather</a>' +
@@ -665,7 +670,9 @@ function renderPage(rel, opts) {
     '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/directory.css") + '">\n' +
     '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/sylvia-bar.css") + '">\n' +
     '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/dwell.css") + '">\n' +
-    ld.map(jsonScript).join("\n") + "\n</head>\n<body class=\"dir-page\">\n" +
+    '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/mobile-fixes.css") + '">\n' +
+    '<script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>\n' +
+    ld.map(jsonScript).join("\n") + "\n</head>\n<body class=\"dir-page mf\">\n" +
     header(root) + "\n" + crumbsHtml(root, opts.crumbs) + "\n" +
     '<main id="main" tabindex="-1">\n' + opts.body + "\n</main>\n" +
     footer(root, opts.photo) + "\n" +
@@ -675,6 +682,7 @@ function renderPage(rel, opts) {
     '<script src="' + assets.hashedUrlForRoot(root, "js/chat.js") + '" defer></script>\n' +
     '<script src="' + assets.hashedUrlForRoot(root, "js/dwell.js") + '" defer></script>\n' +
     '<script src="' + assets.hashedUrlForRoot(root, "js/ga.js") + '" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/mobile-fixes.js") + '"></script>\n' +
     "</body>\n</html>\n";
   emit(rel, html);
 }
@@ -834,7 +842,7 @@ function buildHome(model) {
       return '<a class="chip" href="' + root + "directory/category/" + c[0] + '/">' + esc(c[1]) + " · " + num(model.catCount[c[0]] || 0) + "</a>";
     }).join("") + "</div>";
   var body = '<section class="hero wrap"><div class="hero-grid"><div><p class="kicker">Iceland365 Directory</p><h1>Find Icelandic businesses, <em>region by region</em></h1>' +
-    '<p class="dek">Tour operators, places to stay, cafés, pools and car rentals across the seven Visit Iceland regions, town by town. A basic listing is free. This version lists ' + num(model.listings.length) + " businesses in 10 visitor categories.</p></div>" +
+    '<p class="dek">Find tours, places to stay, food and local services across Iceland.</p></div>' +
     '<div class="dir-claim-slim"><a href="' + root + 'directory/claim/">Claim Free Listing</a></div></div>' +
     searchForm(root, model) + pills +
     '<div class="popular" aria-label="Popular cities, towns and villages"><span>Jump to a town:</span>' + quick + "</div>" +
@@ -1051,6 +1059,7 @@ function buildCategories(model) {
     var body = '<section class="wrap"><figure class="banner"><img src="' + root + 'img/directory/banner-tours-reykjavik.jpg" alt="File photo: fishing boat moored at a harbour boardwalk in Reykjavík" width="1600" height="838"><figcaption class="scrim-cap on-photo"><span class="kick">Directory · All Iceland</span><h1>' + esc(cat[1]) + " in Iceland</h1></figcaption></figure>" +
       '<p class="banner-cap">File photo: Reykjavík harbour, April 2019. Photo: George Leith, Iceland365 photo library. The banner is a file photo, not a photo of each business. <a class="report" href="' + root + 'directory/claim/#remove">Report this image</a>.</p>' +
       '<p class="dek cat-dek">' + num(items.length) + " " + esc(cat[1].toLowerCase()) + " listings across the seven Visit Iceland regions. Featured partners first, then free listings A to Z.</p>" +
+      (cat[0] === "tours" ? '<div class="mf-tour-prompt"><p>Looking for a tour to book?</p><a class="mf-cta" href="https://gilsi.tourdesk.is/Tour" target="_blank" rel="noopener sponsored">Browse tours to book</a><span class="partner-note">Partner link</span><button type="button" data-mf-tour-chat>Ask Sylvia to suggest a tour</button></div>' : "") +
       '<div class="toolbar"><div class="chips" aria-label="Active filters"><a class="chip on" href="' + root + "directory/" + '">' + esc(cat[1]) + icon('<path d="M6 6l12 12M18 6 6 18"/>') + '</a><a class="chip chip-clear" href="' + root + 'directory/">Clear all</a>' +
       '<button class="chip filters-btn" type="button" aria-expanded="false">' + icon('<path d="M4 6h16M7 12h10M10 18h4"/>') + "Filters</button></div>" +
       '<label class="sort">Sort<select class="input"><option value="az">A to Z</option><option value="za">Z to A</option></select></label></div>' +

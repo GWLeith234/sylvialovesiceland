@@ -121,7 +121,9 @@
     if (regions && regions.parentNode) regions.parentNode.insertBefore(foot, regions);
     else if (art) {
       var paras = art.querySelectorAll(":scope > p:not(.kicker):not(.dek):not(.byline):not(.byline-note):not(.story-note):not(.updated):not(.last-updated):not(.age-note)");
-      if (paras.length && paras[0].parentNode) paras[0].parentNode.insertBefore(foot, paras[0].nextSibling);
+      var relocated = document.querySelector(".mf-ad-target .header-ad, li.mf-news-ad .header-ad");
+      if (relocated && window.innerWidth <= 990) art.appendChild(foot);
+      else if (paras.length && paras[0].parentNode) paras[0].parentNode.insertBefore(foot, paras[0].nextSibling);
     }
   }
   release();

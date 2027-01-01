@@ -1,0 +1,48 @@
+{
+  "articles": {
+    "article-2026-12-31-siglufjordur-roads-closed-avalanche-danger-holiday-road-service.html": {
+      "kind": "news",
+      "safety": true,
+      "safetyPriority": 3,
+      "category": "safety-and-roads"
+    },
+    "article-2026-12-31-sylvia-northern-lights-small-group-hot-cocoa.html": {
+      "kind": "promo",
+      "category": "travel"
+    },
+    "article-2026-12-30-sylvia-sky-lagoon-saman-pass-transfer.html": {
+      "kind": "promo",
+      "category": "travel"
+    },
+    "article-gilsi.html": {
+      "kind": "promo",
+      "category": "travel"
+    },
+    "article-2026-12-31-new-years-eve-bonfires-around-iceland.html": {
+      "kind": "news",
+      "category": "events-and-culture"
+    },
+    "article-2026-12-31-reykjavik-new-years-eve-ten-bonfires-closures.html": {
+      "kind": "news",
+      "category": "events-and-culture"
+    },
+    "article-2026-12-31-new-years-eve-weather-no-warnings-listed-capital.html": {
+      "kind": "news",
+      "safety": true,
+      "safetyPriority": 2,
+      "category": "weather"
+    },
+    "article-2026-12-30-yellow-snowstorm-warnings-four-regions-30-dec.html": {
+      "kind": "news",
+      "safety": true,
+      "safetyPriority": 2,
+      "category": "weather"
+    },
+    "article-2026-12-30-siglufjardarvegur-olafsfjardarmuli-closed-avalanche-danger.html": {
+      "kind": "news",
+      "safety": true,
+      "safetyPriority": 3,
+      "category": "safety-and-roads"
+    }
+  }
+}

@@ -61,6 +61,7 @@
   function enforceTap() {
     if (!window.matchMedia || !window.matchMedia("(max-width: 767px)").matches) return;
     $$("a, button, input, select, textarea, [role='button']").forEach(function (el) {
+      if (el.closest && el.closest(".slot-alert .st-alert-bar")) return;
       var r = el.getBoundingClientRect();
       if (r.width === 0 && r.height === 0) return;
       if (r.height < 44) el.style.minHeight = "44px";
@@ -166,20 +167,58 @@
         .then(function (rows) {
           var row = Array.isArray(rows) ? rows[0] : rows;
           if (row && row.t != null && isFinite(Number(row.t))) {
-            wx.innerHTML = "Reykjavík " + Math.round(Number(row.t)) + "°C<small>Veðurstofa Íslands</small>";
+            var c = Math.round(Number(row.t));
+            var f = Math.round(c * 9 / 5 + 32);
+            wx.textContent = "";
+            wx.appendChild(document.createTextNode("Weather"));
+            var s1 = document.createElement("small");
+            s1.textContent = f + "°F";
+            var s2 = document.createElement("small");
+            s2.textContent = c + "°C";
+            wx.appendChild(s1);
+            wx.appendChild(s2);
+            wx.setAttribute("aria-label", "Weather, Reykjavik station, " + f + " F, " + c + " C");
           } else {
-            wx.innerHTML = "Weather<small>Open the Met Office reading</small>";
+            wx.textContent = "";
+            wx.appendChild(document.createTextNode("Weather"));
+            var miss = document.createElement("small");
+            miss.textContent = "Open the Met Office reading";
+            wx.appendChild(miss);
           }
         })
-        .catch(function () { wx.innerHTML = "Weather<small>Open the Met Office reading</small>"; });
+        .catch(function () {
+          wx.textContent = "";
+          wx.appendChild(document.createTextNode("Weather"));
+          var miss = document.createElement("small");
+          miss.textContent = "Open the Met Office reading";
+          wx.appendChild(miss);
+        });
     }
-    if (roads) roads.innerHTML = "Roads<small>Official IRCA maps</small>";
+    if (roads) {
+      roads.textContent = "";
+      roads.appendChild(document.createTextNode("Roads"));
+      var rs = document.createElement("small");
+      rs.textContent = "Official IRCA maps";
+      roads.appendChild(rs);
+    }
     if (alert) {
+      function decodeTitle(raw) {
+        var text = "";
+        try { text = new DOMParser().parseFromString(String(raw || ""), "text/html").body.textContent || ""; }
+        catch (e) { text = String(raw || "").replace(/<[^>]+>/g, ""); }
+        text = text.replace(/\s+/g, " ").trim();
+        text = text.replace(/((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2})\s*[\u2013\u2014\-]\s*((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2})/gi, "$1 to $2");
+        text = text.replace(/\s+[\u2013\u2014]\s+/g, ", ");
+        return text;
+      }
       function paintAlert(items) {
         alert.setAttribute("href", "practical.html");
+        alert.textContent = "";
+        alert.appendChild(document.createTextNode("Travel advisories"));
+        var small = document.createElement("small");
         if (Array.isArray(items) && items.length) {
           var first = items[0];
-          var label = first.title || first.headline || first.name || "";
+          var label = decodeTitle(first.title || first.headline || first.name || "");
           var href = first.permalink || first.link || "";
           if (label) {
             if (href) alert.setAttribute("href", href);
@@ -187,21 +226,29 @@
               alert.setAttribute("target", "_blank");
               alert.setAttribute("rel", "noopener");
             }
-            alert.innerHTML = "Safety<small>" + esc(label) + "</small>";
+            var shortLabel = /strong winds/i.test(label) ? "Strong winds" : label;
+            small.textContent = shortLabel;
+            alert.setAttribute("aria-label", label);
+            alert.appendChild(small);
             return;
           }
         }
         alert.removeAttribute("target");
         alert.removeAttribute("rel");
-        alert.innerHTML = "Safety<small>112 and SafeTravel</small>";
+        small.textContent = "112 and SafeTravel";
+        alert.appendChild(small);
       }
-      alert.innerHTML = "Safety<small>Checking SafeTravel</small>";
+      alert.textContent = "";
+      alert.appendChild(document.createTextNode("Travel advisories"));
+      var checking = document.createElement("small");
+      checking.textContent = "Checking SafeTravel";
+      alert.appendChild(checking);
       fetch("https://safetravel.is/wp-json/wp/v2/alert", { credentials: "omit" })
         .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
         .then(function (arr) {
           var items = Array.isArray(arr) ? arr.map(function (a) {
             var title = (a.title && a.title.rendered) || a.title || "";
-            return { title: String(title).replace(/<[^>]+>/g, ""), permalink: a.link || a.permalink || "" };
+            return { title: title, permalink: a.link || a.permalink || "" };
           }) : [];
           paintAlert(items);
         })
