@@ -418,7 +418,14 @@ function main() {
 
   var rows = catalog();
   var indexNext = replaceMarked(read("index.html"), "<!-- BUILD:HOME-LATEST -->", "<!-- /BUILD:HOME-LATEST -->", homeHtml(rows));
-  var newsNext = replaceMarked(read("news.html"), "<!-- BUILD:NEWS -->", "<!-- /BUILD:NEWS -->", newsHtml(rows));
+  var newsBeforeSva = read("news.html");
+  var svaNews = "";
+  var svaMatch = newsBeforeSva.match(/<!-- SVA:START -->[\s\S]*?<!-- SVA:END -->/);
+  if (svaMatch) svaNews = svaMatch[0];
+  var newsNext = replaceMarked(newsBeforeSva, "<!-- BUILD:NEWS -->", "<!-- /BUILD:NEWS -->", newsHtml(rows));
+  if (svaNews && newsNext.indexOf("<!-- SVA:START -->") === -1) {
+    newsNext = newsNext.replace("<!-- /BUILD:NEWS -->", "<!-- /BUILD:NEWS -->\n        " + svaNews);
+  }
   var jsonNext = jsonText(rows);
   var indexBefore = read("index.html");
   var newsBefore = read("news.html");

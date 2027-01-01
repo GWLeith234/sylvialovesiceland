@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "rotation": {
+    "default": ["northern-lights", "sky-lagoon", "ask-sylvia"],
+    "bySlug": {
+      "article-2026-12-31-sylvia-northern-lights-small-group-hot-cocoa": ["northern-lights"],
+      "article-2026-12-30-sylvia-sky-lagoon-saman-pass-transfer": ["sky-lagoon"]
+    },
+    "byCategory": {
+      "aurora": ["northern-lights", "sky-lagoon"],
+      "lagoons": ["sky-lagoon", "ask-sylvia"],
+      "travel": ["northern-lights", "sky-lagoon", "ask-sylvia"]
+    }
+  },
+  "excludeSlugs": [],
+  "items": [
+    {
+      "id": "northern-lights",
+      "enabled": true,
+      "youtubeId": "yCI0KKZtAy0",
+      "title": "Northern Lights Small Group Tour",
+      "eyebrow": "Sylvia's Pick",
+      "caption": "A northern lights outing with hot cocoa and free photos.",
+      "poster": "img/video/short-yCI0KKZtAy0.webp",
+      "bookUrl": "https://gilsi.tourdesk.is/Tour/Item/349969/1/northern-lights-small-group-tour-with-hot-cocoa-free-photos?utm_source=iceland365&utm_medium=referral&utm_campaign=tourdesk&utm_content=sylvia-video",
+      "sylviaPrompt": "Tell me about the northern lights small group tour with hot cocoa.",
+      "placement": "both",
+      "expiresAt": null
+    },
+    {
+      "id": "sky-lagoon",
+      "enabled": true,
+      "youtubeId": "7rwynD8g7YA",
+      "title": "Sky Lagoon Pass With Transfer",
+      "eyebrow": "Sylvia's Pick",
+      "caption": "Sky Lagoon Saman Pass with transfer and hotel pickup.",
+      "poster": "img/video/short-7rwynD8g7YA.webp",
+      "bookUrl": "https://gilsi.tourdesk.is/Tour/Item/17/37/sky-lagoon-saman-pass-with-transfer-hotel-pickup?utm_source=iceland365&utm_medium=referral&utm_campaign=tourdesk&utm_content=sylvia-video",
+      "sylviaPrompt": "Tell me about Sky Lagoon Saman Pass with transfer.",
+      "placement": "both",
+      "expiresAt": null
+    },
+    {
+      "id": "ask-sylvia",
+      "enabled": true,
+      "youtubeId": "l7sXjHHkpiY",
+      "title": "Plan Your Iceland Trip With Sylvia",
+      "eyebrow": "Ask Sylvia",
+      "caption": "Find a tour or plan the days of your Iceland trip with Sylvia.",
+      "poster": "img/video/short-l7sXjHHkpiY.webp",
+      "bookUrl": "https://gilsi.tourdesk.is/Tour",
+      "sylviaPrompt": "Suggest a tour for me. What tours would you recommend for my trip?",
+      "placement": "both",
+      "expiresAt": null
+    }
+  ]
+}
