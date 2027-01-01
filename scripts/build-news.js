@@ -104,7 +104,7 @@ function shareFor() {
 
 function upsertMeta(html, attr, key, content) {
   var re = new RegExp("(<meta " + attr + '="' + key + '" content=")[^"]*(")');
-  if (re.test(html)) return html.replace(re, "$1" + content + "$2");
+  if (re.test(html)) return html.replace(re, function (_, start, end) { return start + content + end; });
   return null;
 }
 
