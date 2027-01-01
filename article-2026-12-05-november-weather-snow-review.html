@@ -68,8 +68,10 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
   <link rel="stylesheet" href="css/story-card.css?v=40856a212b">
 <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
 <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=5d59c16adb">
+  <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
 </head>
-<body class="has-takeover takeover-flora story-page">
+<body class="has-takeover takeover-flora story-page mf">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -90,7 +92,12 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
+        <button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="mf-site-nav"><span></span><span></span><span></span></button>
         <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>
+        <a class="mf-hd-it" href="index.html#iceland-today"><span>Iceland</span> <span>Today</span></a>
+        <button type="button" class="mf-search" aria-label="Search" aria-expanded="false" aria-controls="hd-search-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+        <a class="mf-book" href="index.html#book"><span>Book</span> <span>tours</span></a>
+        
         <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>
         <div class="hd-right">
           <a class="hd-acct" href="#">Sign in</a>
@@ -101,7 +108,7 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         </div>
       </div>
     </div>
-    <nav class="hd-nav">
+    <nav class="hd-nav" id="mf-site-nav">
       <div class="inner">
         <a href="index.html">Home</a>
         <a href="news.html" class="on">News</a>
@@ -110,6 +117,8 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
         <a href="directory/">Directory</a>
+        <a class="mf-nav-tours" href="directory/category/tours/">Tours</a>
+        
         <a href="index.html#book">Book today</a>
         <div class="nav-tools">
           <span class="heart" aria-hidden="true">♥</span>
@@ -133,6 +142,7 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <ul class="story-list"><li><strong>1 to 12 November:</strong> mild southerly winds and very little snow. Lowland temperatures reached 10 to 12 degrees in many places, and avalanche forecasts were green across the country.</li><li><strong>13 to 15 November:</strong> a deep low brought a northerly blizzard, with orange weather warnings in North Iceland and Strandir. A snow depth gauge on Traðarhyrna above Bolungarvík recorded more than 60 cm. One small avalanche reached the road at Súðavíkurhlíð, and another near Ólafsfjarðarvegur stopped in the roadside ditch.</li><li><strong>16 to 18 November:</strong> cold, clear and still, letting surface hoar form on the snow, which the office confirmed in field observations in the Westfjords.</li><li><strong>19 to 23 November:</strong> milder air and rain high into the mountains on 21 and 22 November, followed by several small wet avalanches, including in Súgandafjörður.</li><li><strong>24 to 29 November:</strong> colder again, with snow showers in the hills and a snowline of about 300 to 400 metres in the southwest. The Eastfjords had heavy rain, which was mainly watched for landslide risk.</li></ul>
         <p>The office says avalanche danger was generally low early in the month and rose to yellow for a time after the storms.</p>
         <p class="story-note"><strong>Planning a winter hike?</strong> Read the avalanche forecast and current warnings at vedur.is before you go, and tell someone your plans through safetravel.is.</p>
+        <div class="mf-tour-prompt"><p>Planning your trip?</p><button type="button" data-mf-tour-chat>Ask Sylvia to suggest a tour</button><a class="mf-cta" href="https://gilsi.tourdesk.is/Tour" target="_blank" rel="noopener sponsored">Browse tours to book</a><span class="partner-note">Partner link</span></div>
         <div class="story-sources"><h2><strong>Sources</strong> (checked 5 Dec 2026, 05:19 GMT)</h2><ul><li><a href="https://www.vedur.is/vaktin/manadaryfirlit-nylidins-novembermanadar/" target="_blank" rel="noopener">Veðurstofa Íslands, "Mánaðaryfirlit nóvember", 2 Dec 2026, 11:52 GMT</a></li><li>Data and text from the Icelandic Met Office, used under its terms (credit and download date). Summarised and translated from Icelandic by Iceland365; meaning not changed.</li></ul><p class="rechecked">Sources re-checked 5 Dec 2026, 16:14 to 16:16 GMT.</p></div>
       </article>
       <aside class="rail">
@@ -298,11 +308,12 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
       </div>
     </div>
   </footer>
-  <script src="js/site.js?v=07d81a81f9"></script>
-  <script src="js/ads.js?v=1c3ed76507"></script>
-  <script src="js/story-layout.js?v=9896087cf5"></script>
-  <script src="js/chat.js?v=5b452297ab"></script>
-  <script src="js/dwell.js?v=91f6a6f449"></script>
+  <script src="js/site.js?v=68b7246484"></script>
+  <script src="js/ads.js?v=bd389c02ef"></script>
+  <script src="js/story-layout.js?v=93111a924f"></script>
+  <script src="js/chat.js?v=fa404cd802"></script>
+  <script src="js/dwell.js?v=a5078cee2a"></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
+  <script src="js/mobile-fixes.js?v=8629e7872b"></script>
 </body>
 </html>

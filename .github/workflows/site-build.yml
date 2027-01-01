@@ -33,3 +33,4 @@ jobs:
           node js/sweep.test.js
           node js/header-cache.test.js
           node js/video-embed.test.js
+          node js/mobile-fixes.test.js

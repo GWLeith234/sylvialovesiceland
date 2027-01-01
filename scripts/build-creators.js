@@ -298,14 +298,21 @@ function page(rel, opts) {
     '<meta name="twitter:image" content="' + ORIGIN + 'img/banner-east.jpg">\n' +
     '<link rel="icon" href="' + root + 'favicon.svg" type="image/svg+xml">\n' +
     '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/creators.css") + '">\n' +
+    '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/sylvia-bar.css") + '">\n' +
+    '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/dwell.css") + '">\n' +
+    '<link rel="stylesheet" href="' + assets.hashedUrlForRoot(root, "css/mobile-fixes.css") + '">\n' +
+    '<script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>\n' +
     '<script>(function(){var K="iceland365_dir_theme",p=new URLSearchParams(location.search).get("theme"),s=null;try{s=localStorage.getItem(K);}catch(e){}var t=(p==="dark"||p==="light")?p:(s==="dark"?"dark":"light");document.documentElement.setAttribute("data-theme",t);})();</script>\n' +
-    ld + "\n</head>\n<body data-root=\"" + esc(root) + "\">\n" +
+    ld + "\n</head>\n<body class=\"mf\" data-root=\"" + esc(root) + "\">\n" +
     header(root, opts.sub) + "\n" + crumbsHtml(crumbs) + "\n" +
     '<main id="main" tabindex="-1">\n' + opts.body + "\n</main>\n" +
     footer(root) + "\n" +
     '<script src="' + assets.hashedUrlForRoot(root, "js/creators-config.js") + '"></script>\n' +
     '<script src="' + assets.hashedUrlForRoot(root, "js/creators.js") + '" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/site.js") + '" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/chat.js") + '" defer></script>\n' +
     '<script src="' + assets.hashedUrlForRoot(root, "js/ga.js") + '" defer></script>\n' +
+    '<script src="' + assets.hashedUrlForRoot(root, "js/mobile-fixes.js") + '"></script>\n' +
     "</body>\n</html>\n";
 }
 function baseCrumbs(root, tail) {

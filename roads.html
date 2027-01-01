@@ -56,9 +56,11 @@
   <link rel="stylesheet" href="css/header-ad.css?v=666c1bba29">
 <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
 <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
-  <script src="js/header-ad.js?v=605db26e6f" defer></script>
+  <script src="js/header-ad.js?v=65a93f4a97" defer></script>
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=5d59c16adb">
+  <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
 </head>
-<body class="has-takeover takeover-flora has-header-ad" data-ad-plan="page">
+<body class="has-takeover takeover-flora has-header-ad mf" data-ad-plan="page">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -72,7 +74,12 @@
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
+        <button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="mf-site-nav"><span></span><span></span><span></span></button>
         <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>
+        <a class="mf-hd-it" href="index.html#iceland-today"><span>Iceland</span> <span>Today</span></a>
+        <button type="button" class="mf-search" aria-label="Search" aria-expanded="false" aria-controls="hd-search-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+        <a class="mf-book" href="index.html#book"><span>Book</span> <span>tours</span></a>
+        
         <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>
         <div class="hd-right">
           <a class="ask" href="#" data-open-chat aria-label="Ask Sylvia, your AI travel expert">
@@ -93,7 +100,7 @@
       </a>
     </aside>
   </div>
-    <nav class="hd-nav">
+    <nav class="hd-nav" id="mf-site-nav">
       <div class="inner">
         <a href="index.html">Home</a>
         <a href="news.html">News</a>
@@ -102,6 +109,8 @@
         <a href="practical.html">Info</a>
         <a href="roads.html" class="on">Roads</a>
         <a href="directory/">Directory</a>
+        <a class="mf-nav-tours" href="directory/category/tours/">Tours</a>
+        
         <a href="index.html#book">Book today</a>
         <div class="nav-tools">
           <span class="heart" aria-hidden="true">♥</span>
@@ -132,6 +141,14 @@
         <p class="byline"><picture><source type="image/webp" srcset="sylvia-96.webp 96w, sylvia-192.webp 192w, sylvia.webp 400w" sizes="40px"><img src="sylvia.jpg" alt="" width="40" height="40"></picture> Sylvia · Your AI travel expert · Iceland</p>
         <p class="byline-note">Stories are AI-drafted from cited sources. Persona bylines are AI.</p>
         <p class="last-updated">Last updated 5 December 2026</p>
+        <nav class="mf-official" aria-label="Official sources">
+          <p>Check official sources before you travel.</p>
+          <div class="mf-official-links">
+            <a href="https://safetravel.is/" target="_blank" rel="noopener">SafeTravel</a>
+            <a href="https://road.is/" target="_blank" rel="noopener">Road.is</a>
+            <a href="https://en.vedur.is/" target="_blank" rel="noopener">Vedur.is</a>
+          </div>
+        </nav>
 
         <h2 class="sec">Map of Iceland</h2>
         <div class="gmap roads-gmap" data-roads-gmap data-lat="64.9" data-lng="-18.6" data-zoom="5" data-title="Map of Iceland">
@@ -147,17 +164,20 @@
         <p>
           <a class="roads-source" href="https://vegasja.vegagerdin.is/eng/" target="_blank" rel="noopener">Vegasjá (IRCA): webcams, road surface, wind</a>
         </p>
-        <div class="roads-frame roads-frame-live" data-roads-frame data-roads-expect="open">
-          <iframe
-            src="https://vegasja.vegagerdin.is/eng/"
-            title="Vegasjá, official IRCA live road map"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
+        <div id="mf-map">
+        <div class="roads-frame roads-frame-live" data-roads-frame data-roads-expect="open" data-mf-map-src="https://vegasja.vegagerdin.is/eng/" data-mf-map-title="Vegasjá, official IRCA live road map">
+          <div class="mf-map-ph">
+            <button type="button" class="mf-map-load">Load live road map</button>
+            <p>The official map loads when you choose to view it.</p>
+          </div>
           <div class="roads-fallback" data-roads-fallback hidden>
             <p class="kicker">Vegasjá</p>
             <p>Live map opens on Vegasjá</p>
             <a class="td-link" href="https://vegasja.vegagerdin.is/eng/" target="_blank" rel="noopener">Open Vegasjá</a>
           </div>
+        </div>
+        <div class="mf-map-toolbar"><button type="button" class="mf-map-full">Full screen</button></div>
+        <noscript><a href="https://vegasja.vegagerdin.is/eng/">Open the official Vegasjá map</a></noscript>
         </div>
 
         <h2 class="sec">Umferðin notifications</h2>
@@ -179,6 +199,7 @@
         </div>
         <p>Background on sailing and harbour gauges: <a href="https://www.vegagerdin.is/en/the-transportation-system/sailing-and-harbour-matters/oldur-og-sjavarhaedir" target="_blank" rel="noopener">Waves and sea level, IRCA</a>.</p>
 
+      <div class="mf-ad-target"></div>
       </article>
       <aside class="rail">
         <aside class="ad-unit ad-half ad-flora" aria-label="Advertisement 3">
@@ -357,12 +378,13 @@
       </div>
     </div>
   </footer>
-  <script src="js/site.js?v=07d81a81f9"></script>
-  <script src="js/ads.js?v=1c3ed76507"></script>
-  <script src="js/ad-plan.js?v=c9425577e9"></script>
-  <script src="js/chat.js?v=5b452297ab"></script>
-  <script src="js/dwell.js?v=91f6a6f449"></script>
+  <script src="js/site.js?v=68b7246484"></script>
+  <script src="js/ads.js?v=bd389c02ef"></script>
+  <script src="js/ad-plan.js?v=52dd1ba12c"></script>
+  <script src="js/chat.js?v=fa404cd802"></script>
+  <script src="js/dwell.js?v=a5078cee2a"></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
-  <script src="js/roads.js?v=10da5c2605"></script>
+  <script src="js/roads.js?v=46e4db0b91"></script>
+  <script src="js/mobile-fixes.js?v=8629e7872b"></script>
 </body>
 </html>

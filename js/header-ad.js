@@ -2,13 +2,21 @@
    masthead stays put and the nav docks under it. No globals. */
 (function () {
   var header = document.querySelector("body.has-header-ad > .site-hd");
-  var ad = header && header.querySelector(".ad-lb-slot.header-ad");
+  var ad = (header && header.querySelector(".ad-lb-slot.header-ad")) || document.querySelector(".mf-ad-target .header-ad, li.mf-news-ad .header-ad, .ad-lb-slot.header-ad");
   if (!header || !ad) return;
+  function relocated() {
+    return !!(header.contains && !header.contains(ad));
+  }
 
   var ticking = false;
 
   function update() {
     ticking = false;
+    if (relocated() || (document.body.classList && document.body.classList.contains("mf") && window.innerWidth <= 990)) {
+      header.style.setProperty("--header-ad-scroll", "0px");
+      ad.style.pointerEvents = "auto";
+      return;
+    }
     var h = ad.getBoundingClientRect().height;
     var offset = Math.min(Math.max(window.scrollY || 0, 0), h);
     header.style.setProperty("--header-ad-scroll", offset + "px");

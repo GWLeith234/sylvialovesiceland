@@ -22,10 +22,16 @@
   var GREET = "Hi, I'm Sylvia. Opening the chat…";
   var FAIL = "Sylvia could not connect. Try again, or close this.";
   var PROMPTS = [
+    "Suggest a tour for me",
     "What should I know before driving today?",
     "Plan a South Coast day",
     "Where can I eat near Vík?"
   ];
+  var TOUR_FILL = "Suggest a tour for me. What tours would you recommend for my trip?";
+  var openerEl = null;
+  var chatActive = false;
+  var inertAdded = [];
+  var liveObs = null;
   function asset(p) {
     var tag = document.querySelector('script[src*="chat.js"]');
     var src = tag ? (tag.getAttribute("src") || "") : "";
@@ -76,8 +82,14 @@
     var h = bar && bar.querySelector(".sy-sub");
     if (!h) return;
     if (!h.hasAttribute("data-html")) h.setAttribute("data-html", h.innerHTML);
-    if (msg) h.textContent = msg; else h.innerHTML = h.getAttribute("data-html");
-    if (bar) bar.classList.toggle("sy-hint", !!msg);
+    if (msg) {
+      say(msg);
+      var ttl = bar && bar.querySelector(".sy-ttl");
+      if (ttl) ttl.textContent = "Ask Sylvia";
+    } else if (h.hasAttribute("data-html")) {
+      h.innerHTML = h.getAttribute("data-html");
+    }
+    if (bar) bar.classList.toggle("sy-hint", false);
   }
 
   function addHint(rel, href, cors) {
@@ -106,7 +118,7 @@
     if (document.getElementById("sylvia-bar") || !document.body) return;
     bar = document.createElement("div");
     bar.id = "sylvia-bar";
-    bar.className = "sy-bar";
+    bar.className = "sy-bar sylvia-fab";
     bar.innerHTML =
       '<button type="button" class="sy-btn" id="sylvia-bar-btn" aria-haspopup="dialog" aria-expanded="false" aria-label="Ask Sylvia, your AI travel expert, about Iceland">' +
         FACE +
@@ -126,9 +138,11 @@
       c.type = "button";
       c.textContent = label;
       c.addEventListener("click", function () { tap(label); });
+      c.setAttribute("aria-controls", "sy-drawer");
       chips.appendChild(c);
     });
-    btn.addEventListener("click", function () { tap(); });
+    btn.addEventListener("click", function () { tap(PROMPTS[0]); });
+    btn.setAttribute("aria-controls", "sy-drawer");
     document.addEventListener("keydown", onKey);
   }
 
@@ -149,7 +163,8 @@
     el.id = "sy-drawer";
     el.className = "sy-drawer";
     el.hidden = true;
-    el.setAttribute("role", "complementary");
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
     el.setAttribute("aria-labelledby", "sy-drawer-title");
     el.innerHTML =
       '<div class="sy-drawer-hd">' +
@@ -157,11 +172,14 @@
         '<div><h2 id="sy-drawer-title">Ask Sylvia</h2><p>Your AI travel expert · Iceland</p></div>' +
         '<button type="button" class="sy-drawer-close" aria-label="Close Ask Sylvia">×</button>' +
       "</div>" +
-      '<p class="sy-drawer-ctx" id="sy-drawer-ctx"></p>' +
-      '<div class="sy-drawer-body" id="sy-drawer-body"></div>' +
-      '<p class="sy-drawer-status" id="sy-drawer-status"></p>' +
       '<div class="sy-drawer-follow" id="sy-drawer-follow"></div>' +
-      '<button type="button" class="sy-drawer-live" id="sy-drawer-live">Open live chat</button>';
+      '<p class="sy-drawer-status" id="sy-drawer-status"></p>' +
+      '<div id="mf-live-slot"></div>' +
+      '<details id="mf-related"><summary>Related stories</summary>' +
+        '<p class="sy-drawer-ctx" id="sy-drawer-ctx" hidden></p>' +
+        '<div class="sy-drawer-body" id="sy-drawer-body"></div>' +
+      "</details>" +
+      '<button type="button" class="sy-drawer-live" id="sy-drawer-live" hidden>Open live chat</button>';
     el.querySelector(".sy-drawer-close").addEventListener("click", function () { dismiss(); });
     el.querySelector("#sy-drawer-live").addEventListener("click", function () { startLive(); });
     document.body.appendChild(el);
@@ -218,19 +236,90 @@
     }).catch(function () {});
     var follow = el.querySelector("#sy-drawer-follow");
     follow.innerHTML = "";
-    PROMPTS.forEach(function (label) {
+    var first = document.createElement("button");
+    first.type = "button";
+    first.textContent = PROMPTS[0];
+    first.addEventListener("click", function () {
+      pendingPrompt = TOUR_FILL;
+      fillComposer(TOUR_FILL);
+    });
+    follow.appendChild(first);
+    var related = el.querySelector("#mf-related");
+    var oldMore = related.querySelector(".mf-more-wrap");
+    if (oldMore) oldMore.parentNode.removeChild(oldMore);
+    var more = document.createElement("div");
+    more.className = "mf-more-wrap";
+    var line = document.createElement("p");
+    line.className = "mf-more-q";
+    line.textContent = "More questions";
+    more.appendChild(line);
+    PROMPTS.slice(1).forEach(function (label) {
       var b = document.createElement("button");
       b.type = "button";
+      b.className = "mf-more-btn";
       b.textContent = label;
       b.addEventListener("click", function () {
         pendingPrompt = label;
-        var st = document.getElementById("sy-drawer-status");
-        if (st) st.textContent = "Sylvia will use this prompt: " + label;
+        fillComposer(label);
       });
-      follow.appendChild(b);
+      more.appendChild(b);
     });
+    related.insertBefore(more, body);
+    related.open = false;
     el.hidden = false;
     document.body.classList.add("sy-drawer-open");
+    lockPage(true);
+    alignLive();
+  }
+
+  function fillComposer(prompt) {
+    if (prompt && window.webchatAPI && typeof window.webchatAPI.fillMessage === "function") {
+      window.webchatAPI.fillMessage(prompt, WIDGET_ID);
+    }
+  }
+
+  function lockPage(on) {
+    if (on) {
+      inertAdded = [];
+      Array.prototype.forEach.call(document.body.children, function (el) {
+        if (el.id === "sy-drawer" || el.id === "sy-connect") return;
+        if (el.tagName === "SCRIPT") return;
+        if (!el.hasAttribute("inert")) {
+          el.setAttribute("inert", "");
+          el.setAttribute("data-sy-inert", "1");
+          inertAdded.push(el);
+        }
+      });
+      document.documentElement.style.overflow = "hidden";
+    } else {
+      inertAdded.forEach(function (el) {
+        if (el.getAttribute("data-sy-inert") === "1") {
+          el.removeAttribute("inert");
+          el.removeAttribute("data-sy-inert");
+        }
+      });
+      inertAdded = [];
+      document.documentElement.style.overflow = "";
+    }
+  }
+
+  function alignLive() {
+    var slot = document.getElementById("mf-live-slot");
+    var f = widgetFrame();
+    var drawerEl = document.getElementById("sy-drawer");
+    if (!slot || !f || !drawerEl || drawerEl.hidden) return;
+    var r = slot.getBoundingClientRect();
+    f.style.position = "fixed";
+    f.style.top = r.top + "px";
+    f.style.left = r.left + "px";
+    f.style.width = r.width + "px";
+    f.style.height = r.height + "px";
+    f.style.zIndex = "2147483120";
+    f.style.pointerEvents = "auto";
+    if (window.visualViewport && window.innerWidth <= 990) {
+      drawerEl.style.top = window.visualViewport.offsetTop + "px";
+      drawerEl.style.height = window.visualViewport.height + "px";
+    }
   }
 
   /* sy-connect: opening panel. Styles live in the sy-connect block in css/sylvia-bar.css. */
@@ -297,12 +386,24 @@
     if (openTimer) { clearInterval(openTimer); openTimer = 0; }
     hideConnect();
     var d = document.getElementById("sy-drawer");
-    if (d) d.hidden = true;
+    if (d) {
+      d.hidden = true;
+      d.style.top = "";
+      d.style.height = "";
+    }
     document.body.classList.remove("sy-drawer-open");
     document.body.classList.remove("sy-live-chat");
+    lockPage(false);
+    chatActive = false;
     var f = widgetFrame();
-    if (f && !wasOpen) f.classList.add("sy-hide-launcher");
-    if (btn) btn.focus();
+    if (f) {
+      f.classList.add("sy-hide-launcher");
+      f.style.pointerEvents = "none";
+    }
+    var restore = openerEl || btn;
+    if (restore) {
+      try { restore.focus({ preventScroll: true }); } catch (e) { restore.focus(); }
+    }
   }
 
   /* ---- consent gate: the analytics banner is the one choice the visitor makes on this site ---- */
@@ -324,8 +425,16 @@
 
   var pendingPrompt = "";
   function tap(prompt) {
-    if (prompt) pendingPrompt = prompt;
+    if (prompt) pendingPrompt = prompt === PROMPTS[0] ? TOUR_FILL : prompt;
+    if (!pendingPrompt) pendingPrompt = TOUR_FILL;
+    openerEl = document.activeElement;
     fillDrawer(pendingPrompt || "");
+    startLive();
+    var closeBtn = document.querySelector("#sy-drawer .sy-drawer-close");
+    var coarse = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if (closeBtn && (coarse || window.innerWidth <= 990)) {
+      try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+    }
   }
   function startLive() {
     var prompt = pendingPrompt || "";
@@ -347,6 +456,7 @@
   function widgetFrame() { return document.getElementById("webchat-floating-iframe-" + WIDGET_ID); }
 
   function isOpenSize(f) {
+    if (chatActive) return true;
     var r = f.getBoundingClientRect();
     return r.height >= OPEN_MIN_H;
   }
@@ -366,11 +476,13 @@
     }
     if (!show) return;
     if (open && !wasOpen) {
-      wasOpen = true; state = "open";
+      wasOpen = true; state = "open"; chatActive = true;
       if (openTimer) { clearInterval(openTimer); openTimer = 0; }
       hideConnect();
       bar.classList.add("sy-open"); btn.setAttribute("aria-expanded", "true");
       setHint(); say("");
+      alignLive();
+      if (pendingPrompt) fillComposer(pendingPrompt);
       setTimeout(function () { focusPanel(f); }, 60);
     }
   }
@@ -531,13 +643,13 @@
   }
 
   /* header "Ask" link, rail card and any [data-open-chat] link (js/site.js) call this */
-  window.SLI.openChat = function () {
+  window.SLI.openChat = function (prompt) {
     if (navigator.userActivation && !navigator.userActivation.isActive) {
       /* not a tap (for example ?chat=1 on load): nothing loads; the bar just draws the eye */
       if (bar) { bar.classList.add("sy-nudge"); setTimeout(function () { bar.classList.remove("sy-nudge"); }, 2400); }
       return;
     }
-    tap();
+    tap(prompt);
   };
   window.SLI.closeChat = function () { dismiss(); };
 
@@ -578,8 +690,25 @@
     }
   }
 
+  function watchLiveSlot() {
+    var slot = document.getElementById("mf-live-slot");
+    if (slot && window.ResizeObserver) {
+      if (liveObs) liveObs.disconnect();
+      liveObs = new ResizeObserver(alignLive);
+      liveObs.observe(slot);
+    }
+    window.addEventListener("resize", alignLive);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener("resize", alignLive);
+      window.visualViewport.addEventListener("scroll", alignLive);
+    }
+    var related = document.getElementById("mf-related");
+    if (related) related.addEventListener("toggle", alignLive);
+  }
+
   function boot() {
     build();
+    watchLiveSlot();
     if (accepted()) scheduleQuietLoad();
     else if (!answered()) watchConsent();
     watchQrSylvia();

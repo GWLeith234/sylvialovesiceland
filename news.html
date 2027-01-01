@@ -56,9 +56,11 @@
   <link rel="stylesheet" href="css/header-ad.css?v=666c1bba29">
 <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
 <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
-  <script src="js/header-ad.js?v=605db26e6f" defer></script>
+  <script src="js/header-ad.js?v=65a93f4a97" defer></script>
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=5d59c16adb">
+  <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
 </head>
-<body class="has-takeover takeover-flora has-header-ad" data-ad-plan="page">
+<body class="has-takeover takeover-flora has-header-ad mf" data-ad-plan="page">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -72,7 +74,12 @@
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
+        <button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="mf-site-nav"><span></span><span></span><span></span></button>
         <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>
+        <a class="mf-hd-it" href="index.html#iceland-today"><span>Iceland</span> <span>Today</span></a>
+        <button type="button" class="mf-search" aria-label="Search" aria-expanded="false" aria-controls="hd-search-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+        <a class="mf-book" href="index.html#book"><span>Book</span> <span>tours</span></a>
+        
         <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>
         <div class="hd-right">
           <a class="ask" href="#" data-open-chat aria-label="Ask Sylvia, your AI travel expert">
@@ -92,7 +99,7 @@
         </a>
       </aside>
     </div>
-    <nav class="hd-nav">
+    <nav class="hd-nav" id="mf-site-nav">
       <div class="inner">
         <a href="index.html">Home</a>
         <a href="news.html" class="on">News</a>
@@ -101,6 +108,8 @@
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
         <a href="directory/">Directory</a>
+        <a class="mf-nav-tours" href="directory/category/tours/">Tours</a>
+        
         <a href="index.html#book">Book today</a>
         <div class="nav-tools">
           <span class="heart" aria-hidden="true">♥</span>
@@ -128,507 +137,489 @@
 <p class="kicker">Newsroom</p>
         <h1>News</h1>
         <p class="dek">Every story on Iceland365, newest first.</p>
+        <div class="mf-news-controls" hidden>
+          <label>Category<select id="mf-news-category"><option value="">All categories</option><option value="safety-and-roads">Safety and roads</option><option value="weather">Weather</option><option value="events-and-culture">Events and culture</option><option value="travel">Travel</option><option value="business-and-local-news">Business and local news</option></select></label>
+          <label>Region<select id="mf-news-region"><option value="">All regions</option><option value="capital">Capital Area</option><option value="south">South</option><option value="north">North</option><option value="east">East</option><option value="west">West</option><option value="westfjords">Westfjords</option><option value="reykjanes">Reykjanes</option></select></label>
+        </div>
         <!-- BUILD:NEWS -->
-        <p class="byline-note">Stories are AI-drafted from cited sources. Persona bylines are AI.</p>
         <ol class="news-list">
-          <li>
-            <a href="article-2026-12-31-sylvia-northern-lights-small-group-hot-cocoa.html">
-              <p class="kicker">Capital Region · 31 December 2026</p>
-              <h2>Our desk's pick (Partner link): a small group northern lights evening with hot cocoa and photos</h2>
-              <p class="summary">Our desk's pick, a Partner link: a four-hour small group northern lights tour with hot cocoa and photos, in a minibus of up to 19 guests, from the capital area.</p>
-            </a>
-          </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="north westfjords">
             <a href="article-2026-12-31-siglufjordur-roads-closed-avalanche-danger-holiday-road-service.html">
               <p class="kicker">North Iceland (Tröllaskagi), Westfjords · 31 December 2026</p>
               <h2>North Iceland: avalanche danger closed both roads into Siglufjörður</h2>
               <p class="summary">North Iceland: RÚV reported both roads into Siglufjörður closed because of avalanche danger on Wednesday afternoon, leaving the town cut off before New Year.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="events-and-culture" data-mf-regions="capital">
             <a href="article-2026-12-31-reykjavik-new-years-eve-ten-bonfires-closures.html">
               <p class="kicker">Reykjavík · 31 December 2026</p>
               <h2>Reykjavík on New Year's Eve: ten bonfires, walking access and street closures</h2>
               <p class="summary">Reykjavík plans ten New Year's Eve bonfires, most lit at 20:30 GMT, and asks people to walk, with Ægisíða and the Skólavörðuholt streets closed to cars.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="all capital">
             <a href="article-2026-12-31-new-years-eve-weather-no-warnings-listed-capital.html">
               <p class="kicker">Nationwide, Capital Region · 31 December 2026</p>
               <h2>New Year's Eve weather: Met Office lists no warnings at 02:00 GMT, with snow showers in northern and eastern areas</h2>
               <p class="summary">Iceland weather on New Year's Eve: IMO listed no warnings at 02:00 GMT, with snow showers north and east, frost, and fireworks smoke likely in Reykjavík.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="events-and-culture" data-mf-regions="all capital">
             <a href="article-2026-12-31-new-years-eve-bonfires-around-iceland.html">
               <p class="kicker">Nationwide outside the capital · 31 December 2026</p>
               <h2>Bonfires outside the capital on New Year's Eve, from Akureyri to the Westfjords</h2>
               <p class="summary">Bonfires outside the capital on New Year's Eve, from Akureyri and Húsavík to the Eastfjords and Westfjords, with local Iceland times, weather permitting.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="north east westfjords">
             <a href="article-2026-12-30-yellow-snowstorm-warnings-four-regions-30-dec.html">
               <p class="kicker">Westfjords, Northwest, Northeast and East Iceland · 30 December 2026</p>
               <h2>Iceland weather: yellow snowstorm warnings from IMO still cover four northern and eastern regions on Wednesday</h2>
               <p class="summary">Iceland weather: IMO yellow snowstorm warnings remain listed for the Westfjords, the north and the east of Iceland, and each ends at 22:00 GMT on Wednesday.</p>
             </a>
           </li>
-          <li>
-            <a href="article-2026-12-30-sylvia-sky-lagoon-saman-pass-transfer.html">
-              <p class="kicker">Capital Region · 30 December 2026</p>
-              <h2>Our desk's pick for Wednesday: Sky Lagoon admission with coach transfer (Partner link)</h2>
-              <p class="summary">Our desk's pick: a Sky Lagoon Saman Pass with coach transfer, admission and the seven-step ritual, priced at ISK 19,499 or about $153 USD. Partner link.</p>
-            </a>
-          </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="north">
             <a href="article-2026-12-30-siglufjardarvegur-olafsfjardarmuli-closed-avalanche-danger.html">
               <p class="kicker">North Iceland (Tröllaskagi) · 30 December 2026</p>
               <h2>North Iceland: Siglufjarðarvegur and Ólafsfjarðarmúli were closed on Tuesday evening over avalanche danger</h2>
               <p class="summary">North Iceland: RÚV reported Siglufjarðarvegur closed on Tuesday evening over avalanche danger, with the Ólafsfjarðarmúli road set to follow from 22:00 GMT.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="capital">
             <a href="article-2026-12-30-reykjavik-events-30-dec-harpa-street-closures.html">
               <p class="kicker">Reykjavík · 30 December 2026</p>
               <h2>Things to do in Iceland on Wednesday: guided tours and comedy at Harpa, plus Reykjavík street closures</h2>
               <p class="summary">Things to do in Iceland on Wednesday 30 December: Harpa guided tours at 11:00 and 13:00, a comedy show at 19:00, and Reykjavík streets shut to cars from 16:00.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="all">
             <a href="article-2026-12-30-glodis-perla-sportsperson-of-the-year-2026.html">
               <p class="kicker">Nationwide · 30 December 2026</p>
               <h2>Glódís Perla Viggósdóttir takes the 2026 sportsperson of the year title in Iceland, her second</h2>
               <p class="summary">Iceland news: football captain Glódís Perla Viggósdóttir wins the 2026 sportsperson of the year award, her second after 2024, scoring 449 of 560 points.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="all">
             <a href="article-2026-12-28-northerly-turn-snow-north-wednesday-settled-new-years-eve.html">
               <p class="kicker">Countrywide · 28 December 2026</p>
               <h2>Iceland weather: winds drop on Monday afternoon ahead of a colder northerly spell, with Wednesday snow in the north and east</h2>
               <p class="summary">The Icelandic Met Office expects winds to ease this afternoon before a colder northerly spell brings snow to the north and east, and RÚV reports a possible high-pressure system around New Year's Eve.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="north westfjords">
             <a href="article-2026-12-28-holtavorduheidi-closed-westfjords-icy-roads-herjolfur-cancels.html">
               <p class="kicker">West and Northwest Iceland, Westfjords, Westman Islands · 28 December 2026</p>
               <h2>Iceland road conditions: Holtavörðuheiði shut by police amid ice and wind, Westfjords roads very slippery, Herjólfur drops first sailing</h2>
               <p class="summary">Police have closed Holtavörðuheiði, the Route 1 pass between West and North Iceland, with ice widespread in the northwest, while very slippery roads are reported across the Westfjords and the Westman Islands ferry has cancelled its first sailing.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="reykjanes">
             <a href="article-2026-12-28-grindavik-svartsengi-evacuation-sirens-test-wednesday.html">
               <p class="kicker">Reykjanes · 28 December 2026</p>
               <h2>Grindavík: planned test of evacuation sirens in the town and at Svartsengi set for 11:00 on Wednesday 30 December</h2>
               <p class="summary">SafeTravel says evacuation alarms in Grindavík and at Svartsengi are due to sound in a planned test at 11:00 GMT on Wednesday 30 December. The notice announces a scheduled test, not an alert.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="capital south">
             <a href="article-2026-12-27-late-december-sunrise-iceland-short-days.html">
               <p class="kicker">Reykjavík and South Iceland · 27 December 2026</p>
               <h2>Late December sunrise in Iceland: planning around a 4-hour day</h2>
               <p class="summary">Late December sunrise in Reykjavík comes after 11 AM, with about 4 hours of daylight. Plan Golden Circle, South Coast and northern lights trips on short days.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="capital">
             <a href="article-2026-12-24-straeto-capital-region-bus-fare-increase-january-2027.html">
               <p class="kicker">Capital Region · 24 December 2026</p>
               <h2>Iceland travel costs: Strætó raises fares on Reykjavík capital-region buses from 4 January 2027</h2>
               <p class="summary">Iceland travel: Strætó raises fares on capital-region buses in Reykjavík from Monday 4 January 2027, with a single ticket going from ISK 690 to ISK 700.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="events-and-culture" data-mf-regions="capital">
             <a href="article-2026-12-24-reykjavik-most-christmassy-house-salthamrar-1.html">
               <p class="kicker">Capital Region · 24 December 2026</p>
               <h2>Iceland in December: Reykjavík names Salthamrar 1 in Grafarvogur its most Christmassy house for 2026</h2>
               <p class="summary">Iceland in December: Reykjavík has picked Salthamrar 1, a Grafarvogur home, as its most Christmassy house for 2026, after residents sent 12 nominations.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="all">
             <a href="article-2026-12-24-imo-expands-christmas-day-alerts-five-yellow-warnings.html">
               <p class="kicker">Countrywide · 24 December 2026</p>
               <h2>Iceland weather: Met Office has five yellow warnings in place for Christmas Day, including a northwest blizzard</h2>
               <p class="summary">Iceland weather: the Met Office has five yellow warnings in place for Christmas Day, from southwest gales in the southeast to a blizzard in the northwest.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="south">
             <a href="article-2026-12-24-herjolfur-extends-thorlakshofn-switch-through-christmas-day.html">
               <p class="kicker">South · 24 December 2026</p>
               <h2>Westman Islands ferry: Herjólfur keeps Þorlákshöfn as its port on Christmas Day, with late sailings cancelled</h2>
               <p class="summary">Westman Islands ferry: Herjólfur uses Þorlákshöfn again on Christmas Day, leaving Vestmannaeyjar at 09:30, and the 22:00 and 23:15 sailings are cancelled.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="all">
             <a href="article-2026-12-24-christmas-eve-supermoon-closest-full-moon-2026.html">
               <p class="kicker">Countrywide · 24 December 2026</p>
               <h2>Christmas in Iceland: the Christmas Eve supermoon, the closest full Moon of 2026</h2>
               <p class="summary">Christmas in Iceland: the Christmas Eve supermoon reached full phase at 01:28 GMT, with its closest approach at 08:30 GMT, just 356,729 km away, despite cloud.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="south">
             <a href="article-2026-12-16-svinafellsjokull-uncertainty-phase-stay-off-glacier.html">
               <p class="kicker">South · 16 December 2026</p>
               <h2>Svínafellsjökull: uncertainty phase declared, stay off the glacier</h2>
               <p class="summary">Svínafellsjökull: Civil Protection has declared an uncertainty phase because a slope above the glacier is moving, and asks people to stay off the glacier.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="capital">
             <a href="article-2026-12-16-pottaskefill-fifth-yule-lad.html">
               <p class="kicker">Reykjavík · 16 December 2026</p>
               <h2>Yule Lads: Pottaskefill, the pot scraper, is due on 16 December</h2>
               <p class="summary">Yule Lads: Pottaskefill, the pot scraper and fifth of the thirteen, is due on 16 December, says the Grapevine. The National Museum lists visits at 11:00.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="all">
             <a href="article-2026-12-16-northerly-light-snow-north-frost-to-weekend.html">
               <p class="kicker">Countrywide · 16 December 2026</p>
               <h2>Iceland weather: northerly and frost to the weekend, snow in the north</h2>
               <p class="summary">Iceland weather: the Met Office expects a northerly to the weekend, snow showers in the north, a drier south and frost, with an outlook of milder air on Sunday.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="north">
             <a href="article-2026-12-16-jokulsa-a-fjollum-bridge-no-new-weight-limits.html">
               <p class="kicker">North · 16 December 2026</p>
               <h2>Ring Road bridge at Jökulsá á Fjöllum: no new weight limits</h2>
               <p class="summary">Iceland Ring Road: Vegagerðin says the Jökulsá á Fjöllum bridge needs no extra weight limits after a lorry damaged a cable on 10 December. Repairs are planned.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="south">
             <a href="article-2026-12-16-herjolfur-timetable-from-thursday.html">
               <p class="kicker">South · 16 December 2026</p>
               <h2>Westman Islands ferry: Herjólfur back on its timetable from Thursday</h2>
               <p class="summary">Westman Islands ferry: Herjólfur sails to Landeyjahöfn on its timetable from Thursday 17 December, seven departures each way, and expects higher waves Sunday.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="all">
             <a href="article-2026-12-16-aurora-outlook-kp4-early-thursday.html">
               <p class="kicker">Countrywide · 16 December 2026</p>
               <h2>Northern lights Iceland: NOAA expects Kp 4 early Thursday, no storm</h2>
               <p class="summary">Northern lights in Iceland: NOAA expects Kp to peak at 4 between 00:00 and 03:00 GMT on Thursday 17 December, with no storm. Cloud decides what you may see.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="capital">
             <a href="article-2026-12-16-arnarnesvegur-final-phase-formally-inaugurated.html">
               <p class="kicker">Capital area · 16 December 2026</p>
               <h2>Iceland news: final phase of Arnarnesvegur formally inaugurated</h2>
               <p class="summary">Iceland news: Vegagerðin says the last phase of Arnarnesvegur in the Reykjavík area was formally inaugurated on 15 December. Traffic has used it since October.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="all">
             <a href="article-2026-12-15-what-were-hearing-december.html">
               <p class="kicker">Iceland · 15 December 2026</p>
               <h2>Iceland in December: pool rules, winter roads and a planned whaling bill</h2>
               <p class="summary">Iceland in December: Reykjavík pool shower rules, winter driving advice and a planned February bill to revise the whaling law, from official sources.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="all">
             <a href="article-2026-12-15-thvorusleikir-fourth-yule-lad-national-museum.html">
               <p class="kicker">Iceland · 15 December 2026</p>
               <h2>Yule Lads: Þvörusleikir, the spoon licker, is the fourth to arrive</h2>
               <p class="summary">Yule Lads: Þvörusleikir, the spoon licker, is the fourth of the thirteen to come to town. The National Museum hosts a Yule Lad at 11:00 from 12 to 24 December.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="all">
             <a href="article-2026-12-15-olfusa-bridge-tower-rises.html">
               <p class="kicker">Iceland · 15 December 2026</p>
               <h2>Iceland Ring Road: new Ölfusá bridge tower starts to rise near Selfoss</h2>
               <p class="summary">Iceland Ring Road works at Selfoss: the 60 m tower for the new Ölfusá bridge has started to rise, says Vegagerðin, with drones banned over the work area.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="all">
             <a href="article-2026-12-15-husavik-airport-terminal-sale-removal-proposed.html">
               <p class="kicker">Iceland · 15 December 2026</p>
               <h2>Iceland news: Húsavík Airport terminal sale proposed for removal</h2>
               <p class="summary">Iceland news: a budget committee majority proposes removing the Húsavík Airport terminal sale from the 2027 budget bill. Alþingi has not yet voted on it.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="all">
             <a href="article-2026-12-15-heidmork-christmas-market-ellidavatnsbaer.html">
               <p class="kicker">Iceland · 15 December 2026</p>
               <h2>Christmas in Iceland: one more weekend at the Heiðmörk market</h2>
               <p class="summary">Christmas in Iceland: the Heiðmörk market's last Advent weekend is 19 and 20 Dec, 12:00 to 17:00, its organiser says. The Hólmsheiði tree forest ends then too.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="all">
             <a href="article-2026-12-15-colder-wednesday-snow-showers-north.html">
               <p class="kicker">Iceland · 15 December 2026</p>
               <h2>Iceland weather: colder from Wednesday, with snow showers in the north</h2>
               <p class="summary">Iceland weather: IMO expects a northerly on Wednesday, snow showers across the north, the south becoming mostly dry and temperatures near or below freezing.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="events-and-culture" data-mf-regions="reykjanes">
             <a href="article-2026-12-12-yule-lads-land-at-keflavik.html">
               <p class="kicker">Reykjanes · 12 December 2026</p>
               <h2>Yule Lads touch down at Keflavík, with JólAir on the arrivals board</h2>
               <p class="summary">Yule Lads at Keflavík Airport: JólAir arrivals on the boards from 12 December, Stekkjarstaur first, Kertasníkir on Christmas Eve. A festive feature only.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="all">
             <a href="article-2026-12-12-sunday-easterly-storm-eyjafjoll-kjalarnes-hvalfjordur.html">
               <p class="kicker">National · 12 December 2026</p>
               <h2>Iceland weather: Sunday yellow wind warnings, Eyjafjöll and Esja</h2>
               <p class="summary">Iceland weather: IMO yellow wind warnings for Sunday 13 December in South Iceland and Faxaflói, with gusts above 30 m/s near Eyjafjöll, Esja and Hvalfjörður.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="south">
             <a href="article-2026-12-12-southwest-ice-risk-saturday-night.html">
               <p class="kicker">Southwest · 12 December 2026</p>
               <h2>Ice risk on Southwest Iceland roads tonight as rain meets frost</h2>
               <p class="summary">Iceland road conditions: rain on frozen roads could bring glare ice in Southwest Iceland tonight, 12 December, Reykjanesbraut first, then the Ring Road.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="travel" data-mf-regions="east">
             <a href="article-2026-12-12-seydisfjordur-wathneshus-old-school-hotel-plan.html">
               <p class="kicker">East Iceland · 12 December 2026</p>
               <h2>Seyðisfjörður: offer for Wathneshús and Old School, hotel planned</h2>
               <p class="summary">East Iceland: a binding offer was signed for Wathneshús and the Old School in Seyðisfjörður, with early plans for a 45-room hotel wing, local media report.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="reykjanes">
             <a href="article-2026-12-11-svartsengi-uplift-continues.html">
               <p class="kicker">Reykjanes · 11 December 2026</p>
               <h2>Land still rising at Svartsengi, Met Office hazard assessment stands</h2>
               <p class="summary">Iceland volcano update: land keeps rising at Svartsengi, 2 to 3 cm in three months, says the Met Office, whose hazard assessment holds until 5 January 2027.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="travel" data-mf-regions="west">
             <a href="article-2026-12-11-new-bathing-lagoons-planned.html">
               <p class="kicker">West · 11 December 2026</p>
               <h2>Iceland's energy forecast weighs plans for new bathing lagoons</h2>
               <p class="summary">Iceland bathing lagoons: the Orkuspá Íslands energy forecast counts 16 planned lagoons beside 13 operating, and RÚV maps six proposals in West Iceland.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="all">
             <a href="article-2026-12-11-icelandair-pilots-deal-charter-strike-halted.html">
               <p class="kicker">National · 11 December 2026</p>
               <h2>Icelandair and pilots sign deal to 2028, charter strike halted</h2>
               <p class="summary">Icelandair strike: the airline and pilots' union FÍA signed a deal to 31 December 2028. RÚV says the charter strike is postponed, mbl.is says it is called off.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="all">
             <a href="article-2026-12-11-cloudy-friday-strong-east-wind-sunday-afternoon.html">
               <p class="kicker">National · 11 December 2026</p>
               <h2>Iceland weather: cloudy Friday, then a strong east wind on Sunday</h2>
               <p class="summary">Iceland weather on 11 December: cloudy Friday, light winds, then fronts bring a strong east and southeast wind, rain or sleet and milder air on Sunday.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="travel" data-mf-regions="all">
             <a href="article-2026-12-10-vakinn-certification-discontinued.html">
               <p class="kicker">National · 10 December 2026</p>
               <h2>Vakinn tourism certification to be phased out by 1 July 2028</h2>
               <p class="summary">Vakinn certification: the Icelandic Tourist Board says tourism certification stops by 1 July 2028, with one-year renewals for some existing certificates.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="south">
             <a href="article-2026-12-10-svinafellsheidi-status-dec-9.html">
               <p class="kicker">South · 10 December 2026</p>
               <h2>Svínafellsheiði moving slowly, Svínafellsjökull trips not recommended</h2>
               <p class="summary">Svínafellsheiði: the Met Office's 9 December note does not recommend Svínafellsjökull trips for now and reports power and communication faults at two stations.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="all">
             <a href="article-2026-12-10-icelandair-pilots-strike-notice-friday.html">
               <p class="kicker">National · 10 December 2026</p>
               <h2>Icelandair pilots' strike still set for Friday, cabin crew back them</h2>
               <p class="summary">Icelandair pilots' strike: FÍA's notice is still set for Friday 11 December from 00:01 GMT, for charter flights, and RÚV says cabin crew back the pilots.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="events-and-culture" data-mf-regions="south">
             <a href="article-2026-12-10-fludir-christmas-tractor-parade.html">
               <p class="kicker">South · 10 December 2026</p>
               <h2>Christmas in Iceland: decorated tractors parade through Flúðir</h2>
               <p class="summary">Christmas in Iceland: RÚV says decorated tractors paraded through Flúðir on 9 December, in what it calls Iceland's first such parade, with hot chocolate.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="events-and-culture" data-mf-regions="westfjords">
             <a href="article-2026-12-09-westfjords-advent-heritage-museum-isafjordur.html">
               <p class="kicker">Westfjords · 9 December 2026</p>
               <h2>Christmas shop and exhibition at the Westfjords museum in Ísafjörður</h2>
               <p class="summary">Westfjords Heritage Museum, Ísafjörður: Christmas shop and exhibition on 12, 13, 19 and 20 December from 13:00 to 17:00, plus shop hours on two Thursdays.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="south">
             <a href="article-2026-12-09-svinafellsheidi-rockslide-hazard-assessment.html">
               <p class="kicker">South · 9 December 2026</p>
               <h2>Svínafellsheiði rockslide: what the Met Office assessment says</h2>
               <p class="summary">Svínafellsheiði rockslide: the Met Office explains its June 2025 hazard assessment. Not a new event; its 9 December update says slow movement continues.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="all">
             <a href="article-2026-12-09-icelandair-pilots-charter-strike-friday.html">
               <p class="kicker">National · 9 December 2026</p>
               <h2>Icelandair pilots' strike due Friday, covering charter flights</h2>
               <p class="summary">Icelandair pilots' strike: FÍA says the strike it postponed now starts at 00:01 on Friday 11 December and covers charter flights, as RÚV and Icelandair say.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="all">
             <a href="article-2026-12-08-wednesday-bright-cold-northern-lights-forecast.html">
               <p class="kicker">National · 8 December 2026</p>
               <h2>Northern lights forecast for Iceland: global Kp 3.67 on Wednesday</h2>
               <p class="summary">Northern lights forecast for Iceland: NOAA expects a global Kp of 3.67 on Wednesday evening, below storm level. Nobody can promise an aurora; check vedur.is.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="travel" data-mf-regions="capital south north reykjanes">
             <a href="article-2026-12-08-iceland-itinerary-landing-day-lagoons.html">
               <p class="kicker">Capital, Reykjanes, South, North · 8 December 2026</p>
               <h2>What we're hearing: Iceland itinerary talk on lagoons and backtracking</h2>
               <p class="summary">Iceland itinerary talk on public forums: a lagoon on landing day, two-day tours to stop backtracking, plus Reykjavík pool and airport bus prices checked.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="travel" data-mf-regions="all">
             <a href="article-2026-12-08-bathing-lagoon-vat-24-percent-tax-bill.html">
               <p class="kicker">National · 8 December 2026</p>
               <h2>Lagoon entry VAT rise to 24% reaches second reading in Iceland</h2>
               <p class="summary">Lagoon entry VAT in Iceland: the plan to raise it from 11 to 24 percent reached Alþingi's second reading on 8 December. All three minorities oppose it.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="capital south east">
             <a href="article-2026-12-06-windy-wet-sunday-gusts-vatnajokull.html">
               <p class="kicker">South, Capital, East · 6 December 2026</p>
               <h2>Wind eases on Sunday, then rain or sleet in the south on Monday</h2>
               <p class="summary">Icelandic Met Office: gusts south of Vatnajökull until Sunday evening, then breaking cloud, a frosty Monday morning and rain or sleet in the south by evening.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="south">
             <a href="article-2026-12-06-svinafellsjokull-met-office-advice.html">
               <p class="kicker">South · 6 December 2026</p>
               <h2>Icelandic Met Office advises against Svínafellsjökull trips for now</h2>
               <p class="summary">The Icelandic Met Office advises against going onto Svínafellsjökull for the time being, citing slow movement in the slope above it. Read its 1 December update.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="capital south north">
             <a href="article-2026-12-06-reykjavik-weather-frosty-monday-rain.html">
               <p class="kicker">Capital, South, North · 6 December 2026</p>
               <h2>Reykjavík weather: a frosty start to Monday, then rain by evening</h2>
               <p class="summary">Reykjavík weather for Monday, 7 December: frost and light winds in the morning, cloud after midday and rain by evening, says the Icelandic Met Office.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="events-and-culture" data-mf-regions="south">
             <a href="article-2026-12-06-jokulsarlon-advent-weekends-vatnajokull-np.html">
               <p class="kicker">South · 6 December 2026</p>
               <h2>Coffee by the fire: Advent weekends at Jökulsárlón in December</h2>
               <p class="summary">Vatnajökull National Park has coffee by the fire at the Jökulsárlón glacier lagoon on Advent weekends until 20 December, plus Christmas events at Skaftárstofa.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="events-and-culture" data-mf-regions="capital">
             <a href="article-2026-12-06-arbaer-open-air-museum-christmas-programme.html">
               <p class="kicker">Capital · 6 December 2026</p>
               <h2>Christmas at Árbær Open Air Museum, Sundays 13 and 20 December</h2>
               <p class="summary">Árbær Open Air Museum in Reykjavík holds its Christmas programme on Sundays 13 and 20 December, 13:00 to 16:00, with Yule Lads, candle making and a tree dance.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="events-and-culture" data-mf-regions="capital reykjanes">
             <a href="article-2026-12-05-where-to-meet-the-yule-lads.html">
               <p class="kicker">Reykjavík, Reykjanes · 5 December 2026</p>
               <h2>Where to meet Iceland's 13 Yule Lads this December, from the airport to the museums</h2>
               <p class="summary">Iceland's Christmas has 13 mischievous Yule Lads instead of one Santa, and this December there are several places to meet them.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="west">
             <a href="article-2026-12-05-snaefellsnes-road-54-unpaved-winter.html">
               <p class="kicker">West · 5 December 2026</p>
               <h2>Part of Road 54 on Snæfellsnes will stay unpaved this winter, limit cut to 50 km/h</h2>
               <p class="summary">Drivers heading out to the Snæfellsnes peninsula will find a slower, gravel stretch on Snæfellsnesvegur (Road 54) this winter.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="north east westfjords">
             <a href="article-2026-12-05-november-weather-snow-review.html">
               <p class="kicker">Westfjords, North, East · 5 December 2026</p>
               <h2>Iceland's November swung from a 12°C thaw to a blizzard and ended calm and cold</h2>
               <p class="summary">November swung between extremes, according to a monthly overview the Icelandic Met Office published on 2 December, from warm spells and thaw to winter storms.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="south">
             <a href="article-2026-12-05-herjolfur-sails-to-thorlakshofn.html">
               <p class="kicker">South · 5 December 2026</p>
               <h2>Herjólfur moves Westman Islands sailings to Þorlákshöfn until further notice</h2>
               <p class="summary">The ferry operator Herjólfur said in a passenger notice dated 3 December that the ship would sail to and from Þorlákshöfn until further notice.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="safety-and-roads" data-mf-regions="north">
             <a href="article-2026-12-05-fljotagong-tunnel-siglufjordur.html">
               <p class="kicker">North · 5 December 2026</p>
               <h2>Fljótagöng tunnel report open for comment until 15 January</h2>
               <p class="summary">A planned tunnel on the road into Siglufjörður has moved a step closer. Comments on the impact assessment report can be sent until 15 January 2027.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="all">
             <a href="article-2026-12-05-draft-traffic-law-street-racing-child-seats.html">
               <p class="kicker">All Iceland · 5 December 2026</p>
               <h2>Iceland drafts tougher traffic rules on racing, police radar jammers and child seats</h2>
               <p class="summary">Iceland's Ministry of Infrastructure has published a draft bill to amend the Traffic Act, and it is now in public consultation.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="capital">
             <a href="article-2026-12-05-christmas-city-reykjavik-weekend.html">
               <p class="kicker">Reykjavík · 5 December 2026</p>
               <h2>Markets, a City Hall forest and late skating fill Reykjavík's Christmas City this weekend</h2>
               <p class="summary">Reykjavík is in Advent mode. The City of Reykjavík says most of its Christmas City events fall on weekends and in the last days before Christmas.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="capital">
             <a href="article-riff.html">
               <p class="kicker">Reykjavík · 16 September 2026</p>
               <h2>RIFF ran from 24 September to 4 October 2026</h2>
               <p class="summary">The Reykjavík International Film Festival ran from 24 September to 4 October 2026 at Háskólabíó and the Nordic House.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="north">
             <a href="article-north.html">
               <p class="kicker">North · 16 September 2026</p>
               <h2>Northern lights in December, and an August bridge plan that has passed</h2>
               <p class="summary">December nights in the north are dark enough for the aurora. Confirm the road on umferdin.is the morning you drive.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="weather" data-mf-regions="south">
             <a href="article-fimmvorduhals.html">
               <p class="kicker">South · 16 September 2026</p>
               <h2>Fimmvörðuháls: a September 2026 trail warning to check again</h2>
               <p class="summary">A September 2026 SafeTravel warning about the Fimmvörðuháls trail. That alert page is offline. Check safetravel.is before you go.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="reykjanes">
             <a href="article-reykjanes.html">
               <p class="kicker">Reykjanes · 15 September 2026</p>
               <h2>Svartsengi is still rising, and the hazard map runs to 5 January 2027</h2>
               <p class="summary">The Icelandic Meteorological Office hazard map for Svartsengi, issued 30 September 2026, runs until 5 January 2027.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="south">
             <a href="article-south.html">
               <p class="kicker">South · 1 September 2026</p>
               <h2>Múlakvísl on 1 September: gas above limits at the riverbank</h2>
               <p class="summary">As of 1 September 2026, IMO reported gas above health limits at Múlakvísl. This page has no later reading.</p>
             </a>
           </li>
-          <li>
-            <a href="article-gilsi.html">
-              <p class="kicker">National · 24 August 2026</p>
-              <h2>Gilsi Sigvaldason is putting Iceland's tours in front of the world</h2>
-              <p class="summary">Sponsored profile of Gilsi Sigvaldason, President of EvolveX360 Iceland and publisher of Iceland365.</p>
-            </a>
-          </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="north">
             <a href="article.html">
               <p class="kicker">North · 23 August 2026</p>
               <h2>Húsavík is five hours. From Reykjavík, that is an overnight</h2>
               <p class="summary">Húsavík is about five hours each way from Reykjavík, so it is an overnight rather than a day trip.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="events-and-culture" data-mf-regions="capital">
             <a href="article-reykjavik.html">
               <p class="kicker">Reykjavík · 23 August 2026</p>
               <h2>From the summer: downtown after Culture Night's 240th birthday</h2>
               <p class="summary">Archive of Reykjavík Culture Night on 22 August 2026, the capital's 240th anniversary day.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="westfjords">
             <a href="article-westfjords.html">
               <p class="kicker">Westfjords · 12 August 2026</p>
               <h2>Látrabjarg had Iceland's longest totality on 12 August</h2>
               <p class="summary">Archive of the 12 August 2026 eclipse at Látrabjarg. The Westfjords Way is a 950 km route, so plan to stay overnight.</p>
             </a>
           </li>
-          <li>
+          <li data-mf-category="business-and-local-news" data-mf-regions="west">
             <a href="article-west.html">
               <p class="kicker">West · 12 August 2026</p>
               <h2>Eclipse one-way rules were 12 August. Snæfellsnes lists ordinary hours</h2>
@@ -637,6 +628,22 @@
           </li>
         </ol>
         <!-- /BUILD:NEWS -->
+        <p id="mf-news-status" role="status" aria-live="polite"></p>
+        <div class="mf-news-empty" hidden><p>No stories match these filters.</p><button type="button" class="mf-news-clear">Clear filters</button></div>
+        <button type="button" id="mf-news-more">Load more</button>
+        <!-- BUILD:NEWS-PROMOS -->
+        <section id="mf-news-promos">
+          <h2>Tour picks from our desk</h2>
+          <article class="mf-promo-card">
+            <p class="mf-pick">Our desk's pick</p>
+            <p class="partner-note">Partner link</p>
+            <h3><a href="article-2026-12-31-sylvia-northern-lights-small-group-hot-cocoa.html">Our desk's pick (Partner link): a small group northern lights evening with hot cocoa and photos</a></h3>
+            <p>Our desk's pick, a Partner link: a four-hour small group northern lights tour with hot cocoa and photos, in a minibus of up to 19 guests, from the capital area.</p>
+          </article>
+        </section>
+        <!-- /BUILD:NEWS-PROMOS -->
+        <p class="byline-note">Stories are AI-drafted from cited sources. Persona bylines are AI.</p>
+      <div class="mf-ad-target"></div>
       </article>
       <aside class="rail">
         <aside class="ad-unit ad-half ad-flora" aria-label="Advertisement 3">
@@ -815,11 +822,12 @@
       </div>
     </div>
   </footer>
-  <script src="js/site.js?v=07d81a81f9"></script>
-  <script src="js/ads.js?v=1c3ed76507"></script>
-  <script src="js/ad-plan.js?v=c9425577e9"></script>
-  <script src="js/chat.js?v=5b452297ab"></script>
-  <script src="js/dwell.js?v=91f6a6f449"></script>
+  <script src="js/site.js?v=68b7246484"></script>
+  <script src="js/ads.js?v=bd389c02ef"></script>
+  <script src="js/ad-plan.js?v=52dd1ba12c"></script>
+  <script src="js/chat.js?v=fa404cd802"></script>
+  <script src="js/dwell.js?v=a5078cee2a"></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
+  <script src="js/mobile-fixes.js?v=8629e7872b"></script>
 </body>
 </html>

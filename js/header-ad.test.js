@@ -18,7 +18,7 @@ var buildNews = read("scripts/build-news.js");
 var pageAds = read("css/page-ads.css");
 var siteCss = read("css/site.css");
 
-assert.ok(news.indexOf('class="has-takeover takeover-flora has-header-ad"') !== -1, "news.html body has has-header-ad");
+assert.ok(news.indexOf("has-header-ad") !== -1, "news.html body has has-header-ad");
 assert.ok(news.indexOf('data-ad-plan="page"') !== -1, "news.html keeps data-ad-plan=page");
 assert.ok(/href="css\/header-ad\.css(?:\?v=[0-9a-f]+)?"/.test(news), "news.html loads header-ad.css");
 assert.ok(news.indexOf('css/page-ads.css') < news.indexOf('css/header-ad.css'), "header-ad.css follows page-ads.css");
@@ -30,7 +30,7 @@ assert.ok(headerMatch, "news.html has header.site-hd");
 var header = headerMatch[1];
 var barAt = header.indexOf('<div class="hd-bar">');
 var adAt = header.indexOf('<div class="ad-lb-slot header-ad">');
-var navAt = header.indexOf('<nav class="hd-nav">');
+var navAt = header.indexOf('<nav class="hd-nav"');
 assert.ok(barAt !== -1 && adAt !== -1 && navAt !== -1, "header has masthead, header ad, and nav");
 assert.ok(barAt < adAt && adAt < navAt, "header ad sits between .hd-bar and .hd-nav");
 assert.ok(header.indexOf('aria-label="Advertisement 2"') !== -1, "moved slot keeps Advertisement 2");
@@ -65,7 +65,7 @@ assert.ok(css.indexOf("clip-path: inset(0 0 -300px 0)") !== -1, "search dropdown
 assert.ok(css.indexOf("pointer-events: none") !== -1, "collapsed header chrome does not steal clicks");
 
 assert.ok(js.indexOf("(function () {") !== -1, "header-ad.js is an IIFE");
-assert.ok(!/\bwindow\.[A-Za-z]/.test(js.replace(/window\.(scrollY|addEventListener|getComputedStyle|innerHeight|scrollTo)/g, "")), "header-ad.js sets no globals");
+assert.ok(!/\bwindow\.[A-Za-z]/.test(js.replace(/window\.(scrollY|addEventListener|getComputedStyle|innerHeight|innerWidth|scrollTo)/g, "")), "header-ad.js sets no globals");
 assert.ok(js.indexOf('{ passive: true }') !== -1, "scroll listener is passive");
 assert.ok(js.indexOf("requestAnimationFrame") !== -1, "updates are rAF-coalesced");
 assert.ok(js.indexOf('"resize"') !== -1 && js.indexOf('"pageshow"') !== -1, "resize and pageshow remeasure");

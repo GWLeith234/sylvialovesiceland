@@ -69,8 +69,10 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
   <link rel="stylesheet" href="css/story-card.css?v=40856a212b">
 <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
 <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=5d59c16adb">
+  <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
 </head>
-<body class="has-takeover takeover-flora story-page">
+<body class="has-takeover takeover-flora story-page mf">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -91,7 +93,12 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
+        <button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="mf-site-nav"><span></span><span></span><span></span></button>
         <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>
+        <a class="mf-hd-it" href="index.html#iceland-today"><span>Iceland</span> <span>Today</span></a>
+        <button type="button" class="mf-search" aria-label="Search" aria-expanded="false" aria-controls="hd-search-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+        <a class="mf-book" href="index.html#book"><span>Book</span> <span>tours</span></a>
+        
         <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>
         <div class="hd-right">
           <a class="hd-acct" href="#">Sign in</a>
@@ -102,7 +109,7 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         </div>
       </div>
     </div>
-    <nav class="hd-nav">
+    <nav class="hd-nav" id="mf-site-nav">
       <div class="inner">
         <a href="index.html">Home</a>
         <a href="index.html" class="on">News</a>
@@ -111,6 +118,8 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
         <a href="directory/">Directory</a>
+        <a class="mf-nav-tours" href="directory/category/tours/">Tours</a>
+        
         <a href="index.html#book">Book today</a>
         <div class="nav-tools">
           <span class="heart" aria-hidden="true">♥</span>
@@ -134,6 +143,7 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <p>IMO's texts fit that picture. Its capital area text, issued at 15:45 GMT, has a light easterly and cloud until evening, then a little sleet or rain, at 0 to 4°C. The land forecast of 15:44 GMT expects light wet weather in the southwest this evening, with temperatures around freezing.</p>
         <p>We have not read the warning on umferdin.is itself. Neither Vegagerðin's news feed nor SafeTravel's alerts list carried it at 16:44 GMT. IMO's warnings feed lists two yellow wind warnings, both for Sunday evening, one for South Iceland and one for Faxaflói; none covers ice tonight.</p>
         <p>More: <a href="roads.html">roads</a>. <strong>Before you drive tonight:</strong> check umferdin.is/en for live road conditions.</p>
+        <div class="mf-tour-prompt"><p>Planning your trip?</p><button type="button" data-mf-tour-chat>Ask Sylvia to suggest a tour</button><a class="mf-cta" href="https://gilsi.tourdesk.is/Tour" target="_blank" rel="noopener sponsored">Browse tours to book</a><span class="partner-note">Partner link</span></div>
         <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>Icelandic Met Office (Veðurstofa Íslands): forecaster note "Gengur í hvassa austanátt seinnipartinn á morgun, sunnudag", 16:05 GMT (<a href="https://www.vedur.is/vaktin/gengur-i-hvassa-austanatt-seinnipartinn-a-morgun,-sunnudag/" target="_blank" rel="noopener">vedur.is: gengur i hvassa austanatt seinnipartinn a morgun, sunnudag</a>); forecast texts of 12 December 2026, capital area 15:45 GMT and land 15:44 GMT (<a href="https://xmlweather.vedur.is/?op_w=xml&amp;type=txt&amp;lang=is&amp;view=xml&amp;ids=2;3;5;6;7" target="_blank" rel="noopener">xmlweather.vedur.is</a>); active warnings feed (<a href="https://api.vedur.is/cap/v1/capbroker/active/feed/met" target="_blank" rel="noopener">api.vedur.is</a>). mbl.is, "Vara við frostrigningu og flughálku suðvestan til", 15:47 GMT (<a href="https://www.mbl.is/frettir/innlent/2026/12/12/vara_vid_frostrigningu_og_flughalku/" target="_blank" rel="noopener">mbl.is: vara vid frostrigningu og flughalku</a>). RÚV, "Varað við flughálku suðvestanlands í kvöld", 14:34 GMT (<a href="https://www.ruv.is/frettir/innlent/2026-12-12-varad-vid-flughalku-sudvestanlands-i-kvold-495799/" target="_blank" rel="noopener">ruv.is: 2026 12 12 varad vid flughalku sudvestanlands i kvold 495799</a>). Vegagerðin news feed (<a href="https://www.vegagerdin.is/rss.xml" target="_blank" rel="noopener">vegagerdin.is</a>) and SafeTravel alerts (<a href="https://safetravel.is/wp-json/wp/v2/alert" target="_blank" rel="noopener">safetravel.is: alert</a>), checked. Read 16:42 GMT and re-read 16:44 GMT 12 December 2026. IMO data used under CC BY 4.0. Summarised and translated from Icelandic by Iceland365.</li></ul></div>
       </article>
       <aside class="rail">
@@ -299,11 +309,12 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
       </div>
     </div>
   </footer>
-  <script src="js/site.js?v=07d81a81f9"></script>
-  <script src="js/ads.js?v=1c3ed76507"></script>
-  <script src="js/story-layout.js?v=9896087cf5"></script>
-  <script src="js/chat.js?v=5b452297ab"></script>
-  <script src="js/dwell.js?v=91f6a6f449"></script>
+  <script src="js/site.js?v=68b7246484"></script>
+  <script src="js/ads.js?v=bd389c02ef"></script>
+  <script src="js/story-layout.js?v=93111a924f"></script>
+  <script src="js/chat.js?v=fa404cd802"></script>
+  <script src="js/dwell.js?v=a5078cee2a"></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
+  <script src="js/mobile-fixes.js?v=8629e7872b"></script>
 </body>
 </html>

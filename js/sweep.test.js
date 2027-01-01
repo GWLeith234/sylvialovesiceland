@@ -43,7 +43,7 @@ assert.ok(weather.indexOf('max-width: 990px') !== -1, "tablet weather label is s
   assert.ok(/<script src="js\/header-ad\.js(?:\?v=[0-9a-f]+)?" defer><\/script>/.test(t), f + " loads header-ad.js");
   var header = (t.match(/<header class="site-hd">([\s\S]*?)<\/header>/) || [])[1] || "";
   assert.ok(header.indexOf('<div class="hd-bar">') < header.indexOf('<div class="ad-lb-slot header-ad">'), f + " ad follows masthead");
-  assert.ok(header.indexOf('<div class="ad-lb-slot header-ad">') < header.indexOf('<nav class="hd-nav">'), f + " ad sits above nav");
+  assert.ok(header.indexOf('<div class="ad-lb-slot header-ad">') < header.indexOf('<nav class="hd-nav"'), f + " ad sits above nav");
   var after = t.slice(t.indexOf("</header>"));
   var regionAt = after.indexOf('<nav class="region-bar"');
   var mainAt = after.indexOf("<main");
@@ -89,7 +89,8 @@ assert.ok(siteCss.indexOf(".zone-banner { height: 260px; }") !== -1, "mobile reg
 assert.ok(read("css/directory.css").indexOf(".dir-cat-pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))") !== -1, "directory category chips use width-locked grid columns");
 assert.ok(read("directory/index.html").indexOf("minmax(min(100%,240px),1fr)") !== -1, "directory home inlines the chip grid before first paint");
 assert.ok(read("css/safetravel-alert.css").indexOf("st-alert-date") !== -1, "alert dates stay on one line");
-assert.ok(read("js/ga.js").indexOf("max-height:64px") !== -1, "mobile consent banner stays at most 64px");
+assert.ok(read("js/ga.js").indexOf("Optional analytics cookies.") !== -1, "mobile consent banner uses the short optional cookies line");
+assert.ok(read("css/mobile-fixes.css").indexOf("max-height: none") !== -1, "mobile consent banner is no longer clamped");
 assert.ok(read("article-reykjavik.html").indexOf("has-header-ad") !== -1, "Culture Night archive has the Option C header ad");
 assert.ok(read("js/ads.js").indexOf("(gutter - 20) / 283") !== -1, "left house art is scaled to the measured 283px logo width");
 assert.ok(storyCss.indexOf("body.story-page.takeover-house .takeover-mark { display: none; }") !== -1, "story wallpaper labels do not cover the scaled logo");

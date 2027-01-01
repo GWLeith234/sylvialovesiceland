@@ -69,8 +69,10 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
   <link rel="stylesheet" href="css/story-card.css?v=40856a212b">
 <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
 <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=5d59c16adb">
+  <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
 </head>
-<body class="has-takeover takeover-flora story-page">
+<body class="has-takeover takeover-flora story-page mf">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -91,7 +93,12 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
+        <button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="mf-site-nav"><span></span><span></span><span></span></button>
         <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>
+        <a class="mf-hd-it" href="index.html#iceland-today"><span>Iceland</span> <span>Today</span></a>
+        <button type="button" class="mf-search" aria-label="Search" aria-expanded="false" aria-controls="hd-search-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+        <a class="mf-book" href="index.html#book"><span>Book</span> <span>tours</span></a>
+        
         <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>
         <div class="hd-right">
           <a class="hd-acct" href="#">Sign in</a>
@@ -102,7 +109,7 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         </div>
       </div>
     </div>
-    <nav class="hd-nav">
+    <nav class="hd-nav" id="mf-site-nav">
       <div class="inner">
         <a href="index.html">Home</a>
         <a href="index.html" class="on">News</a>
@@ -111,6 +118,8 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
         <a href="directory/">Directory</a>
+        <a class="mf-nav-tours" href="directory/category/tours/">Tours</a>
+        
         <a href="index.html#book">Book today</a>
         <div class="nav-tools">
           <span class="heart" aria-hidden="true">♥</span>
@@ -133,6 +142,7 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <p>The buyer is Artfarm, an art and hospitality company owned by a Swiss couple, according to mbl.is and the East Iceland news site Austurfrétt. The reports name different signatories: mbl.is says the municipal manager signed the offer, while Austurfrétt says Artfarm's owners signed for the purchase. The ISK 150 million figure comes from mbl.is alone.</p>
         <p>Austurfrétt describes the plans. Wathneshús, built in 1894 and due to be moved within the town, would become a centre for the artist Dieter Roth, with space for researchers, a visiting artist, a bookshop and a bar. The Old School, built in 1907, would get two restaurants, a café, a bar, a sauna and public spaces, plus a new wing with 45 rooms.</p>
         <p>These are early plans, not a finished hotel. Austurfrétt says Artfarm told the meeting its ideas could still change. It quotes a build time of 2 to 3 years for the hotel, and mbl.is expects the project to take several years. Neither gives a date for guests. Múlaþing's news page had no notice about the sale when we re-read it at 07:51 GMT. More: <a href="region-east.html">East Iceland</a>.</p>
+        <div class="mf-tour-prompt"><p>Planning your trip?</p><button type="button" data-mf-tour-chat>Ask Sylvia to suggest a tour</button><a class="mf-cta" href="https://gilsi.tourdesk.is/Tour" target="_blank" rel="noopener sponsored">Browse tours to book</a><span class="partner-note">Partner link</span></div>
         <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li>mbl.is, "Opna lúxushótel og menningarmiðstöð í bænum", 11 December 2026, 18:33 GMT (<a href="https://www.mbl.is/frettir/innlent/2026/12/11/opna_luxushotel_og_menningarmidstod_i_baenum/" target="_blank" rel="noopener">mbl.is: opna luxushotel og menningarmidstod i baenum</a>). Austurfrétt, "Uppbygging sem þýðir að minnsta kosti 120 til 150 störf", 11 December 2026, updated 22:14 GMT (<a href="https://austurfrett.is/frettir/uppbygging-sem-thydhir-adh-minnsta-kosti-120-150-stoerf" target="_blank" rel="noopener">austurfrett.is: uppbygging sem thydhir adh minnsta kosti 120 150 stoerf</a>), and "Boða til íbúafundar um fjárfestingu í sögufrægum húsum á Seyðisfirði", 8 December 2026 (<a href="https://austurfrett.is/frettir/bodha-til-ibuafundar-um-fjarfestingu-i-soegufraegum-husum-a-seydhisfirdhi" target="_blank" rel="noopener">austurfrett.is: bodha til ibuafundar um fjarfestingu i soegufraegum husum a seyd</a>). Múlaþing, "Opinn íbúafundur á Seyðisfirði 11. desember", 8 December 2026 (<a href="https://www.mulathing.is/is/frettir/opinn-ibuafundur-a-seydisfirdi-11-desember" target="_blank" rel="noopener">mulathing.is: opinn ibuafundur a seydisfirdi 11 desember</a>). Read 07:45 GMT and re-read 07:51 GMT 12 December 2026. Summarised and translated from Icelandic by Iceland365.</li></ul></div>
       </article>
       <aside class="rail">
@@ -298,11 +308,12 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
       </div>
     </div>
   </footer>
-  <script src="js/site.js?v=07d81a81f9"></script>
-  <script src="js/ads.js?v=1c3ed76507"></script>
-  <script src="js/story-layout.js?v=9896087cf5"></script>
-  <script src="js/chat.js?v=5b452297ab"></script>
-  <script src="js/dwell.js?v=91f6a6f449"></script>
+  <script src="js/site.js?v=68b7246484"></script>
+  <script src="js/ads.js?v=bd389c02ef"></script>
+  <script src="js/story-layout.js?v=93111a924f"></script>
+  <script src="js/chat.js?v=fa404cd802"></script>
+  <script src="js/dwell.js?v=a5078cee2a"></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
+  <script src="js/mobile-fixes.js?v=8629e7872b"></script>
 </body>
 </html>

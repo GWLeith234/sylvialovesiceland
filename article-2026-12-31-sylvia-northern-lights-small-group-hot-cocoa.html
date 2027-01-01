@@ -76,8 +76,10 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
 <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
 <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
 <link rel="stylesheet" href="css/video-embed.css?v=e3fb622847">
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=5d59c16adb">
+  <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
 </head>
-<body class="has-takeover takeover-flora story-page">
+<body class="has-takeover takeover-flora story-page mf">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -98,7 +100,12 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
+        <button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="mf-site-nav"><span></span><span></span><span></span></button>
         <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>
+        <a class="mf-hd-it" href="index.html#iceland-today"><span>Iceland</span> <span>Today</span></a>
+        <button type="button" class="mf-search" aria-label="Search" aria-expanded="false" aria-controls="hd-search-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+        <a class="mf-book" href="index.html#book"><span>Book</span> <span>tours</span></a>
+        
         <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>
         <div class="hd-right">
           <a class="hd-acct" href="#">Sign in</a>
@@ -109,7 +116,7 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         </div>
       </div>
     </div>
-    <nav class="hd-nav">
+    <nav class="hd-nav" id="mf-site-nav">
       <div class="inner">
         <a href="index.html">Home</a>
         <a href="news.html" class="on">News</a>
@@ -118,6 +125,8 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
         <a href="directory/">Directory</a>
+        <a class="mf-nav-tours" href="directory/category/tours/">Tours</a>
+        
         <a href="index.html#book">Book today</a>
         <div class="nav-tools">
           <span class="heart" aria-hidden="true">♥</span>
@@ -133,10 +142,20 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
       <article class="article">
         <p class="kicker">Our desk's pick · 31 December 2026</p>
         <h1>Our desk's pick (Partner link): a small group northern lights evening with hot cocoa and photos</h1>
-        <p class="dek">Our desk's pick for New Year's Eve is a four-hour small group northern lights tour from the capital area, with hot cocoa and free photos on board. Partner link.</p>
+        <p class="dek">Our desk's pick is a four-hour small group northern lights tour from the capital area, with hot cocoa and free photos on board. Partner link.</p>
         <p class="byline">Sylvia · Iceland365 · Thu 31 Dec</p>
         <p class="byline-note">Stories are AI-drafted from cited sources. Persona bylines are AI.</p>
         <figure class="story-card"><div class="type-card" role="img" aria-label="Iceland365 Tours card: Capital Region"><p class="tc-cat">Iceland365 · Tours</p><p class="tc-line">Capital Region</p><p class="tc-sub">31 December 2026</p></div></figure>
+        
+        <div class="mf-booking" data-mf-booking>
+          <div class="mf-booking-labels">
+            <span class="mf-pick">Our desk's pick</span>
+            <span class="partner-note" id="mf-booking-partner">Partner link</span>
+          </div>
+          <p class="mf-booking-title">Northern Lights Small Group Tour with Hot Cocoa and Free Photos</p>
+          <a class="mf-cta" href="https://gilsi.tourdesk.is/Tour/Item/349969/1/northern-lights-small-group-tour-with-hot-cocoa-free-photos?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=northern-lights-hot-cocoa" rel="noopener sponsored" target="_blank" aria-describedby="mf-booking-partner">Check availability and book</a>
+          <p class="partner-note">Iceland365 may earn a commission if you book.</p>
+        </div>
         <p>On the partner site, the listing is a Northern Lights Small Group Tour. Guests are offered hot cocoa, and photos are included.</p>
         <p>The tour starts in the Capital Region and lasts 4 hours. It travels by minibus or car, and the page lists the operator as verified. The group is limited to 19 guests.</p>
         <p>On board, guests get free WiFi, USB charging, blankets of Icelandic wool, hot chocolate and pastries. Collection starts half an hour ahead of the departure time, so travellers should be ready at their chosen pick-up point by then.</p>
@@ -168,7 +187,7 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <p>The tour is not wheelchair or stroller accessible, and infant seats are not available. It runs at night, so warm clothes, a hat, gloves and a scarf are recommended.</p>
         <p class="story-note"><strong>Want help choosing a tour?</strong> Ask Sylvia at <a href="https://iceland365.is/?pwa=1&amp;sylvia=1">Ask Sylvia</a>.</p>
         <p>Related: <a href="index.html#book">Book today</a></p>
-        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://gilsi.tourdesk.is/Tour/Item/349969/1/northern-lights-small-group-tour-with-hot-cocoa-free-photos" target="_blank" rel="noopener">Partner tour page, Northern Lights Small Group Tour with Hot Cocoa and Free Photos</a></li></ul></div>
+        <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://gilsi.tourdesk.is/Tour/Item/349969/1/northern-lights-small-group-tour-with-hot-cocoa-free-photos" target="_blank" rel="noopener sponsored">Partner tour page, Northern Lights Small Group Tour with Hot Cocoa and Free Photos</a> <span class="partner-note">Partner link</span></li></ul></div>
       </article>
       <aside class="rail">
         <div class="wx-now" data-wx-station="1350">
@@ -333,12 +352,13 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
       </div>
     </div>
   </footer>
-  <script src="js/site.js?v=07d81a81f9"></script>
-  <script src="js/ads.js?v=1c3ed76507"></script>
-  <script src="js/story-layout.js?v=9896087cf5"></script>
-  <script src="js/chat.js?v=5b452297ab"></script>
-  <script src="js/dwell.js?v=91f6a6f449"></script>
+  <script src="js/site.js?v=68b7246484"></script>
+  <script src="js/ads.js?v=bd389c02ef"></script>
+  <script src="js/story-layout.js?v=93111a924f"></script>
+  <script src="js/chat.js?v=fa404cd802"></script>
+  <script src="js/dwell.js?v=a5078cee2a"></script>
   <script src="js/video-embed.js?v=16f25c6c46" defer></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
+  <script src="js/mobile-fixes.js?v=8629e7872b"></script>
 </body>
 </html>

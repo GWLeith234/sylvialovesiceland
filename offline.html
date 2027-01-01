@@ -20,10 +20,13 @@
     button{min-height:48px;padding:10px 28px;border:0;border-radius:6px;background:#0A3D38;color:#F7F4EA;font:700 16px "Open Sans",system-ui,Arial,sans-serif;cursor:pointer}
     button:focus-visible{outline:3px solid #0A3D38;outline-offset:3px}
   </style>
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=5d59c16adb">
+  <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
 </head>
-<body>
+<body class="mf">
   <main>
     <img class="mark" src="img/pwa/icon-192.png" width="72" height="72" alt="">
+    <img src="sylvia.jpg" alt="" width="40" height="40" hidden>
     <h1>Iceland365</h1>
     <h2>You are offline</h2>
     <p>Iceland365 needs a connection to show the latest stories. Check your connection and try again.</p>
@@ -34,5 +37,10 @@
           <a href="https://x.com/iceland365is" target="_blank" rel="noopener" aria-label="Iceland365 on X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M14.7 10.3 22.4 2h-1.8l-6.7 7.2L8.2 2H2l8.1 11.1L2 22h1.8l7.1-7.6L15.8 22H22l-7.3-11.7zm-2.5 2.7-.8-1.1L4.5 3.3h2.8l5.3 7.1.8 1.1 6.9 9.2h-2.8l-5.3-7.7z"/></svg></a>
     </p>
   </main>
+  <script src="js/mobile-fixes.js?v=8629e7872b"></script>
+  <script src="js/site.js?v=68b7246484"></script>
+  <script src="js/chat.js?v=fa404cd802"></script>
+  <script src="js/mobile-fixes.js?v=8629e7872b"></script>
+  <script>document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#sylvia-bar-btn,[data-open-chat]");if(!t)return;e.preventDefault();var d=document.getElementById("mf-offline-sylvia");if(!d){d=document.createElement("div");d.id="mf-offline-sylvia";d.setAttribute("role","dialog");d.innerHTML="<p>Sylvia needs an internet connection.</p><button type=\"button\">Close</button>";d.querySelector("button").onclick=function(){d.remove();};document.body.appendChild(d);} },true);</script>
 </body>
 </html>

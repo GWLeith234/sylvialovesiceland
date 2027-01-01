@@ -68,8 +68,10 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
   <link rel="stylesheet" href="css/story-card.css?v=40856a212b">
 <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
 <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=5d59c16adb">
+  <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
 </head>
-<body class="has-takeover takeover-flora story-page">
+<body class="has-takeover takeover-flora story-page mf">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -90,7 +92,12 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
+        <button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="mf-site-nav"><span></span><span></span><span></span></button>
         <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>
+        <a class="mf-hd-it" href="index.html#iceland-today"><span>Iceland</span> <span>Today</span></a>
+        <button type="button" class="mf-search" aria-label="Search" aria-expanded="false" aria-controls="hd-search-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+        <a class="mf-book" href="index.html#book"><span>Book</span> <span>tours</span></a>
+        
         <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>
         <div class="hd-right">
           <a class="hd-acct" href="#">Sign in</a>
@@ -101,7 +108,7 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         </div>
       </div>
     </div>
-    <nav class="hd-nav">
+    <nav class="hd-nav" id="mf-site-nav">
       <div class="inner">
         <a href="index.html">Home</a>
         <a href="index.html" class="on">News</a>
@@ -110,6 +117,8 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
         <a href="directory/">Directory</a>
+        <a class="mf-nav-tours" href="directory/category/tours/">Tours</a>
+        
         <a href="index.html#book">Book today</a>
         <div class="nav-tools">
           <span class="heart" aria-hidden="true">♥</span>
@@ -133,6 +142,7 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <p>RÚV also reported that the pilots' collective agreements have been expired since September 2025, and that Icelandair is claiming just over ISK 630 million in damages from FÍA, which rejects the claim. The managing director of the employers' organisation Samtök atvinnulífsins (SA) told RÚV the claim does not help settle the dispute, and that informal meetings have brought no tangible result. RÚV adds that Icelandair's chief executive said on television news earlier this week that the sides had met informally in the past few days.</p>
         <p>This can change before Friday. A settlement or a further postponement would change the picture. At 07:55 GMT, FÍA's website showed no newer post on the strike, and Icelandair's newest release on the pilots was still the one of 19 November.</p>
         <p class="story-note"><strong>If you are flying:</strong> ask the airline about your flight. More: <a href="practical.html">Practical information</a>.</p>
+        <div class="mf-tour-prompt"><p>Planning your trip?</p><button type="button" data-mf-tour-chat>Ask Sylvia to suggest a tour</button><a class="mf-cta" href="https://gilsi.tourdesk.is/Tour" target="_blank" rel="noopener sponsored">Browse tours to book</a><span class="partner-note">Partner link</span></div>
         <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://www.fia.is/frettir-fundagerdir/frettir/" target="_blank" rel="noopener">FÍA, news posts "Verkfallsaðgerðir samþykktar", 12 Nov 2026, and "Boðuðum verkfallsaðgerðum frestað um þrjár vikur", 20 Nov 2026</a> (read 07:55 GMT, 9 Dec 2026)</li><li>Icelandair Group, "Icelandair: Pilots Announce Strike Action", 12 Nov 2026: <a href="https://mfn.se/a/icelandair-group/icelandair-pilots-announce-strike-action" target="_blank" rel="noopener">mfn.se: icelandair pilots announce strike action</a> ; "Icelandair: Pilots postpone strike action", 19 Nov 2026: <a href="https://mfn.se/a/icelandair-group/icelandair-pilots-postpone-strike-action" target="_blank" rel="noopener">mfn.se: icelandair pilots postpone strike action</a> (read 07:55 GMT)</li><li><a href="https://www.ruv.is/frettir/innlent/2026-12-08-skadabotakrafan-ekki-hjalpleg-deilunni-495456/" target="_blank" rel="noopener">RÚV, "Skaðabótakrafan ekki hjálpleg deilunni", published 20:54 GMT on 8 Dec 2026, updated 07:10 GMT on 9 Dec</a> (read 07:55 GMT; media source for the damages claim and the SA remarks)</li><li>Summarised and translated from Icelandic by Iceland365.</li><li><a href="https://www.fia.is/frettir-fundagerdir/frettir/" target="_blank" rel="noopener">Strike postponed to 00:01 on 11 Dec 2026; protocol signed 19 Nov; first due 00:01 on 20 Nov : FÍA post 20 Nov (</a> ) : match</li><li>Members voted for an indefinite strike, only Icelandair/Loftleiðir charter flights for third parties, "taka ekki til áætlunarflugs Icelandair" : FÍA post 12 Nov : match</li><li>Icelandair 12 Nov: "will affect Icelandair's charter operations abroad. The strike will not directly affect Icelandair's passenger network operations."; 19 Nov: Icelandair agreed to the postponement until 00:01 on 11 Dec : MFN : match</li><li>RÚV 8 Dec (article JSON, first published 20:54:17Z, last published 9 Dec 07:10:27Z): "Verkfall er boðað á föstudag. Það snýr að leiguflugi erlendis en ekki áætlunarflugi."; "Samningar flugmanna hafa verið lausir síðan í september 2025"; "rúmar 630 milljónir króna"; "FÍA hafnar kröfunni"; SA remarks; "Í sjónvarpsfréttum í gær sagði Bogi Nils Bogason, forstjóri Icelandair, að deiluaðilar hefðu fundað óformlega síðustu daga" : match</li><li>No newer FÍA post on the strike (latest relevant 20 Nov) and no newer Icelandair pilots release (MFN list newest items: 7 Dec results note, then 27 Nov, 19 Nov, 12 Nov) : match</li><li>Dec 8 public material: SCRIPT-2026-12-08 b6 and upload-text/episode-description.txt say "postponed ... to 00:01 on 11 December" : confirms the 8 Dec version was accurate on the strike</li></ul><p class="rechecked">Sources re-checked 07:55 GMT 9 Dec 2026 (Editor re-fetch: fia.is home and news list, RÚV article JSON, Icelandair releases on MFN, MFN release list).</p></div>
       </article>
       <aside class="rail">
@@ -298,11 +308,12 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
       </div>
     </div>
   </footer>
-  <script src="js/site.js?v=07d81a81f9"></script>
-  <script src="js/ads.js?v=1c3ed76507"></script>
-  <script src="js/story-layout.js?v=9896087cf5"></script>
-  <script src="js/chat.js?v=5b452297ab"></script>
-  <script src="js/dwell.js?v=91f6a6f449"></script>
+  <script src="js/site.js?v=68b7246484"></script>
+  <script src="js/ads.js?v=bd389c02ef"></script>
+  <script src="js/story-layout.js?v=93111a924f"></script>
+  <script src="js/chat.js?v=fa404cd802"></script>
+  <script src="js/dwell.js?v=a5078cee2a"></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
+  <script src="js/mobile-fixes.js?v=8629e7872b"></script>
 </body>
 </html>

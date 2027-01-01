@@ -60,8 +60,10 @@
   <link rel="stylesheet" href="css/newscast.css?v=f1aa181276">
   <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
   <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
+  <link rel="stylesheet" href="css/mobile-fixes.css?v=5d59c16adb">
+  <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
 </head>
-<body class="has-takeover takeover-house" data-ad-plan="v6">
+<body class="has-takeover takeover-house mf" data-ad-plan="v6">
   <!-- Static markup = ad plan 0 (no-JS fallback); js/ad-plan.js rewrites the units per plan. -->
   <div class="takeover-bg" aria-hidden="true" style="background-image:url(img/house/ad-3-evolved-pros-podcast-1920x1200.png)"></div>
   <a class="takeover-hit" data-adv="Evolved Pros" href="https://www.evolvedpros.com/podcast" target="_blank" rel="noopener" aria-label="Advertisement: Evolved Pros podcast"></a>
@@ -70,7 +72,12 @@
   <header class="site-hd">
     <div class="hd-bar">
       <div class="inner">
+        <button type="button" class="hd-burger" aria-label="Menu" aria-expanded="false" aria-controls="mf-site-nav"><span></span><span></span><span></span></button>
         <a class="wordmark" href="index.html" aria-label="Iceland365, News and travel conditions for Iceland"><img src="img/brand/iceland365-A-lockup-light-no-subline.svg" width="495" height="76" alt="Iceland365"><small>News and travel conditions for Iceland</small></a>
+        <a class="mf-hd-it" href="index.html#iceland-today"><span>Iceland</span> <span>Today</span></a>
+        <button type="button" class="mf-search" aria-label="Search" aria-expanded="false" aria-controls="hd-search-panel"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M16 16l5 5"/></svg></button>
+        <a class="mf-book" href="index.html#book"><span>Book</span> <span>tours</span></a>
+        
         <a class="hd-it" href="index.html#iceland-today" aria-label="Iceland Today, the Iceland365 newscast"><img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="622" height="130" alt="Iceland Today"></a>
         <div class="hd-right">
           <a class="ask" href="#" data-open-chat aria-label="Ask Sylvia, your AI travel expert">
@@ -80,7 +87,7 @@
         </div>
       </div>
     </div>
-    <nav class="hd-nav">
+    <nav class="hd-nav" id="mf-site-nav">
       <div class="inner">
         <a href="index.html" class="on">Home</a>
         <a href="news.html">News</a>
@@ -89,6 +96,8 @@
         <a href="practical.html">Info</a>
         <a href="roads.html">Roads</a>
         <a href="directory/">Directory</a>
+        <a class="mf-nav-tours" href="directory/category/tours/">Tours</a>
+        
         <a href="index.html#book">Book today</a>
         <div class="nav-tools">
           <span class="heart" aria-hidden="true">♥</span>
@@ -117,7 +126,7 @@
         <span class="now-kicker">Right Now in Iceland</span>
         <a data-now="wx" href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener">Weather<small>Reykjavík now</small></a>
         <a data-now="roads" href="roads.html">Roads<small>Official IRCA maps</small></a>
-        <a data-now="alert" href="practical.html">Safety<small>112 and SafeTravel</small></a>
+        <a data-now="alert" href="practical.html">Travel advisories<small>112 and SafeTravel</small></a>
       </nav>
       <div class="zs-stage home-atf">
         <article class="home-lead" id="home-lead" data-lead-ready="1">
@@ -126,11 +135,12 @@
             <img class="home-lead-photo" src="img/lagoon-jokulsarlon.jpg" width="1280" height="800" alt="Icebergs on Jökulsárlón glacial lagoon below a snow covered glacier" fetchpriority="high">
           </picture>
           <div class="home-lead-copy">
-            <p class="kicker">Reykjavík and South Iceland · 27 December 2026</p>
-            <h1 class="home-lead-title">Late December sunrise in Iceland: planning around a 4-hour day</h1>
-            <p class="dek">Late December sunrise in Reykjavík comes after 11 AM, with about 4 hours of daylight. Plan Golden Circle, South Coast and northern lights trips on short days.</p>
+            <p class="kicker">North Iceland · 31 December 2026</p>
+            <h1 class="home-lead-title">North Iceland: avalanche danger closed both roads into Siglufjörður</h1>
+            <p class="dek">North Iceland: RÚV reported both roads into Siglufjörður closed because of avalanche danger on Wednesday afternoon, leaving the town cut off before New Year.</p>
+            <p class="mf-file-credit">File photo: Jökulsárlón</p>
             <div class="home-lead-actions">
-              <a class="read" href="article-2026-12-27-late-december-sunrise-iceland-short-days.html">Read full story</a>
+              <a class="read" href="article-2026-12-31-siglufjordur-roads-closed-avalanche-danger-holiday-road-service.html">Read full story</a>
               <a class="dir" href="directory/">Explore Iceland listings</a>
             </div>
           </div>
@@ -147,16 +157,17 @@
             <p>Thundering waterfalls, black sand beaches, nights when the sky catches fire. Plus the roads, weather and ferries that get you there.</p>
           </div>
         </section>
-        <section class="newscast-mod" id="iceland-today" aria-labelledby="newscast-h" data-youtube-playlist="PLUtXnXEuUuSQ" data-poster="img/iceland-today-poster.png" hidden>
+        <section class="newscast-mod" id="iceland-today" aria-labelledby="newscast-h" data-youtube-playlist="PLUtXnXEuUuSQ" data-poster="img/iceland-today-6LN5-f4ddgw.webp" hidden>
           <h2 class="sec" id="newscast-h">Watch Iceland Today</h2>
           <div class="newscast-body">
             <div class="newscast-media">
               <div class="newscast-frame"></div>
             </div>
             <div class="newscast-copy">
-              <p class="kicker">Iceland Today · Latest episode</p>
-              <h3>Daily newscast for visitors to Iceland</h3>
-              <p>Iceland365 and the Iceland Today team are reporters and hosts of a daily newscast covering weather, roads, events and travel conditions for visitors to Iceland. Sylvia helps viewers book amazing tours across Iceland.</p>
+              <p class="kicker">Iceland Today · Friday 1 January 2027</p>
+              <h3 class="mf-episode-title">Iceland Today | Jan 1, 2027: 7 Roads Closed, 2 Yellow Wind Warnings &amp; New Year's Day in Reykjavík</h3>
+              <p>Weather, roads and travel news for your trip.</p>
+              <noscript><a href="https://www.youtube.com/watch?v=6LN5-f4ddgw">Watch Iceland Today on YouTube</a></noscript>
               <p class="newscast-ai">AI-generated presenters</p>
               <ul class="chapter-jumps" id="chapter-jumps" aria-label="Stories in this episode"></ul>
             </div>
@@ -170,10 +181,21 @@
     <nav class="util-strip" aria-label="Travel conditions">
       <a href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener">Weather<small>Reykjavík now</small></a>
       <a href="roads.html">Road conditions<small>Official IRCA maps</small></a>
-      <a href="practical.html">Safety and alerts<small>112 and SafeTravel</small></a>
+      <a href="practical.html">Travel advisories<small>112 and SafeTravel</small></a>
       <a href="events.html">Events<small>This week</small></a>
       <a href="#regions">Destinations<small>Explore Iceland</small></a>
     </nav>
+    <section id="mf-home-booking"><!-- BUILD:HOME-PROMOS -->
+        <section id="mf-home-promos">
+          <h2>Tour picks from our desk</h2>
+          <article class="mf-promo-card">
+            <p class="mf-pick">Our desk's pick</p>
+            <p class="partner-note">Partner link</p>
+            <h3><a href="article-2026-12-31-sylvia-northern-lights-small-group-hot-cocoa.html">Our desk's pick (Partner link): a small group northern lights evening with hot cocoa and photos</a></h3>
+            <p>Our desk's pick, a Partner link: a four-hour small group northern lights tour with hot cocoa and photos, in a minibus of up to 19 guests, from the capital area.</p>
+          </article>
+        </section>
+        <!-- /BUILD:HOME-PROMOS --></section>
     <div class="grid-3">
       <div>
         <h2 class="sec">Local News <a href="events.html">More &gt;</a></h2>
@@ -228,31 +250,31 @@
         <h2 class="sec">Latest Story <a href="news.html">More &gt;</a></h2>
         <!-- BUILD:HOME-LATEST -->
         <article class="latest">
-          <a href="article-2026-12-31-sylvia-northern-lights-small-group-hot-cocoa.html">
-            <p class="kicker">Capital Region · 31 December 2026</p>
-            <h2>Our desk's pick (Partner link): a small group northern lights evening with hot cocoa and photos</h2>
-            <p class="teaser">Our desk's pick, a Partner link: a four-hour small group northern lights tour with hot cocoa and photos, in a minibus of up to 19 guests, from the capital area.</p>
+          <a href="article-2026-12-31-reykjavik-new-years-eve-ten-bonfires-closures.html">
+            <p class="kicker">Reykjavík · 31 December 2026</p>
+            <h2>Reykjavík on New Year's Eve: ten bonfires, walking access and street closures</h2>
+            <p class="teaser">Reykjavík plans ten New Year's Eve bonfires, most lit at 20:30 GMT, and asks people to walk, with Ægisíða and the Skólavörðuholt streets closed to cars.</p>
           </a>
-          <p class="byline-note">Stories are AI-drafted from cited sources. Persona bylines are AI.</p>
         </article>
         <div class="latest-more">
-          <a class="news-card" href="article-2026-12-31-siglufjordur-roads-closed-avalanche-danger-holiday-road-service.html">
-            <p class="kicker">North Iceland (Tröllaskagi), Westfjords · 31 December 2026</p>
-            <h3>North Iceland: avalanche danger closed both roads into Siglufjörður</h3>
-            <p>North Iceland: RÚV reported both roads into Siglufjörður closed because of avalanche danger on Wednesday afternoon, leaving the town cut off before New Year.</p>
-          </a>
-          <a class="news-card" href="article-2026-12-31-reykjavik-new-years-eve-ten-bonfires-closures.html">
-            <p class="kicker">Reykjavík · 31 December 2026</p>
-            <h3>Reykjavík on New Year's Eve: ten bonfires, walking access and street closures</h3>
-            <p>Reykjavík plans ten New Year's Eve bonfires, most lit at 20:30 GMT, and asks people to walk, with Ægisíða and the Skólavörðuholt streets closed to cars.</p>
-          </a>
           <a class="news-card" href="article-2026-12-31-new-years-eve-weather-no-warnings-listed-capital.html">
             <p class="kicker">Nationwide, Capital Region · 31 December 2026</p>
             <h3>New Year's Eve weather: Met Office lists no warnings at 02:00 GMT, with snow showers in northern and eastern areas</h3>
             <p>Iceland weather on New Year's Eve: IMO listed no warnings at 02:00 GMT, with snow showers north and east, frost, and fireworks smoke likely in Reykjavík.</p>
           </a>
+          <a class="news-card" href="article-2026-12-31-new-years-eve-bonfires-around-iceland.html">
+            <p class="kicker">Nationwide outside the capital · 31 December 2026</p>
+            <h3>Bonfires outside the capital on New Year's Eve, from Akureyri to the Westfjords</h3>
+            <p>Bonfires outside the capital on New Year's Eve, from Akureyri and Húsavík to the Eastfjords and Westfjords, with local Iceland times, weather permitting.</p>
+          </a>
+          <a class="news-card" href="article-2026-12-30-yellow-snowstorm-warnings-four-regions-30-dec.html">
+            <p class="kicker">Westfjords, Northwest, Northeast and East Iceland · 30 December 2026</p>
+            <h3>Iceland weather: yellow snowstorm warnings from IMO still cover four northern and eastern regions on Wednesday</h3>
+            <p>Iceland weather: IMO yellow snowstorm warnings remain listed for the Westfjords, the north and the east of Iceland, and each ends at 22:00 GMT on Wednesday.</p>
+          </a>
         </div>
         <!-- /BUILD:HOME-LATEST -->
+        <p class="byline-note">Stories are AI-drafted from cited sources. Persona bylines are AI.</p>
 
         <div class="roads-mod">
           <p class="kicker">Road conditions</p>
@@ -450,14 +472,15 @@
       </div>
     </div>
   </footer>
-  <script src="js/site.js?v=07d81a81f9"></script>
-  <script src="js/ads.js?v=1c3ed76507"></script>
-  <script src="js/ad-plan.js?v=c9425577e9"></script>
-  <script src="js/chat.js?v=5b452297ab"></script>
+  <script src="js/site.js?v=68b7246484"></script>
+  <script src="js/ads.js?v=bd389c02ef"></script>
+  <script src="js/ad-plan.js?v=52dd1ba12c"></script>
+  <script src="js/chat.js?v=fa404cd802"></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
   <script src="js/zone-heroes.js?v=d41a42f769"></script>
   <script src="js/zone-swap.js?v=02eaca4768"></script>
-  <script src="js/newscast.js?v=d0e4770037"></script>
-  <script src="js/dwell.js?v=91f6a6f449"></script>
+  <script src="js/newscast.js?v=f08522da1c"></script>
+  <script src="js/dwell.js?v=a5078cee2a"></script>
+  <script src="js/mobile-fixes.js?v=8629e7872b"></script>
 </body>
 </html>
