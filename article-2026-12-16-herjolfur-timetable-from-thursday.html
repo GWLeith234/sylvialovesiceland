@@ -68,8 +68,10 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
   <link rel="stylesheet" href="css/story-card.css?v=40856a212b">
 <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
 <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
+  <link rel="stylesheet" href="css/video-embed.css?v=1e166b00af">
+  <link rel="stylesheet" href="css/sylvia-video-ads.css?v=e153a400a4">
 </head>
-<body class="has-takeover takeover-flora story-page">
+<body class="has-takeover takeover-flora story-page" data-sva-page="article" data-sva-slug="article-2026-12-16-herjolfur-timetable-from-thursday" data-sva-category="travel">
   <div class="takeover-bg" aria-hidden="true"></div>
   <a class="takeover-hit" data-ad="flora" href="https://www.floracollection.is/" target="_blank" rel="noopener" aria-label="Advertisement: Hospitality, rooted in Iceland"></a>
   <p class="takeover-mark takeover-mark-l" aria-hidden="true">Hospitality, rooted in Iceland<small>5 Hotels. One Collection.</small></p>
@@ -134,6 +136,37 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
         <p>The operator asks passengers to note that it expects wave height to climb from Sunday afternoon, 20 December. It adds that a switch of port is always possible in this season, so it advises against leaving a vehicle at either harbour.</p>
         <p class="story-note"><strong>Before you go:</strong> check herjolfur.is for current sailings and notices.</p>
         <p>Related: <a href="region-south.html">South</a></p>
+        <!-- SVA:START -->
+<div class="sva-slot">
+  <aside class="sva-card" data-sva-id="sky-lagoon" aria-labelledby="sva-1-title">
+    <figure class="yt-facade" data-yt-id="7rwynD8g7YA" data-yt-kind="short"
+            data-yt-title="Sky Lagoon Pass With Transfer">
+      <div class="yt-facade-media">
+        <button type="button" class="yt-facade-play" aria-label="Play video: Sky Lagoon Pass With Transfer">
+          <img src="img/video/short-7rwynD8g7YA.webp" width="450" height="800" alt="" loading="lazy" decoding="async">
+          <span class="yt-facade-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </button>
+      </div>
+    </figure>
+    <div class="sva-copy">
+      <div class="sva-labels">
+        <span class="sva-pick">Our desk's pick</span>
+        <span class="sva-eyebrow">Sylvia's Pick</span>
+      </div>
+      <h2 id="sva-1-title">Sky Lagoon Pass With Transfer</h2>
+      <p class="sva-caption">Sky Lagoon Saman Pass with transfer and hotel pickup.</p>
+      <noscript><a href="https://www.youtube.com/watch?v=7rwynD8g7YA">Watch on YouTube</a></noscript>
+    </div>
+    <div class="sva-actions">
+      <p class="sva-disclosure" id="sva-1-partner">Partner link. Iceland365 may earn a commission if you book.</p>
+      <a class="sva-book" data-booking-cta href="https://gilsi.tourdesk.is/Tour/Item/17/37/sky-lagoon-saman-pass-with-transfer-hotel-pickup?utm_source=iceland365&amp;utm_medium=referral&amp;utm_campaign=tourdesk&amp;utm_content=sylvia-video"
+         target="_blank" rel="noopener sponsored" aria-describedby="sva-1-partner"
+         aria-label="Check availability and book: Sky Lagoon Pass With Transfer">Check availability and book</a>
+      <button type="button" class="sva-ask" data-sva-chat="Tell me about Sky Lagoon Saman Pass with transfer." aria-controls="sy-drawer">Ask Sylvia</button>
+    </div>
+  </aside>
+</div>
+<!-- SVA:END -->
         <div class="story-sources"><h2><strong>Sources</strong></h2><ul><li><a href="https://herjolfur.is/" target="_blank" rel="noopener">Herjólfur ohf., passenger notice "Farþegar athugið 16.desember", home page, 16 Dec 2026. Accessed 16 Dec 2026, 16:45 GMT</a></li></ul></div>
       </article>
       <aside class="rail">
@@ -160,7 +193,6 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
           <a href="practical.html#112-backup">If 112 fails after 2G/3G switch-off, try 599-0112</a>
           <a href="article-gilsi.html">Gilsi Sigvaldason is putting Iceland’s tours in front of the world</a>
         </div>
-        <div class="sx-slot sx-box" data-sx="box"></div>
       </aside>
     </div>
   </div>
@@ -300,10 +332,22 @@ body.story-page .sx-half,body.story-page .sx-box{display:block;min-height:0}
     </div>
   </footer>
   <script src="js/site.js?v=07d81a81f9"></script>
-  <script src="js/ads.js?v=1c3ed76507"></script>
-  <script src="js/story-layout.js?v=9896087cf5"></script>
+  <script src="js/ads.js?v=fd65ce3d5b"></script>
+  <script src="js/story-layout.js?v=ed465a3e16"></script>
   <script src="js/chat.js?v=5b452297ab"></script>
   <script src="js/dwell.js?v=91f6a6f449"></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
+  <dialog id="shorts-dialog" class="shorts-dialog" aria-labelledby="shorts-dialog-title">
+    <div class="shorts-dialog-head">
+      <h2 id="shorts-dialog-title">Iceland Today Short</h2>
+      <button type="button" class="shorts-close" aria-label="Close video">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <div class="shorts-media" data-yt-kind="short"></div>
+    <div class="shorts-foot"></div>
+  </dialog>
+  <script src="js/video-embed.js?v=9c3d9b9d3c" defer></script>
+  <script src="js/sylvia-video-ads.js?v=9ae155284c" defer></script>
 </body>
 </html>
