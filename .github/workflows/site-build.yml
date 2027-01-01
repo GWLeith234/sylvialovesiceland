@@ -32,3 +32,4 @@ jobs:
           node js/header-ad.test.js
           node js/sweep.test.js
           node js/header-cache.test.js
+          node js/video-embed.test.js
