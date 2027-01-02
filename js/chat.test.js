@@ -44,7 +44,7 @@ assert.ok(block.indexOf("var(--forest, #1F4D3A)") !== -1, "forest has a fallback
 assert.ok(block.indexOf("0 4px 12px") !== -1, "panel uses the dock shadow");
 assert.ok(css.indexOf(".sy-btn picture") !== -1, "picture does not change the bar");
 
-assert.ok(sw.indexOf('VERSION = "2027-01-02.1"') !== -1, "cache version bumped");
+assert.ok(sw.indexOf('VERSION = "2027-01-02.2"') !== -1, "cache version bumped");
 assert.ok(sw.indexOf("sylvia-bar-96.webp") !== -1 && sw.indexOf("sylvia-bar-192.jpg") !== -1, "avatars precached");
 assert.ok(sw.indexOf("function networkOnlyPage") !== -1, "HTML stays network only");
 assert.ok(sw.indexOf('req.mode === "navigate"') !== -1, "navigations still network only");

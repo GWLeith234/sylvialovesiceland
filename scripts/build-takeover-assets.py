@@ -34,12 +34,13 @@ BILLBOARD_PHOTO = (668, 25, 818, 225)
 RAIL_RIGHT_PHOTO = (20, 72, 242, 350)
 TALL_PHOTO = (32, 136, 268, 372)
 
-# Crops on the 1290x1011 approved headshot. Each box keeps hair, ears, and
-# chin inside the frame, with headroom above the hair and the face centered.
+# Crops on the 1290x1011 approved headshot. Each box is a chest-up executive
+# portrait: headroom above the hair, full head and ears, plus white collar,
+# dark tie, and navy suit shoulders. Aspect ratios match the destination frames.
 HEADSHOT_CROPS = {
-    "billboard": (418, 16, 868, 616),
-    "rail": (404, 16, 882, 616),
-    "tall": (348, 16, 938, 606),
+    "billboard": (336, 16, 954, 840),
+    "rail": (312, 16, 978, 850),
+    "tall": (233, 16, 1057, 840),
 }
 
 
@@ -246,7 +247,9 @@ def main():
     mask_band(bigbox, (0, 8, 180, 28), NAVY)
 
     tall = Image.open(os.path.join(PACK, "ep-takeover-tall-300x600.png")).convert("RGB")
-    mask_band(tall, (0, 10, 200, 32), NAVY)
+    # Full-width mask: the baked ADVERTISEMENT label runs past x=200, and a
+    # short mask left a stray "IT" above PROS.
+    mask_band(tall, (0, 8, 300, 36), NAVY)
     paste_headshot(tall, TALL_PHOTO, HEADSHOT_CROPS["tall"], headshot)
 
     jobs = [
