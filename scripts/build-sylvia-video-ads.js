@@ -192,7 +192,7 @@ function removeRailBox(html) {
 }
 
 function removeHomeSlots(html) {
-  html = html.replace(/\s*<aside class="ad-unit ad-box ad-infeed[\s\S]*?<\/aside>/, "\n        <!-- SVA:HOME-FEED -->");
+  html = html.replace(/\s*<aside class="ad-unit ad-box ad-infeed(?![^"]*\bpto-feed\b)[\s\S]*?<\/aside>/, "\n        <!-- SVA:HOME-FEED -->");
   html = html.replace(/\s*<aside class="ad-unit ad-box ap-unit"[\s\S]*?<\/aside>/, "");
   return html;
 }

@@ -86,25 +86,17 @@
     P = Q;
   }
   body.setAttribute("data-ad-plan-id", String(PI));
-  /* wallpaper (pair, 1050+) */
+  /* Unified takeover owns the skin. Do not download the legacy 1920 wallpaper. */
   var hit = document.querySelector(".takeover-hit"), bg = document.querySelector(".takeover-bg");
   body.classList.remove("takeover-flora", "takeover-flora201", "takeover-nordurflug", "takeover-evx", "takeover-heli", "takeover-house");
   var w = C[P.wall];
-  if (!(w.img && w.img.wall && w.img["300x600"]) || P.half !== P.wall) { release(); return; } /* house wallpaper pairs only */
-  body.classList.add("takeover-house");
-  if (bg) {
-    bg.setAttribute("data-wall-src", w.img.wall);
-    if (typeof window.SLI_PLACE_WALL === "function") window.SLI_PLACE_WALL();
-    else bg.style.backgroundImage = "url(" + w.img.wall + ")";
-  }
-  if (hit) { hit.setAttribute("data-adv", w.g); if (w.href) hit.setAttribute("href", String(w.href).replace("{size}", "1920x1200")); hit.setAttribute("aria-label", "Advertisement: " + (w.line || w.g)); hit.removeAttribute("data-ad"); }
+  if (!(w.img && w.img.wall && w.img["300x600"]) || P.half !== P.wall) { release(); return; }
   var marks = document.querySelectorAll(".takeover-mark");
-  for (var i = 0; i < marks.length; i++) marks[i].textContent = "Advertisement";
   /* rail */
   fill(document.querySelector(".rail .ad-half"), anchor(P.half, "300x600"));
   if (!body.hasAttribute("data-sva-page")) {
     fill(document.querySelector(".rail .ad-box"), anchor(P.box, "300x250"));
-    fill(document.querySelector(".ad-infeed"), anchor(P.feed, "300x250"));
+    if (!document.querySelector(".pto-feed")) fill(document.querySelector(".ad-infeed"), anchor(P.feed, "300x250"));
   }
   /* leaderboard: masthead slot on tablet/desktop, static below-lead slot on phone, hidden at 1050+ */
   var lbUnits = document.querySelectorAll(".ad-lb-slot:not(.ad-skin-mobile) .ad-unit");
