@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Build optimized Evolved Pros takeover creatives from the KITT-cleared pack.
+"""Build optimized Evolved Pros takeover creatives from the local source pack.
 
 Masks baked ADVERTISEMENT text so the portal can render one live HTML label.
-Writes WebP plus JPEG/PNG fallbacks under img/takeover/.
+Pastes George Leith's approved navy-suit headshot into every red-bordered
+portrait frame. Writes WebP plus JPEG/PNG fallbacks under img/takeover/.
 Fallback banners also write AVIF and paste the official EVOLVED ★ PROS lockup.
+
+Sources live in img/takeover/source/ so a rebuild does not need an external pack.
 """
 from __future__ import print_function
 
@@ -13,8 +16,9 @@ import shutil
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PACK = "/cursor/stores/bot/takeover-pack-2027-01-01"
+PACK = os.path.join(ROOT, "img", "takeover", "source")
 OUT = os.path.join(ROOT, "img", "takeover")
+HEADSHOT = os.path.join(PACK, "george-leith-headshot-2027-01-01.jpg")
 NAVY = (27, 60, 90)
 NAVY_RAIL = (27, 60, 90)
 IVORY = (247, 244, 236)
@@ -23,6 +27,21 @@ WHITE = (255, 255, 255)
 
 FONT_BOLD = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONT_REG = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+
+# Inner photo boxes sit inside the 3 px red frames. Coordinates are
+# (left, top, right, bottom) with right/bottom exclusive.
+BILLBOARD_PHOTO = (668, 25, 818, 225)
+RAIL_RIGHT_PHOTO = (20, 72, 242, 350)
+TALL_PHOTO = (32, 136, 268, 372)
+
+# Crops on the 1290x1011 approved headshot. Each box is a chest-up executive
+# portrait: headroom above the hair, full head and ears, plus white collar,
+# dark tie, and navy suit shoulders. Aspect ratios match the destination frames.
+HEADSHOT_CROPS = {
+    "billboard": (336, 16, 954, 840),
+    "rail": (312, 16, 978, 850),
+    "tall": (233, 16, 1057, 840),
+}
 
 
 def ensure_out():
@@ -35,8 +54,12 @@ def ensure_out():
         "ep-takeover-billboard-970x250.png",
         "ep-takeover-tall-300x600.png",
         "ep-takeover-bigbox-300x250.png",
+        "george-leith-headshot-2027-01-01.jpg",
     ):
-        shutil.copy2(os.path.join(PACK, name), os.path.join(src_dir, name))
+        src = os.path.join(PACK, name)
+        dst = os.path.join(src_dir, name)
+        if os.path.abspath(src) != os.path.abspath(dst):
+            shutil.copy2(src, dst)
 
 
 def mask_band(im, box, color):
@@ -178,14 +201,38 @@ def write_fallbacks():
     write_stem(compose_mobile(), "mobile-320x100", 40000, 40000, avif=True)
 
 
+def load_headshot():
+    if not os.path.exists(HEADSHOT):
+        raise SystemExit("approved headshot missing: " + HEADSHOT)
+    return Image.open(HEADSHOT).convert("RGB")
+
+
+def paste_headshot(im, inner_box, crop_box, headshot):
+    left, top, right, bottom = inner_box
+    width = right - left
+    height = bottom - top
+    portrait = headshot.crop(crop_box).resize((width, height), Image.Resampling.LANCZOS)
+    im.paste(portrait, (left, top))
+    return im
+
+
+def write_fallbacks_only_guard():
+    if not os.path.isdir(PACK):
+        raise SystemExit("local takeover source pack missing: " + PACK)
+
+
 def main():
     if "--fallbacks-only" in sys.argv:
         write_fallbacks()
         return
+    write_fallbacks_only_guard()
     ensure_out()
+    headshot = load_headshot()
+
     billboard = Image.open(os.path.join(PACK, "ep-takeover-billboard-970x250.png")).convert("RGB")
     mask_band(billboard, (0, 0, 970, 4), NAVY)
     mask_band(billboard, (0, 12, 220, 30), NAVY)
+    paste_headshot(billboard, BILLBOARD_PHOTO, HEADSHOT_CROPS["billboard"], headshot)
 
     wallpaper = Image.open(os.path.join(PACK, "ep-takeover-wallpaper-1920x1080.png")).convert("RGB")
     left = wallpaper.crop((0, 0, 465, 1080))
@@ -194,12 +241,16 @@ def main():
     mask_band(right, (0, 0, 465, 4), NAVY)
     mask_band(left, (0, 38, 465, 58), NAVY)
     mask_band(right, (0, 38, 465, 58), NAVY)
+    paste_headshot(right, RAIL_RIGHT_PHOTO, HEADSHOT_CROPS["rail"], headshot)
 
     bigbox = Image.open(os.path.join(PACK, "ep-takeover-bigbox-300x250.png")).convert("RGB")
     mask_band(bigbox, (0, 8, 180, 28), NAVY)
 
     tall = Image.open(os.path.join(PACK, "ep-takeover-tall-300x600.png")).convert("RGB")
-    mask_band(tall, (0, 10, 200, 32), NAVY)
+    # Full-width mask: the baked ADVERTISEMENT label runs past x=200, and a
+    # short mask left a stray "IT" above PROS.
+    mask_band(tall, (0, 8, 300, 36), NAVY)
+    paste_headshot(tall, TALL_PHOTO, HEADSHOT_CROPS["tall"], headshot)
 
     jobs = [
         (billboard, "billboard-970x250", 150000, 120000),
