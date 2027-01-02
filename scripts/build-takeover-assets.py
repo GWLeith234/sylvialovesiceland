@@ -100,9 +100,16 @@ def official_lockup():
     if not src:
         raise SystemExit("billboard source missing for Evolved Pros lockup")
     im = Image.open(src).convert("RGB")
-    word = im.crop((31, 47, 250, 73))
-    podcast = im.crop((28, 91, 189, 104))
+    # Include the full right edge of the S in PROS. The earlier crop ended at x=250
+    # and clipped that letter on the fallback banners.
+    word = im.crop((28, 45, 258, 75))
+    podcast = im.crop((26, 89, 192, 106))
     return word, podcast
+
+
+def scale_lockup(src, width):
+    height = max(1, int(round(src.height * (width / float(src.width)))))
+    return src.resize((width, height), Image.Resampling.LANCZOS)
 
 
 def compose_leaderboard():
@@ -110,11 +117,13 @@ def compose_leaderboard():
     d = ImageDraw.Draw(im)
     d.rectangle((0, 86, 728, 90), fill=RED)
     word, podcast = official_lockup()
-    im.paste(word, (16, 12))
-    im.paste(podcast, (16, 44))
-    d.rectangle((248, 16, 252, 70), fill=RED)
-    d.text((268, 18), "REAL CONVERSATIONS", font=font(16), fill=IVORY)
-    d.text((268, 42), "ON REVENUE GROWTH", font=font(16), fill=IVORY)
+    im.paste(word, (18, 10))
+    im.paste(podcast, (18, 10 + word.height + 6))
+    div_x = 18 + word.width + 14
+    d.rectangle((div_x, 14, div_x + 4, 72), fill=RED)
+    headline_x = div_x + 16
+    d.text((headline_x, 18), "REAL CONVERSATIONS", font=font(16), fill=IVORY)
+    d.text((headline_x, 42), "ON REVENUE GROWTH", font=font(16), fill=IVORY)
     d.rounded_rectangle((548, 24, 708, 66), radius=4, fill=RED)
     d.text((568, 34), "LISTEN NOW", font=font(15), fill=WHITE)
     return im
@@ -125,12 +134,17 @@ def compose_mobile():
     d = ImageDraw.Draw(im)
     d.rectangle((0, 96, 320, 100), fill=RED)
     word, podcast = official_lockup()
-    im.paste(word, (12, 8))
-    im.paste(podcast, (12, 36))
-    d.text((12, 54), "REAL CONVERSATIONS", font=font(12), fill=IVORY)
-    d.text((12, 70), "ON REVENUE GROWTH", font=font(12), fill=IVORY)
-    d.rounded_rectangle((198, 50, 308, 82), radius=4, fill=RED)
-    d.text((210, 58), "LISTEN NOW", font=font(12), fill=WHITE)
+    # 175 px is about 80% of the previous 219 px lockup width.
+    word = scale_lockup(word, 175)
+    podcast = scale_lockup(podcast, 126)
+    im.paste(word, (16, 8))
+    podcast_y = 8 + word.height + 6
+    im.paste(podcast, (16, podcast_y))
+    headline_y = podcast_y + podcast.height + 6
+    d.text((16, headline_y), "REAL CONVERSATIONS", font=font(12), fill=IVORY)
+    d.text((16, headline_y + 16), "ON REVENUE GROWTH", font=font(12), fill=IVORY)
+    d.rounded_rectangle((198, 52, 308, 84), radius=4, fill=RED)
+    d.text((210, 60), "LISTEN NOW", font=font(12), fill=WHITE)
     return im
 
 
