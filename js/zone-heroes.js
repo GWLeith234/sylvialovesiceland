@@ -233,16 +233,54 @@ var SHOW_SOUTH_TIPS = true;
   function ensureFrame(map, lat, lng, zoom, withMarker) {
     var frame = map.querySelector("iframe");
     var title = map.getAttribute("data-title") || "Map";
+    var autoload = map.getAttribute("data-autoload") === "1";
     if (!frame) {
       frame = document.createElement("iframe");
-      frame.setAttribute("loading", "lazy");
-      frame.setAttribute("title", title);
+      frame.setAttribute("loading", autoload ? "eager" : "lazy");
+      frame.setAttribute("title", title + ". Drag to pan, scroll or use the controls to zoom.");
       frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
       map.insertBefore(frame, map.firstChild);
     }
+    armMapStatus(map, frame);
     frame.src = embedSrc(lat, lng, zoom, withMarker);
     map.classList.add("is-live");
+    map.classList.remove("is-fail");
     return frame;
+  }
+
+  function armMapStatus(map, frame) {
+    if (map.getAttribute("data-status-armed") === "1") return;
+    map.setAttribute("data-status-armed", "1");
+    var hold = map.querySelector(".gmap-hold");
+    var fail = map.querySelector(".gmap-fail");
+    var settled = false;
+    function showFail() {
+      if (settled && map.classList.contains("is-ready")) return;
+      settled = true;
+      map.classList.add("is-fail");
+      map.classList.remove("is-ready");
+      if (hold) hold.hidden = true;
+      if (fail) fail.hidden = false;
+    }
+    function showReady() {
+      settled = true;
+      map.classList.add("is-ready");
+      map.classList.remove("is-fail");
+      if (hold) hold.hidden = true;
+      if (fail) fail.hidden = true;
+    }
+    if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      showFail();
+      return;
+    }
+    var timer = setTimeout(function () {
+      if (!map.classList.contains("is-ready")) showFail();
+    }, 10000);
+    frame.addEventListener("load", function () {
+      clearTimeout(timer);
+      showReady();
+    });
+    window.addEventListener("offline", showFail);
   }
 
   function hideSingleBadge(map) {
@@ -397,76 +435,88 @@ var SHOW_SOUTH_TIPS = true;
     }
   }
 
+  function loadZoneMap(map) {
+    var stories = southStories;
+    var single = map.getAttribute("data-single") === "1";
+    var autoload = map.getAttribute("data-autoload") === "1";
+    if (single) {
+      map.setAttribute("data-mode", "single");
+      ensureFrame(
+        map,
+        map.getAttribute("data-lat"),
+        map.getAttribute("data-lng"),
+        map.getAttribute("data-zoom") || 11,
+        true
+      );
+      var pins = map.querySelector(".gmap-pins");
+      if (pins) {
+        pins.innerHTML = "";
+        var name = map.getAttribute("data-place") || "Place";
+        var fake = {
+          n: map.getAttribute("data-pin") || "1",
+          name: name,
+          page: map.getAttribute("data-page") || null,
+          approximate: map.getAttribute("data-approx") === "1",
+          lat: Number(map.getAttribute("data-lat")),
+          lng: Number(map.getAttribute("data-lng")),
+          zoom: Number(map.getAttribute("data-zoom") || 11)
+        };
+        var el = pinNode(fake, 0, 0, map.clientWidth || 300);
+        el.style.left = "50%";
+        el.style.top = "50%";
+        el.className += " is-single";
+        if (fake.page) {
+          el.addEventListener("click", function (e) {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+            e.preventDefault();
+            window.location.href = fake.page;
+          });
+        }
+        pins.appendChild(el);
+      }
+      var shield = map.querySelector(".gmap-shield");
+      if (shield) shield.hidden = false;
+    } else if (map.getAttribute("data-pins") === "south" && stories) {
+      showOverview(map, stories);
+    } else if (map.getAttribute("data-pins") === "south") {
+      map.setAttribute("data-mode", "overview");
+      ensureFrame(
+        map,
+        map.getAttribute("data-lat"),
+        map.getAttribute("data-lng"),
+        map.getAttribute("data-zoom"),
+        false
+      );
+    } else {
+      map.setAttribute("data-mode", "overview");
+      ensureFrame(
+        map,
+        map.getAttribute("data-lat"),
+        map.getAttribute("data-lng"),
+        map.getAttribute("data-zoom"),
+        autoload
+      );
+    }
+  }
+
   function initZoneMaps() {
     var maps = document.querySelectorAll(".gmap");
     for (var i = 0; i < maps.length; i++) {
       (function (map) {
+        if (map.getAttribute("data-wired") === "1") return;
         var btn = map.querySelector(".gmap-show");
-        if (!btn || btn.getAttribute("data-wired") === "1") return;
-        btn.setAttribute("data-wired", "1");
+        var autoload = map.getAttribute("data-autoload") === "1";
+        if (!btn && !autoload) return;
+        map.setAttribute("data-wired", "1");
         armSingleHide(map);
-        btn.addEventListener("click", function () {
-          var stories = southStories;
-          var single = map.getAttribute("data-single") === "1";
-          if (single) {
-            map.setAttribute("data-mode", "single");
-            ensureFrame(
-              map,
-              map.getAttribute("data-lat"),
-              map.getAttribute("data-lng"),
-              map.getAttribute("data-zoom") || 11,
-              true
-            );
-            var pins = map.querySelector(".gmap-pins");
-            if (pins) {
-              pins.innerHTML = "";
-              var name = map.getAttribute("data-place") || "Place";
-              var fake = {
-                n: map.getAttribute("data-pin") || "1",
-                name: name,
-                page: map.getAttribute("data-page") || null,
-                approximate: map.getAttribute("data-approx") === "1",
-                lat: Number(map.getAttribute("data-lat")),
-                lng: Number(map.getAttribute("data-lng")),
-                zoom: Number(map.getAttribute("data-zoom") || 11)
-              };
-              var el = pinNode(fake, 0, 0, map.clientWidth || 300);
-              el.style.left = "50%";
-              el.style.top = "50%";
-              el.className += " is-single";
-              if (fake.page) {
-                el.addEventListener("click", function (e) {
-                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-                  e.preventDefault();
-                  window.location.href = fake.page;
-                });
-              }
-              pins.appendChild(el);
-            }
-            var shield = map.querySelector(".gmap-shield");
-            if (shield) shield.hidden = false;
-          } else if (map.getAttribute("data-pins") === "south" && stories) {
-            showOverview(map, stories);
-          } else if (map.getAttribute("data-pins") === "south") {
-            map.setAttribute("data-mode", "overview");
-            ensureFrame(
-              map,
-              map.getAttribute("data-lat"),
-              map.getAttribute("data-lng"),
-              map.getAttribute("data-zoom"),
-              false
-            );
-          } else {
-            map.setAttribute("data-mode", "overview");
-            ensureFrame(
-              map,
-              map.getAttribute("data-lat"),
-              map.getAttribute("data-lng"),
-              map.getAttribute("data-zoom"),
-              false
-            );
-          }
-        });
+        if (autoload) {
+          loadZoneMap(map);
+        } else if (btn) {
+          btn.setAttribute("data-wired", "1");
+          btn.addEventListener("click", function () {
+            loadZoneMap(map);
+          });
+        }
         var back = map.parentNode.querySelector(".gmap-back");
         if (back) {
           back.addEventListener("click", function () {
@@ -554,6 +604,12 @@ var SHOW_SOUTH_TIPS = true;
     getJSON("data/south-places.json", function (data) {
       southStories = data && data.stories ? data.stories : null;
       paintLiveSouth();
+      var pending = document.querySelectorAll(".gmap[data-autoload='1'][data-pins='south']");
+      for (var s = 0; s < pending.length; s++) {
+        if (southStories && pending[s].classList.contains("is-live") && pending[s].getAttribute("data-mode") !== "single") {
+          showOverview(pending[s], southStories);
+        }
+      }
     });
   }
 

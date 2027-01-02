@@ -127,6 +127,10 @@
     return $all(".mf-booking a, .mf-booking button, .book-tour-list a, .book-browse, .mf-tour-prompt button, .mf-tour-prompt a, .sva-book, .book-adj, [data-booking-cta], a[href*='gilsi.tourdesk.is'], a[href*='tourdesk.is']");
   }
 
+  function fabAvoidNodes() {
+    return bookingNodes().concat($all(".zone-map-wrap, .zone-map-open, .gmap"));
+  }
+
   function checkFabAvoid() {
     var fab = document.getElementById("sylvia-bar");
     if (!fab || !visible(fab) && !body.classList.contains("mf-fab-avoid")) {
@@ -134,7 +138,7 @@
     }
     var fr = intendedFabRect();
     if (!fr) return;
-    var hit = bookingNodes().some(function (el) {
+    var hit = fabAvoidNodes().some(function (el) {
       if (!visible(el)) return false;
       return intersects(fr, el.getBoundingClientRect());
     });

@@ -148,7 +148,7 @@ function cardHtml(item, heading, root) {
     '            data-yt-title="' + esc(item.title) + '">',
     '      <div class="yt-facade-media">',
     '        <button type="button" class="yt-facade-play" aria-label="Play video: ' + esc(item.title) + '">',
-    '          <img src="' + esc(poster) + '" width="450" height="800" alt="" loading="lazy" decoding="async">',
+    '          <img src="' + esc(poster) + '" width="450" height="800" alt="" loading="eager" decoding="async">',
     '          <span class="yt-facade-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>',
     "        </button>",
     "      </div>",

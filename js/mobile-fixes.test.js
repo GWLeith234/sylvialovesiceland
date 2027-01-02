@@ -74,6 +74,7 @@ assert.ok(read("js/site.js").indexOf("window.SLI.toggleSearch(btn)") !== -1, "he
 assert.ok(css.indexOf("height: auto !important") !== -1, "opened mobile nav drops the legacy 51px height");
 assert.ok(css.indexOf("gap: 4px") !== -1, "Book tours keeps a gap between the two words");
 assert.ok(js.indexOf(".sva-book") !== -1 && js.indexOf("[data-booking-cta]") !== -1, "launcher collision query covers booking CTAs on the full document");
+assert.ok(js.indexOf(".zone-map-wrap") !== -1 && js.indexOf(".zone-map-open") !== -1, "launcher steps aside when it would cover the region map");
 assert.ok(css.indexOf("color: var(--paper) !important") !== -1, "episode title uses cream on the night panel");
 assert.ok(css.indexOf("roads-frame-live iframe") !== -1 && css.indexOf("max-height: 100% !important") !== -1, "Vegasja iframe stays inside the mobile map frame");
 assert.ok(css.indexOf("min-width: 0") !== -1 && css.indexOf("max-width: 100%") !== -1, "news and roads grids stay inside the viewport");

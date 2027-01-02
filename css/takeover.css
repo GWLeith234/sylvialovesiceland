@@ -22,8 +22,16 @@ body.pto-on .takeover-mark {
 body.pto-on .ad-lb-slot.ad-lb-top,
 body.pto-on .ad-lb-slot.ad-lb-below-lead,
 body.pto-on .ad-lb-slot.ad-skin-mobile,
-body.pto-on .ad-lb-slot.header-ad {
+body.pto-on .ad-lb-slot.header-ad,
+body.pto-on.has-header-ad .ad-lb-slot.header-ad,
+body.pto-on.has-header-ad.zone-heroes .ad-lb-slot.header-ad {
   display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+  max-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
 }
 
 body.pto-on.has-header-ad {
@@ -32,6 +40,11 @@ body.pto-on.has-header-ad {
 }
 body.pto-on.has-header-ad > .site-hd {
   height: var(--hd);
+  min-height: var(--hd);
+}
+body.pto-on .region-bar {
+  position: relative;
+  z-index: 4;
 }
 
 .pto-skin {

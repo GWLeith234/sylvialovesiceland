@@ -51,7 +51,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://iceland365.is/img/banner-east.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/site.css?v=fd2fab073d">
+  <link rel="stylesheet" href="css/site.css?v=15b03ecf66">
   <link rel="stylesheet" href="css/page-ads.css?v=bada5bf1b9">
   <link rel="stylesheet" href="css/header-ad.css?v=9f043b0720">
 <link rel="stylesheet" href="css/sylvia-bar.css?v=14fcdaa4fe">
@@ -61,8 +61,8 @@
   <link rel="stylesheet" href="css/mobile-fixes.css?v=d24925f963">
   <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
   <script src="js/takeover-boot.js?v=9097a5a7b0"></script>
-  <link rel="stylesheet" href="css/takeover.css?v=2a5f89419a">
-  <link rel="stylesheet" href="css/sylvia-video-ads.css?v=e153a400a4">
+  <link rel="stylesheet" href="css/takeover.css?v=3cd391160f">
+  <link rel="stylesheet" href="css/sylvia-video-ads.css?v=c6f4bddcb8">
 </head>
 <body class="pto-on has-takeover takeover-flora zone-heroes has-header-ad mf" data-ad-plan="page" data-sva-page="feed" data-sva-slug="region-reykjavik" data-sva-category="visit-iceland-region">
 <div class="ad-lb-slot ad-skin-mobile">
@@ -163,31 +163,38 @@
         <div class="zb-copy">
           <p class="kicker">Visit Iceland</p>
           <h1>Reykjavík, the capital</h1>
-        <aside class="ad-unit ad-box ad-infeed pto-feed" aria-label="Advertisement">
-          <span class="ad-lbl">Advertisement</span>
-          <a href="https://www.evolvedpros.com/?utm_source=iceland365&amp;utm_medium=display&amp;utm_campaign=evolved-pros-takeover-2027&amp;utm_content=portal-feed-300x250" target="_blank" rel="noopener noreferrer" aria-label="Advertisement: Evolved Pros podcast, listen now">
-            <picture>
-              <source type="image/webp" srcset="img/takeover/bigbox-300x250.webp">
-              <img src="img/takeover/bigbox-300x250.jpg" width="300" height="250" alt="Evolved Pros podcast: real conversations on revenue growth">
-            </picture>
-          </a>
-        </aside>
-
           <p class="zone-chip">Capital area</p>
         </div>
         <p class="zone-credit" data-credit="reykjavik">Photo: “<a href="https://commons.wikimedia.org/wiki/File:Iceland_-_Reykjavik_037_-_panorama_from_Hallgrimskirkja_cathedral_%286571020791%29.jpg">Reykjavik 037, panorama from Hallgrimskirkja cathedral</a>” by <a href="https://www.flickr.com/people/56796376@N00">McKay Savage</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cropped.</p>
       </div>
       <div class="zone-map-wrap">
-        <div class="gmap" data-lat="64.1466" data-lng="-21.9426" data-zoom="12" data-title="Map of Reykjavík">
+        <div class="zone-map-hd">
+          <div>
+            <p class="kicker">Region map</p>
+            <p class="zone-map-title">Reykjavík</p>
+          </div>
+          <a class="zone-map-open" href="https://www.google.com/maps?q=64.1466,-21.9426&z=12" target="_blank" rel="noopener">Open larger map</a>
+        </div>
+        <div class="gmap" data-autoload="1" data-lat="64.1466" data-lng="-21.9426" data-zoom="12" data-title="Map of Reykjavík">
           <div class="gmap-hold">
-            <button type="button" class="gmap-show">Show map</button>
-            <p>The map is provided by Google and loads only when you tap.</p>
+            <p class="gmap-status">Loading the map…</p>
+          </div>
+          <div class="gmap-fail" hidden>
+            <p>The map could not load. Open it in Google Maps, or try again when you are back online.</p>
+            <a class="zone-map-open" href="https://www.google.com/maps?q=64.1466,-21.9426&z=12" target="_blank" rel="noopener">Open Google Maps</a>
           </div>
           <div class="gmap-pins"></div>
           <div class="gmap-shield" hidden></div>
         </div>
+        <p class="zone-map-note">Map data from Google. Drag to pan and use the controls to zoom.</p>
       </div>
     </div>
+    <nav class="region-links" aria-label="Region shortcuts">
+      <a href="roads.html">Road conditions</a>
+      <a href="directory/capital-area/">Directory</a>
+      <a href="events.html">Events</a>
+      <a href="practical.html">Practical info</a>
+    </nav>
     <div class="article-grid">
       <article class="article">
         <p class="kicker">Visit Iceland region · Capital area</p>
@@ -195,7 +202,7 @@
         <p class="byline"><picture><source type="image/webp" srcset="sylvia-96.webp 96w, sylvia-192.webp 192w, sylvia.webp 400w" sizes="40px"><img src="sylvia.jpg" alt="" width="40" height="40"></picture> Sylvia · Your AI travel expert · Iceland</p>
         <p class="byline-note">Stories are AI-drafted from cited sources. Persona bylines are AI.</p>
         <p class="last-updated">Last updated 5 December 2026</p>
-                <div class="wx-now" data-wx-station="1470">
+                <div class="wx-now region-wx" data-wx-station="1470">
           <p class="kicker">Official station · Reykjavík</p>
           <p>Live reading from Veðurstofa Íslands.</p>
         </div>
@@ -226,7 +233,7 @@
             data-yt-title="Plan Your Iceland Trip With Sylvia">
       <div class="yt-facade-media">
         <button type="button" class="yt-facade-play" aria-label="Play video: Plan Your Iceland Trip With Sylvia">
-          <img src="img/video/short-l7sXjHHkpiY.webp" width="450" height="800" alt="" loading="lazy" decoding="async">
+          <img src="img/video/short-l7sXjHHkpiY.webp" width="450" height="800" alt="" loading="eager" decoding="async">
           <span class="yt-facade-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
         </button>
       </div>
@@ -446,7 +453,7 @@
   <script src="js/chat.js?v=f87788e0f1"></script>
   <script src="js/dwell.js?v=05576a2025"></script>
   <script src="js/weather.js?v=d00be57cb9"></script>
-  <script src="js/zone-heroes.js?v=d41a42f769"></script>
+  <script src="js/zone-heroes.js?v=27a956fb10"></script>
   <dialog id="shorts-dialog" class="shorts-dialog" aria-labelledby="shorts-dialog-title">
     <div class="shorts-dialog-head">
       <h2 id="shorts-dialog-title">Iceland Today Short</h2>
@@ -458,7 +465,7 @@
     <div class="shorts-foot"></div>
   </dialog>
   <script src="js/video-embed.js?v=9c3d9b9d3c" defer></script>
-  <script src="js/mobile-fixes.js?v=a749ddd5ae"></script>
+  <script src="js/mobile-fixes.js?v=187fd594cc"></script>
   <script src="js/sylvia-video-ads.js?v=9ae155284c" defer></script>
 </body>
 </html>

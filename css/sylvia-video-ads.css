@@ -35,7 +35,8 @@ html body:is(.mf, [data-sva-page]) .article .sva-card .yt-facade-play img,
 html body:is(.mf, [data-sva-page]) .sva-card .yt-facade-media > iframe {
   position: absolute; inset: 0; display: block;
   width: 100%; height: 100%; max-width: none; margin: 0;
-  border: 0; object-fit: cover;
+  border: 0; object-fit: cover; object-position: center;
+  background: var(--night);
 }
 html body:is(.mf, [data-sva-page]) .sva-card .yt-facade-icon { width: 44px; height: 44px; }
 html body:is(.mf, [data-sva-page]) .sva-copy, html body:is(.mf, [data-sva-page]) .sva-actions {
