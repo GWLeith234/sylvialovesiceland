@@ -54,16 +54,17 @@
   <link rel="preload" href="fonts/OpenSans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/OpenSans-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/Newsreader-normal-600.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=4950b79370">
+  <link rel="stylesheet" href="css/site.css?v=fd2fab073d">
   <link rel="stylesheet" href="css/zone-swap.css?v=f148f0c051">
   <link rel="stylesheet" href="css/home-v4.css?v=5b50d1eb8f">
   <link rel="stylesheet" href="css/newscast.css?v=f1aa181276">
-  <link rel="stylesheet" href="css/sylvia-bar.css?v=e57c357586">
-  <link rel="stylesheet" href="css/dwell.css?v=dba7366d2b">
+  <link rel="stylesheet" href="css/sylvia-bar.css?v=14fcdaa4fe">
+  <link rel="stylesheet" href="css/dwell.css?v=98c222049f">
   <link rel="stylesheet" href="css/video-embed.css?v=1e166b00af">
   <link rel="stylesheet" href="css/mobile-fixes.css?v=d24925f963">
   <script>(function(){function s(){document.documentElement.classList.toggle("mf-mobile",window.matchMedia("(max-width: 990px)").matches);}s();window.addEventListener("resize",s);})();</script>
   <link rel="stylesheet" href="css/sylvia-video-ads.css?v=e153a400a4">
+  <link rel="stylesheet" href="css/quick-access-bg.css?v=c55b99ad47">
 </head>
 <body class="has-takeover takeover-house mf" data-ad-plan="v6" data-sva-page="home" data-sva-slug="index" data-sva-category="">
   <!-- Static markup = ad plan 0 (no-JS fallback); js/ad-plan.js rewrites the units per plan. -->
@@ -126,9 +127,9 @@
       </nav>
       <nav class="now-strip" id="now-strip" aria-label="Right Now in Iceland">
         <span class="now-kicker">Right Now in Iceland</span>
-        <a data-now="wx" href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener">Weather<small>Reykjavík now</small></a>
-        <a data-now="roads" href="roads.html">Roads<small>Official IRCA maps</small></a>
-        <a data-now="alert" href="practical.html">Travel advisories<small>112 and SafeTravel</small></a>
+        <a data-now="wx" href="https://en.vedur.is/weather/observations/areas/reykjavik/" target="_blank" rel="noopener"><picture class="qa-media" aria-hidden="true"><source type="image/webp" srcset="img/quick-access/weather-480.webp 480w, img/quick-access/weather-640.webp 640w" sizes="(max-width: 767px) 33vw, (max-width: 1000px) 33vw, 320px"><img src="img/quick-access/weather-640.jpg" alt="" width="640" height="425" loading="lazy" decoding="async" fetchpriority="low"></picture><span class="qa-copy"><span class="qa-title">Weather</span><small>Reykjavík now</small></span></a>
+        <a data-now="roads" href="roads.html"><picture class="qa-media" aria-hidden="true"><source type="image/webp" srcset="img/quick-access/roads-480.webp 480w, img/quick-access/roads-640.webp 640w" sizes="(max-width: 767px) 33vw, (max-width: 1000px) 33vw, 320px"><img src="img/quick-access/roads-640.jpg" alt="" width="640" height="427" loading="lazy" decoding="async" fetchpriority="low"></picture><span class="qa-copy"><span class="qa-title">Roads</span><small>Official IRCA maps</small></span></a>
+        <a data-now="alert" href="practical.html"><picture class="qa-media" aria-hidden="true"><source type="image/webp" srcset="img/quick-access/advisory-480.webp 480w, img/quick-access/advisory-640.webp 640w" sizes="(max-width: 767px) 33vw, (max-width: 1000px) 33vw, 320px"><img src="img/quick-access/advisory-640.jpg" alt="" width="640" height="395" loading="lazy" decoding="async" fetchpriority="low"></picture><span class="qa-copy"><span class="qa-title">Travel advisories</span><small>112 and SafeTravel</small></span></a>
       </nav>
       <div class="zs-stage home-atf">
         <article class="home-lead" id="home-lead" data-lead-ready="1">
@@ -596,6 +597,7 @@
     <!-- 3. legal row -->
     <div class="wrap ft-legal">
       <p>Weather from the Icelandic Met Office. Road conditions from umferdin.is.</p>
+      <p class="qa-credits">File photos, resized and cropped: <a href="https://commons.wikimedia.org/wiki/File:Sv%C3%ADnafellsj%C3%B6kull_closer_view_from_Road_1%2C_Iceland_%28July_2019%29.jpg">Svínafellsjökull by Alexander Grebenkov</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Driving_in_Iceland_can_be_challenging_(40217475782).jpg">winter road by Winniepix</a> (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>); <a href="https://commons.wikimedia.org/wiki/File:L%C3%A1trabjarg_929.jpg">Látrabjarg by Steinninn</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
       <ul>
         <li><a href="privacy.html">Privacy</a></li>
         <li><a href="directory/sources/">Sources and credits</a></li>
@@ -609,22 +611,7 @@
       </div>
     </div>
   
-    <!-- 4. brand band -->
-    <div class="ft-band">
-      <div class="wrap">
-        <a class="band-logo" href="index.html#iceland-today" aria-label="Iceland Today">
-          <img src="img/brand/iceland-today-C-lockup-light-no-subline.svg" width="230" height="48" alt="Iceland Today">
-        </a>
-        <div class="band-note">
-          <b>Iceland Today</b>
-          News for visitors to Iceland, with AI-generated presenters.
-          <ul class="band-links">
-            <li><a href="index.html#iceland-today">Watch the latest episode</a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
+</footer>
   <script src="js/site.js?v=1bab7b8642"></script>
   <script src="js/ads.js?v=7e6c2d21e3"></script>
   <script src="js/ad-plan.js?v=ab4e90af12"></script>
@@ -647,5 +634,6 @@
   <script src="js/video-embed.js?v=9c3d9b9d3c" defer></script>
   <script src="js/mobile-fixes.js?v=a749ddd5ae"></script>
   <script src="js/sylvia-video-ads.js?v=9ae155284c" defer></script>
+  <script src="js/quick-access-bg.js?v=05856c1a94" defer></script>
 </body>
 </html>

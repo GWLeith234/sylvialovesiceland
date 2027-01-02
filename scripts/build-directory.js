@@ -554,11 +554,7 @@ function footer(root, photo) {
     "<p>Weather from the Icelandic Met Office. Road conditions from umferdin.is.</p>" +
     "<p>© 2026 Iceland365</p>" +
     '<div class="pay"><span>Secure checkout</span><img src="' + root + 'img/brand/payment-cards-cream.png" width="428" height="32" alt="Visa, Mastercard, American Express, Diners Club, Discover, JCB, UnionPay"></div>' +
-    "</div>" +
-    '<div class="ft-band"><div class="wrap">' +
-    '<a class="band-logo" href="' + root + 'index.html#iceland-today" aria-label="Iceland Today"><img src="' + root + 'img/brand/iceland-today-C-lockup-light-no-subline.svg" width="230" height="48" alt="Iceland Today"></a>' +
-    '<div class="band-note"><b>Iceland Today</b>News for visitors to Iceland, with AI-generated presenters.<ul class="band-links"><li><a href="' + root + 'index.html#iceland-today">Watch the latest episode</a></li></ul></div>' +
-    "</div></div></footer>";
+    "</div></footer>";
 }
 function titleHasPart(title, part) {
   if (!part) return true;

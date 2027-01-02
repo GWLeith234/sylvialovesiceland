@@ -1239,16 +1239,6 @@ a.tour:not(.muted)::before {
 .ft .ft-legal a,
 .ft .ft-legal button{display:inline-flex;align-items:center;min-height:44px;color:var(--fm);font:400 13.5px/1.35 var(--sans);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
 .ft .ft-legal .credit{color:var(--fc)}
-
-/* 4. brand band, like SooToday's publisher band */
-.ft .ft-band{position:relative;border-top:2px solid var(--fg);padding:0 0 40px}
-.ft .ft-band .wrap{display:flex;flex-wrap:wrap;align-items:flex-start;gap:20px 40px}
-.ft .band-logo{display:inline-flex;align-items:center;background:var(--fg);padding:14px 18px;min-height:64px}
-.ft .band-logo img{display:block;height:48px;width:auto}
-.ft .band-note{margin:18px 0 0;flex:1 1 260px;color:var(--fm);font-size:14px}
-.ft .band-note b{display:block;font:700 17px/1.3 var(--serif);color:var(--fc);margin-bottom:2px}
-.ft .band-links{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0 24px}
-.ft .band-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--fm);text-decoration:underline;text-underline-offset:3px}
 .ft .sub-pill{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 20px;border-radius:999px;background:var(--fg);color:var(--fn);font:700 15px/1 var(--sans)}
 
 /* ---------- tablet and desktop ---------- */

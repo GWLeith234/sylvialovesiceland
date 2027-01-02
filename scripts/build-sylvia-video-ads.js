@@ -405,7 +405,11 @@ function ensureAssets(html) {
     html = html.replace("</head>", '  <link rel="stylesheet" href="css/mobile-fixes.css">\n</head>');
   }
   html = html.replace(/\s*<link rel="stylesheet" href="css\/sylvia-video-ads\.css[^"]*">/g, "");
-  html = html.replace("</head>", '  <link rel="stylesheet" href="css/sylvia-video-ads.css">\n</head>');
+  if (html.indexOf("css/quick-access-bg.css") !== -1) {
+    html = html.replace(/<link rel="stylesheet" href="css\/quick-access-bg\.css[^"]*">/, '<link rel="stylesheet" href="css/sylvia-video-ads.css">\n  <link rel="stylesheet" href="css/quick-access-bg.css">');
+  } else {
+    html = html.replace("</head>", '  <link rel="stylesheet" href="css/sylvia-video-ads.css">\n</head>');
+  }
 
   if (html.indexOf('id="shorts-dialog"') === -1) {
     if (/<script src="js\/video-embed\.js/.test(html)) {

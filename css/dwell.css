@@ -267,8 +267,7 @@ body.dir-page .dir-claim-slim a {
   html.thumb-on body { padding-bottom: calc(var(--thumb-h) + env(safe-area-inset-bottom, 0px) + var(--consent-h, 0px)) !important; }
   html.thumb-on .ft { padding-bottom: calc(var(--thumb-h) + 28px + env(safe-area-inset-bottom, 0px) + var(--consent-h, 0px)); }
   body.consent-on main, body.consent-on .sheet { padding-bottom: calc(24px + var(--consent-h, 0px)); }
-  html.thumb-on .ft .ft-legal,
-  html.thumb-on .ft .ft-band { padding-right: 12px; }
+  html.thumb-on .ft .ft-legal { padding-right: 12px; }
   a, button, .chip, .zs-chips button, .hd-nav a, .region-bar a, .nav-tools a, .nav-tools button,
   input, select, .btn, .tlink, .tile, .cat, .rg-a, .claim-strip, a.ask, .sec a {
     min-height: 44px; min-width: 44px;
