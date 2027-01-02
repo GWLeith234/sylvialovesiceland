@@ -52,8 +52,9 @@ regions.forEach(function (r) {
   assert(page.indexOf('class="gmap-fail"') !== -1, r + " has an offline fallback");
   assert(page.indexOf('class="zone-map-hd"') !== -1, r + " has a map header");
   assert(page.indexOf('class="region-links"') !== -1, r + " has region shortcuts");
-  assert(page.indexOf("pto-feed") !== -1, r + " still has the feed ad slot");
-  assert(page.indexOf('class="zb-copy"') < page.indexOf("pto-feed"), r + " feed ad sits below the hero copy");
+  assert(page.indexOf("pto-feed") === -1, r + " has no orphan feed square between shortcuts and the story");
+  assert(page.indexOf('class="region-links"') !== -1, r + " keeps the shortcut bar");
+  assert(page.indexOf('loading="eager"') !== -1, r + " Sylvia poster loads immediately");
   assert(/data-lat="[^"]+" data-lng="[^"]+" data-zoom="[^"]+"/.test(page), r + " keeps region centre and zoom");
 });
 assert(css.indexOf("#F28C28") === -1, "region CSS does not use retired orange");

@@ -42,6 +42,8 @@ assert.ok(fs.existsSync(path.join(root, "img/takeover/billboard-970x250.webp")),
 assert.ok(fs.statSync(path.join(root, "img/takeover/billboard-970x250.webp")).size <= 150000, "billboard webp stays within 150 KB");
 assert.ok(fs.statSync(path.join(root, "img/takeover/rail-left-465x1080.webp")).size <= 150000, "left rail webp stays within 150 KB");
 assert.ok(css.indexOf("--pto-exclude") !== -1, "bottom safe zone is reserved");
+assert.ok(css.indexOf("body.pto-on.has-header-ad.zone-heroes .ad-lb-slot.header-ad") !== -1, "takeover hides the sliced header leaderboard on region pages");
+assert.ok(css.indexOf("padding: 0 !important") !== -1, "hidden header ad cannot leave a padded sliver");
 assert.ok(css.indexOf("prefers-reduced-motion") !== -1, "reduced motion is honored");
 
 console.log("ok unified takeover wiring");
