@@ -94,7 +94,7 @@ assert.ok(read("css/mobile-fixes.css").indexOf("max-height: none") !== -1, "mobi
 assert.ok(read("article-reykjavik.html").indexOf("has-header-ad") !== -1, "Culture Night archive has the Option C header ad");
 assert.ok(read("css/takeover.css").indexOf("min-width: 1520px") !== -1, "full takeover starts at 1520px");
 assert.ok(storyCss.indexOf("body.story-page.takeover-house .takeover-mark { display: none; }") !== -1, "story wallpaper labels do not cover the scaled logo");
-assert.ok(siteCss.indexOf(".zone-stage .gmap { height: 132px; }") !== -1, "iPad map hold is tighter");
+assert.ok(siteCss.indexOf(".zone-stage .gmap { height: 280px; }") !== -1, "iPad live map stays tall enough to use");
 assert.ok(storyCss.indexOf("body.story-page .st-alert-attr { display: none; }") !== -1, "story phone alert hides the attr so the headline can wrap cleanly");
 
 var htmlFiles = fs.readdirSync(root).filter(function (f) { return f.endsWith(".html"); });
@@ -106,7 +106,7 @@ assert.ok(news.indexOf("New Year's Eve bonfires and fireworks in Reykjavík") !=
 assert.ok(dirBuild.indexOf("A legal check still has to sign off") === -1, "directory builder no longer emits the preview legal banner");
 assert.ok(region.indexOf("Lava Show Reykjavík Classic and Premium Experience") !== -1, "Reykjavík tour title has no spaced hyphen");
 assert.ok(story.indexOf(">https://") === -1, "story sources use short titles");
-assert.ok(read("sw.js").indexOf('VERSION = "2026-12-29.5"') !== -1, "service worker cache bumped");
+assert.ok(read("sw.js").indexOf('VERSION = "2027-01-02.1"') !== -1, "service worker cache bumped");
 assert.ok(story.indexOf("data-sli-story-critical") !== -1, "story pages inline the final layout before stylesheets arrive");
 
 console.log("ok ui/ux sweep regressions");

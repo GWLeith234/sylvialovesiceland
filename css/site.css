@@ -1637,7 +1637,7 @@ a.tour:not(.muted)::before {
 }
 .gmap-hold {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1647,7 +1647,30 @@ a.tour:not(.muted)::before {
   padding: 16px;
   background: #F7F4EA;
 }
-.gmap.is-live .gmap-hold { display: none; }
+.gmap.is-ready .gmap-hold,
+.gmap.is-fail .gmap-hold { display: none; }
+.gmap.is-live:not([data-autoload="1"]) .gmap-hold { display: none; }
+.gmap-status {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.gmap-fail {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  background: #F7F4EA;
+}
+.gmap-fail[hidden] { display: none !important; }
+.gmap-fail p { margin: 0; max-width: 36em; font-size: 13px; color: var(--ink); }
 .gmap-show {
   border: 0;
   background: var(--forest);
@@ -1886,7 +1909,7 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
 @media (min-width: 768px) and (max-width: 1049px) {
   .zone-stage { gap: 8px; margin-bottom: 12px; }
   .zone-map-wrap { min-height: 0; }
-  .zone-stage .gmap { height: 132px; }
+  .zone-stage .gmap { height: 280px; }
   .gmap-hold { padding: 10px 12px; gap: 6px; justify-content: center; }
 }
 @media (max-width: 767px) {
@@ -2023,4 +2046,115 @@ body.zone-heroes .ad-lb:not(.ad-house):not(.ap-unit) img:not(.ad-lockup) {
 }
 @media (max-width: 600px) {
   .region-bar .inner { max-width: 100%; }
+}
+
+/* Region pages: auto-loading map, shortcuts, and tighter story cards. */
+body.zone-heroes .zone-map-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #F7F4EA;
+  border: 1px solid #C9DDD5;
+}
+body.zone-heroes .zone-map-hd {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid #C9DDD5;
+  background: #F7F4EA;
+}
+body.zone-heroes .zone-map-hd .kicker { margin: 0 0 2px; color: #127A5B; }
+body.zone-heroes .zone-map-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #122126;
+}
+body.zone-heroes .zone-map-open {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #0A3D38;
+  color: #F7F4EA;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+body.zone-heroes .zone-map-open:hover { background: #061820; color: #F7F4EA; }
+body.zone-heroes .zone-map-wrap .gmap {
+  border: 0;
+  flex: 1 1 auto;
+}
+body.zone-heroes .zone-map-note {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: #4A5A5C;
+  background: #F7F4EA;
+  border-top: 1px solid #C9DDD5;
+}
+body.zone-heroes .region-links {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 16px;
+}
+body.zone-heroes .region-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #C9DDD5;
+  background: #F7F4EA;
+  color: #122126;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+body.zone-heroes .region-links a:hover {
+  border-color: #127A5B;
+  color: #127A5B;
+}
+body.zone-heroes .region-wx {
+  border-left: 4px solid #127A5B;
+}
+body.zone-heroes .article .tour-row {
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  border: 1px solid #C9DDD5;
+  background: #F7F4EA;
+}
+body.zone-heroes .article .lock {
+  border-left-color: #127A5B;
+}
+body.zone-heroes .sheet > .pto-feed {
+  margin: 0 auto 18px;
+}
+@media (min-width: 1050px) {
+  body.zone-heroes .zone-map-wrap { min-height: 380px; height: 380px; }
+  body.zone-heroes .zone-stage .gmap { height: auto; min-height: 0; }
+}
+@media (max-width: 1049px) {
+  body.zone-heroes .zone-stage { display: flex; flex-direction: column; }
+  body.zone-heroes .zone-map-wrap { order: -1; }
+}
+@media (max-width: 767px) {
+  body.zone-heroes .region-links { grid-template-columns: 1fr 1fr; }
+  body.zone-heroes .zone-map-hd {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  body.zone-heroes .zone-map-open { width: 100%; justify-content: center; }
+  body.zone-heroes .zone-map-wrap { margin-bottom: 72px; }
+  body.zone-heroes .article .tour-row { flex-direction: column; }
+  body.zone-heroes .article .tour-row .book-adj { align-self: stretch; }
 }

@@ -35,3 +35,26 @@ assert(!/#F28C28; stroke-width: 3/.test(css), "old orange focus ring removed");
 assert(/--rf: #4A5A5C/.test(css) && /filter="url\(#coast\)"/.test(svg), "South is muted #4A5A5C and coastline outline on");
 assert(/\.map-credit a \{[^}]*text-decoration: underline/.test(css), "OSM credit link underlined");
 console.log("region-map kit fixes: ok");
+
+var zoneJs = fs.readFileSync(path.join(__dirname, "zone-heroes.js"), "utf8");
+assert(zoneJs.indexOf('map.getAttribute("data-autoload") === "1"') !== -1, "region maps can auto-load");
+assert(zoneJs.indexOf("if (autoload) {\n          loadZoneMap(map);") !== -1, "auto-load runs on page boot without a click");
+assert(zoneJs.indexOf('frame.setAttribute("loading", autoload ? "eager" : "lazy")') !== -1, "auto-load maps fetch immediately");
+assert(zoneJs.indexOf("showFail") !== -1 && zoneJs.indexOf("navigator.onLine === false") !== -1, "offline fallback is wired");
+assert(css.indexOf(".gmap-fail") !== -1, "map fallback panel is styled");
+assert(css.indexOf("body.zone-heroes .zone-map-wrap") !== -1, "region map chrome is styled");
+regions.forEach(function (r) {
+  var page = fs.readFileSync(path.join(__dirname, "..", "region-" + r + ".html"), "utf8");
+  assert(page.indexOf('data-autoload="1"') !== -1, r + " map auto-loads");
+  assert(page.indexOf("gmap-show") === -1, r + " has no Show map gate");
+  assert(page.indexOf("loads only when you tap") === -1, r + " dropped the tap-to-load copy");
+  assert(page.indexOf('class="gmap-hold"') !== -1, r + " keeps a reserved placeholder");
+  assert(page.indexOf('class="gmap-fail"') !== -1, r + " has an offline fallback");
+  assert(page.indexOf('class="zone-map-hd"') !== -1, r + " has a map header");
+  assert(page.indexOf('class="region-links"') !== -1, r + " has region shortcuts");
+  assert(page.indexOf("pto-feed") !== -1, r + " still has the feed ad slot");
+  assert(page.indexOf('class="zb-copy"') < page.indexOf("pto-feed"), r + " feed ad sits below the hero copy");
+  assert(/data-lat="[^"]+" data-lng="[^"]+" data-zoom="[^"]+"/.test(page), r + " keeps region centre and zoom");
+});
+assert(css.indexOf("#F28C28") === -1, "region CSS does not use retired orange");
+console.log("region-map auto-load: ok");
