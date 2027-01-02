@@ -35,3 +35,4 @@ jobs:
           node js/video-embed.test.js
           node js/sylvia-video-ads.test.js
           node js/mobile-fixes.test.js
+          node js/takeover.test.js

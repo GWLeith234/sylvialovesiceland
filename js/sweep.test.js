@@ -74,9 +74,9 @@ assert.ok(index.indexOf("whatson.tourdesk.is") === -1, "home does not use whatso
 assert.ok(index.indexOf('id="book"') < index.indexOf("Latest Story"), "Book today fills the left home column");
 assert.ok(layout.indexOf("c.adv === API.skin && c.img[\"300x600\"]") !== -1, "story rail 300x600 stays paired with the wallpaper advertiser");
 assert.ok(layout.indexOf("skinOn") === -1, "story rail does not swap the pair advertiser when the skin is visible");
-assert.ok(read("js/ads.js").indexOf("placeStoryWall") !== -1, "wallpaper is placed so each gutter logo stays fully visible");
-assert.ok(read("js/ads.js").indexOf("data-ad-plan") !== -1, "gutter wallpaper placement also runs on ad-plan templates");
-assert.ok(read("js/ad-plan.js").indexOf("SLI_PLACE_WALL") !== -1, "homepage and page templates call the gutter wallpaper placer");
+assert.ok(read("js/takeover.js").indexOf("matchMedia") !== -1, "takeover breakpoint uses matchMedia");
+assert.ok(read("js/ads.js").indexOf("placeStoryWall") !== -1, "legacy wallpaper placer remains as a no-op");
+assert.ok(read("index.html").indexOf("pto-skin") !== -1, "homepage uses the unified takeover skin");
 assert.ok(read("js/dwell.js").indexOf("insertBefore(topAd") === -1, "phone story top ad stays above the sheet");
 assert.ok(storyCss.indexOf("dwell-ready") !== -1, "story article stays hidden until dwell widgets mount");
 assert.ok(storyCss.indexOf("visibility: hidden") !== -1, "story article is invisible until dwell-ready");
@@ -92,7 +92,7 @@ assert.ok(read("css/safetravel-alert.css").indexOf("st-alert-date") !== -1, "ale
 assert.ok(read("js/ga.js").indexOf("Optional analytics cookies.") !== -1, "mobile consent banner uses the short optional cookies line");
 assert.ok(read("css/mobile-fixes.css").indexOf("max-height: none") !== -1, "mobile consent banner is no longer clamped");
 assert.ok(read("article-reykjavik.html").indexOf("has-header-ad") !== -1, "Culture Night archive has the Option C header ad");
-assert.ok(read("js/ads.js").indexOf("(gutter - 20) / 283") !== -1, "left house art is scaled to the measured 283px logo width");
+assert.ok(read("css/takeover.css").indexOf("min-width: 1520px") !== -1, "full takeover starts at 1520px");
 assert.ok(storyCss.indexOf("body.story-page.takeover-house .takeover-mark { display: none; }") !== -1, "story wallpaper labels do not cover the scaled logo");
 assert.ok(siteCss.indexOf(".zone-stage .gmap { height: 132px; }") !== -1, "iPad map hold is tighter");
 assert.ok(storyCss.indexOf("body.story-page .st-alert-attr { display: none; }") !== -1, "story phone alert hides the attr so the headline can wrap cleanly");
